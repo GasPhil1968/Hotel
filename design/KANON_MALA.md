@@ -51,6 +51,8 @@ Nur der Autor kennt sie vollständig. Der Spieler erfährt sie Stück für Stüc
 
 ## 3. Die Enthüllung in Kapitel 5
 
+Szene für Szene ausgeschrieben in `design/K5_ENTHUELLUNG.md`. Dort auch zwei Festlegungen, die hier gelten: Lana wohnte in **Bistrik**, unter der Brauerei; **11:10** ist ihre Geburtsstunde, und so (zweimal kurz, einmal lang) klopfte sie jedes Jahr an Nadas Tür.
+
 Kapitel 5 („Angekommen“, Sarajevo, März 2012) behält seine Form: Brauerei, Hamdija, die Rechtsmedizin, zwei Namen, das Begräbnis, Samstag als Höhepunkt. Neu angeordnet wird nur, was über Mala herauskommt, in vier Schritten:
 
 1. **Die Brauerei: Hamdija.** Hamdija, ein Geist, sagt: Vorn habe ich die Hand gehoben. Hinten hat ein Mädchen den Jungen gehalten. „Ich weiß nicht, wer sie war. Sie hatte einen Block unter dem Arm.“
@@ -134,7 +136,7 @@ Der größte Umbau, denn hier wird heute Lanas Name gelöst und die Kindheit erz
   - **Gespräche 1 und 2** (Herberge, Vhof): Ihr Kern ist heute Markos Kindheitsschuld („Ich bin damals nicht gekommen“, „vier Wochen auf der Treppe“). Neuer Kern: Fragen statt Versprechen (bleibt), dazu Malas Angst, dass sie selbst jemanden hat warten lassen. **Mittel.**
   - **Finale am Grab:** Zlata erzählt alles, aber ohne Namen. „Mali čeka“ bleibt unerklärt. Malas Wünsche: Sie will wissen, wer sie war, bevor jemand über ihr Grab entscheidet. **Mittel.**
   - **Epilog** (heute Nada, Brief von 1996, Skizzenbuch „Das bist du“, Kolars Formular „Lana Delić“) wird neu:
-    - Zlata gibt Marko das am Herd getrocknete Skizzenbuch: Straßenbahnen, eine Brauerei, ein Junge mit zwei Kanistern, nur von hinten;
+    - Zlata gibt Marko das am Herd getrocknete Skizzenbuch: Straßenbahnen, eine Fähre, eine Brücke. Keinen Jungen mit Kanistern, sonst wird Kapitel 4 zu deutlich;
     - Kolar beantragt die Exhumierung einer Unbekannten „NN, nannte sich Mala“, die Probe geht in den Abgleich mit allen Suchenden;
     - Markos Probe für den Vater bleibt;
     - Nada tritt nicht auf. **Groß.**
@@ -237,11 +239,11 @@ Der Vater-Strang bleibt und wird zum Herz der Enthüllung.
 
 ---
 
-## 8. Offene Entscheidungen
+## 8. Entscheidungen (abgenommen am 28.11.2026)
 
-1. **Malas Tod in Kapitel 3?** *Empfehlung:* **Wie** sie starb (Skela) bleibt in Kapitel 3, denn die Skela-Nacht ist dessen bester Teil. **Wer** sie war und **warum** sie dort war, kommt erst in Kapitel 5. Die Alternative wäre, auch den Tod nach Kapitel 5 zu verschieben. Kapitel 3 bräuchte dann einen neuen Höhepunkt.
-2. **Nada.** *Empfehlung:* Sie tritt erst in Kapitel 5 auf, als Fremde. Die Alternative: In Kapitel 3 oder 4 sucht eine Mutter nach einer Tochter, und keiner weiß, ob es Mala ist. Das gäbe mehr Spannung, nimmt Kapitel 5 aber den ersten Blick.
-3. **Wie viel Name vorher?** *Empfehlung:* Das „L.“ aus dem Register in Kapitel 1 bleibt der einzige Hinweis. Keine weiteren Buchstaben.
+1. **Malas Tod in Kapitel 3?** *Entschieden:* **Wie** sie starb (Skela) bleibt in Kapitel 3, denn die Skela-Nacht ist dessen bester Teil. **Wer** sie war und **warum** sie dort war, kommt erst in Kapitel 5. Die Alternative wäre, auch den Tod nach Kapitel 5 zu verschieben. Kapitel 3 bräuchte dann einen neuen Höhepunkt.
+2. **Nada.** *Entschieden:* Sie tritt erst in Kapitel 5 auf, als Fremde. Die Alternative: In Kapitel 3 oder 4 sucht eine Mutter nach einer Tochter, und keiner weiß, ob es Mala ist. Das gäbe mehr Spannung, nimmt Kapitel 5 aber den ersten Blick.
+3. **Wie viel Name vorher?** *Entschieden:* Das „L.“ aus dem Register in Kapitel 1 bleibt der einzige Hinweis. Keine weiteren Buchstaben.
 
 ---
 
