@@ -22,19 +22,20 @@ Nur der Autor kennt sie vollständig. Der Spieler erfährt sie Stück für Stüc
 
 **Lana Delić**, geboren am 3. März 1976 in Sarajevo. Sie wohnt **nicht** in Markos Haus (Alipašino, Haus 7), sondern in **Bistrik**, unterhalb der Brauerei. Mutter Nada, Vater Esad. Sie zeichnet, immer und überall, am liebsten Straßenbahnen.
 
-**Montag, 19. April 1993, Wasserstelle an der Brauerei.** Der erste warme Tag.
-- Marko, vierzehn, steht mit den beiden blauen Kanistern VUKOVIĆ in der Schlange. Sein Vater schickt ihn nach hinten („für Dragica“) und geht selbst nach vorn. Das ist bekannt aus Kapitel 4.
-- Hinter Marko steht ein Mädchen mit einem Skizzenblock unter dem Arm. Sie ist siebzehn und größer als er. Sie spricht ihn an, er gibt ihr freche Antworten.
-- Dann der Einschlag vorn an der Schlange. Jemand hält Marko fest, legt ihm die Hand über die Augen: **„Nemoj gledati, mali.“** Bisher war das Hamdija. Jetzt ist es **das Mädchen**. Hamdija ist der Mann vorn, der die Hand gehoben hat; seine Liste der sieben Namen bleibt.
-- Marko hat trotzdem hingeschaut. Danach füllt er die Kanister, als wäre nichts. Das Mädchen stellt sich mit ihm noch einmal an und trägt einen Kanister den Berg hinauf nach Vratnik.
-- An Ružas Tor hat Marko keine Hand frei. Sie klopft für ihn: **zweimal kurz, einmal lang**. „Damit deine Baka weiß, dass du es bist und nicht die Nachricht.“
-- Er sagt: **„Hvala, mala.“** Ein Vierzehnjähriger nennt eine Siebzehnjährige „Kleine“, um größer zu sein. Sie lacht.
-- Sie verspricht ihm: **„Kad prođe rat, vozimo se prvom trojkom.“** Wenn der Krieg vorbei ist, fahren wir mit der ersten Drei. Dann geht sie. Keiner fragt den anderen nach dem Namen.
-- Marko geht hinein und bittet Ruža, „nije se vratio“ zu schreiben (Kapitel 4). Das Mädchen verschwindet aus seinem Gedächtnis zusammen mit dem ganzen Tag. Es ist kein Vergessen aus Gleichgültigkeit: Der Tag ist verschüttet.
+**Montag, 19. April 1993, Wasserstelle an der Brauerei.** Der erste warme Tag. *(Fassung 2, der Schocker; ausgeschrieben in `design/K5_ENTHUELLUNG.md`)*
+- Lana steht **ganz vorn** in der Schlange, seit dem Morgengrauen, mit zwei Plastikflaschen, auf die sie mit rotem Filzstift **DELIĆ** geschrieben hat.
+- Marko, vierzehn, steht mit den Kanistern VUKOVIĆ weiter hinten. Sein Vater hat ihn „für Dragica“ nach hinten geschickt. In Wahrheit hat er ihn **weggeschickt**: Zoran ist Ingenieur und sieht, dass die Spitze der Schlange offen auf dem Platz steht.
+- Zoran geht nach vorn, sieht das Mädchen dort allein und nimmt ihr die Flaschen ab: „Idi nazad, tamo je moj mali. Pazi na njega dok ne dođem.“ – „Nije moj.“ – **„Sad jeste.“** („Das ist nicht meiner.“ – „Jetzt schon.“)
+- Lana geht nach hinten zu dem Jungen und zeichnet seinen Rücken. Dann schlägt die Granate **dort ein, wo sie gestanden hat**. Zoran stirbt an ihrer Stelle, mit ihren Flaschen in der Hand.
+- Lana weiß, wer vorn liegt. Sie hält dem Jungen die Augen zu: **„Nemoj gledati, mali.“** Er schaut trotzdem. Sie sagt ihm nicht, wer dort liegt.
+- Sie trägt ihm einen Kanister nach Vratnik. An Ružas Tor klopft sie für ihn, zweimal kurz, einmal lang: „Damit deine Baka weiß, dass du es bist. Und nicht die Nachricht.“ Er sagt **„Hvala, mala.“** Sie verspricht ihm die **erste Drei nach dem Krieg**. Keiner fragt nach dem Namen.
+- Marko bittet Ruža am selben Abend, „nije se vratio“ zu schreiben (Kapitel 4). Den Tag verschüttet er, und das Mädchen mit ihm.
+- Hamdija begräbt nachts die sieben Toten. Zoran steckt er den Rechenschieber in die Tasche, die Flaschen DELIĆ lässt er bei ihm. Auf seiner Liste steht: „Mann, etwa 40, blaue Jacke. Zwei Flaschen ‚DELIĆ‘.“
+- Lana kommt ohne Wasser und ohne Flaschen nach Hause, sagt Nada nichts und zeichnet die ganze Nacht. Die letzte Seite, den Jungen von hinten mit „Pazi na njega“, reißt sie heraus und trägt sie in der Jacke.
 
 **12. November 1993.** Lana kauft zwei Straßenbahnfahrscheine für die Linie 3 und schreibt auf die Rückseite: „Za prvu trojku poslije rata.“ Einen für sich, einen für den Jungen mit den Kanistern. Seinen Namen weiß sie nicht. Sie weiß nur, wo seine Großmutter wohnt.
 
-**Die Busnacht, Ende November 1993.** Esad besorgt Lana einen Platz in einem Bus aus der Stadt. Sie will nicht fahren: Sie hat jemandem etwas versprochen. Nada setzt sie trotzdem hinein. **Das ist Lanas Schuld, nicht Markos:** Sie ist weggefahren und hat ein Versprechen zurückgelassen.
+**Die Busnacht, Ende November 1993.** Esad besorgt Lana einen Platz in einem Bus aus der Stadt. Sie will nicht fahren: „Ich habe jemandem etwas versprochen, der nicht mehr fragen kann.“ Nada setzt sie trotzdem hinein: „Versprechen halten die, die leben.“ **Das ist Lanas Schuld, nicht Markos:** Sie ist weggefahren und hat ein Versprechen an einen Toten zurückgelassen.
 
 **28. November 1993, Split.** Im Hotelregister steht „…ić, L., 17, Sarajevo, 28.11.1993, Abreise: –“ (Kapitel 1). Sie wartet auf den Bus, mit dem die Mutter nachkommen soll. Er kommt nicht.
 
@@ -43,7 +44,11 @@ Nur der Autor kennt sie vollständig. Der Spieler erfährt sie Stück für Stüc
 - Sie sagt zwei Sätze: **„Sagt es keinem. Ich will selbst nach Hause kommen.“** und **„Mali čeka.“** Der Kleine wartet.
 - Zlata hält „Mali“ für ein Kind, einen Bruder. Gemeint ist der Junge mit den Kanistern und die erste Drei.
 
-**Warum sie an Marko hängt.** Nach der Geisterregel aus Kapitel 2 ist ein Toter an seine **Verabredung** gebunden, nicht an einen Ort (so bleibt auch Gerda in Kapitel 4 an ihrem „um drei“). Lanas Verabredung ist die erste Drei mit dem Jungen. Deshalb hängt sie seit dem Winter 1994 an ihm, „leer“, und wird sichtbar, als er sie im November 2011 in Split zum ersten Mal sieht.
+**Warum sie an Marko hängt.** Nach der Geisterregel aus Kapitel 2 ist ein Toter an seine **Verabredung** gebunden, nicht an einen Ort (so bleibt auch Gerda in Kapitel 4 an ihrem „um drei“). Lana trägt zwei: **Zorans letzten Satz** („Pazi na njega“) und ihr eigenes Versprechen, die erste Drei. „Ich war nicht deine Leine. Ich war seine.“ Deshalb hängt sie seit dem Winter 1994 an Marko, „leer“, und wird sichtbar, als er sie im November 2011 in Split zum ersten Mal sieht.
+
+**Warum Zoran nie ein Geist war.** Er hatte nichts offen. Seine letzte Sorge hat er weitergegeben, an ein fremdes Mädchen.
+
+**Warum sie in Skela starb.** Zoran hat ihr das Leben gerettet. Neun Monate später hat sie es verloren, weil sie zurück wollte, um sein Versprechen zu halten.
 
 **Warum sie „Mala“ heißt.** In Kapitel 1 nennt sie sich so und sagt „Es reicht.“ Marko antwortet: „Das ist kein Name. So sagt man zu kleinen Mädchen.“ Es ist der letzte Name, den ihr jemand gegeben hat, und gegeben hat ihn Marko, an Ružas Tor: „Hvala, mala.“ Das erfahren beide erst in Kapitel 5.
 
@@ -53,20 +58,22 @@ Nur der Autor kennt sie vollständig. Der Spieler erfährt sie Stück für Stüc
 
 Szene für Szene ausgeschrieben in `design/K5_ENTHUELLUNG.md`. Dort auch zwei Festlegungen, die hier gelten: Lana wohnte in **Bistrik**, unter der Brauerei; **11:10** ist ihre Geburtsstunde, und so (zweimal kurz, einmal lang) klopfte sie jedes Jahr an Nadas Tür.
 
-Kapitel 5 („Angekommen“, Sarajevo, März 2012) behält seine Form: Brauerei, Hamdija, die Rechtsmedizin, zwei Namen, das Begräbnis, Samstag als Höhepunkt. Neu angeordnet wird nur, was über Mala herauskommt, in vier Schritten:
+Kapitel 5 („Angekommen“, Sarajevo, März 2012) behält seine Form: Brauerei, Hamdija, die Rechtsmedizin, zwei Namen, das Begräbnis, Samstag als Höhepunkt. Die Wahrheit kommt in **fünf Schlägen**:
 
-1. **Die Brauerei: Hamdija.** Hamdija, ein Geist, sagt: Vorn habe ich die Hand gehoben. Hinten hat ein Mädchen den Jungen gehalten. „Ich weiß nicht, wer sie war. Sie hatte einen Block unter dem Arm.“
-2. **Malas eigener Nachhall.** Mitten in der Gasse, an der Stelle, an die sie bisher nicht wollte („Da will ich nicht hin. Mehr zeige ich nicht.“), zeigt sie es selbst. Ein Erinnerungsbild: die Schlange, ein Junge mit zwei blauen Kanistern, ihre eigene Hand vor seinen Augen. Sie erkennt die Stimme aus der Kiste in Kapitel 4: „Die hohe. Das warst du.“
-3. **Die Probe.** Frau Kolar ruft an: Die Probe der Unbekannten aus Skela passt zu einer Frau, die seit 1994 sucht. Nada Delić. Die Tochter heißt Lana. Erst hier hört der Spieler den Namen, und Mala auch. Danach folgt die erste Begegnung mit Nada: Sie kennt Marko nicht, er kennt sie nicht.
-4. **Ružas Tor, Samstag (Lanas 36. Geburtstag).** Marko steht mit den Händen voll vor dem Tor. Mala klopft: zweimal kurz, einmal lang. Jetzt erinnert er sich ganz: an das Klopfen, an „Hvala, mala“ und an „vozimo se prvom trojkom“. Mala nimmt die beiden Fahrscheine aus ihrer Dose, die das ganze Spiel über in ihren Händen war. Sie fahren die erste Drei, beide Mütter dabei. Danach ist Mala fertig.
+1. **Der Name** (Donnerstag, Bistrik). Nada sagt „Lana.“, Mala antwortet „Ja.“
+2. **Die Flaschen** (Freitag, Gerichtsmedizin). Neben Zorans Rechenschieber liegen zwei Flaschen mit rotem Filzstift: DELIĆ. Mala: „Das sind meine.“ Schwarzblende.
+3. **Der Tausch** (Freitag, Brauerei). Senada, ein neuer Geist, die Frau mit dem leeren Kinderwagen, stand hinter Lana und hat es gesehen. Malas eigener Nachhall bestätigt es: „Nije moj.“ – „Sad jeste.“ Zoran ist an ihrer Stelle gestorben.
+4. **Der Bruch** (Freitagnacht, Žuta tabija). Das härteste Gespräch des Spiels: War das Band seins oder unseres? „Den Faden haben wir gemacht. Er hat nur einen Satz gesagt.“
+5. **Das Versprechen** (Samstag, Ružas Tor). Hände voll, Mala klopft, Marko erinnert sich: „Hvala, mala“, die erste Drei. Im Licht hinter der Tür sitzt Zoran und wartet darauf, dass sie sagt, dass sie aufgepasst hat.
 
-Was der Spieler in diesem Moment versteht:
-- Warum sie an ihm hing.
-- Warum sie „Mala“ heißt.
-- Warum „Mali čeka“.
-- Für wen der zweite Fahrschein war.
-- Warum sie die Kinderstimme kannte.
-- Dass Markos verschütteter Tag zwei Tote hatte, die ihn betreffen. Der eine hat ihn nach hinten geschickt, die andere hat ihn festgehalten.
+Was der Spieler am Ende versteht:
+- warum sie an Marko hing;
+- warum sie „Mala“ heißt;
+- warum „Mali čeka“;
+- für wen der zweite Fahrschein war;
+- warum sie die Kinderstimme kannte;
+- warum Zoran nie ein Geist war;
+- dass die beiden Mütter, die am Samstag in derselben Drei sitzen, ihre Toten füreinander verloren haben.
 
 ---
 
@@ -84,13 +91,32 @@ Was der Spieler in diesem Moment versteht:
 - K1: „Mala reicht.“, „Es reicht.“, „Das ist kein Name.“
 - K1: „Ich glaube, ich habe auf jemanden gewartet.“
 - K2: Mala vor einer Wasserstelle: „Hier haben wir gestanden. Alle.“
-- K2: die zwei Fahrscheine; „Ich hatte jemandem etwas versprochen.“
+- K2: die zwei Fahrscheine.
 - K3: „Mali čeka.“
 - K3: Malas Satz zu Mates Fahrschein: „Ich hatte auch so eine. Zwei.“
 - K3: Markos „Woher?“ („Weil ich wusste, dass er tot ist.“)
 - K4: „Ich kenne die Stimme. Sie war noch nicht tief.“ und „Du hattest noch die hohe.“
 - K4: Das Klopfen zweimal kurz, einmal lang. Es ist jetzt **Malas** Gewohnheit, die keiner im Spiel erkennt.
+- K4: **Kolar über das Grab an der Brauerei:** „Zuerst dachten wir, er heißt Delić. Bei ihm lagen zwei Flaschen mit diesem Namen. Dann der Rechenschieber. Z. V.“ Ein Satz, der in Kapitel 4 nichts bedeutet.
+- K4: im Bild `k4_april` vorn in der Schlange, neben dem Kinderwagen ohne Kind, ein Mädchen mit zwei Flaschen.
+- K2: Busnacht: „Ich habe jemandem etwas versprochen, der nicht mehr fragen kann.“
 - K5: „Da will ich nicht hin.“
+
+---
+
+## 4a. Die Geister in allen Kapiteln
+
+Die Fälle der Toten sind das Rückgrat des Spiels. Jedes Kapitel behält seine Geister. Jeder Geist spiegelt etwas von Lanas Geschichte, ohne sie zu verraten. In Kapitel 2, 3 und 5 sieht je einer Lana, ohne zu wissen, wer sie ist.
+
+| Kapitel | Geister (bleiben) | neu | Spiegel zu Lana | Zeuge? |
+|---|---|---|---|---|
+| **1 Split** | Ivka, Luka, Jakov, Bruno, Tonći, Anka | – | Warten, Abreise ohne Rückkehr | Bruno: „die Kleine aus 31“, sein Nachtbuch (bleibt) |
+| **2 Sarajevo** | Tomaž, Ivan, Zora (Fall 3) | **Bekir**, Fahrer des Busses der Busnacht (Busbahnhof, `stanica`). Er will seine letzte Fahrt zu Ende bringen. | Wer weggefahren ist und etwas zurückließ | Bekir erinnert sich an „eine, die nicht fahren wollte. Sie hat gesagt, sie hat es einem versprochen, der nicht mehr fragen kann.“ Kein Name. |
+| **3 Mostar** | Mate (Davors Vater), Bato (der Fährmann) | – | Mate: Briefe, die nicht abgeschickt wurden; Bato: einer, der zu spät kam | Bato sah sie läuten. Zlata (lebend) erzählt ihren Tod. |
+| **4 München** | Hansi, Sepp, Gerda | – | Sepp: ein Name, der ihm genommen wurde; Gerda: bleiben aus Liebe, die schadet; Hansi: einer, der auf seine Ablösung wartet | keiner (München) |
+| **5 Sarajevo** | Hamdija (Abfüller, Liste der sieben) | **Senada Hodžić**, die Frau mit dem leeren Kinderwagen, eine der drei Namenlosen | Eine Mutter, die ihr Kind verlor und trotzdem anstand | Senada stand hinter Lana und sah den Tausch: „Sad jeste.“ |
+
+Lana ist der letzte Geist des Spiels. Zoran ist keiner und war nie einer.
 
 ---
 
@@ -119,6 +145,7 @@ Der größte Umbau, denn hier wird heute Lanas Name gelöst und die Kindheit erz
     - die Fotohälften „Mala i Mali 1988“ (`97_k2_mala.js:85-97`) und die Erinnerungsfolge „Ich habe dir den Namen gegeben“ (`:110-119`) entfallen;
     - Nadas Zimmer, Geburtsdatum, Postkarte „Ich hole Mali“, Rotkreuz-Nachricht an „Mali c/o Ruža“, Nadas Epilog „Bring sie nach Hause“ (`rooms/stan.js`, `rooms/kuca.js:5-21`) entfallen;
     - neu ist Malas eigener Fund: die Dose, die zwei Fahrscheine, die Busnacht als **ihre** Erinnerung („Ich bin weggefahren. Ich hatte jemandem etwas versprochen.“).
+  - **Neuer Geist Bekir** am Busbahnhof (`stanica`): der Fahrer des Busses der Busnacht, der seine letzte Fahrt zu Ende bringen will. Kleiner Fall mit Fahrtenbuch und Haltestellen. Er erinnert sich an das Mädchen, das nicht fahren wollte, ohne Namen. **Mittel.**
   - **Busnacht als Markos Schuld** (`rooms/tramvaj.js:49-59`, Wahl came/ruza/forgot; m2_lore; Mala-Gespräche mg8–mg12) wird Malas Busnacht. Die Wahl in der Straßenbahn fällt weg oder wird eine Wahl über Malas Versprechen.
 - **Übergabe** `mala.c2end`: `confess` und `ana` entfallen. `father` und `hajra` bleiben. Kapitel 3 und 4 lesen die Werte; Vorgaben anpassen.
 - Doku: `KAPITEL2.md` §1–2 und §7, `LOESUNG2.md`, `15_hints_k2.js`.
@@ -153,7 +180,8 @@ Der Vater-Strang bleibt und wird zum Herz der Enthüllung.
   - **Nada als Malas Mutter:** Vanilice „von Nada, vom Neunten“, Nadas Anrufe, „Mama lüftet das Zimmer“, die Exhumierungs-SMS. Nadas Dose wird die Dose einer Sarajevoer Nachbarin (Dragica). Malas Sehnsucht nach „Mama“ wird die Sehnsucht nach einer Mutter, deren Gesicht sie nicht mehr weiß. **Mittel.**
   - **Das Klopfen um 11:10** (Prolog): Mala klopft, aber Jasna erkennt es nicht mehr als Lanas Klopfen. Das Erzählen von Lana (`u4_klopfen`, Schalter `k4.p.lana`) entfällt. **Der Prolog braucht einen neuen Abschluss:** Marko erzählt Mama von Mostar, von einem Grab ohne Namen. **Mittel.**
   - **Die gelben Stiefel** (Wiesn, `z4_stiefel`, Pflicht am Christtag): Lana malte der kleinen Ana eine Straßenbahn. Das wird: **Papa** malte Ana 1990 an der Haltestelle der Drei eine Straßenbahn. Ana hat die Zeichnung noch. Mala liest sie im Nachhall. Das verbindet die gemalte Straßenbahn mit dem Vater, und Marko malt sie in Kapitel 5 mit Rädern weiter. „Lana ist tot“ und „Ich habe sie geliebt. Mehr als dich“ entfallen. **Groß.**
-  - **Erinnerungsbild `k4_april`:** In der Schlange steht, unscheinbar, ein Mädchen mit einem Block unter dem Arm, von hinten. Nur wer genau hinsieht, sieht sie. **Klein.**
+  - **Erinnerungsbild `k4_april`:** Vorn in der Schlange, neben dem Kinderwagen ohne Kind, steht ein Mädchen mit zwei Flaschen. Nur wer genau hinsieht, sieht sie. **Klein.**
+  - **Kolars Anruf** (Dienstag) bekommt einen Satz über das Grab an der Brauerei: „Zuerst dachten wir, er heißt Delić. Bei ihm lagen zwei Flaschen mit diesem Namen. Dann der Rechenschieber.“ Notiz `z4_kolar` ergänzen. **Klein.**
   - **„Sagt es keinem“** am Gleis 11 (falscher Brief) und im Streit „Fluss, Seil, Schilf“: Sie bleiben, denn Skela kennt der Spieler aus Kapitel 3. **Klein.**
   - Kleine Kindheitszeilen („Du warst damals kürzer“, „Das Entchen“, die „Mala fragen“-Antworten zu Lana, das Foto 1988 bei Jasna, Ana und Alois): ersetzen oder streichen. **Klein.**
 - Doku: `KAPITEL4_KONZEPT.md` 5.2/5.3/9.1, `LOESUNG4.md`, `K4_SPEC.md` §7.
