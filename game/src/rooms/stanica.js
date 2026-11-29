@@ -218,6 +218,11 @@ M.k2Departure=async function(A){ if (A.flag('k2.epi.done')) return; A.setFlag('k
     {t:'(Schweigen und in den Schnee sehen.)',once:'de4',silent:true,go:async function(A){ await A.wait(2400); A.sfx('tramBellFar'); await A.wait(1000); await A.g('Die Eins.'); await A.m('Die fährt in die Altstadt.'); await A.g('Ich weiß. Wir fahren woandershin.'); }},
     {t:'Steigen wir ein.',bye:true}
   ]; });
+  // Kanon 11/2026: der Aufbruch kommt aus Malas eigenem Satz (die erste Hälfte, „Sagt es keinem“, und wem sie es gesagt hat, bleiben für das Finale in Skela)
+  await A.wait(600); await A.narrate('Mala sieht dem Schnee zu. Die Leine zieht an ihr, aus der Stadt hinaus, nach Südwesten.');
+  await A.wait(700); await A.g('Ich will selbst nach Hause kommen.'); await A.wait(1300);
+  await A.g('Das habe ich schon einmal gesagt.'); await A.wait(700); await A.g('Ich weiß nicht, wem.');
+  await A.wait(900); await A.m('Dann fahren wir dahin, wo du es gesagt hast.'); A.setFlag('k2.epi.home');
   A.sfx('pa'); await A.voice('„Autobus za Mostar, peron četiri.“',P.s4); A.sfx('bus'); await A.wait(700); A.idleG(null); A.G.flags['mala.lock']=false;
   await A.fade(8,1600); A.music('k2_end'); M.E.fade=0;
   await A.memory({title:'Im Bus nach Mostar',tint:'memory',draw:M.mem&&M.mem.k2_road,lines:['Der Bus fährt aus der Stadt, an der Miljacka entlang nach Westen. Hinter uns die Hochhäuser, dann die Hügel, dann der Schnee.','Mala sitzt am Fenster, in der ersten Reihe. Ich sitze daneben.','Sie sitzt vorn. Sie öffnet ihre Dose. Darin liegen zwei Fahrscheine, ungelocht bis auf Alijas Stern. Einer ist für jemanden.','Ihre Leine zeigt nach Südwesten. Die Straße auch.']});

@@ -1,5 +1,7 @@
 # Prüfbericht Kapitel 3 „Mostar“
 
+> **Historisch (Stand 5.11.2026, alter Kanon).** Der Bericht beschreibt die Fassung mit Lana, Nada und „Nadas Auftrag“ in Kapitel 2/3. Seit dem Kanon 11/2026 (design/KANON_MALA.md) gibt es kein Versprechen an Nada; der Aufbruch nach Mostar kommt aus Malas Satz „Ich will selbst nach Hause kommen“ und der Leine.
+
 Story, Spannung, Rätsellogik, Figurenentwicklung und Spielspaß
 
 - **Stand:** 5. November 2026

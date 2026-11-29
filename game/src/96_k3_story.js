@@ -39,6 +39,7 @@ M.k3Kanon=function(G){ if (!G || !G.flags || !Array.isArray(G.notes)) return; va
   var old=['k3_c_name','k3_c_missing','k3_c_promise'], had=old.some(function(id){ return N.indexOf(id)>=0; });
   G.notes=N=N.filter(function(id){ return old.indexOf(id)<0; });
   if (had){ ['k3_c_mala','k3_c_tickets','k3_c_bus'].forEach(function(id){ if (N.indexOf(id)<0) N.push(id); }); }
+  if (N.indexOf('k3_c_bridge')>=0 && N.indexOf('k3_c_home')<0) N.push('k3_c_home');   // Nachtrag 11/2026: Malas Satz am Busbahnhof (Grund für Mostar)
   if (F['k3.d2.nada']!==undefined){ if (F['k3.d2.call']===undefined) F['k3.d2.call']=F['k3.d2.nada']; delete F['k3.d2.nada']; }
   if (F['k3.e.nada']!==undefined){ if (F['k3.e.nada']){ F['k3.e.kolar']=true; F['met.kolar']=true; } delete F['k3.e.nada']; }
   // Epilog in Skela: die alte Szene in der Küche (Brief an Nada, Skizzenbuch an Nada) beginnt am Grab neu; Brief und Heft bleiben, wer sie hat
@@ -75,7 +76,7 @@ M.startChapter3=async function(A){ var E=M.E; E.busy=true;
     G.flags['k3.c2.hajra']=c.hajra; G.flags['k3.c2.father']=c.father; G.flags['k3.c2.bekir']=c.bekir; G.flags['k3.c2.fromSave']=c.fromSave;
     G.malaOn=false; G.active='marko'; var st=(M.ART.ostbus&&M.ART.ostbus.start)||[90,124,'R']; G.pos.marko={room:'ostbus',x:st[0],y:st[1],f:st[2]||'R'};
     ['dzezva','mobitel','olovka','km','photo_full','rueckfahrt'].forEach(function(i){ if (M.ITEMS[i] && !A.has(i)) A.give(i); });
-    ['k3_c_bridge','k3_c_mala','k3_c_tickets','k3_c_bus'].forEach(function(id){ A.note(id,true); });
+    ['k3_c_bridge','k3_c_mala','k3_c_tickets','k3_c_bus','k3_c_home'].forEach(function(id){ A.note(id,true); });
     A.unlock('ostbus'); G.flags['k3.moves']=0;
     ['ljerka','sanja','vesna','hajra','rade','ana','mala'].forEach(function(id){ G.flags['met.'+id]=true; });   // Bekannte aus Split und Sarajevo
     await M.kinoIntro(A,3,{kicker:'Kapitel 3',title:'Mostar',sub:'Prolog – Die Brücke, die alle kennen',time:'Donnerstag, 24. November 2011 · Mittag',ms:5200});

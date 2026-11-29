@@ -300,7 +300,7 @@ Die drei Stränge (Karton und Küche, Bekirs Fall, die Dose) lassen sich in beli
 - **[M]** Haus 7, Eingangshalle: mit **Dragica** reden. Sie fragt, warum Mostar (jede Antwort geht) und gibt eine Dose Vanilice für Markos Mutter mit („Die Dose will ich zurück. Voll.“).
 - Optional: aus der Pension Ana in München anrufen (geht auch schon im Finale), Hajra gibt etwas „für zwei“ mit.
 - **[M]** Busbahnhof, bei Fadila eine Fahrkarte nach Mostar kaufen: „Hin und zurück.“
-- **[M]** Den Bus benutzen. Letztes Gespräch mit Mala (diesmal will sie vorn sitzen), Abfahrt.
+- **[M]** Den Bus benutzen. Letztes Gespräch mit Mala (diesmal will sie vorn sitzen), Abfahrt. Vor dem Einsteigen sagt Mala: „Ich will selbst nach Hause kommen. Das habe ich schon einmal gesagt. Ich weiß nicht, wem.“ Das ist der Grund für Mostar (Notiz „Selbst nach Hause“ in Kapitel 3).
 - *Ende des zweiten Kapitels – Fortsetzung: Mostar.*
 
 ---

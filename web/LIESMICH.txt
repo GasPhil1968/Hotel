@@ -14,9 +14,10 @@ Stadt, ein Zwischenspiel, ein Finale und ein Epilog. Etwa vier bis fünf
 Stunden. Die Frage, die alles trägt: Was verbindet Mala mit Sarajevo, und
 warum erinnert sie sich nicht?
 
-Kapitel 3 setzt am Donnerstag danach ein: Marko hat Lanas Mutter versprochen,
-ihre Tochter nach Hause zu bringen. In Mostar folgt er mit Mala ihrer Leine,
-flussab, bis zu einer Seilfähre, die niemand gezählt hat. Drei Tage und zwei
+Kapitel 3 setzt am Donnerstag danach ein: Mala hat gesagt, sie will selbst
+nach Hause kommen. Ihre Leine zeigt aus der Stadt hinaus, nach Südwesten. In
+Mostar folgt Marko ihr mit Mala, flussab, bis zu einer Seilfähre, die niemand
+gezählt hat. Drei Tage und zwei
 Nächte, zwei Geisterfälle (ein Fährmann, ein alter Mann, der auf den Bus aus
 München wartet), ein Fahrer, der siebzehn Jahre geschwiegen hat, ein Finale
 und ein Epilog. Geschätzt vier bis fünf Stunden. Die Frage, die alles trägt:
@@ -118,11 +119,12 @@ KAPITEL WÄHLEN
 - Wer ein Kapitel zu Ende spielt, bekommt nach dem Abspann das Angebot, gleich
   weiterzuspielen (nach Kapitel 4: "Weiter mit Kapitel 5: Sarajevo"). Antworten und Hinweise aus Split (zum Beispiel, was
   Marko Mala auf der Bank an der Riva gesagt hat) kommen mit nach Sarajevo.
-  Genauso nach Sarajevo: Was Marko in der Straßenbahn gestanden hat und ob
-  er bei Hajra war, kommt mit nach Mostar. Und aus Mostar nach München: was
+  Genauso nach Sarajevo: Ob Marko bei Hajra war, ob er vom Vater gesprochen
+  hat und was er Dragica auf „Warum Mostar?“ geantwortet hat, kommt mit nach
+  Mostar. Und aus Mostar nach München: was
   Marko und Mala am Grab ausgemacht haben und ob Marko seine Probe gegeben hat.
   Und nach Sarajevo, ins Finale: was am Grab und in München gesagt wurde, das
-  Versprechen, die Probe, die Kurve, die Pantoffeln, Nadas Dose, Davors Angebot.
+  Versprechen, die Probe, die Kurve, die Pantoffeln, Dragicas Dose, Davors Angebot.
 
 SPRACHE / JEZIK
 - Unter "Einstellungen" → "Sprache" auf "Bos./Hrv." tippen: Das Spiel wechselt

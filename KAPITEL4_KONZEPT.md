@@ -159,7 +159,7 @@ Stand: 6. November 2026 · Branch `claude/split-adventure-game-concept-inxuzp`
 - **Alter:** 33 („Ich bin dreiunddreißig, nicht dreizehn.“, `rooms/matejuska.js:95`, optional). Mit „Ich war fünfzehn“ für den Herbst 1993 (`rooms/haustor.js:166`) ergibt das [I] etwa das Geburtsjahr 1978.
 
 **Verantwortung**
-- Er hat Nada versprochen, Lana nach Hause zu bringen. Gefunden ist sie, das Begräbnis steht aus.
+- Mala will selbst nach Hause kommen; das hat er ihr zugesagt (Kanon 11/2026: kein Versprechen an Nada, die erst in Kapitel 5 auftritt). Gefunden ist das Grab, der Name steht aus.
 - Er hat der Mutter zugesagt: „Ich komme zu Weihnachten.“
 - Vesna hält ihm seit Sarajevo eine Seite frei: „Die Stillen, Teil zwei. … Die Seite wird langsam ungeduldig.“ (`97_k3_mala.js:223`, optional)
 
@@ -299,7 +299,7 @@ Stand: 6. November 2026 · Branch `claude/split-adventure-game-concept-inxuzp`
 | Kapitel | Ort und Zeit | Leitfrage | Eigener Konflikt | Wendepunkt am Ende | Status |
 |---|---|---|---|---|---|
 | **1 Split** | Split, 15. bis 19.11.2011 | Wer ist sie? | Marko wehrt sich gegen seine Gabe und lernt, was Warten aus Menschen macht. | Fahrkarte nach Sarajevo, „Nur hin“. „Ich weiß nur, dass ich nicht mehr warten will.“ | B |
-| **2 Sarajevo** | Sarajevo, 19. bis 24.11.2011 | Wer war sie für mich? | Marko hat Lana vergessen und trägt die Busnacht. | Mala heißt Lana. Marko verspricht Nada, sie nach Hause zu bringen. „Hin und zurück.“ | B |
+| **2 Sarajevo** | Sarajevo, 19. bis 24.11.2011 | Wer war sie für mich? | Marko hat Lana vergessen und trägt die Busnacht. | (Kanon 11/2026:) Mala bleibt ohne Namen. Am Busbahnhof: „Ich will selbst nach Hause kommen.“ Die Leine zeigt nach Südwesten. „Hin und zurück.“ | B |
 | **3 Mostar** | Mostar und Skela, 24. bis 28.11.2011 | Wem gehört ihr Tod? | Marko will wiedergutmachen, Mala will selbst bestimmen. Wahrheit steht gegen Schonung. | Lana ist gefunden, Nada weiß alles. Mala ist frei, bleibt und fragt Marko. Er fragt nach dem Vater und ruft die Mutter an. | B |
 | **4 München** | München, 24.12.2011 bis 1.1.2012 | **Wem gehört ein Schweigen?** | Ein Satz, mit dem eine Familie achtzehn Jahre gelebt hat: „Er ist nicht zurückgekommen.“ Marko weiß, was der Satz verdeckt. | Die Familie sagt sich die Wahrheit. Der Vater bekommt seinen Namen zurück. Die Mutter fährt im März zum ersten Mal nach Sarajevo. Mala hat gesehen, was Bleiben kosten kann. | N |
 | **5 Sarajevo** | Sarajevo, 1. bis 5.3.2012, mit Samstag, dem 3. März, Lanas Geburtstag | Kann man jemanden nach Hause bringen, ohne ihn festzuhalten? | Lanas Heimkehr „selbst, nicht als Nachricht“; Malas Entscheidung danach | Zwei Begräbnisse. Die erste Drei. Mala entscheidet. | N |

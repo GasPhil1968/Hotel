@@ -120,7 +120,7 @@ Phase `k2_fin` mit der Karte „Finale · Malas Spur · Mittwoch, 23. November �
 |---|---|
 | **Wissen** | [B] Mala ist Lana Delić. Er kennt die Samstage, die Kellerschule, das Gedicht und die zwei Fahrscheine. Er weiß, dass er in der Nacht des Busses nicht kam. Er kennt die versteckte Rotkreuz-Nachricht und weiß, dass Lana im Januar 1994 aufbrach, um ihn zu holen. Er kennt den Lastwagen, den Fluss und die fehlende Brücke, und dass Lana als vermisst gilt. Über die eigene Familie: Der Vater war Ingenieur, „hat Brücken berechnet“. Er ging im Frühjahr 1993 an der Brauerei Wasser holen und „ist nicht zurückgekommen“ (`rooms/vratnik.js:24`, nur bei dieser Gesprächswahl). Mutter und Ana leben in Deutschland. Die Mutter „schickt jedes Jahr Geld für das Dach. Sie kommt nicht.“ (`rooms/pansion.js:31`) und „ruft an. Zu Weihnachten.“ (`97_k2_talk.js:77`) |
 | **Fähigkeiten** | [B] Er übersetzt aus dem Deutschen, Italienischen und Englischen, liest Slowenisch und mit der Tafel auch Kurrent. Er redet mit Lebenden und zieht Schlüsse im Notizbuch. Er sieht Geister, sobald Mala sie gefunden hat. In ihrer Nähe bekommt er Kopfschmerz und Schwindel. In die Zwischenwelt geht er mit und tut dort das Letzte, das ein Geist braucht. |
-| **Verantwortung** | [B] Er hat Nada versprochen, Lana „nach Hause“ zu bringen. Mit der Rückfahrkarte hat er versprochen zurückzukommen. |
+| **Verantwortung** | [B] Mala hat am Busbahnhof in Sarajevo gesagt, sie will selbst nach Hause kommen; die Leine zeigt nach Südwesten. Marko schreibt daraus „Sie nach Hause bringen“ (ein Versprechen an Nada gibt es nicht, Nada tritt erst in Kapitel 5 auf). Mit der Rückfahrkarte hat er versprochen zurückzukommen. |
 | **Selbstbild** | [I] Er hält sich nicht mehr für jemanden, der vergessen hat, sondern für jemanden, der es wiedergutmacht. Die Schuld der Busnacht ist ausgesprochen, nicht aufgelöst. Er „übt“ das „Wir“ (`97_k2_talk.js:113`). |
 | **Offene Fragen** | Wie und wo ist Lana gestorben? Wo liegt sie? Warum hat sie niemand gefunden? Was heißt „nach Hause bringen“? [I] Seinen eigenen Vater hat er nie gesucht. Mit der Mutter hat er seit Jahren kaum geredet. |
 
@@ -143,7 +143,7 @@ Phase `k2_fin` mit der Karte „Finale · Malas Spur · Mittwoch, 23. November �
 - **Gelöste Konflikte** [B]: Marko erinnert sich wieder, er hat gestanden, der Karton ist offen, sie hat ihren Namen.
 - **Spannungen** [I]:
   - Mala hat verstanden, warum Marko nicht kam. Verziehen hat sie es nicht ausdrücklich. In der Fassung „Großmutter war krank“ sagt sie: „Ich hätte es verstanden.“ – „Das denkst du heute noch.“
-  - Marko hat Nada etwas über Lanas Körper versprochen, ohne Mala zu fragen. Mala hat dazu nur „Mama.“ gesagt.
+  - Marko hat aus Malas Satz („Ich will selbst nach Hause kommen“) einen Auftrag gemacht („bringen“), ohne sie zu fragen. (Kanon 11/2026: kein Versprechen an Nada.)
   - Ungeklärt bleibt, warum Mala selbst nicht hinübergehen kann („Noch nicht.“, Kapitel 1).
 - **Umgekehrte Rollen** [B]/[I]: In der Drei saß Lana neben Mali, „damit du nicht herausfällst“. Im Bus nach Mostar sitzt Marko neben ihr, „damit sie nicht herausfällt“. Er beschützt jetzt sie.
 
@@ -275,7 +275,7 @@ Die Frage hat ihre Wurzeln im Spiel:
 
 **Arbeitstitel:** Kapitel 3: Mostar – *Was der Fluss behält* [N]
 
-**Prämisse [N].** Marko hat Lanas Mutter versprochen, ihre Tochter nach Hause zu bringen. In Mostar finden er und Mala heraus, was in der Nacht vom 14. auf den 15. Januar 1994 geschah:
+**Prämisse [N].** Mala hat gesagt, sie will selbst nach Hause kommen, und ihre Leine zeigt aus Sarajevo hinaus nach Südwesten (Kanon 11/2026: kein Versprechen an Lanas Mutter). In Mostar finden er und Mala heraus, was in der Nacht vom 14. auf den 15. Januar 1994 geschah:
 
 - Lana kam nicht an der berühmten Alten Brücke in den Fluss, sondern an einer Seilfähre, die niemand gezählt hat.
 - Sie überlebte den Fluss und starb am nächsten Tag im Haus einer Fremden.
@@ -690,7 +690,7 @@ Marko ist kein Anfänger mehr und zweifelt nicht mehr an Mala. Er hat sechs Fäl
 
 | | |
 |---|---|
-| **Ziel** | Er will das Versprechen an Nada halten: Lana finden und „nach Hause bringen“. |
+| **Ziel** | Er will Malas Satz einlösen („Ich will selbst nach Hause kommen“): herausfinden, wer sie war und wo sie liegt. (Kanon 11/2026: kein Versprechen an Nada.) |
 | **Innerer Widerspruch** | Er will wiedergutmachen, dass er im November 1993 nicht kam, und kommt deshalb jetzt für alle. Dabei entscheidet er über Lanas Tod, ihren Körper und ihre Geschichte, ohne sie zu fragen. Damit tut er, was Ruža ihm tat. Er übersetzt beruflich die Worte anderer und schreibt nie etwas für sich auf [B] (`97_k2_talk.js:239`: „Das ist Aufschreiben, nur mit den Wörtern von anderen.“). Er sucht eine Vermisste und hat seinen eigenen vermissten Vater nie gesucht [I]. |
 | **Herausforderung** | Die Zeugen schweigen. Mala setzt Grenzen. In Bato, der nicht kam, und in Davor, der wegging und nicht zurückkam, begegnet er sich selbst. Am Ende braucht es ein Amt, Formulare und eine Blutprobe. |
 | **Entscheidung** | Er gibt die Entscheidung über Lana an die zurück, denen sie gehört: an Mala, Nada und Zlata. Er schreibt zum ersten Mal in eigenen Worten. Er sucht den eigenen Vater. Er fährt zur Mutter. |

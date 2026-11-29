@@ -14,6 +14,7 @@ n('k3_c_bridge','l3','Aus Sarajevo','Malas Splitter','Aus Sarajevo: Malas letzte
 n('k3_c_mala','l3','Aus Sarajevo','„Mala reicht“','Seit Split: Sie hat gesagt, sie heißt Mala. „Mala reicht.“ Ich habe gesagt: Das ist kein Name, so sagt man zu kleinen Mädchen. Einen anderen hat sie nicht. Im Register vom Palma steht nur: „…ić, L., 17“.',{p:'p:mala'});
 n('k3_c_tickets','l3','Aus Sarajevo','Zwei Fahrscheine','Aus Sarajevo: In Malas Dose liegen zwei Fahrscheine für die Drei. Auf der Rückseite: „Za prvu trojku poslije rata. 12.11.93.“ Für die erste Drei nach dem Krieg. Einer ist für sie. Einer ist für jemanden.',{p:'p:mala'});
 n('k3_c_bus','l3','Aus Sarajevo','Die Busnacht','Aus Sarajevo: Im November dreiundneunzig hat man sie in einen Bus aus der Stadt gesetzt. Sie wollte nicht. „Ich habe jemandem etwas versprochen, der nicht mehr fragen kann.“ Wem, weiß sie nicht mehr.',{p:'p:mala'});
+n('k3_c_home','l3','Aus Sarajevo','„Selbst nach Hause“','Am Busbahnhof in Sarajevo, im Schnee: „Ich will selbst nach Hause kommen.“ Sie hat das schon einmal gesagt. Wem, weiß sie nicht. Ihre Leine zeigt aus der Stadt hinaus, nach Südwesten. Deshalb Mostar.',{p:'p:mala'});
 // ---------------------------------------------------------------- Ankunft
 n('p3_sms','p3','Ankunft','Hajras SMS','SMS von Hajra: „Jesi li stigao??? H.“ Bist du angekommen? Mit drei Fragezeichen.',{p:'i:mobitel'});
 n('p3_munich','p3','Ankunft','München, samstags','Auf der Abfahrtstafel: „MÜNCHEN · subota“. Jeden Samstag einer nach München. Und jeden Samstag einer zurück.',{p:'p:mala'});
@@ -193,7 +194,7 @@ done('b3_tarp',after('k3.b.figs')); done('a3_tarp',after('k3.a.tarp')); done('b3
 ['e3_avoid','e3_mothersample','e3_kolar','e3_nn'].forEach(function(id){ done(id,after('k3.e.mother')); });
 /* Übernahme (Kanon 11/2026): Fahrscheine und Busnacht sind Fragen für Kapitel 4 und 5. Im Notizbuch gelten sie als erledigt, sobald Mala am Grab
    entschieden hat, bei Marko zu bleiben (sonst stünden sie im Epilog als offene Spur ohne Weg) */
-['k3_c_tickets','k3_c_bus'].forEach(function(id){ done(id,after('k3.fin.bond')); });
+['k3_c_tickets','k3_c_bus'].forEach(function(id){ done(id,after('k3.fin.bond')); }); done('k3_c_home',after('k3.fin.oven'));
 // ---------------------------------------------------------------- Schlussfolgerungen und Widersprüche
 M.defineDeductions({
   'l3_mybridge+l3_onearch':{to:'l3_notbridge',say:'Ihre Brücke stand im Wasser. Diese nie. Zerstört oder heil, sie hatte nie einen Pfeiler im Fluss. Es war nicht die Alte Brücke.'},

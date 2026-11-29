@@ -124,7 +124,7 @@ Nach dem Abspann gibt es keine weitere Szene.
 - **Welche Verantwortung er übernommen hat:**
   - Er hat der Mutter in der Silvesternacht alles gesagt.
   - Er hat versprochen mitzukommen („Ich komme mit“) und Mala ehrlich zu antworten.
-  - Seit Kapitel 3 gilt sein Versprechen an Nada und an Mala: „Ich bringe dich nach Hause. Wie versprochen.“ (`skela_l.js:270`)
+  - Seit Kapitel 3 gilt sein Versprechen an Mala (nicht an Nada, die er erst in Kapitel 5 kennenlernt): „Ich bringe dich nach Hause. Wie versprochen.“ (`skela_l.js:270`)
 - **Welche Überzeugungen sich geändert haben:**
   - Schonen sperrt ein. Die Wahrheit kann in der Sprache des anderen trösten („Endstation. Feierabend.“, `98_k4_intros_heim.js:30`).
 - **Was entschieden ist:**

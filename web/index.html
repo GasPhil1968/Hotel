@@ -5804,6 +5804,7 @@ n('k3_c_bridge','l3','Aus Sarajevo','Malas Splitter','Aus Sarajevo: Malas letzte
 n('k3_c_mala','l3','Aus Sarajevo','„Mala reicht“','Seit Split: Sie hat gesagt, sie heißt Mala. „Mala reicht.“ Ich habe gesagt: Das ist kein Name, so sagt man zu kleinen Mädchen. Einen anderen hat sie nicht. Im Register vom Palma steht nur: „…ić, L., 17“.',{p:'p:mala'});
 n('k3_c_tickets','l3','Aus Sarajevo','Zwei Fahrscheine','Aus Sarajevo: In Malas Dose liegen zwei Fahrscheine für die Drei. Auf der Rückseite: „Za prvu trojku poslije rata. 12.11.93.“ Für die erste Drei nach dem Krieg. Einer ist für sie. Einer ist für jemanden.',{p:'p:mala'});
 n('k3_c_bus','l3','Aus Sarajevo','Die Busnacht','Aus Sarajevo: Im November dreiundneunzig hat man sie in einen Bus aus der Stadt gesetzt. Sie wollte nicht. „Ich habe jemandem etwas versprochen, der nicht mehr fragen kann.“ Wem, weiß sie nicht mehr.',{p:'p:mala'});
+n('k3_c_home','l3','Aus Sarajevo','„Selbst nach Hause“','Am Busbahnhof in Sarajevo, im Schnee: „Ich will selbst nach Hause kommen.“ Sie hat das schon einmal gesagt. Wem, weiß sie nicht. Ihre Leine zeigt aus der Stadt hinaus, nach Südwesten. Deshalb Mostar.',{p:'p:mala'});
 // ---------------------------------------------------------------- Ankunft
 n('p3_sms','p3','Ankunft','Hajras SMS','SMS von Hajra: „Jesi li stigao??? H.“ Bist du angekommen? Mit drei Fragezeichen.',{p:'i:mobitel'});
 n('p3_munich','p3','Ankunft','München, samstags','Auf der Abfahrtstafel: „MÜNCHEN · subota“. Jeden Samstag einer nach München. Und jeden Samstag einer zurück.',{p:'p:mala'});
@@ -5983,7 +5984,7 @@ done('b3_tarp',after('k3.b.figs')); done('a3_tarp',after('k3.a.tarp')); done('b3
 ['e3_avoid','e3_mothersample','e3_kolar','e3_nn'].forEach(function(id){ done(id,after('k3.e.mother')); });
 /* Übernahme (Kanon 11/2026): Fahrscheine und Busnacht sind Fragen für Kapitel 4 und 5. Im Notizbuch gelten sie als erledigt, sobald Mala am Grab
    entschieden hat, bei Marko zu bleiben (sonst stünden sie im Epilog als offene Spur ohne Weg) */
-['k3_c_tickets','k3_c_bus'].forEach(function(id){ done(id,after('k3.fin.bond')); });
+['k3_c_tickets','k3_c_bus'].forEach(function(id){ done(id,after('k3.fin.bond')); }); done('k3_c_home',after('k3.fin.oven'));
 // ---------------------------------------------------------------- Schlussfolgerungen und Widersprüche
 M.defineDeductions({
   'l3_mybridge+l3_onearch':{to:'l3_notbridge',say:'Ihre Brücke stand im Wasser. Diese nie. Zerstört oder heil, sie hatte nie einen Pfeiler im Fluss. Es war nicht die Alte Brücke.'},
@@ -56440,7 +56441,7 @@ M.k3Talk1=async function(A){ if (A.flag('k3.p.talk1')) return; var G=A.G; G.flag
     await A.g('Von wem?'); await A.m('Von mir.'); await A.g('Und ich? Bin ich der Auftrag oder die, die man fragt?'); A.idleM(null);
     await A.wait(1400); await L.say('Awesome.'); await A.wait(700);
     await A.g('Das war das dritte Mal. Ich zähle mit.'); await A.wait(500);
-    await A.m('Ich dachte, du willst nach Hause.'); await A.g('Du dachtest.'); await A.wait(700);
+    await A.m('Du hast gesagt, du willst nach Hause.'); await A.g('Selbst, habe ich gesagt. Selbst nach Hause kommen.'); await A.wait(600); await A.g('Du hast „bringen“ geschrieben.'); await A.wait(700);
     await A.g('Ich weiß nicht, was „nach Hause“ ist, Marko. Ich weiß nicht einmal, wie ich heiße.'); await A.m('Mala.');
     await A.g('Das habe ich in Split gesagt, weil mir nichts anderes eingefallen ist. Und du hast gesagt: Das ist kein Name.'); await A.m('Es ist keiner.'); await A.g('Siehst du.');
     await A.wait(900); await A.g('Ich weiß nicht, wo ich liege. Ich weiß nicht, wie ich gestorben bin. Und du schreibst schon auf, wo ich hinkomme.');
@@ -62181,6 +62182,11 @@ M.k2Departure=async function(A){ if (A.flag('k2.epi.done')) return; A.setFlag('k
     {t:'(Schweigen und in den Schnee sehen.)',once:'de4',silent:true,go:async function(A){ await A.wait(2400); A.sfx('tramBellFar'); await A.wait(1000); await A.g('Die Eins.'); await A.m('Die fährt in die Altstadt.'); await A.g('Ich weiß. Wir fahren woandershin.'); }},
     {t:'Steigen wir ein.',bye:true}
   ]; });
+  // Kanon 11/2026: der Aufbruch kommt aus Malas eigenem Satz (die erste Hälfte, „Sagt es keinem“, und wem sie es gesagt hat, bleiben für das Finale in Skela)
+  await A.wait(600); await A.narrate('Mala sieht dem Schnee zu. Die Leine zieht an ihr, aus der Stadt hinaus, nach Südwesten.');
+  await A.wait(700); await A.g('Ich will selbst nach Hause kommen.'); await A.wait(1300);
+  await A.g('Das habe ich schon einmal gesagt.'); await A.wait(700); await A.g('Ich weiß nicht, wem.');
+  await A.wait(900); await A.m('Dann fahren wir dahin, wo du es gesagt hast.'); A.setFlag('k2.epi.home');
   A.sfx('pa'); await A.voice('„Autobus za Mostar, peron četiri.“',P.s4); A.sfx('bus'); await A.wait(700); A.idleG(null); A.G.flags['mala.lock']=false;
   await A.fade(8,1600); A.music('k2_end'); M.E.fade=0;
   await A.memory({title:'Im Bus nach Mostar',tint:'memory',draw:M.mem&&M.mem.k2_road,lines:['Der Bus fährt aus der Stadt, an der Miljacka entlang nach Westen. Hinter uns die Hochhäuser, dann die Hügel, dann der Schnee.','Mala sitzt am Fenster, in der ersten Reihe. Ich sitze daneben.','Sie sitzt vorn. Sie öffnet ihre Dose. Darin liegen zwei Fahrscheine, ungelocht bis auf Alijas Stern. Einer ist für jemanden.','Ihre Leine zeigt nach Südwesten. Die Straße auch.']});
@@ -71989,6 +71995,7 @@ M.k3Kanon=function(G){ if (!G || !G.flags || !Array.isArray(G.notes)) return; va
   var old=['k3_c_name','k3_c_missing','k3_c_promise'], had=old.some(function(id){ return N.indexOf(id)>=0; });
   G.notes=N=N.filter(function(id){ return old.indexOf(id)<0; });
   if (had){ ['k3_c_mala','k3_c_tickets','k3_c_bus'].forEach(function(id){ if (N.indexOf(id)<0) N.push(id); }); }
+  if (N.indexOf('k3_c_bridge')>=0 && N.indexOf('k3_c_home')<0) N.push('k3_c_home');   // Nachtrag 11/2026: Malas Satz am Busbahnhof (Grund für Mostar)
   if (F['k3.d2.nada']!==undefined){ if (F['k3.d2.call']===undefined) F['k3.d2.call']=F['k3.d2.nada']; delete F['k3.d2.nada']; }
   if (F['k3.e.nada']!==undefined){ if (F['k3.e.nada']){ F['k3.e.kolar']=true; F['met.kolar']=true; } delete F['k3.e.nada']; }
   // Epilog in Skela: die alte Szene in der Küche (Brief an Nada, Skizzenbuch an Nada) beginnt am Grab neu; Brief und Heft bleiben, wer sie hat
@@ -72025,7 +72032,7 @@ M.startChapter3=async function(A){ var E=M.E; E.busy=true;
     G.flags['k3.c2.hajra']=c.hajra; G.flags['k3.c2.father']=c.father; G.flags['k3.c2.bekir']=c.bekir; G.flags['k3.c2.fromSave']=c.fromSave;
     G.malaOn=false; G.active='marko'; var st=(M.ART.ostbus&&M.ART.ostbus.start)||[90,124,'R']; G.pos.marko={room:'ostbus',x:st[0],y:st[1],f:st[2]||'R'};
     ['dzezva','mobitel','olovka','km','photo_full','rueckfahrt'].forEach(function(i){ if (M.ITEMS[i] && !A.has(i)) A.give(i); });
-    ['k3_c_bridge','k3_c_mala','k3_c_tickets','k3_c_bus'].forEach(function(id){ A.note(id,true); });
+    ['k3_c_bridge','k3_c_mala','k3_c_tickets','k3_c_bus','k3_c_home'].forEach(function(id){ A.note(id,true); });
     A.unlock('ostbus'); G.flags['k3.moves']=0;
     ['ljerka','sanja','vesna','hajra','rade','ana','mala'].forEach(function(id){ G.flags['met.'+id]=true; });   // Bekannte aus Split und Sarajevo
     await M.kinoIntro(A,3,{kicker:'Kapitel 3',title:'Mostar',sub:'Prolog – Die Brücke, die alle kennen',time:'Donnerstag, 24. November 2011 · Mittag',ms:5200});
@@ -80776,7 +80783,7 @@ if (M.introWanted && M.introWanted() && M.startIntro) M.startIntro(); else M.mus
 requestAnimationFrame(frame);
 })(M);
 
-M.BUILD="29.11.2026 · 0371a7";
+M.BUILD="29.11.2026 · 6362fc";
 
 </script>
 <div id="offline-note" role="status" style="display:none;position:fixed;top:8px;right:8px;z-index:9;max-width:18em;padding:4px 8px;border:1px solid #2c6074;border-radius:2px;background:rgba(8,7,13,.88);color:#82c1c9;font:12px/1.3 var(--mala-read,system-ui,-apple-system,Helvetica,sans-serif);pointer-events:none;transition:opacity .6s"></div>

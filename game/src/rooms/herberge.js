@@ -95,7 +95,7 @@ M.k3Talk1=async function(A){ if (A.flag('k3.p.talk1')) return; var G=A.G; G.flag
     await A.g('Von wem?'); await A.m('Von mir.'); await A.g('Und ich? Bin ich der Auftrag oder die, die man fragt?'); A.idleM(null);
     await A.wait(1400); await L.say('Awesome.'); await A.wait(700);
     await A.g('Das war das dritte Mal. Ich zähle mit.'); await A.wait(500);
-    await A.m('Ich dachte, du willst nach Hause.'); await A.g('Du dachtest.'); await A.wait(700);
+    await A.m('Du hast gesagt, du willst nach Hause.'); await A.g('Selbst, habe ich gesagt. Selbst nach Hause kommen.'); await A.wait(600); await A.g('Du hast „bringen“ geschrieben.'); await A.wait(700);
     await A.g('Ich weiß nicht, was „nach Hause“ ist, Marko. Ich weiß nicht einmal, wie ich heiße.'); await A.m('Mala.');
     await A.g('Das habe ich in Split gesagt, weil mir nichts anderes eingefallen ist. Und du hast gesagt: Das ist kein Name.'); await A.m('Es ist keiner.'); await A.g('Siehst du.');
     await A.wait(900); await A.g('Ich weiß nicht, wo ich liege. Ich weiß nicht, wie ich gestorben bin. Und du schreibst schon auf, wo ich hinkomme.');
