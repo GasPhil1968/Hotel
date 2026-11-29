@@ -38,7 +38,7 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
   // ----------------------------------------------------------------------- Prolog: Ankunft am ZOB, Hansi, Mamas Wohnung, Mama
   part('prolog', async () => {
     await D.ev(() => { M.__gt0 = M.E.gt(); M.__speechLog = []; if (!window.__QA_CHAINED) { try { localStorage.removeItem('mala.c3end'); localStorage.removeItem('mala.c2end'); } catch (e) {} M.E.setSlot(1); M.E.newGame(4); } });
-    await calm(); await waitDlg('(Antworten', 90000); await at('zob'); await inPhase('k4_pro'); await note('u4_sms'); await note('k4_c_lana'); await shot('ankunft');
+    await calm(); await waitDlg('(Antworten', 90000); await at('zob'); await inPhase('k4_pro'); await note('u4_sms'); await note('k4_c_grab'); await shot('ankunft');
     await log('Kapitelstart: Karte „München“, Bild „Im Bus nach München“, Ankunft am ZOB, Anas SMS');
     await choose('(Antworten: „Bin da.“)'); await calm(); await flag('k4.p.arriveDone'); await log('Ana geantwortet: „Bin da.“; Markos Kopf pocht');
     await mala(); await act('look', 'pillar'); await flag('k4.h.found'); await marko(); await log('Mala findet Hansi am Pfeiler: „Kirchmaier. Hansi.“');
@@ -53,11 +53,11 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
     await exit('up'); await flag('k4.p.catBlock'); await at('jhaus'); await log('Kette 1: Mucki liegt quer auf der Treppe und faucht');
     await mala(); await act('talk', 'cat'); await flag('k4.p.catMoved'); await marko(); await log('Mala redet mit Mucki und geht vor; die Katze folgt ihr zu Frau Hubers Tür');
     await exit('up'); await at('jwohnung'); await act('look', 'slippers'); await note('u4_pantoffeln'); await act('look', 'photo'); await act('read', 'folder'); await note('u4_dach'); await log('Mamas Wohnung: Pantoffeln Größe 44, das Foto, die Mappe „Vratnik – krov“');
-    await drive(['Ich war nie fertig'], async s => !s.dlg && !s.overlay && await F('k4.p.knock'), { label: 'Klopfen' }); await log('11:10, Malas Klopfen');
+    await drive(['Für jemanden, der aufmacht'], async s => !s.dlg && !s.overlay && await F('k4.p.knock'), { label: 'Klopfen' }); await log('11:10, Malas Klopfen: zweimal kurz, einmal lang. „Ich weiß nicht, für wen.“');
     await exit('bedroom'); await at('jschlaf'); await act('look', 'box'); await note('u4_kiste'); await exit('door'); await at('jwohnung'); await log('im Schlafzimmer die verschlossene Kiste');
     await act('use', 'stove'); await flag('k4.p.coffee'); await log('Kaffee in Großmutters Džezva');
-    await drive(['Nadas Dose', 'Ich muss dir etwas erzählen', 'Mala fragen', 'Ich habe Lana gefunden', 'Wegen der Probe', 'Ein Hemd'], async s => s.phase === 'k4_pro_n', { label: 'Jasna' });
-    await flag('k4.p.vanilice'); await flag('k4.p.lana'); await note('u4_klopfen'); await note('u4_nichtheute'); await log('Mama kommt heim: Nadas Dose, Lana, „Nicht heute. Heute ist Heiligabend.“');
+    await drive(['Dragicas Dose', 'Ich muss dir etwas erzählen', 'Mala fragen', 'Ich war in Mostar', 'Frau Kolar lässt sie', 'Wegen der Probe', 'Ein Hemd'], async s => s.phase === 'k4_pro_n', { label: 'Jasna' });
+    await flag('k4.p.vanilice'); await flag('k4.p.mostar'); await note('u4_grab'); await note('u4_nichtheute'); await log('Mama kommt heim: Dragicas Dose, Mostar („Ein Grab ohne Namen. Dann hat sie wenigstens eins.“), „Nicht heute. Heute ist Heiligabend.“');
   });
   // ----------------------------------------------------------------------- Heiligabend bei Ana, Schlüsseldialog 1
   part('heiligabend', async () => {
@@ -71,8 +71,8 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
   part('christtag', async () => {
     await act('take', 'table'); await inv('brot'); await flag('k4.d1.bread'); await expect(await mapHas('heim'), 'Heim auf dem Plan'); await log('Mamas vergessene Brotdose');
     await exit('door'); await exit('exit'); await go('wiesn'); await log('Theresienwiese');
-    await act('talk', 'ana'); await drive(['Zeigst du mir', 'Lana hat dir eine Straßenbahn', 'Ich weiß es eben', 'Ich muss dir etwas sagen', 'Mala fragen', 'Lana ist tot', 'Schweigen', 'Ich gehe noch'], async s => !s.dlg && !s.overlay && await F('k4.d1.walk'), { label: 'Spaziergang' });
-    await note('z4_stiefel'); await log('Spaziergang mit Ana: die gelben Stiefel; Lana ist tot');
+    await act('talk', 'ana'); await drive(['Zeigst du mir', 'Papa hat dir eine Straßenbahn', 'Ich weiß es eben', 'Warum hast du sie', 'Schweigen', 'Ich gehe noch'], async s => !s.dlg && !s.overlay && await F('k4.d1.walk'), { label: 'Spaziergang' });
+    await note('z4_stiefel'); await flag('k4.d1.drawing'); await log('Spaziergang mit Ana: Nachhall „Die gelben Stiefel“, Papa malt Ana 1990 eine Straßenbahn; Ana hat sie noch: „Die nächste nimmt dich mit.“');
     await mala(); await travel('hbf'); await at('gleis11'); await flag('k4.s.found'); await log('Mala fährt allein zum Hauptbahnhof und findet den Gepäckträger an Gleis 11: „Siebzehn. Wie ich, als ich aufgehört habe.“');
     await marko(); await travel('hbf'); await at('gleis11'); await flag('k4.s.told'); await log('Marko kommt nach; Mala zeigt ihm den Gepäckträger');
     await act('talk', 'sepp'); await note('s4_peppino'); await drive(['Wie heißen Sie weiter', 'Arrivederci'], noDlg, { label: 'Peppino' }); await note('s4_genommen'); await log('„Mi chiamo Peppino.“ – „Me l’hanno preso qui. Al binario undici.“');
@@ -100,7 +100,7 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
     const SAMPLE = await D.ev(() => M.k4Carry.sample);   // Übernahme aus Mostar (Probe ja/nein), nicht gesetzt, nur gelesen
     if (SAMPLE) await drive(['Ana hat eine Probe', 'Das ist er', 'Meine Großmutter'], async s => s.phase === 'k4_d2' && !s.dlg && !s.busy && await F('k4.d2.kolar'), { label: 'Kolars Anruf' });
     else await drive(['Ein Rechenschieber', 'Was steht noch', 'Das ist er', 'Meine Großmutter'], async s => s.phase === 'k4_d2' && !s.dlg && !s.busy && await F('k4.d2.kolar'), { label: 'Kolars Anruf (Probe nein)', strict: false });
-    await note('z4_kolar'); await note('z4_kode'); if (SAMPLE) await note('z4_ana2004'); else await expect(!(await N('z4_ana2004')) && await D.ev(() => !!M.GS.map.konsulat), 'Probe nein: noch kein z4_ana2004, Konsulat auf dem Plan'); await log('Frau Kolar ruft an: die Brauerei, April 1993, der Rechenschieber „Z. V.“; Anas Probe von 2004; „nije se vratio“ in den Akten');
+    await note('z4_kolar'); await note('z4_kode'); await expectSaid('Zuerst dachten wir, er heißt Delić'); if (SAMPLE) await note('z4_ana2004'); else await expect(!(await N('z4_ana2004')) && await D.ev(() => !!M.GS.map.konsulat), 'Probe nein: noch kein z4_ana2004, Konsulat auf dem Plan'); await log('Frau Kolar ruft an: die Brauerei, April 1993, der Rechenschieber „Z. V.“; Anas Probe von 2004; „nije se vratio“ in den Akten');
     await mala(); await comb('z4_nachricht', 'z4_kode', 'z4_tot'); await marko(); await log('Mala zieht ihren eigenen Schluss: In Sarajevo hieß es tot (bleibt ihr Geheimnis)');
     await exit('door'); await exit('exit'); await go('giesing', 'ana');
     if (!SAMPLE && process.env.QA_KONSULAT_EARLY === '1') { await go('konsulat'); await act('talk', 'beamtin'); await drive(['Ich komme wegen', 'Auf Wiedersehen'], async s => !s.dlg && !s.overlay, { label: 'Konsulat Dienstag', strict: false }); await expect(!(await F('k4.e.sample2')), 'Dienstag: Karte noch nicht da'); await log('Konsulat am Dienstag: die Karte ist noch nicht da'); await go('giesing', 'ana'); }
@@ -144,7 +144,7 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
     await exit('door'); await exit('exit'); await go('moosach', 'balkon'); await flag('k4.v.visit'); await log('Moosach: Davors Balkon, Lena und der Feigenzweig');
     await mala(); await act('sense', 'pot'); await flag('k4.v.sleeps'); await marko(); await log('Mala: Der Zweig schläft nur');
     await act('talk', 'lena'); await drive(['Er schläft nur', 'Wir rufen Jela an', 'Sie sagt, du hast es gut gemeint', '(Gehen.)'], async s => !s.dlg && !s.overlay && await F('k4.v.jela'), { label: 'Lena und Jela' });
-    await flag('k4.v.jute'); await flag('k4.v.sack'); await log('Jela am Telefon: „Pusti ga. Zimi spava. Ne zalijevaj.“ Und: in Jute, wie die Feigen. Mala: Nada hat den Oleander in Kaffeesäcke gewickelt');
+    await flag('k4.v.jute'); await flag('k4.v.sack'); await log('Jela am Telefon: „Pusti ga. Zimi spava. Ne zalijevaj.“ Und: in Jute, wie die Feigen. Mala erinnert sich an Hände ohne Gesicht: Kaffeesäcke');
     if (!(await D.ev(() => M.k4Carry.sample))) { await go('konsulat'); await act('talk', 'beamtin'); await drive(['Ich komme wegen', '(Den Finger hinhalten.)'], async () => await F('k4.e.sample2'), { label: 'Konsulat Mittwoch', strict: false }); await calm(); await flag('k4.e.sample2'); await log('Probe nein: Mittwoch im Konsulat die Probe abgegeben („Den Finger hinhalten.“)'); }
     await go('hbf', 'gleis11'); await act('talk', 'kioskg'); await drive(['Die Schnur von den Zeitungsbündeln', 'Wiederschauen'], noDlg, { label: 'Schnur' }); await inv('schnur'); await log('Kette 4: die Schnur von den Zeitungsbündeln am Kiosk');
     await act('talk', 'sepp');
@@ -223,12 +223,12 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
   // ----------------------------------------------------------------------- Epilog: Neujahr
   part('epilog', async () => {
     await at('jwohnung'); await log('Karte „Epilog · Neujahr“, Mamas Küche');
-    await act('talk', 'jasna'); await drive(['Nada wartet', 'Woran denkst', 'Wie geht es dir', '(Den Nachruf schreiben.)', 'Das Dach in Vratnik', 'Bist du wütend', ...(process.env.QA_C2 ? [process.env.QA_C2] : []), 'Ja. Und wenn'], async () => false, { label: 'Epilog', max: 200 });   // läuft bis zum Abspann
+    await act('talk', 'jasna'); await drive(['Dragica wartet', 'Woran denkst', 'Wie geht es dir', '(Den Nachruf schreiben.)', 'Das Dach in Vratnik', 'Bist du wütend', ...(process.env.QA_C2 ? [process.env.QA_C2] : []), 'Ja. Und wenn'], async () => false, { label: 'Epilog', max: 200 });   // läuft bis zum Abspann
     const c4 = await D.ev(() => JSON.parse(localStorage.getItem('mala.c4end') || 'null'));
     for (let i = 0; i < 200; i++) { const s = await st(); if (s.screen === 'credits' || s.screen === 'title') break; if (s.overlay === 'memory' || s.overlay === 'doc') await D.ev(() => M.TA.closeOverlay()); await D.page.waitForTimeout(150); }
     await D.until(s => s.screen === 'credits' || s.screen === 'title', 90000, 'Abspann');
     await expect(c4 && c4.slippers && c4.nada && c4.kurve && c4.davor, 'M.endChapter4: Kapitel beendet und in mala.c4end gemerkt (' + JSON.stringify(c4) + ')');
-    await log('Pantoffeln, Nada, der Nachruf, Malas Frage; Ende des vierten Kapitels · Fortsetzung: Sarajevo; Abspann');
+    await log('Pantoffeln, Dragicas Dose voll zurück, der Nachruf, Malas Frage, Frau Kolars SMS aus Skela; Ende des vierten Kapitels · Fortsetzung: Sarajevo; Abspann');
   });
 
   // ======================================================================= Ablauf

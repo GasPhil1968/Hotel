@@ -44,14 +44,14 @@ M.HINTS_K4=[
      'In der Küche den Herd benutzen und in Großmutters Džezva Kaffee kochen.']},   // Hinweisprobe (P12): die Džezva ist keine Stelle im Raum, gekocht wird am Herd
  {id:'h4e',t:'Mama',open:function(G){ return G.phase==='k4_pro' && F(G,'k4.p.coffee') && !F(G,'k4.p.jasna'); },
   s:['Mama ist da. Marko hat ihr einiges mitgebracht.',
-     'Nadas Gruß. Und eine Nachricht aus Mostar.',
-     'Die Dose von Nada geben. Von Lana erzählen. Und das mit der Probe.',
-     'Mit Mama reden: ihr Nadas Dose geben, von Lana erzählen, die Probe ansprechen.']},
- {id:'h4e2',t:'Lana',open:function(G){ return G.phase==='k4_pro' && F(G,'k4.p.jasna') && !F(G,'k4.p.lana'); },   // Analyse K4-B04 (P14)
+     'Dragicas Gruß aus Haus 7. Und eine Geschichte aus Mostar.',
+     'Die Dose von Dragica geben. Von Mostar erzählen. Und das mit der Probe.',
+     'Mit Mama reden: ihr Dragicas Dose geben, von Mostar erzählen, die Probe ansprechen.']},
+ {id:'h4e2',t:'Mostar',open:function(G){ return G.phase==='k4_pro' && F(G,'k4.p.jasna') && !F(G,'k4.p.mostar'); },   // Analyse K4-B04 (P14), Kanon 11/2026
   s:['Mama weiß noch nicht, was in Mostar war.',
-     'Den ganzen Herbst hat Marko gesucht. Mama hat Lana gekannt.',
-     'Mama von Lana erzählen. Sie ist noch in der Küche.',
-     'Mit Mama reden: „Ich muss dir etwas erzählen. Von Lana.“ – „Ich habe Lana gefunden.“']},
+     'Den ganzen Herbst war Marko unterwegs. Mama hat gefragt, was er sucht.',
+     'Mama von Mostar erzählen, von dem Grab ohne Namen. Sie ist noch in der Küche.',
+     'Mit Mama reden: „Ich muss dir etwas erzählen. Von Mostar.“ – „Ich war in Mostar. An einem Grab.“']},
  // ---------------- Heiligabend
  {id:'p4a',t:'Heiligabend',open:function(G){ return G.phase==='k4_pro_n' && !F(G,'k4.p.eve'); },
   s:['Heiligabend bei Ana. Die ganze Familie an einem Tisch.',
@@ -68,11 +68,11 @@ M.HINTS_K4=[
      'Auf eine große Wiese, zum Rodeln.',
      'Die Theresienwiese.',
      'Zur Theresienwiese gehen und mit Ana spazieren.']},
- {id:'d4f',t:'Ana weiß es noch nicht',open:function(G){ return G.phase==='k4_d1' && !F(G,'k4.d1.walk') && !!(M.k4DayDone && M.k4DayDone(G)) && !(M.k4DayReady && M.k4DayReady(G)); },   // Analyse K4-B04 (P14): zuletzt auf der Wiesn
+ {id:'d4f',t:'Ana und die Straßenbahn',open:function(G){ return G.phase==='k4_d1' && !F(G,'k4.d1.walk') && !!(M.k4DayDone && M.k4DayDone(G)) && !(M.k4DayReady && M.k4DayReady(G)); },   // Analyse K4-B04 (P14): zuletzt auf der Wiesn
   s:['Ana ist noch da. Mit den Kindern.',
-     function(G){ return !F(G,'k4.d1.anaLana')?'Ana hat ein Foto auf dem Handy. Von Papa und dem Auto.':(!F(G,'k4.d1.drawing')?'Die Straßenbahn aus Malas Erinnerung. Ana hat sie aufgehoben.':'Ana weiß noch nicht, was mit Lana war.'); },
-     function(G){ return !F(G,'k4.d1.anaLana')?'Ana nach dem Foto fragen.':(!F(G,'k4.d1.drawing')?'Ana von der Straßenbahn erzählen.':'Ana sagen, was mit Lana war. Wer geht, beendet den Tag.'); },
-     function(G){ return !F(G,'k4.d1.anaLana')?'Mit Ana reden: „Zeigst du mir das Foto?“':(!F(G,'k4.d1.drawing')?'Mit Ana reden: „Lana hat dir eine Straßenbahn gemalt.“':'Mit Ana reden: „Ich muss dir etwas sagen. Über Lana.“'); }]},
+     function(G){ return !F(G,'k4.d1.anaLana')?'Ana hat ein Foto auf dem Handy. Von Papa und dem Auto.':(!F(G,'k4.d1.drawing')?'Papas Straßenbahn aus Malas Nachhall. Ana hat sie aufgehoben.':'Zwanzig Jahre hat Ana die Zeichnung aufgehoben. Warum?'); },
+     function(G){ return !F(G,'k4.d1.anaLana')?'Ana nach dem Foto fragen.':(!F(G,'k4.d1.drawing')?'Ana von der Straßenbahn erzählen.':'Ana fragen, warum sie die Zeichnung aufgehoben hat. Wer geht, beendet den Tag.'); },
+     function(G){ return !F(G,'k4.d1.anaLana')?'Mit Ana reden: „Zeigst du mir das Foto?“':(!F(G,'k4.d1.drawing')?'Mit Ana reden: „Papa hat dir eine Straßenbahn gemalt.“':'Mit Ana reden: „Warum hast du sie aufgehoben?“'); }]},
  {id:'d4b',t:'Wieder der Druck',open:function(G){ return G.phase==='k4_d1' && !N(G,'s4_peppino'); },
   s:['Markos Kopf pocht. Irgendwo in der Stadt wartet einer, den Mala noch nicht gefunden hat.',
      'Wo kommen in München Menschen an und fahren ab?',
@@ -214,8 +214,8 @@ M.HINTS_K4=[
      function(G){ var n=G.flags['k4.fin.step']||0; if (n<1) return '„Ich war dabei.“ sagen.'; if (n<3) return '„Derselbe Satz, zwei Städte“ wählen.'; if (n<5) return '„Sie hat zurückgesehen“ wählen, wenn Marko es weiß.'; return 'Mama sagen, dass sie ihn gefunden haben.'; }]},
  // ---------------- Epilog
  {id:'e4a',t:'Neujahr',open:function(G){ return G.phase==='k4_epi' && !F(G,'k4.e.done'); },
-  s:['Neujahrsmorgen in Mamas Küche.','Zwei Dinge sind heute noch dran: Nada wartet auf ein Wort, und Vesna hält eine Seite frei.',function(G){ return !F(G,'k4.e.nada')?'Mama kann Nada anrufen.':(!F(G,'k4.e.obit')?'Der Nachruf. Am Küchentisch, mit dem Notizbuch.':'Mala wartet am Fenster.'); },
-     function(G){ return !F(G,'k4.e.nada')?'Mit Mama reden: „Nada wartet auch.“':(!F(G,'k4.e.obit')?'Mit Mama reden und den Nachruf schreiben.':'Einen Moment warten.'); }]},
+  s:['Neujahrsmorgen in Mamas Küche.','Zwei Dinge sind heute noch dran: Dragica wartet auf ein Wort aus München, und Vesna hält eine Seite frei.',function(G){ return !F(G,'k4.e.nada')?'Mama kann Dragica anrufen.':(!F(G,'k4.e.obit')?'Der Nachruf. Am Küchentisch, mit dem Notizbuch.':'Mala wartet am Fenster.'); },
+     function(G){ return !F(G,'k4.e.nada')?'Mit Mama reden: „Dragica wartet auch.“':(!F(G,'k4.e.obit')?'Mit Mama reden und den Nachruf schreiben.':'Einen Moment warten.'); }]},
  // ---------------- Abende, die von selbst beginnen (der Spieler wartet nur, bis die Szene anfängt)
  {id:'x4fight',t:'Donnerstagabend',open:function(G){ return G.phase==='k4_d4_n' && !F(G,'k4.d4.fight'); },
   s:['Zwei Abschiede an einem Tag. Es wird Abend.','Mama ist zu Hause, in der Küche.','Nichts suchen.','Einen Moment warten: Der Abend beginnt von selbst.']},

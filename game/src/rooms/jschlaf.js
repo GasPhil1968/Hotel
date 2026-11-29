@@ -59,7 +59,7 @@ async function readIt(A){ var G=A.G; A.music('k4_duh');
     'Ein Junge steht neben ihr. Er hat noch die hohe Stimme. „Ne. Napiši ‚nije se vratio‘. Molim te.“',
     'Schreib: nicht zurückgekommen. Bitte.']});
   A.note('z4_nachricht'); await A.wait(1100);
-  await A.g('Die Stimme.'); await A.wait(1000); await A.g('Ich kenne die Stimme.'); await A.wait(1400);
+  await A.g('Die Stimme.'); await A.wait(1000); await A.g('Ich kenne die Stimme.'); await A.wait(900); await A.g('Ich weiß nicht, woher.'); await A.wait(1400);
   // 3. der Suchantrag, 1994
   A.sfx('paper');
   await A.doc({style:'ghost',title:'DRK-Suchdienst · Suchantrag',lines:['Gesuchte Person: Vuković, Zoran, geb. 1951','vermisst seit: April 1993','Umstände: ist Wasser holen gegangen und nicht','zurückgekommen (laut Nachricht der Schwiegermutter)','','Antragstellerin: Jasna Vuković, München, Januar 1994']});

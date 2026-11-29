@@ -215,7 +215,7 @@ var JASNA_ASK={ g4_spaeter:function(A){ return N(A.G,'g4_doku')?A.npc('jasnaW').
   g4_worte:async function(A){ var J=A.npc('jasnaW'); if (F(A.G,'k4.g.ertl')) return J.say('Frau Ertl hat es mir gesagt. Einmal. Um drei, und ich stehe daneben.');
     await A.m('Endstation. Feierabend. In seiner Sprache.'); await A.wait(900); await J.say('In seiner Sprache.'); await A.wait(700); await J.say('Das hat noch keiner versucht.'); await A.wait(600); await J.say('Frag Frau Ertl. Ohne sie geht das nicht.'); } };
 async function talkJasna(A){ var G=A.G, J=A.npc('jasnaW');
-  if (A.isMala()) return A.g(A.cycle('h4jM',['Sie hört mich nicht. Sie hört nur die Klingeln aus den Zimmern.','Jasna. Sie hat mir die Tür aufgemacht, jeden Samstag. Jetzt hört sie mich nicht.']));
+  if (A.isMala()) return A.g(A.cycle('h4jM',['Sie hört mich nicht. Sie hört nur die Klingeln aus den Zimmern.','Jasna. Sie arbeitet wie eine, die nicht nach Hause will. Sie hört mich nicht.']));
   if (!F(G,'k4.g.bread') && A.has('brot')){ await J.say(G.phase==='k4_d1'?'Marko? Was machst du denn hier? Ist was mit Ana?':'Marko?'); await A.m('Nein. Ich habe dir was mitgebracht.'); return bread(A); }
   if (F(G,'k4.g.jasnaSaw')) return J.say(A.cycle('h4jSaw',['Geh nach Hause, Marko. Ich habe noch drei Stunden.','Später. Zu Hause.']));
   if (A.first('!h4.j.hi')){ await J.say(G.phase==='k4_d1'?'Am Christtag, im Heim. Und ich habe keine Zeit.':'Du schon wieder.'); }
@@ -561,7 +561,7 @@ var HS=[
    g:{look:'Hier halten sie sich fest. Ich halte mich an nichts mehr fest. Fast.'}},
  {id:'jasna',npc:'jasnaW',name:'Mama',gname:'Jasna',hgt:44,talk:function(A){ return talkJasna(A); },
    look:'Mama in ihrem hellblauen Kasack, auf dem Namensschild „J. Vuković“. Sie sieht kleiner aus als zu Hause. Und stärker.',
-   give:{ brot:function(A){ return bread(A); }, kanne:'Gib sie ihm. Nicht mir.', vanilice:'Nadas Dose? Nicht hier, Marko. Zu Hause.', photo_full:'Nicht hier. Zeig es mir zu Hause.', aushang:'Ein Aushang? Zeig ihn mir heute Abend.', dzezva:'Was machst du mit Ružas Džezva im Heim?' },
+   give:{ brot:function(A){ return bread(A); }, kanne:'Gib sie ihm. Nicht mir.', vanilice:'Dragicas Dose? Nicht hier, Marko. Zu Hause.', photo_full:'Nicht hier. Zeig es mir zu Hause.', aushang:'Ein Aushang? Zeig ihn mir heute Abend.', dzezva:'Was machst du mit Ružas Džezva im Heim?' },
    g:{look:'Jasna. In Blau. Sie hat es eilig und zeigt es nicht.',
      listen:function(A){ var G=A.G; return A.g(F(G,'k4.g.jasnaSaw')?'Sie denkt: in seiner Sprache. Sie denkt es zweimal, einmal auf Deutsch, einmal auf Bosnisch.':(F(G,'k4.g.bread')?'Sie denkt an die Brotdose. Dass er sie gebracht hat. Sie denkt es leise.':'Sie zählt. Zimmer, Tabletten, Minuten bis zur Pause.')); }}},
  {id:'kraus',npc:'kraus',name:'Herr Kraus',hgt:44,talk:function(A){ return talkKraus(A); },

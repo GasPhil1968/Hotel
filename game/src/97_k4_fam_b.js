@@ -1,7 +1,9 @@
 /* ===== 97_k4_fam_b.js — Kapitel 4, Familie (S1), Teil B: Schlüsseldialog 2 „Ich war dabei“ auf der Hackerbrücke
    (M.k4Bridge, M.k4BridgeResume, z4_dabei gibt das Skript), der Silvesterabend (M.k4SilvesterEve, M.k4FinAResume; Bleigießen
    und Spur in rooms/ana.js), die Fahrt (M.k4Ride), das Silvestergespräch in Zimmer 214 in acht Zügen (M.k4Silvester,
-   Zwischenstände 1–3, M.k4FinResume) und der Epilog (M.k4Epilogue). Konzept 4.5, 7.3 C, 8.2, 9.2, 10.3. ===== */
+   Zwischenstände 1–3, M.k4FinResume) und der Epilog (M.k4Epilogue). Konzept 4.5, 7.3 C, 8.2, 9.2, 10.3.
+   Kanon 11/2026 (design/KANON_MALA.md): Wer Marko an der Brauerei festgehalten hat, weiß er nicht. Im Epilog ruft Mama Dragica an
+   (ihre Dose, voll zurück: k4.e.nada); die Nachricht aus Mostar kommt von Frau Kolar (Exhumierung in Skela, Probe im Abgleich). ===== */
 (function(M){
 'use strict';
 function F(A,k){ return !!A.flag(k); }
@@ -38,7 +40,9 @@ M.k4Bridge=async function(A,resumed){ var G=A.G; if (F(A,'k4.d5.bridge') || brid
       'Vor mir zwei blaue Kanister, VUKOVIĆ in roter Schrift. Ich stehe für Dragica an. Die Jacke klebt mir am Rücken.',
       'Vorn, ganz vorn, ein Mann mit hochgekrempelten Ärmeln. Er dreht sich um und hebt die Hand.',
       'Er sagt etwas, das ich nicht höre. Ich glaube, er sagt: Druck.']});
-    await A.wait(900); await A.m('Dann war es laut. Dann war es nicht mehr laut. Einer hat mich festgehalten und gesagt: Nemoj gledati, mali. Schau nicht hin, Kleiner.');
+    await A.wait(900); await A.m('Dann war es laut. Dann war es nicht mehr laut. Jemand hat mich festgehalten. Eine Hand auf meinen Augen. Nemoj gledati, mali. Schau nicht hin, Kleiner.');
+    await A.wait(1100); await A.m('Ich weiß nicht, wer. Ich habe nur die Hand behalten. Und die Stimme.');
+    if (G.malaOn){ await A.wait(900); await A.narrate('Mala sagt nichts. Sie hält die Hände im Schoß, ganz still, wie man Hände hält, die man nicht versteht.'); }
     await A.wait(1600); await A.m('Ich habe hingeschaut.'); A.note('z4_dabei');
     await A.wait(2400); A.sfx('trainIn'); await A.narrate('Lange sagt keiner etwas. Ein Zug fährt aus, Richtung Salzburg.'); await A.wait(800);
     await A.m('Danach habe ich die Kanister gefüllt. Beide. Ich habe angestanden, als wäre nichts. Und ich habe sie zu Baka getragen, hinauf nach Vratnik, und keinen Tropfen verschüttet.');
@@ -140,7 +144,7 @@ async function move2(A,J){ var c=await A.choose([{t:'(Erzählen. Alles.)',id:'al
   await A.m('Am neunzehnten April. An der Brauerei. Wasser holen. Ich war mit ihm dort. Er hat mich hinten anstehen lassen, für Dragica.');
   if (c==='all') await A.m('Es war warm. Er hat gelacht, weil ich die Jacke nicht ausziehen wollte. Er hat VUKOVIĆ auf die Kanister geschrieben, mit roter Farbe.');
   await A.memory({title:'Erinnerung – der Neunzehnte April',tint:'memory',draw:M.mem&&M.mem.k4_april,lines:['Die Schlange bis zur Brücke. Zwei blaue Kanister, VUKOVIĆ in roter Schrift.','Vorn hebt einer die Hand.','Dann ist es laut. Dann ist es nicht mehr laut.']});
-  await A.m('Einer hat mich festgehalten. Nemoj gledati, mali.'); await A.wait(1200); await A.m('Ich habe hingeschaut.');
+  await A.m('Jemand hat mich festgehalten. Nemoj gledati, mali. Ich weiß bis heute nicht, wer.'); await A.wait(1200); await A.m('Ich habe hingeschaut.');
   await A.wait(1300); await A.narrate('Mama dreht sich vom Fenster weg. Zum ersten Mal sieht sie mich an.'); if (J.actor) J.face('R');
   await A.wait(900); await A.m('Danach habe ich die Kanister gefüllt und zu Baka getragen. Keinen Tropfen verschüttet.'); await A.wait(1100); await J.say('…'); return step(A,2); }
 // Zug 3: der Satz
@@ -240,16 +244,17 @@ async function slippers(A,J){ if (F(A,'k4.e.slippers')) return;
   await J.say('Vierundvierzig.'); await A.wait(700); await J.say('Du hast seine Größe.'); A.give('pantoffeln'); A.setFlag('k4.e.slippers'); A.set('slippers',false); A.rebuild();
   await A.wait(900); await A.narrate('Ich ziehe sie an. Sie passen.'); await J.say('Natürlich passen sie.');
   if (gHere(A)){ await A.wait(600); await A.g('Sie glänzen nicht mehr. Jetzt sind es nur noch Pantoffeln.'); } }
+// Dragicas Dose geht voll zurück (Schalter k4.e.nada bleibt; mala.c4end.nada heißt jetzt: Dose voll zurück, UMBAU_VERTRAG §3)
 async function nadaCall(A,J){ var G=A.G; if (F(A,'k4.e.nada')) return;
   if (A.has('vanilice')){ await M.k4GiveVanilice(A); await A.wait(500); }
-  await A.m('Nada wartet auch. Seit neunzehn Jahren auf einen Anruf aus dem siebten Stock.'); await A.wait(900);
-  await J.say('Gib her.'); await A.narrate('Mama nimmt mein Handy. Sie wählt die Nummer, ohne nachzusehen. Sie kann sie auswendig.'); A.sfx('dial'); await A.wait(1600);
-  await J.say('Nada? Jasna.'); await A.wait(500); await J.say('Vukovićka, sa sedmog.'); await A.m('„Die Vuković, aus dem Siebten.“'); await A.wait(1600);
-  await A.narrate('Pause. Aus dem Handy eine Stimme, sehr leise, und dann gar keine.'); await A.wait(800);
-  await J.say('Ich weiß.'); await A.wait(500); await J.say('Keiner von uns hat je geschrieben.'); await A.wait(800); await J.say('Ich rufe an.');
-  await A.wait(1300); await A.narrate('Sie reden. Bosnisch, schnell, wie zwei, die neunzehn Jahre in eine Viertelstunde packen müssen. Ich übersetze es nicht. Es ist nicht für mich.'); A.sfx('hangup');
-  await A.wait(900); if (J.actor) J.anim('giveTin'); await J.say('Die Dose. Ich habe sie gefüllt. Mit meinen.'); A.give('dose_voll'); await J.say('Bring sie ihr zurück. Voll.'); A.setFlag('k4.e.nada');
-  if (gHere(A)){ await A.wait(700); await A.g('Mama.'); await A.wait(600); await A.g('Sie hat gelacht. Am Telefon. Ich habe es gehört.'); } }
+  await A.m('Dragica wartet auch. Seit neunzehn Jahren auf einen Anruf aus München.'); await A.wait(900);
+  await J.say('Gib her.'); await A.narrate('Mama nimmt mein Handy. Sie wählt die Nummer, ohne nachzusehen. Sie kann sie auswendig, nach neunzehn Jahren.'); A.sfx('dial'); await A.wait(1600);
+  await J.say('Dragice? Jasna.'); await A.wait(500); await J.say('Vukovićka, sa sedmog.'); await A.m('„Die Vuković, aus dem Siebten.“'); await A.wait(1600);
+  await A.narrate('Pause. Aus dem Handy eine Stimme, sehr laut, wie alte Leute ins Telefon reden. Dann gar keine.'); await A.wait(800);
+  await J.say('Ich weiß.'); await A.wait(500); await J.say('Keine von uns hat je geschrieben.'); await A.wait(800); await J.say('Ich rufe an.');
+  await A.wait(1300); await A.narrate('Sie reden. Bosnisch, schnell, wie zwei, die neunzehn Jahre in eine Viertelstunde packen müssen. Über Plätzchen, über das Dach, über Zoran. Ich übersetze es nicht. Es ist nicht für mich.'); A.sfx('hangup');
+  await A.wait(900); if (J.actor) J.anim('giveTin'); await J.say('Die Dose. Ich habe sie gefüllt. Mit meinen.'); A.give('dose_voll'); await J.say('Bring sie ihr zurück. Voll. Im März.'); A.setFlag('k4.e.nada');
+  if (gHere(A)){ await A.wait(700); await A.g('Sie hat gelacht. Am Telefon. Ich habe es gehört.'); await A.wait(600); await A.g('Zwei alte Frauen, die über Zucker streiten. Das ist das Schönste heute.'); } }
 M.k4EpiRoof=async function(A){ var J=A.npc('jasna');
   await A.doc({style:'register',title:'VRATNIK – KROV',lines:['Überweisung · Sparkasse München nach Sarajevo','Verwendungszweck: krov · Dach','','03.1994 · 200 DM','… jeden Monat …','12.2011 · 100 €']});
   await J.say('Das Dach in Vratnik.'); await A.wait(600); await J.say('Achtzehn Jahre bezahlt. Damit er reinkann, wenn er kommt.'); await A.wait(1100);
@@ -283,15 +288,16 @@ async function malaTalk(A){ var G=A.G, cs=consent(); if (F(A,'k4.e.mala')) retur
     else { await A.g('„Wenn es zu schwer wird, sagen wir es.“ Auf der Brücke haben wir es gesagt. Beide.'); await A.m('Spät.'); await A.g('Aber gesagt.'); }
     await A.wait(1100); await A.g('Nach dem Begräbnis frage ich mich selbst noch einmal.'); await A.wait(700); await A.g('Und dann sagst du mir ehrlich, was du willst. Nicht „nur müde“.');
     await A.m('Den richtigen Satz.'); await A.g('Den richtigen.'); A.setFlag('k4.e.mala');
-    await A.wait(1500); A.sfx('sms'); await A.m('Nada.');
-    await A.doc({style:'letter',title:'SMS · Nada',lines:['Ekshumacija desetog januara. Javit će nam se. N.']});
-    await A.m('„Die Exhumierung ist am zehnten Januar. Sie melden sich.“'); await A.wait(1200); await A.g('Mama.'); await A.wait(900); await A.g('Sie holt mich.');
+    await A.wait(1500); A.sfx('sms'); await A.m('Frau Kolar.');
+    await A.doc({style:'letter',title:'SMS · Kolar',lines:['Skela: ekshumacija desetog januara. NN, „Mala“. Uzorak ide u usporedbu. Javim se. K.']});
+    await A.m('„Skela: Exhumierung am zehnten Januar. NN, ‚Mala‘. Die Probe geht in den Abgleich. Ich melde mich.“'); await A.wait(1200);
+    await A.g('NN.'); await A.wait(900); await A.g('Wenn eine nach mir sucht, findet sie jetzt wenigstens etwas.'); await A.wait(700); await A.m('Und wenn keine sucht?'); await A.wait(900); await A.g('Dann hast du mich gefunden. Das ist auch etwas.');
     await A.wait(1200);
     await A.memory({title:'Neujahr',tint:'memory',draw:M.mem&&M.mem.k4_home,lines:['Mamas Küche, Neujahrssonne auf dem Wachstuch. Drei Tassen. Eine Kiste, die offen bleiben darf.','An der Tür kein Paar Pantoffeln mehr. Sie sind an meinen Füßen.','Im März fahren wir nach Sarajevo. Alle. Mama setzt sich ans Fenster.']}); });
   A.setFlag('k4.e.done'); await M.k4DayCheck(A); }
 M.k4TalkJasnaEpi=async function(A){ var J=A.npc('jasna');
   await A.menuLoop(function(){ return [
-    {t:'Nada wartet auch.',silent:true,if:!F(A,'k4.e.nada'),go:function(A){ return nadaCall(A,J); }},
+    {t:'Dragica wartet auch.',silent:true,if:!F(A,'k4.e.nada'),go:function(A){ return nadaCall(A,J); }},
     {t:'Das Dach in Vratnik.',once:'epR',go:function(A){ return M.k4EpiRoof(A); }},
     {t:'Bist du wütend? Auf mich?',once:'epW',go:async function(A){ await J.say('Ja.'); await A.wait(700); await J.say('Auf dich, auf Ana, auf Ruža. Auf mich am meisten.'); await A.wait(600); await J.say('Trink deinen Kaffee. Wütend sein kann ich auch, wenn du trinkst.'); }},
     {t:'Woran denkst du?',once:'epK',if:!F(A,'k4.fin.kurve'),go:async function(A){ await J.say('An den Bus.'); await A.wait(900); await J.say('Ich hätte aussteigen können.'); await A.wait(800); await A.m('Du hattest Ana auf dem Schoß.'); await A.wait(900); await J.say('Ich hätte aussteigen können.'); }},
@@ -303,7 +309,7 @@ M.k4TalkJasnaEpi=async function(A){ var J=A.npc('jasna');
 M.k4TalkAnaEpi=async function(A){ var An=A.npc('ana');
   await A.menuLoop(function(){ return [
     {t:'Was steht da? In der Nachricht.',once:'eaN',go:async function(A){ await An.say('„Zoran je otišao po vodu i nije se vratio.“'); await A.wait(800); await An.say('Ich habe es dreimal gelesen. Beim dritten Mal habe ich es verstanden. In beiden Sprachen.'); }},
-    {t:'Die Straßenbahn.',once:'eaT',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie dabei. Für Nada. Im März.'); await A.wait(500); await An.say('Wenn sie sie will. Sie war ja von ihrer Tochter.'); if (gHere(A)) await A.g('Sie will sie.'); }},
+    {t:'Die Straßenbahn.',once:'eaT',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie dabei. Im März nehme ich sie mit.'); await A.wait(500); await An.say('Ich will sie ihm zeigen. Damit er sieht, dass ich sie aufgehoben habe. Die nächste hat mich ja mitgenommen.'); if (gHere(A)) await A.g('Er sieht es.'); }},
     {t:'Wie geht es dir?',once:'eaW',go:async function(A){ await An.say('Ich habe zum ersten Mal einen Vater, der tot ist. Nicht einen, der fehlt.'); await A.wait(700); await An.say('Es ist schlimmer. Und besser.'); }},
     {t:'Später.',bye:true,go:async function(A){ await An.say('Geh. Ich lese noch.'); }}
   ]; });
@@ -316,6 +322,6 @@ M.k4Epilogue=async function(A){ var G=A.G; if (F(A,'k4.e.done')) return M.k4DayC
       await A.narrate('Wir sind um fünf heimgekommen, alle drei. Keiner hat geschlafen. Mama hat die Kiste aus dem Schrank geholt, ohne etwas zu sagen, und aufgeschlossen.');
       if (gHere(A)) await A.g('Sie ist still jetzt. Die Kiste. Alle Stimmen sind draußen.'); }
     await slippers(A,J); await A.wait(500); await J.say('Und jetzt trink deinen Kaffee. Er wird kalt.');
-    if (A.first('!k4.e.todo')){ await A.wait(600); await A.m('Zwei Dinge sind heute noch dran. Nada wartet auf ein Wort aus dem siebten Stock. Und Vesna hält mir eine Seite frei.'); } });
+    if (A.first('!k4.e.todo')){ await A.wait(600); await A.m('Zwei Dinge sind heute noch dran. Dragica wartet auf ein Wort aus München, und ihre Dose ist leer. Und Vesna hält mir eine Seite frei.'); } });
   await epiCheck(A); };
 })(M);

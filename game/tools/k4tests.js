@@ -83,7 +83,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     }
     const L = await start4(null); const f = await D.ev(() => M.k4Carry);
     ok(f.consent === 'b' && f.sample === true && f.promise === 'a' && !f.fromSave && L.some(l => /sagen wir es/.test(l)) && !L.some(l => /Kurz vor München/.test(l)), 'ohne Stand: Vorgaben b, Probe ja, kein Satz über das Fragen (' + JSON.stringify(f) + ')');
-    ok(await D.ev(() => ['k4_c_lana', 'k4_c_vater'].every(n => M.GS.notes.indexOf(n) >= 0) && ['dzezva', 'mobitel', 'vizitka', 'vanilice'].every(i => M.GS.inv.indexOf(i) >= 0)), 'Notizen aus Mostar und Gegenstände (Džezva, Handy, Davors Karte, Nadas Dose) sind da');
+    ok(await D.ev(() => ['k4_c_grab', 'k4_c_vater'].every(n => M.GS.notes.indexOf(n) >= 0) && ['dzezva', 'mobitel', 'vizitka', 'vanilice'].every(i => M.GS.inv.indexOf(i) >= 0)), 'Notizen aus Mostar und Gegenstände (Džezva, Handy, Davors Karte, Dragicas Dose) sind da');
   });
   // ================================================================== 3. Fassung „Probe nein“
   await T(3, 'Fassung „Probe nein“: Kolars Anruf, Ana, das Konsulat (Dienstag zu früh, Mittwoch), der Mittwoch endet erst mit der Probe, Silvester-Zug 8', async () => {
@@ -172,7 +172,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
   await T(7, 'Laden an jedem Tageswechsel (unterbrochen, M.PENDING_X) und an den Silvester-Zwischenständen 1 bis 3', async () => {
     const addN = (g, ...ids) => ids.forEach(i => { if (g.notes.indexOf(i) < 0) g.notes.push(i); });
     const X = [
-      ['k4_pro → k4_pro_n', 'Kaffee in Großmutters', (g) => { Object.assign(g.flags, { 'k4.p.jasna': true, 'k4.p.vanilice': true, 'k4.p.lana': true, 'k4.eve.started': true }); g.inv = g.inv.filter(i => i !== 'vanilice'); addN(g, 'u4_klopfen', 'u4_nichtheute'); }, null, 'k4_pro_n'],
+      ['k4_pro → k4_pro_n', 'Kaffee in Großmutters', (g) => { Object.assign(g.flags, { 'k4.p.jasna': true, 'k4.p.vanilice': true, 'k4.p.mostar': true, 'k4.eve.started': true }); g.inv = g.inv.filter(i => i !== 'vanilice'); addN(g, 'u4_grab', 'u4_nichtheute'); }, null, 'k4_pro_n'],
       ['k4_pro_n → k4_d1 (Bett)', 'Tobias lernt Bosnisch', (g) => { Object.assign(g.flags, { 'k4.p.eve': true, 'k4.p.talk1': true, 'k4.d1.started': true }); addN(g, 'r4_kopf'); g.pos.marko.room = 'jwohnung'; g.pos.mala.room = 'jwohnung'; }, bed, 'k4_d1'],
       ['k4_d1 → k4_d1_n', 'Haus am Bavariapark: Mama bekommt', (g) => { Object.assign(g.flags, { 'k4.g.found': true, 'found.gerda': true, 'k4.d1n.started': true }); addN(g, 'g4_gerda'); }, null, 'k4_d1_n'],
       ['k4_d1_n → k4_d2 (Bett)', 'Mala liest die Kiste', (g) => { g.flags['k4.d2.started'] = true; g.active = 'marko'; }, bed, 'k4_d2'],
@@ -218,7 +218,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
       ok(r === true && s.phase === 'k4_epi' && sw && (n === 1 || !kv), 'Zwischenstand ' + n + ': nach Neuladen weiter („' + WANT[n] + '“) bis zum Epilog (' + s.phase + '; zuerst: ' + first + ')');
     }
     // Epilog nach dem Laden
-    { await reload(2, gsOf('Karte „Epilog')); await calm(); await act('talk', 'jasna'); await drive(['Nada wartet', '(Den Nachruf schreiben.)', 'Woran denkst'], async () => false, { label: 'Epilog nach dem Laden', max: 200, strict: false });
+    { await reload(2, gsOf('Karte „Epilog')); await calm(); await act('talk', 'jasna'); await drive(['Dragica wartet', '(Den Nachruf schreiben.)', 'Woran denkst'], async () => false, { label: 'Epilog nach dem Laden', max: 200, strict: false });
       ok(await D.ev(() => !!localStorage.getItem('mala.c4end')), 'k4_epi: nach dem Laden bis zum Abspann'); }
   });
   // ================================================================== 8. Fehlwege
@@ -298,7 +298,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
   await T(12, 'Epilog mit Zustimmung c: Malas Frage ist Pflicht; der falsche Brief', async () => {
     await load('Karte „Epilog', (g) => { g.flags['k4.c3.consent'] = 'c'; g.flags['k4.s.fake'] = true; if (g.inv.indexOf('brief_falsch') < 0) g.inv.push('brief_falsch'); });
     await clearLog(); await act('talk', 'jasna');
-    await drive(['Nada wartet', '(Den Nachruf schreiben.)', '(Ihn Carmela schicken', 'Ich weiß es nicht'], async () => false, { label: 'Epilog c', max: 200, strict: false });
+    await drive(['Dragica wartet', '(Den Nachruf schreiben.)', '(Ihn Carmela schicken', 'Ich weiß es nicht'], async () => false, { label: 'Epilog c', max: 200, strict: false });
     const c4 = await D.ev(() => JSON.parse(localStorage.getItem('mala.c4end') || 'null'));
     ok(c4 && c4.consent2 === 'c' && await said('Willst du das?') && await said('mehr wert als ein schnelles Ja'), 'Zustimmung c: Mala fragt „Willst du das?“, Antwort c (' + JSON.stringify(c4 && c4.consent2) + ')');
     ok(c4 && c4.fake === false || c4 && c4.fake === true, 'Abspann erreicht, mala.c4end geschrieben');
@@ -310,6 +310,27 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
       if (r.ch !== 4) gaps.push(d.step + ' Kapitel ' + r.ch); else if (!r.n && !/Abspann/.test(d.label)) gaps.push(d.step + ' ohne Hinweis'); }
     ok(!gaps.length, DUMP.length + ' Stände: jeder in Kapitel 4 mit offenem Hinweisthema' + (gaps.length ? ' (' + gaps.join(', ') + ')' : ''));
     ok(!errs().length, 'keine JS-Fehler in allen Tests' + (errs().length ? ': ' + errs().slice(0, 3).map(x => x.split('\n')[0]).join(' | ') : ''));
+  });
+  // ================================================================== 14. Kanon 11/2026: alte Spielstände (k4.rules 1) und der neue Prolog
+  await T(14, 'Kanon 11/2026: alte Stände mit Lana-Notizen werden umgestellt; der Prolog endet erst mit Mostar', async () => {
+    const old = (g, extra) => { delete g.flags['k4.rules']; const i = g.notes.indexOf('k4_c_grab'); if (i >= 0) g.notes[i] = 'k4_c_lana'; g.notes = g.notes.filter(n => n !== 'u4_grab'); delete g.flags['k4.p.mostar']; if (extra) extra(g); };
+    // (a) alter Stand im Prolog: Mama weiß von Lana (k4.p.lana, u4_klopfen); nach dem Laden zählt das als Mostar, der Heiligabend beginnt
+    let r = await reload(2, gsOf('Kaffee in Großmutters', (g) => old(g, (x) => { Object.assign(x.flags, { 'k4.p.jasna': true, 'k4.p.vanilice': true, 'k4.p.lana': true }); x.inv = x.inv.filter(i => i !== 'vanilice'); x.notes.push('u4_klopfen', 'u4_nichtheute'); })));
+    let m = await D.ev(() => ({ r: M.GS.flags['k4.rules'], mo: !!M.GS.flags['k4.p.mostar'], la: M.GS.flags['k4.p.lana'], n: M.GS.notes.slice() }));
+    ok(r === true && m.r === 2 && m.mo && m.la === undefined && m.n.indexOf('k4_c_grab') >= 0 && m.n.indexOf('k4_c_lana') < 0 && m.n.indexOf('u4_grab') >= 0 && m.n.indexOf('u4_klopfen') < 0, 'alter Prolog-Stand: k4.rules 2, k4_c_lana → k4_c_grab, u4_klopfen → u4_grab, k4.p.lana → k4.p.mostar');
+    let ph = null; try { await D.until(s => s.phase === 'k4_pro_n', 90000, 'Heiligabend'); await calm(); ph = (await st()).phase; } catch (e) { ph = e.message.split('\n')[0]; }
+    ok(ph === 'k4_pro_n', 'alter Prolog-Stand: der Heiligabend beginnt (' + ph + ')');
+    // (b) alter Stand am Christtag ohne Lana-Gespräch: Mostar gilt als erzählt, keine Lana-Notiz bleibt
+    r = await reload(2, gsOf('Spaziergang mit Ana', (g) => old(g, (x) => { x.notes.push('u4_klopfen'); x.flags['k4.p.lana'] = true; x.flags['k4.asked.lana_ana'] = true; })));
+    m = await D.ev(() => ({ r: M.GS.flags['k4.rules'], mo: !!M.GS.flags['k4.p.mostar'], n: M.GS.notes.slice(), ask: M.GS.flags['k4.asked.lana_ana'] }));
+    ok(r === true && m.r === 2 && m.mo && m.n.indexOf('u4_grab') >= 0 && !m.n.some(n => /lana|klopfen/.test(n)) && m.ask === undefined, 'alter Christtag-Stand: umgestellt, keine Lana-Notiz (' + m.n.filter(n => /^(k4_c|u4)/.test(n)).join(', ') + ')');
+    // (c) neuer Prolog: Probe gesagt, Mostar noch nicht – kein Prologende; mit dem Grab ohne Namen zum Heiligabend
+    await load('Kaffee in Großmutters', (g) => { Object.assign(g.flags, { 'k4.p.jasna': true, 'k4.p.hansi': true }); }); await clearLog();
+    await act('talk', 'jasna'); await calm(); const L0 = await D.ev(() => (M.E.dlg && M.E.dlg.opts.map(o => o.t)) || []);
+    ok(L0.indexOf('(Ein Hemd anziehen.)') < 0 && L0.some(t => /Von Mostar/.test(t)), 'ohne Mostar kein „(Ein Hemd anziehen.)“, dafür „Von Mostar“ (' + L0.join(' / ') + ')');
+    await drive(['Ich muss dir etwas erzählen', 'Mala fragen', 'Ich war in Mostar', 'Keiner weiß', 'Ein Hemd'], async s => s.phase === 'k4_pro_n', { label: 'Mostar', strict: false });
+    ok(await N('u4_grab') && await F('k4.p.mostar') && await said('Dann hat sie wenigstens eins') && await said('Ich habe keine, der man es sagen kann'), 'Mostar: „Ein Grab ohne Namen. Dann hat sie wenigstens eins.“, Mala: „Ich habe keine, der man es sagen kann“');
+    ok(!(await said('Lana')) && !(await said('Nada')), 'im neuen Prolog fällt weder „Lana“ noch „Nada“');
   });
 
   line(`\nKAPITEL-4-TESTS: ${pass} ok, ${fails} FEHL`);

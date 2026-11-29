@@ -54,7 +54,7 @@ if (prop){ var n0=prop.name, l0=prop.look, u0=prop.use, p0=prop.push, t0=prop.ta
   prop.g=prop.g||{}; prop.g.look=function(A){ if (who(A.S)==='gerda') return A.g('Ihre Stufe. Fünfunddreißig Jahre hat sie davor gestanden.'); return typeof gl0==='function'?gl0(A):A.g(gl0||'…'); }; }
 var h={id:'ghost_gd',npc:'gerda',name:'Gerda',hgt:44,talk:talkGd,room:'limbo',vis:function(S){ return !S.gone && who(S)==='gerda'; },
   look:'Gerda vor der offenen Tür der Trambahn, die Kanne in beiden Händen. Sie sieht die Stufe an wie einen alten Bekannten.',
-  give:{ photo_full:'Schöne Kinder. Passen Sie gut auf das Bild auf.', brot:'Brot? Da drüben gibt es sicher was.' },
+  give:{ photo_full:'Ein schönes Bild. Die Großmutter und der Bub. Passen Sie gut darauf auf.', brot:'Brot? Da drüben gibt es sicher was.' },
   g:{look:'Sie ist leicht. Nur die Kanne ist schwer.', talk:async function(A){ await A.npc('gerda').say('Gleich, Fräulein. Erst die Stufe.'); }}};
 R.hotspots.push(h); R.byId[h.id]=h;
 // ---------------------------------------------------------------- zurück durch das Tor: der Flur, zehn nach drei, die Kanne ist stofflich

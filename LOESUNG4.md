@@ -2,6 +2,8 @@
 
 Diese Lösung verrät alles. Wer erst einmal nur einen Schubs braucht, findet im Spiel unter **Menü → Hinweis …** vier Stufen für jedes offene Problem.
 
+*Kanon geändert 11/2026, siehe `design/KANON_MALA.md`: Mala und Marko waren keine Kinderfreunde, Malas Name ist in Kapitel 4 unbekannt. Der Prolog endet mit Mostar (dem Grab ohne Namen), die Straßenbahn auf der Wiesn hat Papa gemalt, die Plätzchendose ist von Dragica.*
+
 Der Weg unten ist der Weg des automatischen Durchlaufs (`game/tools/walkthrough4.js`), ohne Stand aus Kapitel 3 (Zustimmung b, Probe ja). Er braucht 85 Schritte.
 
 **Bedienung in Kürze**
@@ -13,7 +15,7 @@ Der Weg unten ist der Weg des automatischen Durchlaufs (`game/tools/walkthrough4
 - „Fragen nach …“: im Gespräch „Nach etwas aus dem Notizbuch fragen …“ wählen, dann die Notiz antippen.
 - **Malas Geheimnis:** Was Mala am Christtag in Mamas Kiste liest, steht in ihrem Notizbuch. Marko kann es bis zum Streit am Donnerstag weder in Gesprächen nennen noch verbinden.
 - **Ein Tag endet von selbst,** sobald seine Pflichtschritte erledigt sind. Abends schläft Marko auf Mamas **Couch**. Am hellen Tag sagt die Couch, was noch fehlt, aber nicht, wo.
-- **„(Mala fragen.)“** gibt es nur noch für Malas eigene Geschichte (Lana). Für Markos Familie fragt man sie nicht, und sie rügt nicht.
+- **„(Mala fragen.)“** gibt es nur noch für Malas eigene Geschichte (ihr Grab in Mostar). Für Markos Familie fragt man sie nicht, und sie rügt nicht.
 - Es gibt keine Sackgassen. Falsche Antworten und falsche Reihenfolgen bekommen eine eigene Antwort und setzen nur zurück.
 
 ---
@@ -36,13 +38,13 @@ Der Weg unten ist der Weg des automatischen Durchlaufs (`game/tools/walkthrough4
 - **[M]** Die **Treppe**: Mucki liegt quer auf der dritten Stufe und faucht („Do kimmt koana vorbei. Mi beißt’s aa.“). Nehmen geht nicht (drei Kratzer), Plätzchen auch nicht.
 - **[G]** Zu Mala wechseln und mit der **Katze** reden: Katzen sehen Mala. Sie geht vor, Mucki folgt ihr zu Frau Hubers Tür („Wia wenn’s oana führt.“).
 - **[M]** Die **Treppe** hinauf in Mamas Wohnung. Die **Pantoffeln** (Größe 44, gerade gestellt), das **Foto**, den **Ordner „Vratnik – krov“** lesen (achtzehn Jahre Geld für Bakas Dach).
-- Beim dritten Hinsehen, spätestens beim Kaffee, klopft Mala um 11:10 wie Lana früher: zweimal kurz, einmal lang. „Ich war nie fertig.“
+- Beim dritten Hinsehen, spätestens beim Kaffee, klopft Mala um 11:10: zweimal kurz, einmal lang. Ihre Hand macht das, sie weiß nicht, seit wann und für wen. → „Für jemanden, der aufmacht. Vielleicht.“
 - **[M]** Im **Schlafzimmer** die verschlossene **Kiste** im Schrank ansehen.
 
 **4. Mama**
 - **[M]** Den **Herd** benutzen: Kaffee in Großmutters Džezva. Mama kommt heim.
-- Im Gespräch: „(Nadas Dose geben.)“ → „Ich muss dir etwas erzählen. Von Lana.“ → „(Mala fragen.)“ (freiwillig: „Sag es ihr. Sie hat mir die Tür aufgemacht. Jeden Samstag.“) → „Ich habe Lana gefunden.“ → „Mama. Wegen der Probe.“ – „Nicht heute. Heute ist Heiligabend.“ → „(Ein Hemd anziehen.)“
-- Der Prolog endet erst, wenn Marko Mama von Lana erzählt hat; vorher heißt der letzte Eintrag „(Später.)“ statt „(Ein Hemd anziehen.)“ (Analyse K4-B04).
+- Im Gespräch: „(Dragicas Dose geben.)“ (Vanilice von Dragica aus Haus 7) → „Ich muss dir etwas erzählen. Von Mostar.“ → „(Mala fragen.)“ (freiwillig: „Ich habe keine, der man es sagen kann. Dann sag es wenigstens deiner.“) → „Ich war in Mostar. An einem Grab.“ → „Frau Kolar lässt sie exhumieren.“ (oder eine der anderen Antworten) – Mama: „Ein Grab ohne Namen. Dann hat sie wenigstens eins.“ → „Mama. Wegen der Probe.“ – „Nicht heute. Heute ist Heiligabend.“ → „(Ein Hemd anziehen.)“
+- Der Prolog endet erst, wenn Marko Mama von Mostar erzählt hat (Notiz *Ein Grab ohne Namen*); vorher heißt der letzte Eintrag „(Später.)“ statt „(Ein Hemd anziehen.)“ (Analyse K4-B04).
 - Der Abend beginnt von selbst.
 
 ## Heiligabend – Abend bei Ana
@@ -61,8 +63,8 @@ Pflicht: der Spaziergang mit Ana, Peppino, Gerda. Die Reihenfolge ist frei.
 - **[M]** Die Brotdose vom **Tisch** nehmen. Das Haus am Bavariapark erscheint auf dem Plan.
 
 **Theresienwiese**
-- **[M]** Mit Ana reden: „Zeigst du mir das Foto?“ → „Lana hat dir eine Straßenbahn gemalt.“ → „Ich weiß es eben.“ → „Ich muss dir etwas sagen. Über Lana.“ → „(Mala fragen.)“ (freiwillig) → „Lana ist tot. Seit Januar vierundneunzig.“ → „(Schweigen.)“ → „Ich gehe noch ein Stück.“ Malas Erinnerung „Die gelben Stiefel“: Ana hat die Straßenbahn noch.
-- Kommt die Wiesn zuletzt (Peppino und Gerda schon erledigt), endet der Christtag nicht mehr mitten im Gespräch: Erst wer geht oder Ana von Lana erzählt, beendet den Tag.
+- **[M]** Mit Ana reden: „Zeigst du mir das Foto?“ (Papa, der Zastava, Ana in gelben Stiefeln; samstags durfte nur Marko zur Drei, zu Baka). Mala liest an Ana einen Nachhall, das Bild „Die gelben Stiefel“: 1990 setzt sich Papa an der Haltestelle zu der weinenden Ana und malt ihr auf die Rückseite eines Bauplans eine Straßenbahn. „Die nächste nimmt dich mit.“ → „Papa hat dir eine Straßenbahn gemalt.“ → „Ich weiß es eben.“ (Ana hat sie noch) → „Warum hast du sie aufgehoben?“ („Die nächste war der Konvoi.“) → „(Schweigen.)“ → „Ich gehe noch ein Stück.“
+- Kommt die Wiesn zuletzt (Peppino und Gerda schon erledigt), endet der Christtag nicht mehr mitten im Gespräch: Erst wer geht oder Ana fragt, warum sie die Zeichnung aufgehoben hat, beendet den Tag.
 
 **Hauptbahnhof (Fall A beginnt)**
 - **[G]** Auf der Wiesn zu Mala wechseln und allein über den Plan zum **Hauptbahnhof**. Sie findet an Gleis 11 den Gepäckträger: „Siebzehn. Wie ich, als ich aufgehört habe.“
@@ -89,7 +91,7 @@ Pflicht: der Spaziergang mit Ana, Peppino, Gerda. Die Reihenfolge ist frei.
 
 Pflicht: Anas Probe von 2004 (gibt in Fassung „ja“ schon Frau Kolar), Sepps Name, die Beobachtung um drei.
 
-- Frau Kolar ruft an: „Ana hat eine Probe gegeben?“ → „Das ist er.“ → „Meine Großmutter hat damals geschrieben: nije se vratio.“ Die Brauerei, der 19. April 1993, ein Rechenschieber „Z. V.“; in den Akten von dreiundneunzig steht oft „nije se vratio“.
+- Frau Kolar ruft an: „Ana hat eine Probe gegeben?“ → „Das ist er.“ → „Meine Großmutter hat damals geschrieben: nije se vratio.“ Die Brauerei, der 19. April 1993, ein Grab ohne Namen; „Zuerst dachten wir, er heißt Delić. Bei ihm lagen zwei Flaschen mit diesem Namen. Dann der Rechenschieber. Z. V.“; in den Akten von dreiundneunzig steht oft „nije se vratio“.
 - **[G]** Als Mala verbinden: *Rotkreuz-Nachricht* + *Der Satz in den Akten* → **In Sarajevo hieß es tot**. Malas eigener Schluss, sie schweigt.
 - **[M]** **Giesing**, Ana: „Ana. Zweitausendvier.“ → „Warum nicht?“ → „Gut. Nach Neujahr.“ → „Ich gehe.“ (freiwillig in Fassung „ja“)
 
@@ -127,7 +129,7 @@ Pflicht: Sepp geht hinüber, Gerda entscheidet sich. In Fassung „Probe nein“
 - **[M]** Davors **Karte** benutzen (anrufen): „Bei meiner Mutter. Über die Feiertage.“ → „Ich bin kein Gärtner, Lena.“ Moosach erscheint.
 - **[M]** **Moosach**, der Balkon. **[G]** Den Topf mit dem Feigenzweig spüren: Er schläft nur.
 - **[M]** Mit Lena: „Er schläft nur.“ → „Wir rufen Jela an.“ – „Pusti ga. Zimi spava. Ne zalijevaj.“ → „„Sie sagt, du hast es gut gemeint.““ Jela sagt noch: Die Tüte erstickt ihn, er gehört in Jute, „wie wir unsere Feigen“. Lena: „Wo krieg ich denn Jute her?“
-- **[G]** Mala (ist sie dabei, sagt sie es gleich; sonst im Gespräch mit ihr): Nada hat den Oleander jeden November in **Kaffeesäcke** gewickelt, „nicht zu fest, oben Luft“.
+- **[G]** Mala (ist sie dabei, sagt sie es gleich; sonst im Gespräch mit ihr): Jemand hat bei ihr jeden November einen Oleander in **Kaffeesäcke** gewickelt, „nicht zu fest, oben Luft“. Sie sieht die Hände, nicht das Gesicht.
 - **[M]** Bar Sport, Enzo: „Haben Sie einen leeren Kaffeesack?“ – „Per un fico si fa tutto.“ **Jutesack**. Am Kiosk an Gleis 11: „Die Schnur von den Zeitungsbündeln …“ **Schnur**. Beide verbinden: **Wintermantel**.
 - **[M]** In Moosach den Wintermantel auf den **Feigenzweig** benutzen („Sieht aus wie ein kleiner Mönch.“). Dann bietet Davor an zu fahren → „Vielleicht an Silvester.“
 
@@ -176,7 +178,7 @@ Pflicht: Sepp geht hinüber, Gerda entscheidet sich. In Fassung „Probe nein“
 
 ## Freitag – Nacht: die Hackerbrücke
 
-- Karte „Freitag · Nacht“. Mala sitzt auf dem Geländer. **Schlüsseldialog 2 „Ich war dabei“**: „Ich habe dich gesucht. Am Gleis elf. Im Heim. Bei Ana.“ → „Das war gemein.“ → „(Erzählen.)“ – die Erinnerung „Der Neunzehnte April“ → „Und ich habe gesagt: Schreib „nije se vratio“.“ → „Fünf Tage.“ → „Ich nicht. Morgen. In diesem Jahr.“ → „Und wenn ich nicht mehr kann, sage ich es.“ Die Notiz **Ich war dabei** gibt das Spiel.
+- Karte „Freitag · Nacht“. Mala sitzt auf dem Geländer. **Schlüsseldialog 2 „Ich war dabei“**: „Ich habe dich gesucht. Am Gleis elf. Im Heim. Bei Ana.“ → „Das war gemein.“ → „(Erzählen.)“ – die Erinnerung „Der Neunzehnte April“; „Jemand hat mich festgehalten … Ich weiß nicht, wer.“ → „Und ich habe gesagt: Schreib „nije se vratio“.“ → „Fünf Tage.“ → „Ich nicht. Morgen. In diesem Jahr.“ → „Und wenn ich nicht mehr kann, sage ich es.“ Die Notiz **Ich war dabei** gibt das Spiel.
 
 ## Finale – Silvester (Samstag, 31. Dezember)
 
@@ -199,8 +201,8 @@ Pflicht: Sepp geht hinüber, Gerda entscheidet sich. In Fassung „Probe nein“
 ## Epilog – Neujahr (Sonntag, 1. Januar 2012)
 
 - Karte „Epilog · Neujahr“, Mamas Küche. Die Pantoffeln an der Tür sind jetzt Markos.
-- **[M]** Mit Mama: „Nada wartet auch.“ (Anruf, Nadas Plätzchendose) → „Woran denkst du?“ → „(Den Nachruf schreiben.)“ („Er ist gefunden.“ – elf Zeichen) → „Das Dach in Vratnik.“ → „Bist du wütend? Auf mich?“ → „Später.“
-- Mala am Fenster: „Den richtigen Satz.“ Nadas SMS: Exhumierung am zehnten Januar. Das Bild „Neujahr“, dann „Ende des vierten Kapitels · Fortsetzung: Sarajevo“ und der Abspann.
+- **[M]** Mit Mama: „Dragica wartet auch.“ (Mama ruft Dragica an und füllt ihre Dose mit eigenen Vanilice: „Bring sie ihr zurück. Voll. Im März.“) → „Woran denkst du?“ → „(Den Nachruf schreiben.)“ („Er ist gefunden.“ – elf Zeichen) → „Das Dach in Vratnik.“ → „Bist du wütend? Auf mich?“ → „Später.“
+- Mala am Fenster: „Den richtigen Satz.“ Frau Kolars SMS: Skela, Exhumierung am zehnten Januar, „NN, Mala“, die Probe geht in den Abgleich. Mala: „Wenn eine nach mir sucht, findet sie jetzt wenigstens etwas.“ Das Bild „Neujahr“, dann „Ende des vierten Kapitels · Fortsetzung: Sarajevo“ und der Abspann.
 
 ---
 

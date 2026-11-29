@@ -2,9 +2,10 @@
    Wie 97_k3_mem.js: in natürlichen Farben gemalt, mit kräftigen Helligkeitsstufen; das Spiel färbt die Bilder selbst
    (A.memory({tint:'ghost'}) kalt-blau für Nachhall und Malas Erinnerungen, {tint:'memory'} sepia für Markos Erinnerungen).
    Der Rand (10 px) wird beim Einblenden ausgedithert, deshalb liegt dort nichts Wichtiges.
-   Figuren: Lana kommt aus dem Rig ('mala'). Für die Bilder aus den Neunzigern und von 1962 gibt es abgeleitete Figuren
+   Figuren: Für die Bilder aus den Neunzigern und von 1962 gibt es abgeleitete Figuren
    ('k4m_…', nur hier): Marko mit dreizehn (aus 'k3m_mali', ohne Mütze), Ruža (aus 'babica', graues Haar statt Kopftuch),
-   Ana mit sechs (aus 'mia', gelbe Gummistiefel), der junge Giuseppe (aus 'sepp', dunkles Haar, schlichte Mütze), die junge
+   Ana mit sechs (aus 'mia', gelbe Gummistiefel), Papa 1990 (aus 'kasir', dunkles Haar, blaue Jacke; Kanon 11/2026: er, nicht
+   Lana, malt Ana die Straßenbahn), der junge Giuseppe (aus 'sepp', dunkles Haar, schlichte Mütze), die junge
    Gerda (aus 'gerda', braunes Haar unter dem Tuch). Fehlt eine Vorlage, malt das Bild einen schlichten Umriss.
    Von Hand: die Frau im Bus (verlorenes Profil) mit Kind, der Beamte, die Menschen der Schlange, die Kanister.
    Feinfühlig: k4_april zeigt den Moment davor — eine Schlange vor einer Mauer im Frühling, keine Verletzten, kein Blut,
@@ -14,7 +15,7 @@
 var P=M.P, T=M.T, hash=M.hash, bayer=M.bayer, R=M.R, S=M.poseS, F=M.poseF;
 M.mem=M.mem||{};
 // Empfohlene Färbung je Bild (die Skripte geben sie beim Aufruf selbst an)
-M.K4_MEM_TINT=M.K4_MEM_TINT||{ k4_bus:'memory', k4_stiefel:'memory', k4_kiste:'ghost', k4_kurve:'ghost', k4_bunker:'ghost', k4_april:'memory', k4_depot:'ghost', k4_home:'memory' };
+M.K4_MEM_TINT=M.K4_MEM_TINT||{ k4_bus:'memory', k4_stiefel:'ghost', k4_kiste:'ghost', k4_kurve:'ghost', k4_bunker:'ghost', k4_april:'memory', k4_depot:'ghost', k4_home:'memory' };
 
 // ---------------------------------------------------------------- kleine Helfer (wie in 97_k3_mem.js)
 function fill(b,x0,y0,w,h,fn){ for (var y=y0;y<y0+h;y++) for (var x=x0;x<x0+w;x++){ var c=fn(x,y); if (c!==undefined) b.px(x,y,c); } }
@@ -50,6 +51,7 @@ function derive(id,baseId,mod){ if (M.CHARS[id]) return id; var base=M.CHARS[bas
 function cMali(){ return derive('k4m_mali','k3m_mali',function(d){ d.legend.r=P.h2; d.legend.R=P.h3; d.legend.w=P.h1; d.torso=Object.assign({},d.torso,{col:[P.c2,P.c3,P.c1],stripe:P.c1}); d.cols.sleeve=[P.c2,P.c3,P.c1]; d.cols.sleeveF=[P.c1,P.c2,P.c0]; }); }
 function cRuza(){ return derive('k4m_ruza','babica',function(d){ d.legend.c=P.s3; d.legend.C=P.s4; d.post=null; d.torso=Object.assign({},d.torso,{col:[P.m2,P.m3,P.m1]}); d.cols.sleeve=[P.m2,P.m3,P.m1]; d.cols.sleeveF=[P.m1,P.m2,P.m0]; }); }
 function cAna(){ return derive('k4m_ana6','mia',function(d){ d.cols.shoe=P.y4; d.cols.shoeTop=P.y5; }); }
+function cZoran(){ return derive('k4m_zoran','kasir',function(d){ d.legend.H=P.h1; d.post=null; d.torso=Object.assign({},d.torso,{col:[P.b2,P.b3,P.b1],stripe:undefined,collar:[P.b1,P.b1]}); d.cols.sleeve=[P.b2,P.b3,P.b1]; d.cols.sleeveF=[P.b1,P.b2,P.b0]; }); }
 function cPeppino(){ return derive('k4m_peppino','sepp',function(d){ ['w','W','h','b'].forEach(function(k){ if (d.legend[k]!==undefined) d.legend[k]=({w:P.h2,W:P.h3,h:P.h1,b:P.s5})[k]; }); d.legend.y=P.n1; d.legend.Y=P.n2;
   d.torso=Object.assign({},d.torso,{buttons:P.k2,col:[P.e1,P.e2,P.e0]}); d.cols.sleeve=[P.e1,P.e2,P.e0]; d.cols.sleeveF=[P.e0,P.e1,P.k1]; d.post=null; }); }
 function cGerda(){ return derive('k4m_gerdaY','gerda',function(d){ d.legend.w=P.h2; d.legend.W=P.h3; d.post=null; }); }
@@ -124,8 +126,9 @@ M.mem.k4_bus=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(2412), WX0=18, WX1=
   M.light(b,function(x,y){ if (inPane(x,y)) return 0.05; var v=-0.95+Math.max(0,1-Math.hypot((x-128)/58,(y-44)/26))*0.95; return v; });
   edgeDark(b,1.8); };
 
-// ================================================================ 2. Die gelben Stiefel (memory, Lanas Erinnerung): 1990, Samstag, Haltestelle der Drei nach dem Regen. Ana mit sechs sitzt auf dem
-//    Bordstein und weint, in gelben Gummistiefeln, zwei Nummern zu groß; Lana sitzt neben ihr und malt ihr eine Straßenbahn, in jedem Fenster ein Gesicht
+// ================================================================ 2. Die gelben Stiefel (ghost, Nachhall an Ana): 1990, Samstag, Haltestelle der Drei nach dem Regen. Ana mit sechs sitzt auf dem
+//    Bordstein und weint, in gelben Gummistiefeln, zwei Nummern zu groß; Papa sitzt neben ihr, die Mappe neben sich, und malt ihr auf die Rückseite eines
+//    Bauplans eine Straßenbahn, in jedem Fenster ein Gesicht. Links fährt die Drei ab, mit dem Bruder darin (Kanon 11/2026).
 M.mem.k4_stiefel=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1990), G=78;
   fill(b,0,0,w,24,function(x,y){ return ra(R('m2 m3 s3 m3'),0.3+y/30+(fbm(x,y*2,18,2)-0.5)*0.3,x,y); });
   var fac=[[0,40,'s3'],[40,92,'t3'],[92,140,'s2'],[140,190,'e3'],[190,232,'s3']];
@@ -136,7 +139,7 @@ M.mem.k4_stiefel=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1990), G=78;
   b.hl(0,w-1,G-4,P.m4); b.hl(0,w-1,G-3,P.k1); b.hl(0,w-1,G,P.m4); b.hl(0,w-1,G+1,P.k1);
   fill(b,0,G+2,w,h-G-2,function(x,y){ var c=M.tex.paving(x,y,R('m1 m2 m3 s3'),9); if (fbm(x*0.5,y*1.5,9,6)>0.64) c=(bayer(x,y)<0.6)?P.m3:P.s3; return c; });
   b.hl(0,w-1,G+2,P.s4); b.hl(0,w-1,G+3,P.m1);
-  // die Drei kommt, klein, links in der Ferne
+  // die Drei fährt ab, klein, links in der Ferne; darin der Bruder, der nach vorn sieht
   var TX=16, TY=G-3; b.rect(TX,TY-15,32,13,P.r2); b.rect(TX,TY-11,32,4,P.s5); for (x=TX+2;x<TX+31;x+=6) b.rect(x,TY-10,4,2,P.n2); b.hl(TX,TX+31,TY-15,P.r3); b.rect(TX+31,TY-14,2,11,P.r1);
   b.line(TX+14,TY-15,TX+19,TY-21,P.k1); b.hl(TX+16,TX+22,TY-21,P.k1); b.rect(TX+29,TY-14,4,6,P.k1); M.microText(b,'3',TX+30,TY-14,P.y4);
   b.px(TX+33,TY-5,P.l1); for (i=1;i<8;i++) if (bayer(TX+33+i,TY-5)<0.7-i*0.08) b.px(TX+33+i,TY-5,P.s6);
@@ -147,13 +150,15 @@ M.mem.k4_stiefel=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1990), G=78;
   [SX0,SX0+52,SX1-1].forEach(function(px){ b.vl(px,ST,SB,P.m1); b.vl(px+1,ST,SB,P.k2); });
   b.rect(SX0+10,SB-13,74,3,P.w3); b.hl(SX0+10,SX0+83,SB-13,P.w4); b.vl(SX0+14,SB-10,SB,P.m1); b.vl(SX0+78,SB-10,SB,P.m1);
   var PX=212; b.vl(PX,G-12,SB,P.m2); b.vl(PX+1,G-12,SB,P.m1); b.ellipse(PX+0.5,G-18,6,6,P.y4); b.ellipse(PX+0.5,G-18,4.6,4.6,P.s6); M.microText(b,'3',PX-1,G-20,P.k1);
-  // der Bordstein vorn am Wartehäuschen: Lana sitzt darauf, das Heft auf den Knien; Ana sitzt neben ihr und weint, die Fäuste an den Augen
+  // der Bordstein vorn am Wartehäuschen: Papa sitzt darauf, die Mappe neben sich, den umgedrehten Plan auf den Knien; Ana sitzt neben ihm und weint
   var CY=SB-2; for (x=SX0-6;x<SX1+8;x++){ b.px(x,CY-3,P.s5); b.px(x,CY-2,P.s4); b.px(x,CY-1,P.s3); b.px(x,CY,P.m2); if (x%11===0){ b.px(x,CY-3,P.s3); b.px(x,CY-2,P.s3); } }
-  var LX=134, LY=CY+5;
-  if (!fig(b,LX,LY,S({h:[0,-9],ln:2,nf:[8,0,'f'],ff:[6,0,'f'],nh:[10,-15],fh:[8,-14],sit:1,ho:[1,1]}),'R','mala')){ b.ellipse(LX,LY-36,4,5,P.h1); b.rect(LX-4,LY-29,9,16,P.c2); }
-  var BX=LX+5, BY=LY-24; b.rect(BX,BY,15,10,P.s6); b.hl(BX,BX+14,BY+10,P.s4); b.vl(BX+15,BY+1,BY+10,P.s3);                     // das Blatt: eine Straßenbahn, in jedem Fenster ein Gesicht
-  b.rect(BX+2,BY+3,11,5,P.r3); b.hl(BX+2,BX+12,BY+3,P.r4); for (x=BX+3;x<BX+12;x+=3){ b.px(x,BY+4,P.p4); b.px(x+1,BY+4,P.s6); b.px(x,BY+5,P.s6); } b.px(BX+3,BY+8,P.k1); b.px(BX+11,BY+8,P.k1); b.line(BX+7,BY+3,BX+9,BY+1,P.k1);
-  b.line(BX+16,BY+2,BX+19,BY-2,P.y3); b.px(BX+16,BY+3,P.k1);
+  var LX=134, LY=CY+5, zid=cZoran();
+  var MX0=LX-22, MY0=CY-9; b.rect(MX0,MY0,12,9,P.w1); b.hl(MX0,MX0+11,MY0,P.w2); b.vl(MX0+11,MY0,MY0+8,P.w0); b.rect(MX0+4,MY0-2,4,2,P.k2); b.px(MX0+5,MY0+3,P.y3);   // die Mappe (Aktentasche)
+  if (!fig(b,LX,LY,S({h:[0,-9],ln:2,nf:[8,0,'f'],ff:[6,0,'f'],nh:[10,-15],fh:[8,-14],sit:1,ho:[1,1]}),'R',zid)){ b.ellipse(LX,LY-36,4,5,P.h1); b.rect(LX-4,LY-29,9,16,P.b2); }
+  var BX=LX+5, BY=LY-25; b.rect(BX,BY,17,11,P.s6); b.hl(BX,BX+16,BY+11,P.s4); b.vl(BX+17,BY+1,BY+11,P.s3);                     // der Plan, umgedreht: eine Straßenbahn, in jedem Fenster ein Gesicht
+  for (x=BX+1;x<BX+16;x+=4) if (bayer(x,BY)<0.5) b.px(x,BY+10,P.b4); b.px(BX+15,BY+1,P.b4); b.px(BX+14,BY+1,P.b4);              // durchscheinende Linien des Bauplans
+  b.rect(BX+2,BY+3,12,5,P.r3); b.hl(BX+2,BX+13,BY+3,P.r4); for (x=BX+3;x<BX+13;x+=3){ b.px(x,BY+4,P.p4); b.px(x+1,BY+4,P.s6); b.px(x,BY+5,P.s6); } b.px(BX+3,BY+8,P.k1); b.px(BX+12,BY+8,P.k1); b.line(BX+7,BY+3,BX+9,BY+1,P.k1);
+  b.line(BX+16,BY+2,BX+19,BY-2,P.k2); b.px(BX+16,BY+3,P.k1);                                                                       // der Bleistift
   var aid=cAna(), AX=162, AY=LY, ai=charInfo(aid||'mala'), fy=-(ai.hipY+ai.tLen)+2;
   if (!fig(b,AX,AY,S({h:[0,-14],nf:[-6,0,'f'],ff:[-4,0,'f'],nh:[-3,fy],fh:[-1,fy+1],sit:1,hd:'b',ho:[-1,1]}),'L',aid)){ fig(b,AX,AY,S({h:[0,-9],nh:[-2,-26],fh:[-1,-25],sit:1,hd:'b'}),'L','mala',{scale:0.64}); }
   for (y=AY-7;y<=AY;y++){ b.hl(AX-11,AX-7,y,y<AY-5?P.y5:(y===AY?P.y2:P.y4)); b.hl(AX-6,AX-2,y,y<AY-5?P.y4:(y===AY?P.y1:P.y3)); }   // gelbe Gummistiefel, zu groß
@@ -269,6 +274,17 @@ M.mem.k4_bunker=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1962), FL=88, LX
 
 // ================================================================ 6. Der Neunzehnte April (memory, Markos Erinnerung): Frühling 1993. Eine Schlange vor der Mauer, Menschen mit Kanistern;
 //    vorn zwei blaue Kanister mit roter Schrift „VUKOVIĆ“. Der Moment davor: niemand ist verletzt, keine Waffen, nur Warten in der Sonne.
+//    Saat für Kapitel 5 (Kanon 11/2026, design/K5_ENTHUELLUNG.md §2): ganz vorn am Hahn, neben dem Kinderwagen ohne Kind, klein und von hinten ein Mädchen
+//    mit Zopf und zwei Flaschen (je ein roter Strich). Unauffällig; der Text des Bildes erwähnt sie nicht.
+// ein Mädchen von hinten (Füße bei x,y): Zopf, helle Frühlingsjacke, in jeder Hand eine Plastikflasche mit rotem Strich
+function girlBack(b,x,y){ var J=[P.g3,P.g4,P.g2], T=[P.b1,P.b2,P.b0];
+  limb(b,[x-1,y-15],[x-1,y-1],1.2,T); limb(b,[x+1,y-15],[x+2,y-1],1.2,T); b.hl(x-2,x,y,P.k2); b.hl(x+1,x+3,y,P.k2);       // Beine, Schuhe
+  b.poly([[x-3,y-26],[x+3,y-26],[x+4,y-14],[x-4,y-14]],function(xx){ return xx<x-1?J[1]:(xx>x+1?J[2]:J[0]); });          // Jacke, von hinten
+  limb(b,[x-3,y-25],[x-5,y-15],1,J); limb(b,[x+3,y-25],[x+5,y-15],1,J);                                                    // Arme hängen
+  [[x-6,y-14],[x+5,y-14]].forEach(function(q){ b.rect(q[0],q[1],2,7,P.s5); b.vl(q[0],q[1],q[1]+6,P.s6); b.px(q[0],q[1]-1,P.b3); b.px(q[0]+1,q[1]-1,P.b3); b.hl(q[0],q[0]+1,q[1]+3,P.r2); });   // zwei Flaschen, roter Strich
+  b.rect(x-1,y-28,3,2,P.p2);                                                                                               // Nacken
+  b.ellipse(x+0.5,y-30.5,2.4,3,P.h1); b.px(x-1,y-32,P.h2); b.px(x+1,y-33,P.h2); b.px(x-2,y-28,P.h1); b.px(x+3,y-28,P.h1);                                            // Hinterkopf
+  for (var i=0;i<9;i++) b.px(x+(i>6?1:0),y-27+i,(i%2)?P.h2:P.h1); b.px(x+1,y-18,P.s5); }                                  // der Zopf, unten ein Gummi
 M.mem.k4_april=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(419), WT=22, FL=72;
   fill(b,0,0,w,WT,function(x,y){ return ra(R('b3 b4 b5 s6'),0.4+y/34+(fbm(x,y*2,26,2)-0.5)*0.2,x,y); });
   for (i=0;i<4;i++){ var cx=rg()*w, cy=3+rg()*10; b.ellipse(cx,cy,14+rg()*16,2.2,function(xx,yy){ return bayer(xx,yy)<0.6?P.s6:P.b5; }); }
@@ -285,17 +301,19 @@ M.mem.k4_april=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(419), WT=22, FL=7
   fill(b,0,FL,w,h-FL,function(x,y){ return M.tex.cobble(x,y,R('s2 s3 s3 s4'),7); }); b.hl(0,w-1,FL,P.s2);
   // die Schlange: vom Hahn nach links; Menschen in Frühlingsjacken, jeder mit Kanistern; zwei sitzen auf ihren, zwei reden miteinander
   var CANS=[[P.e1,P.e2,P.e3],[P.g1,P.g2,P.g3],[P.m2,P.m3,P.m4],[P.s2,P.s3,P.s4],[P.r1,P.r2,P.r3]];
-  var Q=[[192,'komsija','L',3],[176,'kioskm','R',0],[160,'taxist','R',1],[143,'kasir','L',0],[128,'milka','R',0],[112,'ilija','R',2],[94,'haendler','R',0],[78,'jakob','R',1],[44,'kioskm','L',0]];
+  var Q=[[188,'komsija','L',3],[160,'taxist','R',0],[143,'kasir','L',0],[128,'milka','R',0],[112,'ilija','R',2],[94,'haendler','R',0],[78,'jakob','R',1],[44,'kioskm','L',0]];
+  // ganz vorn am Hahn: ein Mädchen mit zwei Flaschen, von hinten; daneben der Kinderwagen ohne Kind, voller Kanister (zuerst gemalt, die Schlange liegt davor)
+  girlBack(b,198,FL+1);
+  var KWX=174; b.ellipse(KWX+0.5,FL-12,8,5,P.k2); b.rect(KWX-8,FL-12,17,5,P.m1); b.hl(KWX-8,KWX+8,FL-12,P.m2); b.line(KWX-8,FL-12,KWX-14,FL-20,P.m2); b.hl(KWX-17,KWX-14,FL-20,P.m2);
+  [KWX-6,KWX+6].forEach(function(wx){ b.ellipse(wx+0.5,FL-2.5,2.6,2.6,P.k1); b.px(wx,FL-3,P.m3); }); canister(b,KWX-3,FL-14,6,7,CANS[2],{cap:P.k2}); canister(b,KWX+3,FL-14,6,7,CANS[0],{cap:P.k2});
   Q.forEach(function(q,k){ var px=q[0], id=q[1], f=q[2], mode=q[3], dir=f==='R'?1:-1;
     for (var sx=0;sx<16;sx++) for (var sy=0;sy<2;sy++) if (bayer(px+sx,FL+1+sy)<0.55) b.px(px+sx,FL+1+sy,M.DN[b.get(px+sx,FL+1+sy)]);   // Schatten nach rechts
     if (mode===1){ canister(b,px,FL+1,9,11,CANS[k%5]); if (!fig(b,px,FL-9,S({h:[0,-13],nf:[9,0,'f'],ff:[7,0,'f'],nh:[6,-14],fh:[4,-14],sit:1}),f,id)) person(b,px,FL-10,28,{dir:dir,coat:[P.c1,P.c2,P.c0]}); canister(b,px+dir*12,FL+1,7,9,CANS[(k+1)%5],{cap:P.k2}); return; }
-    if (mode===3){ if (!fig(b,px,FL+1,S({nh:[4,-38],fh:[-1,-14],ho:[1,0]}),f,id)) person(b,px,FL+1,40,{dir:dir,coat:[P.c1,P.c2,P.c0]}); canister(b,px+8,FL+1,7,10,CANS[1],{cap:P.k2}); return; }   // vorn: er dreht sich um und hebt die Hand
+    if (mode===3){ if (!fig(b,px,FL+1,S({nh:[4,-38],fh:[-1,-14],ho:[1,0],nd:1}),f,id)) person(b,px,FL+1,40,{dir:dir,coat:[P.c1,P.c2,P.c0]}); return; }   // vorn: er dreht sich um und hebt die Hand (ohne Kanister, die hat der Junge)
     if (!fig(b,px,FL+1,S({nh:[3,-13],fh:[-1,-14],ho:[mode===2?1:0,0]}),f,id)) person(b,px,FL+1,40,{dir:dir,coat:[P.c1,P.c2,P.c0],reach:1});
     canister(b,px+dir*4,FL+1,7,10,CANS[k%5],{cap:P.k2}); if (k%3===0) canister(b,px-dir*8,FL+1,8,10,CANS[(k+2)%5],{cap:P.k2}); });
-  // ein Kinderwagen ohne Kind, voller Kanister; Flaschen am Boden
-  var KWX=60; b.ellipse(KWX+0.5,FL-12,8,5,P.k2); b.rect(KWX-8,FL-12,17,5,P.m1); b.hl(KWX-8,KWX+8,FL-12,P.m2); b.line(KWX+8,FL-12,KWX+14,FL-20,P.m2); b.hl(KWX+13,KWX+16,FL-20,P.m2);
-  [KWX-6,KWX+6].forEach(function(wx){ b.ellipse(wx+0.5,FL-2.5,2.6,2.6,P.k1); b.px(wx,FL-3,P.m3); }); canister(b,KWX-3,FL-14,6,7,CANS[2],{cap:P.k2}); canister(b,KWX+3,FL-14,6,7,CANS[0],{cap:P.k2});
-  [[84,0],[150,1],[170,0]].forEach(function(bt){ var bx3=bt[0]; b.rect(bx3,FL-6,2,6,bt[1]?P.g3:P.s4); b.px(bx3,FL-7,P.s5); b.px(bx3,FL-4,P.s6); });
+  // Flaschen am Boden
+  [[84,0],[150,1],[62,0]].forEach(function(bt){ var bx3=bt[0]; b.rect(bx3,FL-6,2,6,bt[1]?P.g3:P.s4); b.px(bx3,FL-7,P.s5); b.px(bx3,FL-4,P.s6); });
   // vorn: die zwei blauen Kanister, groß, in der Sonne; die rote Schrift
   [[70,101],[108,103]].forEach(function(c,k){ var cx=c[0], cy=c[1], cw=34, ch=27, x0=cx-cw/2, y0=cy-ch;
     for (y=cy+1;y<cy+4;y++) for (x=x0+4;x<x0+cw+16;x++) if (bayer(x,y)<0.6) b.px(x,y,M.DN[M.DN[b.get(x,y)]]);

@@ -76,9 +76,9 @@ async function build(html) {
   await vary('K3-Epilog', [
     async () => { await FX.load(D, 'k3_103_epilog.json', { delFlags: ['k3.e.call'] }); await drain(); return 'K3 Epilog: Frau Kolar noch nicht angerufen'; },
     async () => { await FX.load(D, 'k3_104_epilogtag.json', { delFlags: ['k3.e.nada', 'k3.e.kolar'], pos: 'herberge' }); await drain(); return 'K3 Epilogtag: Kolars Ankunft unterbrochen'; }]);
-  // K4: Prolog ohne Lana (h4e2); Christtag nach der Stiefel-Erinnerung auf der Wiesn (d4f), dann auf dem Heimweg (x4day)
+  // K4: Prolog ohne Mostar (h4e2, Kanon 11/2026); Christtag nach dem Nachhall der gelben Stiefel auf der Wiesn (d4f), dann auf dem Heimweg (x4day)
   await vary('K4-Tage', [
-    async () => { await FX.load(D, 'k4_012_kaffee.json', { setFlags: { 'k4.p.jasna': true, 'k4.p.hansi': true }, delFlags: ['k4.p.lana'] }); await drain(); return 'K4 Prolog: Mama weiß es, Lana noch nicht erzählt'; },
+    async () => { await FX.load(D, 'k4_012_kaffee.json', { setFlags: { 'k4.p.jasna': true, 'k4.p.hansi': true }, delFlags: ['k4.p.lana', 'k4.p.mostar'] }); await drain(); return 'K4 Prolog: Mama weiß es, Mostar noch nicht erzählt'; },
     async () => { await FX.load(D, 'k4_018_wiesn.json', { addNotes: ['s4_peppino', 'g4_gerda'] }); await drain(); await tryAct('talk', 'ana'); await choose(/Zeigst du mir/); await drain(); await bye(); return 'K4 Christtag: alles getan, Ana noch auf der Wiesn'; },
     async () => { await D.ev(() => { M.GS.flags['k4.d1.walk'] = true; }); return 'K4 Christtag: der Tag geht zu Ende'; }]);
   await D.close2();

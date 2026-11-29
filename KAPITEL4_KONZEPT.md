@@ -1,5 +1,7 @@
 # MALA – Kapitel 4: München
 
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md** (betrifft vor allem 5.2, 5.3, 9.1 und alle Stellen zu Lana, Nada, den Samstagen und den gelben Stiefeln).
+
 ### Konzept für Geschichte, Figuren und Rätsel (Entwurf, Fassung 1, nicht umgesetzt)
 
 Stand: 6. November 2026 · Branch `claude/split-adventure-game-concept-inxuzp`
@@ -842,6 +844,8 @@ Das gehört ins Finale.
 
 ### 5.2 Mala
 
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md.** Mala und Marko waren keine Kinderfreunde; Malas Name (Lana Delić) und ihre Mutter sind in Kapitel 4 unbekannt. Was hier über Lana, Nada, die Samstage und die gelben Stiefel steht, gilt nicht mehr; verbindlich sind `design/KANON_MALA.md` §5 und `design/UMBAU_VERTRAG.md`.
+
 **Ihr eigenes Anliegen**
 - **Ana.** Lana kannte Markos Familie, den siebten Stock, die kleine Ana mit den gelben Stiefeln.
   - In München will sie die erwachsene Ana sehen und von ihr erinnert werden. Nach Zoras Regel kommt dadurch auch ein Stück ihres eigenen Lebens zurück.
@@ -881,6 +885,8 @@ Das gehört ins Finale.
 - Neue Kräfte bekommt sie nicht. Neu ist nur, dass sie allein durch Ausgänge geht, und das folgt aus Kapitel 3.
 
 ### 5.3 Die Beziehung
+
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md.** Mala und Marko waren keine Kinderfreunde; Malas Name (Lana Delić) und ihre Mutter sind in Kapitel 4 unbekannt. Was hier über Lana, Nada, die Samstage und die gelben Stiefel steht, gilt nicht mehr; verbindlich sind `design/KANON_MALA.md` §5 und `design/UMBAU_VERTRAG.md`.
 
 **Der Konflikt: Privatsphäre gegen Wahrheit, und Schonung unter ihnen selbst**
 - Mala weiß etwas über Marko, das er ihr nie gesagt hat. Sie weiß es nicht durch Fragen, sondern durch ihre Wahrnehmung.
@@ -1587,6 +1593,8 @@ Das Gespräch kehrt keinen früheren Satz um. Es zeigt, was diese Erfahrungen ve
 ## 9. Antworten und Vorbereitungen
 
 ### 9.1 Offene Stränge
+
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md.** Mala und Marko waren keine Kinderfreunde; Malas Name (Lana Delić) und ihre Mutter sind in Kapitel 4 unbekannt. Was hier über Lana, Nada, die Samstage und die gelben Stiefel steht, gilt nicht mehr; verbindlich sind `design/KANON_MALA.md` §5 und `design/UMBAU_VERTRAG.md`.
 
 | Eingeführt (wo, Status) | In Kapitel 4 beantwortet oder verändert | Für Kapitel 5 übrig, und warum |
 |---|---|---|
