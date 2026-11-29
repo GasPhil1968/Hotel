@@ -13,3 +13,7 @@ qa/results/probe*/
 
 # Python-Zwischendateien (Trailer-Skripte)
 __pycache__/
+
+# Mac-App: Bauordner und fertige ZIPs (zu groß für das Repository)
+desktop/.build/
+dist/mac/

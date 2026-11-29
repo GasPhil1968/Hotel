@@ -1,0 +1,32 @@
+DIE STILLEN – MAC-APP
+
+Welche Datei?
+- Die_Stillen_mac_arm64.zip   für Macs mit Apple-Chip (M1, M2, M3, M4 …)
+- Die_Stillen_mac_x64.zip     für ältere Macs mit Intel-Prozessor
+Nachsehen: Apple-Menü > Über diesen Mac. Steht dort „Chip: Apple M…“, ist es arm64.
+
+Installieren
+1. ZIP doppelklicken. Es entsteht „Die Stillen.app“.
+2. Die App in den Ordner „Programme“ ziehen.
+
+Beim ersten Start
+Die App ist nicht von Apple beglaubigt (dafür braucht es ein bezahltes
+Entwicklerkonto). macOS fragt deshalb nach oder verweigert den Start.
+
+- Meldung „… kann nicht geöffnet werden, da Apple darin nicht nach Schadsoftware
+  suchen kann“: Systemeinstellungen > Datenschutz & Sicherheit, nach unten
+  blättern, bei „Die Stillen“ auf „Dennoch öffnen“ klicken. Das ist nur einmal
+  nötig. (Bis macOS 14 geht auch: Rechtsklick auf die App > Öffnen.)
+- Meldung „… ist beschädigt und kann nicht geöffnet werden“: Die App ist nicht
+  beschädigt; macOS meint die fehlende Beglaubigung. Im Programm „Terminal“
+  diese Zeile eingeben und mit Enter bestätigen, dann normal starten:
+      xattr -cr "/Applications/Die Stillen.app"
+
+Spielen
+- Vollbild: Menü Darstellung > Vollbild (oder ctrl + cmd + F).
+- Spielstände liegen auf diesem Mac unter
+  ~/Library/Application Support/Die Stillen
+  und bleiben erhalten, wenn die App durch eine neuere ersetzt wird.
+- „Sicherung als Datei“ in den Einstellungen des Spiels funktioniert: macOS
+  fragt, wohin die Datei soll.
+- Die App braucht kein Internet.

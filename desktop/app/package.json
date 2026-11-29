@@ -1,0 +1,8 @@
+{
+  "name": "die-stillen",
+  "productName": "Die Stillen",
+  "version": "1.0.0",
+  "description": "Die Stillen – ein Point-and-Click-Adventure in fünf Kapiteln",
+  "main": "main.js",
+  "private": true
+}
