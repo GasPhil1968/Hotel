@@ -413,7 +413,9 @@ M.k5Tabija=async function(A){ var G=A.G, c=C();
   // Kanon 11/2026: warum jetzt, nach achtzehn Jahren (Kolar in Kapitel 4: „am elften November … kein Treffer“; Kapitel 1: das Klopfen in der Heizung)
   await A.wait(800); await A.m('Und warum jetzt? Achtzehn Jahre warst du leer. Und dann, im November …');
   await A.wait(900); await A.g('Im November haben sie ihn mit meiner Mutter verglichen. Ihr Blut neben seinen Knochen. Nicht verwandt.');
-  await A.wait(600); await A.g('Seitdem sucht einer, wer an meinem Platz liegt. Da bin ich aufgewacht.');
+  await A.wait(700); await A.g('Mama hat mich achtzehn Jahre gesucht. Überall, wo ich nicht war.');
+  await A.wait(700); await A.g('Im November hat zum ersten Mal jemand an der Stelle gefragt, an der ich hätte liegen sollen. Wem gehören die Flaschen?');
+  await A.wait(600); await A.g('Davon bin ich aufgewacht.');
   await A.wait(700); await A.g('Zwei Tage später hat dir der Kopf wehgetan. Das war ich. Ich habe geklopft. Zweimal kurz, einmal lang.');
   await A.wait(800); await A.m('Die Heizung.'); await A.wait(500); await A.g('Die Heizung.'); A.note('f5_wach');
   var R=[ 'Seit Split weiß ich, dass ich bei dir sein will. Seit Mostar weiß ich, dass ich gehen könnte, und bleibe. Das war nicht er. Das war ich.',

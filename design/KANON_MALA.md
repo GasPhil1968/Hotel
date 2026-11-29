@@ -48,11 +48,15 @@ Nur der Autor kennt sie vollständig. Der Spieler erfährt sie Stück für Stüc
 
 **Warum sie an Marko hängt.** Nach der Geisterregel aus Kapitel 2 ist ein Toter an seine **Verabredung** gebunden, nicht an einen Ort (so bleibt auch Gerda in Kapitel 4 an ihrem „um drei“). Lana trägt zwei: **Zorans letzten Satz** („Pazi na njega“) und ihr eigenes Versprechen, die erste Drei. „Ich war nicht deine Leine. Ich war seine.“ Deshalb hängt sie seit dem Winter 1994 an Marko, „leer“, und wird sichtbar, als er sie im November 2011 in Split zum ersten Mal sieht.
 
-**Warum gerade November 2011 (Nachtrag 29.11.2026).** Am **11. November 2011** gleicht das Institut den Toten aus dem Grab an der Brauerei (exhumiert 2003, bei ihm die Flaschen DELIĆ) mit der Probe einer Familie Delić ab, Nadas Probe aus ihrer Suche nach Lana: nicht verwandt. Seitdem sucht jemand, wer an Lanas Platz liegt; da wacht sie auf. Zwei Tage später, am Sonntag, klopft sie: zweimal kurz, einmal lang. Marko hat seitdem Kopfweh und hört es als Klopfen in der Heizung (Kapitel 1). Kolar nennt das Datum harmlos in Kapitel 4, Mala sagt den Zusammenhang erst auf der Žuta tabija (Kapitel 5, Notiz `f5_wach`).
+**Warum gerade November 2011 (Nachtrag 29.11.2026).** Am **11. November 2011** gleicht das Institut den Toten aus dem Grab an der Brauerei (exhumiert 2003, bei ihm die Flaschen DELIĆ) mit der Probe einer Familie Delić ab, Nadas Probe aus ihrer Suche nach Lana: nicht verwandt. Nada hat sie achtzehn Jahre überall gesucht, wo sie nicht war; jetzt fragt zum ersten Mal jemand an der Stelle, an der sie hätte liegen sollen („Wem gehören die Flaschen?“). Vom Gesucht-Werden an der richtigen Stelle wacht sie auf. Zwei Tage später, am Sonntag, klopft sie: zweimal kurz, einmal lang. Marko hat seitdem Kopfweh und hört es als Klopfen in der Heizung (Kapitel 1). Kolar nennt das Datum harmlos in Kapitel 4, Mala sagt den Zusammenhang erst auf der Žuta tabija (Kapitel 5, Notiz `f5_wach`).
 
 **Warum Marko gerade sie vergessen hat (Nachtrag 29.11.2026).** Er verschüttet nicht den Vater, sondern die Botin: Sie hat ihm die Augen zugehalten, wusste, wer vorn lag, und hat es ihm nicht gesagt. „Ich war die, die es dir hätte sagen müssen. So eine vergisst man zuerst.“ Behalten hat er nur die Hand und die Stimme. Vor Kapitel 5 stockt er an Reizen, die er nicht einordnen kann: das Klopfen in der Heizung (K1), der blaue Kanister bei Hajra (K2: „Ich weiß, wie schwer der ist, wenn er voll ist. Woher weiß ich das?“), „Woher?“ (K3), die Hand vor den Augen beim Klopfen um 11:10 (K4).
 
 **Warum Zoran nie ein Geist war.** Er hatte nichts offen. Seine letzte Sorge hat er weitergegeben, an ein fremdes Mädchen.
+
+**Woran sie in Skela starb (Nachtrag 29.11.2026).** An der Nacht im Januar-Schilf. Zlata in Kapitel 3: „Ich habe ihre Hände gerieben, bis sie rot waren. Außen ist sie warm geworden. Innen nicht mehr.“
+
+**Nachhall von „Nemoj gledati“ (Nachtrag 29.11.2026).** An Zorans Grab am Montag, ohne Erklärung: „Ich will die Augen zumachen. Diesmal legt sich keine Hand davor. Ich lasse sie offen.“
 
 **Warum sie in Skela starb.** Zoran hat ihr das Leben gerettet. Neun Monate später hat sie es verloren, weil sie zurück wollte, um sein Versprechen zu halten.
 

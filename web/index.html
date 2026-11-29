@@ -6279,7 +6279,7 @@ n('f5_seite','f5','Der Name','„Pazi na njega“','Die Seite aus Nadas Portemon
 n('f5_dose','f5','Die Dose','Zwei Fahrscheine','Mala über ihre Dose: zwei Fahrscheine der Linie 3. „Einer ist für mich. Der andere für einen, dem ich etwas versprochen habe. Ich weiß nicht mehr, wem.“',{p:'p:mala'});
 n('f5_schuld','f5','Mama','Mamas Satz','Malas Nachhall an Mama, beim Totenmahl: „Pazi na njega, habe ich gerufen. Und er hat es weitergegeben. An ein Kind.“ Mama weiß nicht, ob sie stolz sein darf oder wütend.',{p:'p:mala'});
 n('f5_faden','f5','Die Dose','Den Faden haben wir gemacht','Žuta tabija, Freitagnacht. Mala: „Den Faden haben wir gemacht. Den hat er nicht gemacht. Er hat nur einen Satz gesagt.“ Morgen will sie ihr eigenes Versprechen halten. Danach geht sie.',{p:'p:mala'});
-n('f5_wach','f5','Die Dose','Warum jetzt','Mala: Am 11. November 2011 hat das Institut den Mann aus dem Grab an der Brauerei mit ihrer Mutter verglichen, nicht verwandt. Seitdem sucht einer, wer an ihrem Platz liegt; da ist sie aufgewacht. Zwei Tage später hat sie geklopft, zweimal kurz, einmal lang: Markos Kopfweh, die Heizung in Split.',{p:'p:mala'});
+n('f5_wach','f5','Die Dose','Warum jetzt','Mala: Am 11. November 2011 hat das Institut den Mann aus dem Grab an der Brauerei mit ihrer Mutter verglichen, nicht verwandt. Achtzehn Jahre hat ihre Mutter sie überall gesucht, wo sie nicht war. Jetzt fragt zum ersten Mal jemand an der Stelle, an der sie hätte liegen sollen; davon ist sie aufgewacht. Zwei Tage später hat sie geklopft, zweimal kurz, einmal lang: Markos Kopfweh, die Heizung in Split.',{p:'p:mala'});
 n('f5_stigla','f5','Mama','„Stigla si.“','Nadas Küche, Samstag, zehn nach elf: Mala hat in meinem Atem ihre Straßenbahn auf die Balkontür gezeichnet, ich die Räder. Nada hat sich umgedreht und es gesehen. „Stigla si.“ Du bist angekommen.',{p:'p:nada'});
 n('f5_tor','f5','Das Tor','Die erste Drei','Ružas Tor, 19. April 1993. Lana hat für mich geklopft, zweimal kurz, einmal lang: „Damit deine Baka weiß, dass du es bist. Und nicht die Nachricht.“ Ich habe „Hvala, mala“ gesagt. Sie hat mir die erste Drei nach dem Krieg versprochen. Achtzehn Jahre später hat sie beides gehalten.');
 n('f5_rad','f5','Der Atem','Mit Rädern','Auf der beschlagenen Scheibe in Ružas Küche: eine Straßenbahn mit einer Drei, zwei Gesichter im Fenster. Ich habe sie gemalt. Mit Rädern.');
@@ -61546,6 +61546,9 @@ async function zlataStory(A){ var Z=A.npc('zlata'), V=A.npc('vlado'), G=A.G;
   await A.wait(1200); await Z.say('Ich habe nie erfahren, wer. Siebzehn Jahre habe ich an ihn gedacht. An einen, den ich nicht kenne.');
   await A.wait(1600); await Z.say('Dann hat sie gebeten: Sagt es keinem. Ich will selbst nach Hause kommen. Nicht als Nachricht.');
   await A.wait(1500); await Z.say('Ich habe es versprochen. Bato auch.');
+  // Nachtrag 11/2026: woran sie starb – ein Bild, keine Erklärung (passt zu „Jemand reibt meine Hände“ im Erinnerungsbild)
+  await A.wait(1700); await Z.say('Sie hat die ganze Nacht im Schilf gelegen. Im Januar.'); await A.wait(1400);
+  await Z.say('Ich habe ihre Hände gerieben, bis sie rot waren. Außen ist sie warm geworden.'); await A.wait(1300); await Z.say('Innen nicht mehr.');
   await A.wait(1800); await Z.say('Am Samstag ist sie gestorben. Am Herd, in die Decken gewickelt.');
   await A.wait(1900); await A.narrate('Vlado hält sich an Katas Arm fest. Oder sie sich an seinem.'); A.setFlag('k3.fin.story'); }
 async function tellZlata(A){ var Z=A.npc('zlata'), G=A.G;
@@ -79287,7 +79290,9 @@ M.k5Tabija=async function(A){ var G=A.G, c=C();
   // Kanon 11/2026: warum jetzt, nach achtzehn Jahren (Kolar in Kapitel 4: „am elften November … kein Treffer“; Kapitel 1: das Klopfen in der Heizung)
   await A.wait(800); await A.m('Und warum jetzt? Achtzehn Jahre warst du leer. Und dann, im November …');
   await A.wait(900); await A.g('Im November haben sie ihn mit meiner Mutter verglichen. Ihr Blut neben seinen Knochen. Nicht verwandt.');
-  await A.wait(600); await A.g('Seitdem sucht einer, wer an meinem Platz liegt. Da bin ich aufgewacht.');
+  await A.wait(700); await A.g('Mama hat mich achtzehn Jahre gesucht. Überall, wo ich nicht war.');
+  await A.wait(700); await A.g('Im November hat zum ersten Mal jemand an der Stelle gefragt, an der ich hätte liegen sollen. Wem gehören die Flaschen?');
+  await A.wait(600); await A.g('Davon bin ich aufgewacht.');
   await A.wait(700); await A.g('Zwei Tage später hat dir der Kopf wehgetan. Das war ich. Ich habe geklopft. Zweimal kurz, einmal lang.');
   await A.wait(800); await A.m('Die Heizung.'); await A.wait(500); await A.g('Die Heizung.'); A.note('f5_wach');
   var R=[ 'Seit Split weiß ich, dass ich bei dir sein will. Seit Mostar weiß ich, dass ich gehen könnte, und bleibe. Das war nicht er. Das war ich.',
@@ -79596,6 +79601,8 @@ M.k5Zoran=async function(A){ if (F(A,'k5.e.zoranDone')) return; var J=A.npc('jas
   await A.wait(400); await Fr.say('Pokoj vječni daruj mu, Gospodine.'); await A.m('„Herr, gib ihm die ewige Ruhe.“');
   await J.say('I svjetlost vječna svijetlila mu.'); await A.m('„Und das ewige Licht leuchte ihm.“ Mama sagt es, ohne nachzudenken. Achtzehn Jahre hat sie es nicht gesagt.');
   await A.wait(400); await A.narrate('Fra Ivo besprengt den Sarg mit Weihwasser, dreimal, dann das Kreuz. Der Sarg geht hinunter. Er ist klein. Mehr ist von Papa nicht übrig.');
+  // Nachtrag 11/2026: „Nemoj gledati, mali“ hallt nach, ohne Erklärung
+  await A.wait(900); await A.narrate('Ich will die Augen zumachen. Diesmal legt sich keine Hand davor.'); await A.wait(1100); await A.narrate('Ich lasse sie offen.');
   await A.wait(500); await A.narrate('Der Mann von der Friedhofsverwaltung fragt, was auf dem Stein stehen soll, wenn er im Sommer kommt.');
   await J.say('Was wollte Ruža schreiben?'); await A.m('Poginuo.'); await A.wait(500); await J.say('Dann schreiben wir es.');
   await A.wait(500); await A.narrate('ZORAN VUKOVIĆ · 1951 – 1993 · poginuo 19. 4. 1993. Gefallen. Ružas Wort, neunzehn Jahre zu spät, und genau richtig.');
@@ -80769,7 +80776,7 @@ if (M.introWanted && M.introWanted() && M.startIntro) M.startIntro(); else M.mus
 requestAnimationFrame(frame);
 })(M);
 
-M.BUILD="29.11.2026 · 67a78d";
+M.BUILD="29.11.2026 · 0371a7";
 
 </script>
 <div id="offline-note" role="status" style="display:none;position:fixed;top:8px;right:8px;z-index:9;max-width:18em;padding:4px 8px;border:1px solid #2c6074;border-radius:2px;background:rgba(8,7,13,.88);color:#82c1c9;font:12px/1.3 var(--mala-read,system-ui,-apple-system,Helvetica,sans-serif);pointer-events:none;transition:opacity .6s"></div>

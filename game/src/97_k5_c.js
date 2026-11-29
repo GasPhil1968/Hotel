@@ -260,6 +260,8 @@ M.k5Zoran=async function(A){ if (F(A,'k5.e.zoranDone')) return; var J=A.npc('jas
   await A.wait(400); await Fr.say('Pokoj vječni daruj mu, Gospodine.'); await A.m('„Herr, gib ihm die ewige Ruhe.“');
   await J.say('I svjetlost vječna svijetlila mu.'); await A.m('„Und das ewige Licht leuchte ihm.“ Mama sagt es, ohne nachzudenken. Achtzehn Jahre hat sie es nicht gesagt.');
   await A.wait(400); await A.narrate('Fra Ivo besprengt den Sarg mit Weihwasser, dreimal, dann das Kreuz. Der Sarg geht hinunter. Er ist klein. Mehr ist von Papa nicht übrig.');
+  // Nachtrag 11/2026: „Nemoj gledati, mali“ hallt nach, ohne Erklärung
+  await A.wait(900); await A.narrate('Ich will die Augen zumachen. Diesmal legt sich keine Hand davor.'); await A.wait(1100); await A.narrate('Ich lasse sie offen.');
   await A.wait(500); await A.narrate('Der Mann von der Friedhofsverwaltung fragt, was auf dem Stein stehen soll, wenn er im Sommer kommt.');
   await J.say('Was wollte Ruža schreiben?'); await A.m('Poginuo.'); await A.wait(500); await J.say('Dann schreiben wir es.');
   await A.wait(500); await A.narrate('ZORAN VUKOVIĆ · 1951 – 1993 · poginuo 19. 4. 1993. Gefallen. Ružas Wort, neunzehn Jahre zu spät, und genau richtig.');

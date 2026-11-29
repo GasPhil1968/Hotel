@@ -311,6 +311,9 @@ async function zlataStory(A){ var Z=A.npc('zlata'), V=A.npc('vlado'), G=A.G;
   await A.wait(1200); await Z.say('Ich habe nie erfahren, wer. Siebzehn Jahre habe ich an ihn gedacht. An einen, den ich nicht kenne.');
   await A.wait(1600); await Z.say('Dann hat sie gebeten: Sagt es keinem. Ich will selbst nach Hause kommen. Nicht als Nachricht.');
   await A.wait(1500); await Z.say('Ich habe es versprochen. Bato auch.');
+  // Nachtrag 11/2026: woran sie starb – ein Bild, keine Erklärung (passt zu „Jemand reibt meine Hände“ im Erinnerungsbild)
+  await A.wait(1700); await Z.say('Sie hat die ganze Nacht im Schilf gelegen. Im Januar.'); await A.wait(1400);
+  await Z.say('Ich habe ihre Hände gerieben, bis sie rot waren. Außen ist sie warm geworden.'); await A.wait(1300); await Z.say('Innen nicht mehr.');
   await A.wait(1800); await Z.say('Am Samstag ist sie gestorben. Am Herd, in die Decken gewickelt.');
   await A.wait(1900); await A.narrate('Vlado hält sich an Katas Arm fest. Oder sie sich an seinem.'); A.setFlag('k3.fin.story'); }
 async function tellZlata(A){ var Z=A.npc('zlata'), G=A.G;
