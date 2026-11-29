@@ -215,7 +215,7 @@ async function vorn(A){ var G=A.G;
   A.setFlag('k5.t.vorn'); A.music('silence');
   await A.narrate('Mala geht. Nicht nach hinten, zur Brücke. Nach vorn, auf den hellen Fleck im Pflaster, wo die Schlange anfing. Sie stellt sich hin, als wäre sie die Nächste.');
   await A.wait(1200);
-  await A.memory({title:'19. April, vorn',tint:'ghost',draw:M.mem&&M.mem.k5_vorn,lines:[
+  await M.k5PlayApril(A,'k5_vorn',{title:'19. April, vorn',tint:'ghost',draw:M.mem&&M.mem.k5_vorn,lines:[
     'Der erste warme Tag. Ich stehe vorn, seit es hell ist. Zwei Flaschen, mein Name drauf, in Rot. Ich bin die Nächste.',
     'Ein Mann in blauer Jacke, Brille, nimmt mir die Flaschen aus der Hand. Er riecht nach Kreide. „Idi nazad, tamo je moj mali. Pazi na njega.“',
     '„Nije moj.“ – „Sad jeste.“ Er lächelt nicht. Er meint es.',

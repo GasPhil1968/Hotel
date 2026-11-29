@@ -55,6 +55,7 @@ function drawRoom(c,cam,t,actors,extra){ var bg=c.bg, b=SCN, x, y; cam=Math.roun
   } finally { M.PAL3=false; }
   if (c.pm){ var pm=c.pm; for (var i=0;i<320*SH;i++){ if (!AM[i]) b.d[i]=pm[b.d[i]]; } }
   return cam; }
+M.kinoActorMask=function(){ return AM; };   // welche Pixel des Szenenbilds Figuren sind (für Filme, die nur den Hintergrund tönen)
 M.kinoDrawRoom=function(c,cam,t,actors,extra){ if (!SCN){ SCN=new M.Buf(320,SH,P.k0); AM=new Uint8Array(320*SH); } return drawRoom(c,cam,t,actors,extra); };
 M.kinoScene=function(){ return SCN; };
 // abdunkeln in n Stufen (0 … 7); ab Stufe 5 zusätzlich gerastert ins Schwarz, damit helle Flächen nicht als Umriss stehen bleiben

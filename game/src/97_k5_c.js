@@ -121,7 +121,7 @@ M.k5GateKnock=async function(A){ var G=A.G; if (F(A,'k5.sat.tor')) return;
   await A.narrate('Diesmal hört man es. Zweimal kurz, einmal lang.');
   if (A.isMala()){ await A.switchTo('marko'); await A.wait(300); }
   A.music('k2_sjecanje');
-  await A.memory({title:'Ružas Tor, 19. April 1993',tint:'memory',draw:M.mem&&M.mem.k5_tor,lines:[
+  await M.k5PlayApril(A,'k5_tor',{title:'Ružas Tor, 19. April 1993',tint:'memory',draw:M.mem&&M.mem.k5_tor,lines:[
     'Ich stehe vor Bakas Tor mit zwei Kanistern. Ich kann nicht klopfen.',
     'Das Mädchen mit dem Block klopft für mich. Zweimal kurz, einmal lang. „Damit deine Baka weiß, dass du es bist. Und nicht die Nachricht.“',
     'Sie weiß, dass die Nachricht kommt. Ich weiß es auch. Keiner sagt es.',
