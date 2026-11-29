@@ -93,6 +93,6 @@ M.defineArt('stiege5',{
   spots:{ door7:[D7.x0-3,D7.y0-3,D7.x1-D7.x0+6,D7.y1-D7.y0+3], door7b:[D7B.x0-3,D7B.y0-3,D7B.x1-D7B.x0+6,D7B.y1-D7B.y0+3], lift:[LIFT.x0-4,LIFT.y0-6,LIFT.x1-LIFT.x0+8,LIFT.y1-LIFT.y0+6],
     window:[WIN.x0-2,WIN.y0-2,WIN.x1-WIN.x0+4,WIN.y1-WIN.y0+4], up:[ST.x0+18,26,W-ST.x0-18,FL-26], down:[0,FL,12,32], seven:[128,22,14,22], bell:[D7.x1+3,D7.y0+28,7,8], light:[136,70,9,11], mat:[D7.x0-5,FL-4,D7.x1-D7.x0+10,6] },
   stands:{ door7:[106,121,'B'], door7b:[219,121,'B'], lift:[165,121,'B'], window:[40,122,'B'], up:[262,118,'R'], down:[10,128,'L'], seven:[136,121,'B'], bell:[128,121,'B'], light:[140,121,'B'], mat:[106,123,'B'] },
-  actorPos:{ jasna:[100,121,'R'], sehic:[192,121,'L'], jasna_door:[116,119,'L'] }, start:[30,126,'R'], entries:{ haustor5:[24,128,'R'], stan5:[258,119,'L'] }
+  actorPos:{ jasna:[100,121,'R'], sehic:[192,121,'L'], jasna_door:[116,119,'L'] }, start:[30,126,'R'], entries:{ haustor5:[24,128,'R'] }
 });
 })(M);

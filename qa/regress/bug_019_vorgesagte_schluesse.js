@@ -24,10 +24,10 @@ module.exports = { id: 'BUG-019', title: 'Vorgesagte Schlüsse: Mirza, die alte 
   const sk = await D.ev(() => ({ skela: M.GS.notes.indexOf('l3_skela') >= 0, map: !!M.GS.map.skela }));
   check('K3 Skela beim Lesen der Karte', sk.skela && sk.map, JSON.stringify(sk));
   // (3) Hamdija
-  await FX.load(D, 'k5_030_freitag.json', { pos: 'pivara', addNotes: ['b5_hand', 'b5_tag'], delNotes: ['b5_wer'] }); await D.settle();
+  await FX.load(D, 'k5n_032_freitag.json', { pos: 'pivara', addNotes: ['b5_hand', 'b5_tag'], delNotes: ['b5_wer'] }); await D.settle();
   await D.act('talk', 'hamdija'); await D.drain(); const o3 = await opts(D); await FX.closeMenu(D); await D.drain();
   const c3 = await D.ev(() => M.TA.combine('b5_hand', 'b5_tag')); await D.drain();
   await D.act('talk', 'hamdija'); await D.drain(); const o4 = await opts(D); await FX.closeMenu(D); await D.drain();
-  check('K5 Kanister-Satz erst mit „Wer mich festhielt“', !o3.some(t => /beide Kanister gefüllt/.test(t)) && c3 && c3.ok && o4.some(t => /beide Kanister gefüllt/.test(t)), o3.join(' / ') + ' || ' + o4.join(' / '));
+  check('K5 Kanister-Satz erst mit „Eine kleine Hand“', !o3.some(t => /beide Kanister gefüllt/.test(t)) && c3 && c3.ok && o4.some(t => /beide Kanister gefüllt/.test(t)), o3.join(' / ') + ' || ' + o4.join(' / '));
   return { ok: all, detail: out.join('; ') };
 } };

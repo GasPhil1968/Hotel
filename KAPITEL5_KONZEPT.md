@@ -1,5 +1,7 @@
 # Die Stillen – Kapitel 5: Sarajevo
 
+> **Kanon geändert 11/2026, siehe `design/KANON_MALA.md` und `design/K5_ENTHUELLUNG.md` (Fassung 2, umgesetzt).** Lana und Marko kannten sich nicht; die Enthüllung des 19. April 1993 kommt in fünf Schlägen (Name in Bistrik, Flaschen DELIĆ in der Gerichtsmedizin, Tausch an der Brauerei mit dem neuen Geist Senada Hodžić, Bruch auf der Žuta tabija, Versprechen an Ružas Tor mit Zoran im Licht). Nada wohnt in Bistrik. Die Kette „Wem gehören die Fahrscheine?“, die Samstage, Nadas Wohnung im neunten Stock von Haus 7 und Jasnas Klopfen um 11:10 gibt es nicht mehr. Wo dieses Dokument davon abweicht, gilt `design/K5_ENTHUELLUNG.md`; die Lösung steht in `LOESUNG5.md`.
+
 ### Konzept für Geschichte, Figuren und Rätsel des Gesamtfinales (Fassung 2: im Spiel umgesetzt, Abweichungen in Abschnitt 13)
 
 Arbeitstitel des Kapitels: **„Angekommen“**
