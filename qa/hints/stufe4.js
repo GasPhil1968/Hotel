@@ -364,9 +364,9 @@ const SPECS = {
   h5n: (t) => /^Als Mala/.test(t) ? [P.mala(), P.act('draw', 'balcony')] : P.act('use', 'balcony'),
   h5q: () => P.act('use', 'lane_kula'),
   h5r: () => P.talk('Mama'),
-  h5s: (t) => /leere Stelle neben dem Hahn/.test(t) ? [P.mala(), P.act('look', 'senada')] : /Kinderwagen spüren/.test(t) ? [P.mala(), P.act('sense', 'senada')]
+  h5s: (t) => /leere Stelle neben dem Hahn/.test(t) ? [P.mala(), P.nact('look', 'senadaH')] : /Kinderwagen spüren/.test(t) ? [P.mala(), P.nact('sense', 'senadaH')]
     : /Amra/.test(t) ? [P.go('Kovači'), P.talk('Hajra', /Amra/)] : /Dragica/.test(t) ? [P.go('Alipašino'), P.act('walk', 'haustor_door'), P.talk('Dragica', /Senada/)]
-    : /Senada Hodžić/.test(t) ? P.talk('Senada', /Senada Hodžić/) : [P.mala(), P.nact('cross', 'senada')],
+    : /Senada Hodžić/.test(t) ? P.talk('Senada', /Senada Hodžić/) : [P.mala(), P.nact('cross', 'senadaH')],
   h5o: (t) => /Kanister mit dem Hahn/.test(t) ? P.use('tap', 'kanister') : [P.go('Vratnik'), P.act('walk', 'ruza_gate')],
   x5day: () => P.wait(75000)
 };

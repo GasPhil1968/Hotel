@@ -360,11 +360,11 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     const X = [
       ['k3_pro → k3_pro_n', 'der Leine am Ufer gefolgt', (g) => { g.notes.push('l3_notbridge'); g.flags['k3.ev0.started'] = true; }, async () => { await D.until(s => s.phase === 'k3_pro_n', 60000, 'Abend'); return 'k3_pro_n'; }],
       ['k3_pro_n → k3_d1 (Bett)', 'Versprechen: „Versprochen.“', (g) => { g.flags['k3.d1.started'] = true; }, async () => { await exit('stairs'); await bed(); await D.until(s => s.phase === 'k3_d1', 60000, 'Freitag'); return 'k3_d1'; }],
-      ['k3_d1 → k3_d1_n', 'Katas E-Mail übersetzt', (g) => { g.flags['k3.v.drawer'] = true; g.notes.push('v3_drawer', 'v3_tomorrow'); g.flags['k3.d1n.started'] = true; }, async () => { await D.until(s => s.phase === 'k3_d1_n', 60000, 'Freitag · Nacht'); return 'k3_d1_n'; }],
+      ['k3_d1 → k3_d1_n', 'der Tag ist reif', (g) => { g.flags['k3.d1n.started'] = true; }, async () => { await exit('door'); await go('herberge'); await waitDlg('(Den Tag beenden.)', 90000); await choose('(Den Tag beenden.)'); await D.until(s => s.phase === 'k3_d1_n', 60000, 'Freitag · Nacht'); return 'k3_d1_n'; }],
       ['k3_d1_n → k3_d2 (Bett)', 'Tagesende: Freitag · Nacht', (g) => { g.flags['k3.d2.started'] = true; }, async () => { await exit('stairs'); await bed(); await D.until(s => s.phase === 'k3_d2', 60000, 'Samstag'); return 'k3_d2'; }],
-      ['k3_d2 → k3_d2_n (Anruf aus Split unterbrochen)', 'Haus Zelenika: Jela mit dem Schlüssel', null, async () => { await waitDlg('Noch nichts', 60000); await choose('Ich habe eine Spur'); await D.until(s => s.phase === 'k3_d2_n', 60000, 'Samstagnacht'); return 'k3_d2_n'; }],
+      ['k3_d2 → k3_d2_n', 'in der Herberge den Samstag beendet', (g) => { g.phase = 'k3_d2'; g.flags['k3.d2n.started'] = true; }, async () => { await D.until(s => s.phase === 'k3_d2_n' || s.dlg, 60000, 'Samstagnacht oder Frage'); if ((await st()).phase !== 'k3_d2_n') { await go('herberge'); await waitDlg('(Den Tag beenden.)', 90000); await choose('(Den Tag beenden.)'); } await D.until(s => s.phase === 'k3_d2_n', 60000, 'Samstagnacht'); return 'k3_d2_n'; }],
       ['k3_d2_n → k3_d3', 'Zlata mit der Lampe', (g) => { g.flags['k3.d3.started'] = true; }, async () => { await exit('to_bridge'); await exit('exit_d'); await D.until(s => s.phase === 'k3_d3', 60000, 'Sonntag'); return 'k3_d3'; }],
-      ['k3_d3 → k3_fin_n (Abfahrt unterbrochen)', 'Davor: „Falls Sie mal in München sind.“', null, async () => { await waitDlg('(Einsteigen.)', 60000); await choose('(Einsteigen.)'); await D.until(s => s.room === 'skela_d' || s.realRoom === 'skela_d', 90000, 'Skela'); await calm(); return (await F('k3.fin.drive')) ? 'k3_fin_n' : 'ohne Fahrt'; }],
+      ['k3_d3 → k3_fin_n (Abfahrt unterbrochen)', 'Tagesende: „Es ist bald elf.“', null, async () => { await waitDlg('(Einsteigen.)', 60000); await choose('(Einsteigen.)'); await D.until(s => s.room === 'skela_d' || s.realRoom === 'skela_d', 90000, 'Skela'); await calm(); return (await F('k3.fin.drive')) ? 'k3_fin_n' : 'ohne Fahrt'; }],
       ['k3_fin_n → k3_epi (k3.a.limbo)', 'der neue Faden (Zwischenstand 4)', (g) => { g.flags['k3.a.limbo'] = true; }, async () => { await D.until(s => s.phase === 'k3_epi', 60000, 'Epilog'); return 'k3_epi'; }],
       ['k3_epi → k3_epi_d', 'Karte „Epilog', (g) => { g.flags['k3.e.bridge'] = true; g.flags['k3.e.bridgeOn'] = true; g.notes.push('e3_since'); g.flags['k3.epid.started'] = true; }, async () => { await D.until(s => s.phase === 'k3_epi_d', 60000, 'Montag'); return 'k3_epi_d'; }] ];
     for (const [name, label, patch, cont] of X) {
@@ -396,7 +396,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     await choose('Zeigen Sie ihm'); await choose('Von unten nach oben'); await calm(); await bye('Hvala');
     await act('take', 'fork'); await act('give', 'lena', 'kljuc_mate'); ok(await F('k3.b.keyLena'), 'die Feigen eingepackt, der Schlüssel für Lena');
     await act('cross', 'mate'); await choose('(Ihre Hand nehmen.)'); await at('limbo'); await act('use', 'prop'); await choose('Bitte einsteigen'); await exit('arch');
-    await D.until(s => s.phase === 'k3_fin_n' || s.dlg, 90000, 'Davors Karte'); await calm();
+    await D.until(s => s.room === 'zelenika' && !s.busy, 90000, 'Davors Karte'); await calm();
     ok(await F('k3.b.limbo') && await F('k3.b.done'), 'Mate ist hinüber, Davors Karte: Fall B abgeschlossen');
   });
 
