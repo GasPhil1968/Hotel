@@ -225,7 +225,7 @@ M.trAdd('bhs', {
   'umgedrehtes Foto': 'okrenuta fotografija',   // Name
   'Das Foto liegt mit dem Bild nach oben. Ein Junge, eine alte Frau, eine Straßenbahn.': 'Fotografija leži licem prema gore. Dječak, starica, tramvaj.',   // Marko
   'Ich habe es nicht umgedreht. Ich weiß, dass ich es nicht umgedreht habe.': 'Nisam je okrenuo. Znam da je nisam okrenuo.',   // Marko
-  'Der Pullover war dir zu groß.': 'Džemper ti je bio prevelik.',   // Mala
+  'Der Pullover ist dem Jungen zu groß. Er tut, als wäre er größer.': 'Džemper je dječaku prevelik. Pravi se da je veći.',   // Mala
   'Ein Foto, mit dem Bild nach unten. Das liegt da schon lange so.': 'Fotografija, licem prema dolje. Tako leži već dugo.',   // Marko
   'Es liegt richtig so.': 'Tako i treba ležati.',   // Marko
   'Ich drehe es wieder um. Mit dem Bild nach unten. So gehört es.': 'Opet je okrenem. Licem prema dolje. Tako treba.',   // Marko

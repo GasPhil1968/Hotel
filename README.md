@@ -68,7 +68,7 @@ node game/tools/hintdoc.js > HINWEISE.md            # Übersicht aller Hinweiste
 node qa/hints/hintprobe.js --dumps /tmp/d5 --varianten   # Stufe 4 jedes offenen Hinweises im Stand ausführen (auch --states aus qa/sim.js; siehe qa/README.md)
 node game/tools/devicetest.js                       # iPad-Ansicht, Touch, offline, Bildzeit
 MALA_DUMPALL=/tmp/k1 node game/tools/walkthrough.js # Spielstände je Schritt für den nächsten Test
-node game/tools/pruefbericht.js /tmp/k1 /tmp/d [bilder]   # jeder Befund des Prüfberichts im echten Spiel nachgestellt
+node game/tools/pruefbericht.js /tmp/k1 /tmp/d [bilder]   # jeder Befund des Prüfberichts im echten Spiel nachgestellt (historisch, Stand vor dem Kanon-Umbau 11/2026)
 node game/tools/roomshot.js --room riva --phase c1 --cam 320 --out riva.png [--debug] [--who mala]
 ```
 

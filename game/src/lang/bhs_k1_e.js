@@ -468,7 +468,7 @@ M.trAdd('bhs', {
   'Der Bus fährt am Hafen entlang nach Osten. Hinter den Bergen wird es hell.': 'Autobus vozi uz luku prema istoku. Iza planina sviće.',
   'Marko sieht aus dem Fenster. Neben ihm sitzt niemand. Für alle anderen.': 'Marko gleda kroz prozor. Pokraj njega ne sjedi nitko. Za sve ostale.',
   'Als er hinaussieht, öffnet Mala ihre Dose.': 'Dok on gleda van, Mala otvara svoju limenku.',
-  'Darin liegen ein Straßenbahnticket aus Sarajevo und ein halbes Foto. Ein gestreifter Ärmel. Ein Stück Straßenbahn.': 'U njoj su tramvajska karta iz Sarajeva i pola fotografije. Prugasti rukav. Komad tramvaja.',
+  'Darin liegen zwei Straßenbahnfahrscheine aus Sarajevo, Linie 3. Auf die Rückseite des einen hat jemand mit Bleistift etwas geschrieben.': 'U njoj su dvije tramvajske karte iz Sarajeva, linija 3. Na poleđini jedne neko je nešto napisao olovkom.',
   'Sie macht die Dose wieder zu.': 'Ponovno zatvara limenku.',
   'Ende des ersten Kapitels': 'Kraj prvog poglavlja',
   'Fortsetzung: Sarajevo': 'Nastavak: Sarajevo',

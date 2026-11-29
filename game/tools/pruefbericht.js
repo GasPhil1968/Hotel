@@ -1,4 +1,7 @@
 // Prüft die Befunde des externen Prüfberichts (November 2026) im echten Spiel: jeder Fall wird so nachgestellt, wie er beim Spielen entsteht.
+// HISTORISCH: gilt für den Stand vor dem Kanon-Umbau 11/2026 (design/KANON_MALA.md). Die Kapitel-2-Fälle 3, 12, 13, 16 und 17
+// suchen Schritte und Szenen des alten Kanons (Lanas Zimmer, die zwei Fotohälften) und laufen auf dem neuen Stand nicht mehr.
+// Die heutigen Abläufe prüfen qa/regress (BUG-038 bis BUG-041) und die Musterlösungen.
 //   node game/build.js
 //   MALA_DUMPALL=<k1> node game/tools/walkthrough.js ; MALA_DUMPALL=<k2> node game/tools/walkthrough2.js
 //   node game/tools/pruefbericht.js <k1-ordner> <k2-ordner> [bilder-ordner]
