@@ -75,8 +75,8 @@ D('k3_out',{music:'k3_epi',shots:[
   {dur:8.5, room:'starimost', ph:'k3_epi', cam:pan(240,40,8.5), fade:[0.8,0.8],
    lines:[['Diesmal sieht Mala hinunter,',0.6,4.2],['ohne die Knie anzuziehen.',4.4,8.0]]},
   {dur:8.5, room:'ostbus', ph:'k3_epi_d', cam:pan(60,140,8.5), fade:[0.8,0.8],
-   actors:function(u,H){ return [H.stand('nada',240,118,'R',u), H.ghost('mala',272,115,'L',u), H.stand('marko',196,118,'R',u)]; },
-   lines:[['Nada kommt mit dem ersten Bus aus Sarajevo.',0.6,4.2],['Eine von beiden weiß es. Vielleicht beide.',4.5,8.0]]},
+   actors:function(u,H){ return [H.stand('kolar',240,118,'R',u), H.ghost('mala',272,115,'L',u), H.stand('marko',196,118,'R',u)]; },
+   lines:[['Frau Kolar kommt mit dem Mittagsbus aus Sarajevo.',0.6,4.2],['Formulare für eine, die keinen Namen hat.',4.5,8.0]]},   // Kanon 11/2026: keine Nada in Kapitel 3
   {dur:7.5, draw:function(fb){ fb.rect(0,0,320,200,M.P.k0); },
    card:{kicker:'Ende des dritten Kapitels',title:'Mostar',sub:'Fortsetzung: München'}}
 ]});
