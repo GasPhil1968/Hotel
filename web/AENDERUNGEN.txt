@@ -1,3 +1,48 @@
+DIE STILLEN – NACHTRAG 29. NOVEMBER 2026: MALAS GESCHICHTE NEU ERZÄHLT
+
+Mala und Marko haben sich als Kinder nicht gekannt. Sie sind sich nur ein
+einziges Mal begegnet, an einem Tag, den Marko vergessen hat. Wer Mala war,
+erfährt man erst im letzten Kapitel. Alle fünf Kapitel sind dafür umgebaut.
+
+- Kapitel 1 (Split): In Malas Dose liegen zwei Straßenbahnfahrscheine aus
+  Sarajevo, Linie 3, statt einer halben Fotografie. Über den Jungen auf
+  Markos Foto spricht Mala wie über einen Fremden.
+
+- Kapitel 2 (Sarajevo): Malas Spur ohne Namen und ohne gemeinsame Kindheit.
+  Splitter ihrer Erinnerung führen nach Alipašino zu Markos altem Haus. Das
+  Foto ist jetzt Markos eigenes: Ruža, er mit zehn, hinter ihnen die Drei,
+  1988. Neuer Geist: Bekir, der Fahrer des Busses, mit dem Mala Ende 1993 die
+  Stadt verlassen musste, mit einem kleinen Fall am Busbahnhof. Alija vom
+  Kiosk verkauft die zwei Fahrscheine „für die erste Drei nach dem Krieg“.
+
+- Kapitel 3 (Mostar): Kapitel 3 erzählt, wie Mala in Skela starb, aber nicht,
+  wer sie war. Die Kette „Mala heißt Kleine“ und „Ein Grab ohne Namen“; im
+  Epilog lässt Frau Kolar das Grab öffnen: „NN, nannte sich Mala“. Die Probe
+  geht in den Abgleich.
+
+- Kapitel 4 (München): Der Prolog endet mit der Nachricht aus Mostar. Frau
+  Kolar erzählt von einem Grab an der Brauerei, das zuerst den Namen Delić
+  trug. Auf dem Bild vom April 1993 steht ein Mädchen mit zwei Flaschen vorn
+  in der Schlange. Ana hebt Papas Straßenbahnzeichnung auf. Die Dose, die
+  Mama zurückbringt, ist von Dragica aus Haus 7.
+
+- Kapitel 5 (Sarajevo): Lana Delić und Marko waren Fremde. Am 19. April 1993
+  stand Lana vorn in der Wasserschlange an der Brauerei; Markos Vater nahm
+  ihr die Flaschen ab und schickte sie zu seinem Sohn nach hinten. Die
+  Wahrheit kommt in fünf Schlägen: Nadas Name in Bistrik, die Flaschen DELIĆ
+  in der Gerichtsmedizin, der Tausch an der Brauerei mit dem neuen Geist
+  Senada Hodžić, das Gespräch auf der Žuta tabija und das Versprechen an
+  Ružas Tor, wo Zoran im Licht wartet. Neu sind Nadas Haus in Bistrik, drei
+  Erinnerungsbilder, eine Seite aus Lanas Skizzenbuch und das Klopfen um
+  zehn nach elf als Rätsel. Die Drei fährt mit beiden Fahrscheinen von 1993.
+
+- Hinweise in vier Stufen, Notizen, Schlüsse und Lösungswege (LOESUNG2–5.md)
+  sind angepasst. Alte Spielstände werden beim Laden umgestellt; wer mitten
+  in Kapitel 5 ab Donnerstagnacht gespeichert hat, beginnt diesen Tag neu.
+  Die Hintergründe stehen in design/KANON_MALA.md und
+  design/K5_ENTHUELLUNG.md.
+
+
 DIE STILLEN – NACHTRAG 15. NOVEMBER 2026: KAPITEL 4, RÄTSEL STATT NUR GESPRÄCHE
 
 In München öffneten sich die Ermittlungen bisher fast nur durch die richtige

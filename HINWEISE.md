@@ -780,7 +780,7 @@ Offen, wenn: `G.phase==='epi' && I(G,'busticket') && !G.ended`
 3. **Konkreter Ansatz:** Mala sitzt auf der Bank. Ein letztes Gespräch. *(Mala: Ich sitze auf der Bank. Ein letztes Gespräch.)*
 4. **Nächster Schritt:** Den Bus benutzen.
 
-## Kapitel 2: Sarajevo (54 Themen)
+## Kapitel 2: Sarajevo (55 Themen)
 
 ### Ohne Mark `p1`
 
@@ -953,59 +953,50 @@ Offen, wenn: `N(G,'m2_photo') && !N(G,'m2_clocktower') && !ph(G,['k2_fin_n','k2_
 3. **Konkreter Ansatz:** Rade an der Baščaršija kennt jede Haltestelle.
 4. **Nächster Schritt:** *je nach Stand:* „Morgen, wenn Rade wieder an der Haltestelle steht, ihm das Foto zeigen.“ / „Rade das Foto zeigen.“
 
-### Die leuchtende Uhr `m1b`
+### Das Hochhaus mit der Uhr `m1b`
 
-Offen, wenn: `N(G,'m2_f_clock') && !N(G,'m2_building')`
+Offen, wenn: `N(G,'m2_clocktower') && !N(G,'m2_marko7')`
 
-1. **Problem einordnen:** Mala erinnert sich an eine Uhr mit leuchtenden Ziffern. *(Mala: Ich erinnere mich an eine Uhr mit leuchtenden Ziffern.)*
-2. **Denkrichtung:** Eine Erinnerung und ein Foto. Passen sie zusammen?
-3. **Konkreter Ansatz:** Rade weiß, welches Hochhaus eine Uhr hatte.
-4. **Nächster Schritt:** *je nach Stand:* „Morgen Rade nach Malas Splitter mit der leuchtenden Uhr fragen.“ / „Morgen Rade nach meinem Splitter mit der leuchtenden Uhr fragen.“ / „Rade nach Malas Splitter mit der leuchtenden Uhr fragen (oder ihm Jakobs Foto zeigen).“ / „Rade nach meinem Splitter mit der leuchtenden Uhr fragen (oder ihm Jakobs Foto zeigen).“ / „Im Notizbuch Malas Splitter mit „Das Hochhaus mit der Uhr“ verbinden.“ / „Im Notizbuch meinen Splitter mit „Das Hochhaus mit der Uhr“ verbinden.“
+1. **Problem einordnen:** Rade weiß jetzt, welches Hochhaus die Uhr hatte: das Siebener in Alipašino.
+2. **Denkrichtung:** Ein Foto, eine Uhr, ein Hochhaus. Und eine eigene Erinnerung, die noch nicht ausgesprochen ist.
+3. **Konkreter Ansatz:** Das Foto der Haltestelle und Rades Auskunft gehören zusammen.
+4. **Nächster Schritt:** Im Notizbuch „Foto: Haltestelle 1987“ mit „Das Hochhaus mit der Uhr“ verbinden.
 
-### Das Siebener `m1b2`
+### Alipašino Polje `m1b2`
 
-Offen, wenn: `N(G,'m2_building') && !N(G,'m2_alija') && !ph(G,['k2_fin_n','k2_epi'])`
+Offen, wenn: `N(G,'m2_marko7') && !N(G,'m2_alija') && !ph(G,['k2_fin_n','k2_epi'])`
 
-1. **Problem einordnen:** Mala hat am Siebener jemanden getroffen. Wen? *(Mala: Ich habe am Siebener jemanden getroffen. Wen?)*
-2. **Denkrichtung:** Das Siebener steht in Alipašino Polje, an der alten Haltestelle der Drei.
-3. **Konkreter Ansatz:** Neben der Haltestelle stand ein Kiosk. Wer dort noch wartet, sieht nur Mala. *(Mala: Neben der Haltestelle stand ein Kiosk. Wer dort noch wartet, sehe nur ich.)*
-4. **Nächster Schritt:** *je nach Stand:* „Ab morgen: in Alipašino Polje als Mala mit dem Mann am Kiosk reden.“ / „Ab morgen: in Alipašino Polje mit dem Mann am Kiosk reden.“ / „Nach Alipašino Polje gehen, zu Mala wechseln und mit dem Mann am Kiosk reden.“ / „Nach Alipašino Polje gehen und mit dem Mann am Kiosk reden.“
+1. **Problem einordnen:** Das Siebener in Alipašino Polje steht jetzt auf dem Stadtplan.
+2. **Denkrichtung:** Mala kennt dort nicht das Haus, sondern den Kiosk neben der alten Haltestelle. *(Mala: Ich kenne dort nicht das Haus. Ich kenne den Kiosk neben der alten Haltestelle.)*
+3. **Konkreter Ansatz:** An der alten Kioskstelle steht jemand, den nur Mala sieht. *(Mala: An der alten Kioskstelle steht jemand, den nur ich sehe.)*
+4. **Nächster Schritt:** *je nach Stand:* „Ab morgen: in Alipašino Polje als Mala mit dem Mann am Kiosk reden.“ / „Ab morgen: in Alipašino Polje mit dem Mann am Kiosk reden.“ / „Nach Alipašino Polje gehen, zu Mala wechseln und mit dem Mann an der alten Kioskstelle reden.“ / „Nach Alipašino Polje gehen und mit dem Mann an der alten Kioskstelle reden.“
 
 ### Zwei Fahrscheine `m1c`
 
 Offen, wenn: `N(G,'m2_alija') && !N(G,'m2_ticket')`
 
-1. **Problem einordnen:** Alija sagt, die Kleine habe zwei Fahrscheine gekauft.
-2. **Denkrichtung:** Wo bewahrt jemand einen alten Fahrschein auf?
+1. **Problem einordnen:** Alija sagt, Mala habe bei ihm zwei Fahrscheine gekauft.
+2. **Denkrichtung:** Wo bewahrt jemand alte Fahrscheine auf?
 3. **Konkreter Ansatz:** Mala trägt ihre Dose immer bei sich. *(Mala: Meine Dose.)*
-4. **Nächster Schritt:** Mala nach dem fragen, was Alija gesagt hat. *(Mala: Mich nach dem fragen, was Alija gesagt hat.)*
+4. **Nächster Schritt:** Mala fragen, was in ihrer Dose ist. *(Mala: Mich fragen, was in meiner Dose ist.)*
 
 ### Ein Fahrschein von 1993 `m1d`
 
 Offen, wenn: `N(G,'m2_ticket') && !N(G,'m2_promise')`
 
-1. **Problem einordnen:** Der Fahrschein ist am 12.11.1993 entwertet. Im Krieg.
+1. **Problem einordnen:** Der Fahrschein ist am 12.11.1993 gelocht. Im Krieg.
 2. **Denkrichtung:** Welche Bahnen fuhren im November 1993 überhaupt?
 3. **Konkreter Ansatz:** Rade weiß, welche Bahnen damals fuhren.
 4. **Nächster Schritt:** *je nach Stand:* „Morgen Rade fragen, ob im November dreiundneunzig Straßenbahnen fuhren.“ / „Rade fragen, ob im November dreiundneunzig Straßenbahnen fuhren.“ / „Im Notizbuch „Malas Fahrschein“ mit „Keine Bahn im November 1993“ verbinden.“
 
 ### Ein Versprechen `m1f`
 
-Offen, wenn: `N(G,'m2_promise') && !N(G,'m2_f_ninth') && !ph(G,['k2_fin_n','k2_epi'])`
+Offen, wenn: `N(G,'m2_promise') && !N(G,'m2_f_promise') && !ph(G,['k2_fin_n','k2_epi'])`
 
-1. **Problem einordnen:** Malas Fahrschein war ein Versprechen. An wen? *(Mala: Mein Fahrschein war ein Versprechen. An wen?)*
-2. **Denkrichtung:** Mala erinnert sich in Splittern. Ein Versprechen ist ein Ort, zu dem man zurückwollte. *(Mala: Ich erinnere mich in Splittern. Ein Versprechen ist ein Ort, zu dem man zurückwollte.)*
+1. **Problem einordnen:** Malas Fahrscheine waren ein Versprechen. An wen? *(Mala: Meine Fahrscheine waren ein Versprechen. An wen?)*
+2. **Denkrichtung:** Mala erinnert sich in Splittern. Ein Splitter kommt oft, wenn jemand nachfragt. *(Mala: Ich erinnere mich in Splittern. Ein Splitter kommt oft, wenn jemand nachfragt.)*
 3. **Konkreter Ansatz:** Wenn Marko sie danach fragt, kommt vielleicht der nächste Splitter. *(Mala: Wenn du mich danach fragst, kommt vielleicht der nächste Splitter.)*
 4. **Nächster Schritt:** Mit Mala reden. *(Mala: Mit mir reden.)*
-
-### Zwei Kinder in der Drei `m1e`
-
-Offen, wenn: `N(G,'m2_kids') && N(G,'m2_marko7') && !N(G,'m2_mali')`
-
-1. **Problem einordnen:** Rade erinnert sich an zwei Kinder, samstags um 11:10.
-2. **Denkrichtung:** Ein Mädchen und ein kleiner Junge, aus Alipašino Polje. Wer wohnte damals dort?
-3. **Konkreter Ansatz:** Die eigene Erinnerung an das Siebener gehört dazu.
-4. **Nächster Schritt:** Im Notizbuch die zwei Kinder mit dem verbinden, was über die eigene Kindheit im Siebener feststeht.
 
 ### Der Spuk im Antiquariat `s2a`
 
@@ -1097,15 +1088,6 @@ Offen, wenn: `G.phase==='k2_s3' && !F(G,'k2.s3.called')`
 3. **Konkreter Ansatz:** In der Pension gibt es ein Telefon.
 4. **Nächster Schritt:** Mit dem Telefon in der Pension Sanja anrufen.
 
-### Wer war L.? `s3a`
-
-Offen, wenn: `ph(G,['k2_s3','k2_s3_n']) && !N(G,'m2_lana')`
-
-1. **Problem einordnen:** In Split stand im Register „…ić, L.“. Wer verbirgt sich dahinter?
-2. **Denkrichtung:** Ein Haus führt Buch über seine Mieter.
-3. **Konkreter Ansatz:** In Haus 7 stehen im Hausbuch die alten Mieter. Malas Splitter sagt: neunter Stock. *(Mala: In Haus 7 stehen im Hausbuch die alten Mieter. Mein Splitter sagt: neunter Stock.)*
-4. **Nächster Schritt:** *je nach Stand:* „Im Notizbuch das Register aus Split mit dem Hausbuch verbinden.“ / „Im Hausflur von Haus 7 das Hausbuch lesen. Dann im Notizbuch das Register aus Split mit dem Hausbuch verbinden.“
-
 ### In den Schutzraum `s3b`
 
 Offen, wenn: `ph(G,['k2_s3']) && !I(G,'key_shelter') && !F(G,'k2.s3.inShelter')`
@@ -1196,74 +1178,101 @@ Offen, wenn: `G.phase==='k2_fin' && I(G,'karton') && !F(G,'k2.f2.opened')`
 3. **Konkreter Ansatz:** Nur aufmachen muss ihn jemand.
 4. **Nächster Schritt:** Den Karton in der Leiste öffnen.
 
-### Das gerissene Foto `f2`
+### Der Fahrer am Bahnsteig `f2`
 
-Offen, wenn: `G.phase==='k2_fin' && I(G,'photo_m') && !N(G,'f2_photo')`
+Offen, wenn: `G.phase==='k2_fin' && !N(G,'f2_bekir') && !F(G,'k2.f2.bekirDone') && (I(G,'karton')\|\|F(G,'k2.f2.opened')\|\|F(G,'k2.f2.parcel'))`
 
-1. **Problem einordnen:** Das Foto ist an einer Kante gerissen. Es fehlt eine Hälfte.
-2. **Denkrichtung:** Mala zeigt nicht alles, was in ihrer Dose ist. *(Mala: In meiner Dose ist etwas, das ich niemandem zeige.)*
-3. **Konkreter Ansatz:** Vielleicht zeigt sie es, wenn sie etwas Gleiches sieht. Im Karton lag ein alter Fahrschein. *(Mala: Vielleicht zeige ich es, wenn ich etwas Gleiches sehe. Im Karton lag ein alter Fahrschein.)*
-4. **Nächster Schritt:** Mala den alten Fahrschein aus dem Karton zeigen. *(Mala: Mir den alten Fahrschein aus dem Karton zeigen.)*
+1. **Problem einordnen:** Am Busbahnhof hat Mala neben dem Bus jemanden gesehen. *(Mala: Am Busbahnhof steht neben dem Bus jemand.)*
+2. **Denkrichtung:** Wer dort wartet, sehen Lebende nicht.
+3. **Konkreter Ansatz:** Mala kann mit ihm reden. *(Mala: Ich kann mit ihm reden.)*
+4. **Nächster Schritt:** Am Busbahnhof zu Mala wechseln und den Fahrer neben dem Bus ansprechen. *(Mala: Am Busbahnhof mit dem Fahrer neben dem Bus reden.)*
 
-### Der neunte Stock `f3`
+### Bekirs Rückfahrt `f3`
 
-Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_photo') && !N(G,'f2_postcard')`
+Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_bekir') && !N(G,'f2_home') && !F(G,'k2.f2.bekirDone')`
 
-1. **Problem einordnen:** Nada im neunten Stock öffnet keinem.
-2. **Denkrichtung:** Sie öffnet vielleicht, wenn sie sieht, wer vor der Tür steht.
-3. **Konkreter Ansatz:** Das ganze Foto zeigt, wer das ist. Mit ihm öffnet sie.
-4. **Nächster Schritt:** In Haus 7 die Treppe hinauf zu Nada, sie nach Lanas Zimmer fragen und dort die Postkarte lesen.
+1. **Problem einordnen:** Bekir fragt, ob das schon Sarajevo ist. Er glaubt, er sei noch unterwegs.
+2. **Denkrichtung:** Zwei Bücher erzählen seine letzte Fahrt: seines und eines vom Busbahnhof.
+3. **Konkreter Ansatz:** *je nach Stand:* „Bekir trägt ein Fahrtenbuch. Mala kann es lesen.“ / „Bekir trägt ein Fahrtenbuch. Ich kann es lesen.“ / „Fadila am Paketschalter hebt alles auf, auch die Bücher von 1993.“ / „Sein Fahrtenbuch und Fadilas Buch gehören zusammen.“
+4. **Nächster Schritt:** *je nach Stand:* „Zu Mala wechseln, Bekir ansprechen und nach seinem Fahrtenbuch fragen.“ / „Bekir nach seinem Fahrtenbuch fragen.“ / „Fadilas Buch in der Leiste lesen.“ / „Fadila nach den alten Büchern von 1993 fragen und darin lesen.“ / „Im Notizbuch „Bekirs Fahrtenbuch“ mit „Fadilas Buch von 1993“ verbinden.“
 
-### Großmutters Haus `f4`
+### Die Ankunft eintragen `f4`
 
-Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_postcard') && !N(G,'f2_rcm')`
+Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_home') && !F(G,'k2.f2.bekirDone')`
 
-1. **Problem einordnen:** Lana wollte jemanden holen. Damals war das Ziel Großmutters Haus in Vratnik.
+1. **Problem einordnen:** Bekirs Bus ist angekommen, er nicht. Aber das muss er erst glauben.
+2. **Denkrichtung:** Bekir glaubt nur, was ordentlich im Buch steht.
+3. **Konkreter Ansatz:** *je nach Stand:* „k2.f2.bekirAsk“ / „Mala muss ihm sagen, dass sein Bus angekommen ist.“ / „Ich muss ihm sagen, dass sein Bus angekommen ist.“ / „In Fadilas Buch fehlt die Ankunft: Fahrgäste, Datum, Fahrer. Ein Kugelschreiber ist in der Tasche.“
+4. **Nächster Schritt:** *je nach Stand:* „k2.f2.bekirAsk“ / „Als Mala mit Bekir reden und ihn auf „Der Bus kam an. Bekir nicht.“ ansprechen.“ / „Mit Bekir reden und ihn auf „Der Bus kam an. Bekir nicht.“ ansprechen.“ / „Fadila das alte Buch noch einmal geben lassen und am Busbahnhof mit dem Kugelschreiber die Ankunft eintragen.“ / „Am Busbahnhof den Kugelschreiber auf Fadilas Buch ziehen und die Zeile richtig ausfüllen: achtundvierzig Fahrgäste, Split am 28.11., zurück am 2.12.1993, Fahrer Bekir.“
+
+### Die Achtundvierzigste `f5`
+
+Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_girl') && !N(G,'f2_bus')`
+
+1. **Problem einordnen:** Bekir erzählt von einer, die nicht fahren wollte. Sie stand auf keiner Liste.
+2. **Denkrichtung:** Wann kam sein Bus in Split an? Und wer kam an diesem Tag in Split an?
+3. **Konkreter Ansatz:** In Split steht im Register des Hotel Palma ein Ankunftsdatum.
+4. **Nächster Schritt:** Im Notizbuch „Eine, die nicht fahren wollte“ mit „Register Hotel Palma, Zimmer 31“ verbinden.
+
+### Die letzte Reihe `f5b`
+
+Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_bus') && !N(G,'f2_busnight')`
+
+1. **Problem einordnen:** Mala war die Achtundvierzigste. Sie erinnert sich nicht. *(Mala: Ich war die Achtundvierzigste. Ich erinnere mich nicht.)*
+2. **Denkrichtung:** Wo sie gesessen hat, hängt noch etwas in der Luft.
+3. **Konkreter Ansatz:** Mala kann am Busbahnhof spüren, was im Bus geblieben ist. *(Mala: Ich kann am Busbahnhof spüren, was im Bus geblieben ist.)*
+4. **Nächster Schritt:** Am Busbahnhof als Mala den Bus spüren. *(Mala: Am Busbahnhof den Bus spüren.)*
+
+### Zwei Fahrscheine `f6b`
+
+Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_busnight') && !N(G,'f2_tickets')`
+
+1. **Problem einordnen:** Mala weiß jetzt, warum sie weggefahren ist. Ihre Dose hat sie noch nicht ganz geöffnet. *(Mala: Ich weiß jetzt, warum ich weggefahren bin. Meine Dose habe ich noch nicht ganz geöffnet.)*
+2. **Denkrichtung:** Zwei Fahrscheine. Einer war nicht ihrer.
+3. **Konkreter Ansatz:** Sie zeigt sie, wenn man sie fragt.
+4. **Nächster Schritt:** Mit Mala reden und sie bitten, beide Fahrscheine zu zeigen. *(Mala: Mich bitten, beide Fahrscheine zu zeigen.)*
+
+### Großmutters Küche `f7`
+
+Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_photo') && !I(G,'karta_m') && !F(G,'k2.f2.karta')`
+
+1. **Problem einordnen:** Auf dem Foto hält Großmutter Markos Schülerkarte. Wo ist sie geblieben?
 2. **Denkrichtung:** *je nach Stand:* „Der Schlüssel zu Großmutters Haus ist da. In der Küche ist etwas zu spüren.“ / „Wer hat einen Schlüssel zu Großmutters Haus? Jemand, der dreißig Jahre gegenüber wohnte.“
-3. **Konkreter Ansatz:** *je nach Stand:* „Hajra hat den Schlüssel.“ / „Mala soll in Großmutters Küche den Kohleherd spüren.“ / „Ich soll in Großmutters Küche den Kohleherd spüren.“ / „Die Nachricht aus dem Wärmefach ist da. Ich habe sie noch nicht gelesen.“ / „Die Nachricht liegt jetzt bei Nada.“ / „Das Wärmefach am Herd klemmt. Es braucht einen Hebel.“
-4. **Nächster Schritt:** *je nach Stand:* „Hajra nach Großmutters Haus fragen.“ / „Als Mala den Kohleherd oder das Wärmefach spüren. Dann weiß Marko, was darin liegt.“ / „Den Kohleherd oder das Wärmefach spüren. Dann weiß Marko, was darin liegt.“ / „Die Nachricht vom Roten Kreuz lesen.“ / „Nada hat die Nachricht. Sie mit Nada besprechen.“ / „Das Wärmefach mit dem Stemmeisen öffnen.“ / „Nedžads Stemmeisen holen. Wer es zurückgegeben hat, leiht es noch einmal. Dann das Wärmefach öffnen.“
+3. **Konkreter Ansatz:** *je nach Stand:* „Hajra hat den Schlüssel.“ / „Mala soll in Großmutters Küche den Kohleherd spüren.“ / „Ich soll in Großmutters Küche den Kohleherd spüren.“ / „Das Wärmefach ist festgerostet. Das Stemmeisen passt darunter.“ / „Das Wärmefach ist festgerostet. Nedžad leiht sein Stemmeisen noch einmal.“
+4. **Nächster Schritt:** *je nach Stand:* „Hajra nach Großmutters Haus fragen.“ / „In Vratnik durch Großmutters Tor, dann als Mala den Kohleherd spüren.“ / „In Großmutters Küche den Kohleherd spüren.“ / „In Großmutters Küche das Stemmeisen am Wärmefach benutzen.“ / „Nedžad in Kazandžiluk um das Stemmeisen bitten, dann in der Küche am Wärmefach benutzen.“
 
-### Zwei Nachrichten `f5`
+### Einmal die Drei `f8`
 
-Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_rcm') && !N(G,'f2_cameback')`
+Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_tickets') && I(G,'karta_m') && !F(G,'k2.f2.night')`
 
-1. **Problem einordnen:** Lana hat geschrieben, und ihrer Mutter auch.
-2. **Denkrichtung:** Zwei Schriftstücke, die dasselbe erzählen könnten.
-3. **Konkreter Ansatz:** Die Nachricht vom Roten Kreuz und die Postkarte.
-4. **Nächster Schritt:** Im Notizbuch die Rotkreuz-Nachricht mit der Postkarte verbinden.
-
-### Die erste Drei nach dem Krieg `f7`
-
-Offen, wenn: `G.phase==='k2_fin' && N(G,'f2_cameback') && !F(G,'k2.f2.night')`
-
-1. **Problem einordnen:** Auf Lanas Fahrschein steht: für die erste Drei nach dem Krieg.
-2. **Denkrichtung:** Mala will fahren. Mit Marko und mit den alten Fahrscheinen. *(Mala: Ich will fahren. Mit dir und mit den alten Fahrscheinen.)*
-3. **Konkreter Ansatz:** Heute Nacht. Was noch fehlt, ist der Entschluss.
-4. **Nächster Schritt:** Mit Mala reden oder Großmutters Haus verlassen. *(Mala: Mit mir reden oder Großmutters Haus verlassen.)*
+1. **Problem einordnen:** Mala will einmal die Drei fahren, die ganze Strecke. *(Mala: Ich will einmal die Drei fahren, die ganze Strecke.)*
+2. **Denkrichtung:** Ihre Fahrscheine sind für die erste Drei nach dem Krieg. Markos alte Karte reicht für heute.
+3. **Konkreter Ansatz:** Die letzte Drei fährt um zwanzig vor zwölf ab Alipašino. Was noch fehlt, ist der Entschluss.
+4. **Nächster Schritt:** Mit Mala reden: „Fahren wir. Mit der Drei.“ *(Mala: Mit mir reden: „Fahren wir. Mit der Drei.“)*
 
 ### Die letzte Fahrt `f6`
 
 Offen, wenn: `ph(G,['k2_fin_n']) && !F(G,'k2.f2.ride')`
 
-1. **Problem einordnen:** Zwei Fahrscheine für die erste Drei nach dem Krieg.
-2. **Denkrichtung:** Einer ist in der Tasche, den anderen hat Mala. *(Mala: Einen hast du, den anderen habe ich.)*
-3. **Konkreter Ansatz:** Entwertet werden beide in der Bahn.
-4. **Nächster Schritt:** *je nach Stand:* „k2.f2.rideEnd“ / „An der Baščaršija aussteigen und sich mit Mala auf die Bank setzen.“ / „An der Baščaršija aussteigen und dich mit mir auf die Bank setzen.“ / „An der Haltestelle in die Drei steigen und beide Fahrscheine am Entwerter entwerten.“ / „Mala um ihren Fahrschein bitten und in der Drei beide am Entwerter entwerten.“ / „Mich um meinen Fahrschein bitten und in der Drei beide am Entwerter entwerten.“
+1. **Problem einordnen:** Die letzte Drei des Tages, ab Alipašino.
+2. **Denkrichtung:** Monatskarten entwertet man nicht. Man zeigt sie vor.
+3. **Konkreter Ansatz:** Der Fahrer sitzt vorn in der Kabine.
+4. **Nächster Schritt:** *je nach Stand:* „k2.f2.rideEnd“ / „An der Baščaršija aussteigen und sich mit Mala auf die Bank setzen.“ / „An der Baščaršija aussteigen und dich mit mir auf die Bank setzen.“ / „In der Drei dem Fahrer in der Kabine die alte Schülerkarte zeigen.“ / „An der Haltestelle in Alipašino in die Drei steigen und dem Fahrer die alte Schülerkarte zeigen.“
 
-### Lanas Nachricht `e1`
+### Abschied in Haus 7 `e1`
 
-Offen, wenn: `G.phase==='k2_epi' && I(G,'rcm') && !F(G,'k2.epi.nada')`
+Offen, wenn: `G.phase==='k2_epi' && !F(G,'k2.epi.dragica')`
 
-1. **Problem einordnen:** Lanas Nachricht vom Roten Kreuz lag siebzehn Jahre versteckt. Sie gehört nicht einem allein.
-2. **Denkrichtung:** Wer wartet seit siebzehn Jahren auf ein Wort von Lana?
-3. **Konkreter Ansatz:** Nada Delić, neunter Stock, Haus 7 in Alipašino Polje.
-4. **Nächster Schritt:** Zu Nada hinaufgehen und ihr die Rotkreuz-Nachricht geben.
+1. **Problem einordnen:** Der Bus nach Mostar fährt bald. Ohne Abschied geht Marko diesmal nicht.
+2. **Denkrichtung:** Wer in Haus 7 sitzt immer an der Tür?
+3. **Konkreter Ansatz:** Dragica in der Eingangshalle von Haus 7.
+4. **Nächster Schritt:** In Haus 7 mit Dragica reden.
 
 ### Nach Mostar `e2`
 
-Offen, wenn: `G.phase==='k2_epi' && F(G,'k2.epi.nada') && !F(G,'k2.epi.done')`
+Offen, wenn: `G.phase==='k2_epi' && F(G,'k2.epi.dragica') && !F(G,'k2.epi.done')`
 
-1. **Problem einordnen:** Ein Versprechen an Nada. Und die Leine zeigt nach Südwesten.
+1. **Problem einordnen:** Die Leine zeigt nach Südwesten.
 2. **Denkrichtung:** Busse fahren vom Busbahnhof.
 3. **Konkreter Ansatz:** Bei Fadila am Busbahnhof gibt es Fahrkarten nach Mostar.
 4. **Nächster Schritt:** Bei Fadila eine Fahrkarte nach Mostar kaufen und in den Bus steigen.
@@ -1428,7 +1437,7 @@ Offen, wenn: `N(G,'l3_area') && N(G,'l3_oldmap') && !N(G,'l3_skela')`
 Offen, wenn: `G.phase==='k3_d1' && !N(G,'v3_mate') && !N(G,'v3_where') && !N(G,'v3_ljerka')`
 
 1. **Problem einordnen:** Mala erinnert sich an einen Lastwagen und einen Fahrer, der rauchte und nichts sagte. Wer war das?
-2. **Denkrichtung:** Wer wusste damals, mit wem Lana fuhr? In Split jemand. In Mostar jemand, der jeden kennt.
+2. **Denkrichtung:** Wer wusste damals, mit wem sie fuhr? In Split jemand. In Mostar jemand, der jeden kennt.
 3. **Konkreter Ansatz:** *je nach Stand:* „Ljerka hat in Split das Hotel geführt, und Sanja kennt sie. Im Café am Westbusbahnhof sitzt ein alter Mann am Fenster, der jeden kennt.“ / „Ljerka hat in Split das Hotel geführt, und Sanja kennt sie.“
 4. **Nächster Schritt:** *je nach Stand:* „ Oder im Café am Westbusbahnhof den alten Mann nach dem Fahrer fragen.“ / „Ljerka ruft zurück, sobald ich zweimal den Ort gewechselt habe. Bis dahin weiter peilen.“ / „Mit dem Handy Sanja anrufen.“
 
@@ -1527,26 +1536,26 @@ Offen, wenn: `G.phase==='k3_d2' && N(G,'l3_person') && !F(G,'k3.z.asked') && !F(
 Offen, wenn: `G.phase==='k3_d2' && F(G,'k3.z.asked') && !F(G,'k3.z.mala') && !F(G,'k3.z.lost')`
 
 1. **Problem einordnen:** Die alte Frau am Eierstand sagt „Ne“.
-2. **Denkrichtung:** Unter welchem Namen hätten die Leute damals Lana gekannt?
-3. **Konkreter Ansatz:** Lana nannte sich unterwegs nicht Lana. Im Notizbuch stehen Spuren dazu.
-4. **Nächster Schritt:** *je nach Stand:* „Die Eierfrau nach „Mala“ fragen.“ / „Im Notizbuch „Sie hat gesagt, sie heißt Mala“ oder Ljerkas Bild mit „Ich habe ihr den Namen gegeben“ verbinden. Dann nach „Mala“ fragen.“
+2. **Denkrichtung:** Unter welchem Namen hätten die Leute damals das Mädchen gekannt? Ein L. sagt ihr nichts.
+3. **Konkreter Ansatz:** Unterwegs hat sie sich nur einen Namen gegeben. Im Notizbuch stehen Spuren dazu.
+4. **Nächster Schritt:** *je nach Stand:* „Die Eierfrau nach „Mala“ fragen.“ / „Im Notizbuch „Sie hat gesagt, sie heißt Mala“ oder Ljerkas Bild mit „Mala reicht“ verbinden. Dann nach „Mala“ fragen.“
 
 ### Zwei Namen `d2d`
 
 Offen, wenn: `(N(G,'v3_mala')\|\|N(G,'l3_ljerka_pic')) && !N(G,'l3_onetrail')`
 
-1. **Problem einordnen:** Lana hat sich unterwegs Mala genannt.
-2. **Denkrichtung:** Wer hat ihr diesen Namen gegeben?
-3. **Konkreter Ansatz:** Im Notizbuch Vlados oder Ljerkas Satz und „Ich habe ihr den Namen gegeben“ zusammen ansehen.
+1. **Problem einordnen:** Unterwegs hat sie sich Mala genannt. Wie in Split.
+2. **Denkrichtung:** Was ist „Mala“ überhaupt für ein Name?
+3. **Konkreter Ansatz:** *je nach Stand:* „Im Notizbuch “ / „„Sie hat gesagt, sie heißt Mala““ / „„Unterschrieben mit Mala““ / „ und „Mala reicht“ zusammen ansehen.“
 4. **Nächster Schritt:** Die beiden Notizen verbinden.
 
-### Warum man sie nie fand `d2e`
+### Ein Name, den keiner kennt `d2e`
 
-Offen, wenn: `N(G,'l3_onetrail') && !N(G,'l3_twosearches')`
+Offen, wenn: `N(G,'l3_onetrail') && !N(G,'l3_twosearches') && (N(G,'a3_grave')\|\|N(G,'l3_abreise'))`
 
-1. **Problem einordnen:** Nada sucht seit siebzehn Jahren. Warum hat sie nichts gefunden?
-2. **Denkrichtung:** Unter welchem Namen hat sie gesucht, und unter welchem lagen die Spuren?
-3. **Konkreter Ansatz:** „Mala und Lana sind eine Spur“ und „Vermisst“ zusammen ansehen.
+1. **Problem einordnen:** Hier kannte sie jeder nur als Mala. Und wer sie unter ihrem richtigen Namen sucht?
+2. **Denkrichtung:** *je nach Stand:* „Was steht auf dem Brett unter dem Quittenbaum? Und was nicht?“ / „Was steht im Register in Split bei „Abreise“? Und was steht beim Namen?“
+3. **Konkreter Ansatz:** *je nach Stand:* „„Mala heißt Kleine“ und „Unter dem Quittenbaum“ zusammen ansehen.“ / „„Mala heißt Kleine“ und „Was hätte ich schreiben sollen?“ zusammen ansehen.“
 4. **Nächster Schritt:** Die beiden Notizen verbinden.
 
 ### Vlado, Teil 1 `d2f`
@@ -1670,7 +1679,7 @@ Offen, wenn: `N(G,'a3_roof') && !N(G,'a3_lightseq')`
 
 Offen, wenn: `(N(G,'a3_lightroom')\|\|(N(G,'a3_roof')&&N(G,'a3_lightseq'))) && !N(G,'a3_thrice')`
 
-1. **Problem einordnen:** In Batos Kammer hat jemand Licht gemacht, während Lana läutete. Das beweist noch nicht, dass er wach war.
+1. **Problem einordnen:** In Batos Kammer hat jemand Licht gemacht, während sie läutete. Das beweist noch nicht, dass er wach war.
 2. **Denkrichtung:** Was sagt Bato selbst über diese Nacht? Für ihn ist es noch dieselbe Nacht.
 3. **Konkreter Ansatz:** Bato im Schuppen auf das Licht ansprechen.
 4. **Nächster Schritt:** *je nach Stand:* „Bato die Notiz „Licht in Batos Kammer“ zeigen.“ / „Bato „Das Dachfenster“ oder „Dunkel, hell, dunkel“ zeigen.“
@@ -1724,7 +1733,7 @@ Offen, wenn: `N(G,'a3_blanket') && !N(G,'l3_survived')`
 
 Offen, wenn: `N(G,'l3_survived') && !F(G,'k3.z.alive')`
 
-1. **Problem einordnen:** Lana hat den Fluss überlebt. Zlata hat sie gefunden.
+1. **Problem einordnen:** Sie hat den Fluss überlebt. Zlata hat sie gefunden.
 2. **Denkrichtung:** Zlata weiß mehr, als sie sagt.
 3. **Konkreter Ansatz:** Zlata darauf ansprechen.
 4. **Nächster Schritt:** Zlata die Notiz „Sie hat den Fluss überlebt“ zeigen.
@@ -1743,9 +1752,9 @@ Offen, wenn: `N(G,'a3_awake') && N(G,'a3_girl') && !F(G,'k3.bato.uneasy')`
 Offen, wenn: `G.phase==='k3_d3' && N(G,'a3_girl') && (N(G,'a3_lightroom')\|\|N(G,'a3_awake')) && N(G,'l3_survived') && !F(G,'k3.v.part2')`
 
 1. **Problem einordnen:** Vlado hat am Samstag nicht alles gesagt.
-2. **Denkrichtung:** Jetzt gibt es etwas, das er nicht wegschieben kann: die Glocke, das Licht, den Bleistift, und dass Lana den Fluss überlebt hat.
+2. **Denkrichtung:** Jetzt gibt es etwas, das er nicht wegschieben kann: die Glocke, das Licht, den Bleistift, und dass sie den Fluss überlebt hat.
 3. **Konkreter Ansatz:** Zum Vulkanizer.
-4. **Nächster Schritt:** Mit Vlado über Glocke, Licht, Bleistift und Lanas Überleben reden.
+4. **Nächster Schritt:** Mit Vlado über Glocke, Licht, Bleistift und ihr Überleben reden.
 
 ### Zwei Fassungen `d3n`
 
@@ -1945,58 +1954,58 @@ Offen, wenn: `G.phase==='k3_fin_n' && F(G,'k3.a.limbo')`
 3. **Konkreter Ansatz:** Das Tor.
 4. **Nächster Schritt:** Durch das Tor zurückgehen.
 
-### Nada `e3a`
+### Wen anrufen? `e3a`
 
 Offen, wenn: `G.phase==='k3_epi' && !F(G,'k3.e.call')`
 
-1. **Problem einordnen:** Nada wartet seit siebzehn Jahren.
-2. **Denkrichtung:** Das Handy.
-3. **Konkreter Ansatz:** Nada anrufen.
-4. **Nächster Schritt:** Mit dem Handy Nada anrufen.
+1. **Problem einordnen:** Für sie gibt es keine Nummer. Keiner hat eine Mala als vermisst gemeldet.
+2. **Denkrichtung:** Es gibt Leute, die Menschen ohne Namen suchen. Maja hat eine Nummer aufgeschrieben.
+3. **Konkreter Ansatz:** Das Handy.
+4. **Nächster Schritt:** Mit dem Handy die Nummer auf dem Bierdeckel anrufen.
 
 ### Die Brücke `e3b`
 
 Offen, wenn: `G.phase==='k3_epi' && F(G,'k3.e.call') && !F(G,'k3.e.bridge')`
 
-1. **Problem einordnen:** Mala will etwas sehen, bevor Nada kommt. *(Mala: Ich will noch etwas sehen.)*
+1. **Problem einordnen:** Mala will etwas sehen, bevor Frau Kolar kommt. *(Mala: Ich will noch etwas sehen.)*
 2. **Denkrichtung:** Die Alte Brücke.
 3. **Konkreter Ansatz:** Mit Mala zur Alten Brücke gehen.
 4. **Nächster Schritt:** An der Alten Brücke mit Mala über die Brücke gehen.
 
-### Nada kommt `e3c`
+### Frau Kolar kommt `e3c`
 
-Offen, wenn: `G.phase==='k3_epi_d' && !F(G,'k3.e.nada')`
+Offen, wenn: `G.phase==='k3_epi_d' && !F(G,'k3.e.kolar')`
 
-1. **Problem einordnen:** Nada kommt mit dem ersten Bus.
+1. **Problem einordnen:** Frau Kolar kommt mit dem Bus aus Sarajevo.
 2. **Denkrichtung:** Aus Sarajevo kommen die Busse am Ostbusbahnhof an.
 3. **Konkreter Ansatz:** Ostbusbahnhof.
 4. **Nächster Schritt:** Zum Ostbusbahnhof gehen.
 
-### Zwei Mütter `e3d`
+### Am Grab `e3d`
 
-Offen, wenn: `G.phase==='k3_epi_d' && F(G,'k3.e.nada') && !F(G,'k3.e.mothers')`
+Offen, wenn: `G.phase==='k3_epi_d' && F(G,'k3.e.kolar') && !F(G,'k3.e.mothers')`
 
-1. **Problem einordnen:** Nada will zu ihr.
+1. **Problem einordnen:** Frau Kolar schreibt nichts auf, was sie nicht gesehen hat.
 2. **Denkrichtung:** Skela.
-3. **Konkreter Ansatz:** Vlado fährt. In Zlatas Küche liegt etwas für Nada.
-4. **Nächster Schritt:** *je nach Stand:* „Nada das Skizzenbuch geben.“ / „Nada Zlatas Brief von 1996 geben, dann das Skizzenbuch.“ / „Nach Skela fahren, in Zlatas Küche die Schublade öffnen und Nada Zlatas Brief von 1996 geben, dann das Skizzenbuch.“
+3. **Konkreter Ansatz:** Vlado fährt. In Zlatas Küche liegt etwas, das Zlata siebzehn Jahre aufgehoben hat.
+4. **Nächster Schritt:** *je nach Stand:* „Das Skizzenbuch aufschlagen oder Frau Kolar zeigen.“ / „Frau Kolar Zlatas Brief von 1996 geben, dann das Skizzenbuch aufschlagen.“ / „Nach Skela fahren, in Zlatas Küche die Schublade öffnen, Frau Kolar Zlatas Brief geben und das Skizzenbuch aufschlagen.“
 
 ### Das Amt `e3e`
 
 Offen, wenn: `G.phase==='k3_epi_d' && F(G,'k3.e.mothers') && !F(G,'k3.e.report')`
 
-1. **Problem einordnen:** Lana muss amtlich gefunden werden, bevor sie heimkommt.
+1. **Problem einordnen:** Ein Grab ohne Namen. Damit jemand den Namen findet, braucht es Papier.
 2. **Denkrichtung:** Die Vermisstenstelle.
-3. **Konkreter Ansatz:** Frau Kolar wartet.
-4. **Nächster Schritt:** Zur Vermisstenstelle gehen und mit Frau Kolar reden.
+3. **Konkreter Ansatz:** Frau Kolar wartet in ihrem Büro.
+4. **Nächster Schritt:** Zur Vermisstenstelle gehen und mit Frau Kolar über den Antrag reden.
 
 ### Ein Feld, das zu klein ist `e3f`
 
 Offen, wenn: `G.phase==='k3_epi_d' && F(G,'k3.e.report') && !F(G,'k3.e.form')`
 
-1. **Problem einordnen:** Das Formular fragt nach der Beziehung zur vermissten Person.
-2. **Denkrichtung:** Die amtliche Antwort stimmt. Aber sie ist zu klein.
-3. **Konkreter Ansatz:** Was war Lana für Marko? In seinen eigenen Worten.
+1. **Problem einordnen:** Das Protokoll fragt nach der Beziehung zur Person.
+2. **Denkrichtung:** Keins der vier Kästchen passt.
+3. **Konkreter Ansatz:** Was ist Mala für Marko? In seinen eigenen Worten.
 4. **Nächster Schritt:** Ins Feld einen eigenen Satz schreiben.
 
 ### „Und Sie?“ `e3g`
@@ -2050,8 +2059,8 @@ Offen, wenn: `!(M.k3DayReady&&M.k3DayReady(G)) && G.phase==='k3_d2' && F(G,'k3.s
 
 1. **Problem einordnen:** An der Alten Brücke wollen die Australier spielen. Dino lässt sie nicht.
 2. **Denkrichtung:** Dino nimmt kein Geld. Er nimmt Geschichten. Wahre.
-3. **Konkreter Ansatz:** Marko hat Geschichten im Notizbuch: der Wartende, die Eierfrau, der Fahrer.
-4. **Nächster Schritt:** An der Alten Brücke mit Dino reden und ihm eine Geschichte aus dem Notizbuch erzählen.
+3. **Konkreter Ansatz:** Marko hat Geschichten gesammelt: der Wartende, die Eierfrau, der Fahrer.
+4. **Nächster Schritt:** An der Alten Brücke mit Dino reden: „Die Australier wollen am Brückenkopf spielen.“ Dann eine Geschichte erzählen, etwa „Der Wartende“.
 
 ### Die letzte Strophe `x3d`
 
@@ -2120,10 +2129,10 @@ Offen, wenn: `G.phase==='k3_d2_n' && I(G,'vaga') && !F(G,'k3.z.vaga')`
 
 Offen, wenn: `G.phase==='k3_d3' && N(G,'a3_pencil') && !I(G,'olovka_mala') && !F(G,'k3.z.pencilGiven') && N(G,'l3_twosearches')`
 
-1. **Problem einordnen:** Zlata hat Lanas Bleistift in der Schublade. Siebzehn Jahre.
+1. **Problem einordnen:** Zlata hat Malas Bleistift in der Schublade. Siebzehn Jahre.
 2. **Denkrichtung:** Sie gibt ihn nicht her, solange sie nicht weiß, für wen.
 3. **Konkreter Ansatz:** Sie fragt, ob jemand das Mädchen sucht. Darauf gibt es eine wahre Antwort.
-4. **Nächster Schritt:** Zlata nach dem Bleistift fragen und ihr sagen, dass die Mutter sie sucht.
+4. **Nächster Schritt:** Zlata nach dem Bleistift fragen und ihr sagen: Wenn sie einer sucht, sucht er einen anderen Namen.
 
 ### Veras Nacht `x3l`
 
@@ -2318,7 +2327,7 @@ Offen, wenn: `G.phase==='k3_d3' && !!(M.k3DayReady && M.k3DayReady(G))`
 
 Offen, wenn: `G.phase==='k3_epi' && !!(M.k3DayReady && M.k3DayReady(G))`
 
-1. **Problem einordnen:** Mala war auf der Brücke. Gegen Mittag kommt Nada.
+1. **Problem einordnen:** Mala war auf der Brücke. Gegen Mittag kommt Frau Kolar.
 2. **Denkrichtung:** Der Rest des Tages kommt von selbst.
 3. **Konkreter Ansatz:** Nichts mehr suchen.
 4. **Nächster Schritt:** Einen Moment warten: Der nächste Abschnitt beginnt von selbst.
@@ -2811,7 +2820,7 @@ Offen, wenn: `P(G,['k4_pro','k4_d1','k4_d2','k4_d3','k4_d4','k4_d5']) && !!(M.k4
 3. **Konkreter Ansatz:** Nichts mehr suchen.
 4. **Nächster Schritt:** Einen Moment warten: Der nächste Abschnitt beginnt von selbst.
 
-## Kapitel 5: Sarajevo (25 Themen)
+## Kapitel 5: Sarajevo (30 Themen)
 
 ### Ankunft `h5a`
 
@@ -2833,16 +2842,34 @@ Offen, wenn: `G.phase==='k5_pro' && F(G,'k5.p.hajra') && !N(G,'b5_hand')`
 
 ### Haus 7 `h5c`
 
-Offen, wenn: `G.phase==='k5_pro' && N(G,'b5_hand') && !F(G,'k5.p.nada')`
+Offen, wenn: `G.phase==='k5_pro' && N(G,'b5_hand') && !F(G,'k5.p.seventh')`
 
-1. **Problem einordnen:** Mama will Haus 7 sehen. Und Nada wartet im neunten Stock.
-2. **Denkrichtung:** Alipašino Polje, die Hochhäuser.
-3. **Konkreter Ansatz:** *je nach Stand:* „Mama bleibt im siebten Stock. Nada wohnt zwei Stockwerke höher.“ / „Durch die Eingangshalle die Treppe hinauf. Im siebten Stock bleibt Mama stehen.“
-4. **Nächster Schritt:** *je nach Stand:* „Die Treppe weiter hinauf zu Nada, allein.“ / „Mit Mama in den siebten Stock, dann allein weiter hinauf zu Nada.“
+1. **Problem einordnen:** Mama will Haus 7 sehen. Unsere alte Tür.
+2. **Denkrichtung:** Alipašino Polje, die Hochhäuser. Siebter Stock.
+3. **Konkreter Ansatz:** *je nach Stand:* „Die Treppe hinauf, bis in den siebten Stock. Mama will an unsere alte Tür.“ / „In der Eingangshalle sitzt Dragica. Dann die Treppe hinauf.“
+4. **Nächster Schritt:** *je nach Stand:* „Im Treppenhaus mit Mama in den siebten Stock gehen.“ / „Mit dem Stadtplan nach Alipašino Polje, durch den Hauseingang in die Halle, dann die Treppe hinauf.“
+
+### Bistrik `h5n0`
+
+Offen, wenn: `G.phase==='k5_d1' && !F(G,'k5.d1.name')`
+
+1. **Problem einordnen:** Frau Kolar hat angerufen. Die Probe aus Skela hat eine Mutter gefunden.
+2. **Denkrichtung:** Sie wohnt in Bistrik, unter der Brauerei. Um drei. Den Namen sagt sie selbst.
+3. **Konkreter Ansatz:** *je nach Stand:* „Die Klingel geht nicht. Hier klopft man.“ / „Frau Kolar wartet an der Haustür.“
+4. **Nächster Schritt:** *je nach Stand:* „An Nadas Tür klopfen (die Tür benutzen).“ / „Mit dem Stadtplan nach „Bistrik – Nada“ fahren.“
+
+### Lanas Zimmer `h5x`
+
+Offen, wenn: `G.phase==='k5_d1' && F(G,'k5.d1.name') && (!N(G,'f5_page')\|\|!N(G,'s5_mappe')\|\|!N(G,'f5_klopf'))`
+
+1. **Problem einordnen:** Nada hat gesagt: Gehen Sie in ihr Zimmer.
+2. **Denkrichtung:** Lanas Zimmer: ihre Zeichnungen, ihr Skizzenbuch, Nadas Mappe. Und übermorgen ist ihr Geburtstag.
+3. **Konkreter Ansatz:** *je nach Stand:* „Das Skizzenbuch auf Lanas Schreibtisch.“ / „Die graue Mappe auf Lanas Schreibtisch.“ / „Nada nach dem dritten März fragen.“
+4. **Nächster Schritt:** *je nach Stand:* „In Lanas Zimmer das Skizzenbuch lesen.“ / „In Lanas Zimmer den Schreibtisch lesen (die Mappe).“ / „Mit Nada reden: „Am dritten März ist ihr Geburtstag …““
 
 ### Nadas Tafel `h5d`
 
-Offen, wenn: `G.phase==='k5_d1' && !N(G,'s5_frist')`
+Offen, wenn: `G.phase==='k5_d1' && F(G,'k5.d1.name') && !N(G,'s5_frist')`
 
 1. **Problem einordnen:** Nada hat für Lanas Grab eine Tafel bestellt.
 2. **Denkrichtung:** Bei einem Kupferschmied, der genau graviert, was man ihm sagt.
@@ -2851,10 +2878,10 @@ Offen, wenn: `G.phase==='k5_d1' && !N(G,'s5_frist')`
 
 ### Die Hand `h5e`
 
-Offen, wenn: `G.phase==='k5_d1' && !N(G,'b5_reihe')`
+Offen, wenn: `G.phase==='k5_d1' && F(G,'k5.d1.name') && !N(G,'b5_reihe')`
 
-1. **Problem einordnen:** Eine Hand auf meinen Augen, ein nasser Ärmel, Malz.
-2. **Denkrichtung:** Malz riecht man an der Brauerei. Dort war es.
+1. **Problem einordnen:** Eine Hand auf meinen Augen, ein nasser Ärmel, eine junge Stimme.
+2. **Denkrichtung:** Es hat nach Malz gerochen. Malz riecht man an der Brauerei.
 3. **Konkreter Ansatz:** An der Brauerei pocht mein Kopf. Mala soll den Hahn spüren. *(Mala: Ich spüre den Hahn an der Brauerei.)*
 4. **Nächster Schritt:** Zur Brauerei fahren und als Mala den Hahn spüren. *(Mala: An der Brauerei den Hahn spüren.)*
 
@@ -2889,7 +2916,7 @@ Offen, wenn: `G.phase==='k5_n1' && F(G,'k5.n1.atem') && N(G,'b5_hamdija')`
 
 Offen, wenn: `G.phase==='k5_n1' && F(G,'k5.n1.eve') && !F(G,'k5.n1.home')`
 
-1. **Problem einordnen:** Es ist spät. Ana bringt die Kinder zu Hajra.
+1. **Problem einordnen:** Es ist spät. Nada ist müde.
 2. **Denkrichtung:** Ich schlafe in der Pension, in Kovači.
 3. **Konkreter Ansatz:** Nadas Wohnungstür.
 4. **Nächster Schritt:** An der Wohnungstür gute Nacht sagen.
@@ -2909,8 +2936,8 @@ Offen, wenn: `P(G,['k5_d2','k5_n1']) && N(G,'s5_brett') && !N(G,'s5_beide')`
 
 1. **Problem einordnen:** Nada und Zlata müssen sich einigen. Mala entscheidet nicht für sie, ich auch nicht.
 2. **Denkrichtung:** Warum hat jede diesen Namen geschrieben? Das Brett weiß es. Und Nadas Briefe.
-3. **Konkreter Ansatz:** Mala soll das Brett im Flur spüren. Und die Mappe in Lanas Zimmer. *(Mala: Ich spüre das Brett. Und Mamas Mappe.)*
-4. **Nächster Schritt:** *je nach Stand:* „Als Mala das Brett im Flur spüren.“ / „Als Mala das Brett im Flur spüren.“ / „Als Mala die Mappe in Lanas Zimmer spüren.“ / „Als Mala die Mappe in Lanas Zimmer spüren.“ / „Die beiden Nachhall-Notizen im Notizbuch verbinden.“
+3. **Konkreter Ansatz:** Mala soll das Brett bei Nada spüren. Und die Mappe in Lanas Zimmer. *(Mala: Ich spüre das Brett. Und Mamas Mappe.)*
+4. **Nächster Schritt:** *je nach Stand:* „Als Mala das Brett bei Nada spüren.“ / „Als Mala das Brett bei Mama spüren.“ / „Als Mala den Schreibtisch in Lanas Zimmer spüren.“ / „Als Mala meinen Schreibtisch spüren.“ / „Die beiden Nachhall-Notizen im Notizbuch verbinden.“
 
 ### Die Tafel `h5j`
 
@@ -2919,52 +2946,70 @@ Offen, wenn: `G.phase==='k5_d2' && N(G,'s5_beide') && !F(G,'k5.s.mounted')`
 1. **Problem einordnen:** *je nach Stand:* „Sie haben sich geeinigt. Jetzt muss es graviert werden.“ / „Beide haben recht. Jede muss hören, was die andere wollte.“
 2. **Denkrichtung:** *je nach Stand:* „Was steht schon auf dem Brett?“ / „Was hat Zlata gewollt, was Nada? Und was steht schon auf dem Brett?“
 3. **Konkreter Ansatz:** *je nach Stand:* „Zlata sagen, warum Nada siebzehn Jahre geschrieben hat.“ / „Nada sagen, warum Zlata „Mala“ geschrieben hat.“ / „Was steht schon auf dem Brett, und was hat nur Nada? Das muss ich erst selbst zusammenlegen.“ / „Beiden die zwei Hälften vorschlagen: oben die Tafel, unten das Brett.“ / „Zu Nedžad: Name und Geburt aufs Messing. Der Tod steht schon auf dem Brett.“
-4. **Nächster Schritt:** *je nach Stand:* „Im Notizbuch „Damit man sie findet“ und „Zlatas Brett“ verbinden.“ / „Mit Nada und Zlata reden, jeder sagen, was die andere wollte, dann die zwei Hälften vorschlagen.“ / „Bei Nedžad gravieren lassen: „LANA DELIĆ“, „3. 3. 1976“, keine dritte Zeile.“ / „Zurück zu Nada: Vlado montiert Tafel und Brett.“
+4. **Nächster Schritt:** *je nach Stand:* „Im Notizbuch „Damit man sie findet“ und „Zlatas Brett“ verbinden.“ / „Bei Nada mit Nada und Zlata reden, jeder sagen, was die andere wollte, dann die zwei Hälften vorschlagen.“ / „Bei Nedžad gravieren lassen: „LANA DELIĆ“, „3. 3. 1976“, keine dritte Zeile.“ / „Zurück zu Nada nach Bistrik: Vlado montiert Tafel und Brett.“
 
 ### Hamdija `h5k`
 
 Offen, wenn: `G.phase==='k5_d2' && N(G,'b5_hamdija') && !F(G,'k5.b.gone')`
 
 1. **Problem einordnen:** *je nach Stand:* „Er lässt mich nicht an den Kasten hinter dem Hahn.“ / „Er glaubt mir nicht, dass ich der Junge bin.“ / „Einer hat mich damals festgehalten. Wer, habe ich noch nicht zu Ende gedacht.“ / „Für ihn ist April 1993. Er weiß nicht, was aus den Gräbern wurde.“ / „k5.b.listKolar“ / „Er muss mich erkennen.“ / „k5.b.listKolar“ / „Die Liste muss zu Frau Kolar.“ / „Er muss hören, was aus den sieben geworden ist.“ / „Er ist bereit zu gehen.“
-2. **Denkrichtung:** *je nach Stand:* „Was ist im Kasten?“ / „Was weiß nur der Junge von damals?“ / „Die Hand auf den Augen roch nach Malz. Und vorn am Hahn hob einer die Hand.“ / „Frau Kolar weiß, was aus dem Grab an der Brauerei wurde.“ / „k5.b.listKolar“ / „Die gefüllten Kanister. Und der Rechenschieber.“ / „k5.b.listKolar“ / „Drei Tote haben noch keinen Namen.“ / „Sie sind gefunden. Alle sieben.“ / „Er kann jetzt gehen.“
+2. **Denkrichtung:** *je nach Stand:* „Was ist im Kasten?“ / „Was weiß nur der Junge von damals?“ / „Die Hand auf meinen Augen war klein. Und der Mann mit der Schürze stand vorn am Hahn.“ / „Frau Kolar weiß, was aus dem Grab an der Brauerei wurde.“ / „k5.b.listKolar“ / „Die gefüllten Kanister. Und der Rechenschieber.“ / „k5.b.listKolar“ / „Drei Tote haben noch keinen Namen.“ / „Sie sind gefunden. Alle sieben.“ / „Er kann jetzt gehen.“
 3. **Konkreter Ansatz:** *je nach Stand:* „Mala geht durch Wände. Auch in einen Blechkasten.“ / „Ich gehe durch den Kasten.“ / „Mala soll den Tag spüren: am Hahn, in der Mitte, an der Brücke.“ / „Ich spüre den Tag: am Hahn, in der Mitte, an der Brücke.“ / „Die Hand an den Kanistern und der Tag am Hahn gehören zusammen.“ / „In der Gerichtsmedizin nach dem Grab an der Brauerei fragen.“ / „k5.b.listKolar“ / „Ihm beides sagen: die Kanister und den Rechenschieber.“ / „k5.b.listKolar“ / „Die Liste in die Gerichtsmedizin bringen.“ / „Zu Hamdija an den Hahn.“ / „Mala öffnet die Schwelle. Am Hahn.“ / „Ich mache ihm Licht. Am Hahn.“
-4. **Nächster Schritt:** *je nach Stand:* „Als Mala den Kasten hinter dem Hahn ansehen.“ / „Als Mala den Hahn, die Mitte und die Brücke spüren.“ / „Im Notizbuch „Nemoj gledati“ und „Der neunzehnte April“ verbinden.“ / „Frau Kolar nach dem Grab an der Brauerei fragen.“ / „k5.b.listKolar“ / „Den Blechkasten hinter dem Hahn öffnen.“ / „k5.b.listKolar“ / „Mit Hamdija reden und die Kanister und den Rechenschieber nennen.“ / „k5.b.listKolar“ / „Frau Kolar die Liste geben.“ / „Mit Hamdija reden: Sie sind gefunden.“ / „Als Mala Hamdija hinüberbringen.“
+4. **Nächster Schritt:** *je nach Stand:* „Als Mala den Kasten hinter dem Hahn ansehen.“ / „Als Mala den Hahn, die Mitte und die Brücke spüren.“ / „Im Notizbuch „Wer hat mich festgehalten?“ und „Der neunzehnte April“ verbinden.“ / „Frau Kolar nach dem Grab an der Brauerei fragen.“ / „k5.b.listKolar“ / „Den Blechkasten hinter dem Hahn öffnen.“ / „k5.b.listKolar“ / „Mit Hamdija reden und die Kanister und den Rechenschieber nennen.“ / „k5.b.listKolar“ / „Frau Kolar die Liste geben.“ / „Mit Hamdija reden: Sie sind gefunden.“ / „Als Mala Hamdija hinüberbringen.“
+
+### Die Frau mit dem Kinderwagen `h5s`
+
+Offen, wenn: `G.phase==='k5_d2' && F(G,'k5.b.gone') && !F(G,'k5.sen.gone')`
+
+1. **Problem einordnen:** *je nach Stand:* „Hamdija hat zur Stelle neben dem Hahn gesehen. „Frag sie.““ / „Sie will nicht „die mit dem Kinderwagen“ heißen. Wie heißt sie?“ / „Am Griff steht der Name ihres Kindes. Wer kannte die Mutter?“ / „Senada, aus der Kovači, vorher aus den Hochhäusern. Der Nachname fehlt.“ / „Sie will bei ihrem Namen gerufen werden.“ / „Sie hat ihren Namen. Sie kann gehen.“
+2. **Denkrichtung:** *je nach Stand:* „Mala sieht, was ich nicht sehe.“ / „Ich sehe sie. Er nicht.“ / „Mala soll den Kinderwagen spüren.“ / „Ich spüre den Griff.“ / „Hajra kennt die halbe Kovači.“ / „In Haus 7 kennt Dragica jeden, der je im Hausbuch stand.“ / „Sie bei ihrem ganzen Namen rufen.“ / „Mala bringt sie hinüber.“ / „Ich mache ihr Licht.“
+3. **Konkreter Ansatz:** *je nach Stand:* „An der Brauerei als Mala die Stelle neben dem Hahn ansehen.“ / „Als Mala die Frau mit dem Kinderwagen spüren.“ / „In der Pension Hajra nach Amra fragen.“ / „In Haus 7 Dragica nach Senada fragen oder das Hausbuch lesen.“ / „An der Brauerei mit ihr reden: „Senada Hodžić.““ / „Als Mala Senada hinüberbringen.“
+4. **Nächster Schritt:** *je nach Stand:* „Zu Mala wechseln und an der Brauerei die leere Stelle neben dem Hahn ansehen.“ / „Als Mala die Frau mit dem Kinderwagen spüren.“ / „Mit dem Stadtplan nach Kovači, mit Hajra reden: „Kannten Sie eine Amra?““ / „Mit dem Stadtplan nach Alipašino Polje, in der Halle mit Dragica reden oder das Hausbuch lesen.“ / „An der Brauerei mit der Frau reden und „Senada Hodžić.“ wählen.“ / „Als Mala Senada hinüberbringen.“
+
+### Vorn `h5t`
+
+Offen, wenn: `G.phase==='k5_d2' && F(G,'k5.sen.gone') && !N(G,'b5_tausch')`
+
+1. **Problem einordnen:** Ein Mädchen mit zwei Flaschen, vorn in der Schlange. Ein Mann in blauer Jacke.
+2. **Denkrichtung:** Mala will nach vorn. Dahin, wo die Schlange anfing.
+3. **Konkreter Ansatz:** Die Mitte der Gasse. Der helle Fleck im Pflaster. *(Mala: Der helle Fleck in der Gasse. Da stand ich.)*
+4. **Nächster Schritt:** An der Brauerei als Mala die Mitte der Gasse spüren.
+
+### Die Seite `h5u`
+
+Offen, wenn: `G.phase==='k5_d2' && N(G,'b5_tausch') && !F(G,'k5.d2.page')`
+
+1. **Problem einordnen:** Was hat Lana am Abend des neunzehnten April zu Hause gemacht?
+2. **Denkrichtung:** Nada weiß es. In Lanas Skizzenbuch fehlt eine Seite.
+3. **Konkreter Ansatz:** Nach Bistrik, zu Nada. Allein. Mala wartet auf der Treppe.
+4. **Nächster Schritt:** In Nadas Wohnung mit Nada reden: „Ist Lana am neunzehnten April ohne Wasser nach Hause gekommen?“
 
 ### Lanas Begräbnis `h5fun`
 
 Offen, wenn: `G.phase==='k5_fun' && !F(G,'k5.fun.done')`
 
 1. **Problem einordnen:** Heute wird Lana begraben.
-2. **Denkrichtung:** Alle sind gekommen. Nada und Zlata stehen am Pfosten.
+2. **Denkrichtung:** Alle sind gekommen. Nada und Zlata stehen am Pfosten, Mama ein Stück abseits.
 3. **Konkreter Ansatz:** Am Grab gibt es nichts zu lösen.
-4. **Nächster Schritt:** Eine Wahl am Grab treffen. Beide sind richtig.
-
-### Wem gehören die Fahrscheine? `h5l`
-
-Offen, wenn: `G.phase==='k5_d2_n' && !N(G,'f5_jasna')`
-
-1. **Problem einordnen:** *je nach Stand:* „Nicht Nada. Wem dann?“ / „Mala sagt: für Nada. Stimmt das?“
-2. **Denkrichtung:** *je nach Stand:* „Wer war samstags dabei? Und wer kann nicht hinauf?“ / „Wer war samstags dabei? Wer nicht?“
-3. **Konkreter Ansatz:** *je nach Stand:* „Nada nach den Samstagen fragen.“ / „„Für Mama. Wer sonst?“ und „Das war euer Samstag“ verbinden.“ / „Was hat Mama an der Treppe im siebten Stock gesagt, bevor Šehić kam?“
-4. **Nächster Schritt:** *je nach Stand:* „Im Notizbuch „Wer sonst?“ und „Euer Samstag“ verbinden.“ / „Im Notizbuch „Nicht Nada“ und „Mama kann nicht hinauf“ verbinden.“
+4. **Nächster Schritt:** Die Wahlen am Grab treffen. Jede ist richtig.
 
 ### Das Totenmahl `h5l2`
 
 Offen, wenn: `G.phase==='k5_d2_n' && !F(G,'k5.e.meal')`
 
-1. **Problem einordnen:** Alle sitzen an Nadas Tisch.
-2. **Denkrichtung:** Zwei Frauen, die achtzehn Jahre nicht miteinander geredet haben.
+1. **Problem einordnen:** Alle sitzen an Nadas Tisch. Mama an einem Ende, Nada am anderen.
+2. **Denkrichtung:** Zwei Mütter. Sie reden über Plätzchen, nicht über April.
 3. **Konkreter Ansatz:** Mit Mama reden. Und mit Nada.
 4. **Nächster Schritt:** Mit Mama und mit Nada reden, bis der Abend weitergeht.
 
-### Bis es hell wird `h5l4`
+### Achtzehn Jahre `h5l4`
 
 Offen, wenn: `G.phase==='k5_d2_n' && F(G,'k5.n2.started') && !F(G,'k5.n2.done')`
 
-1. **Problem einordnen:** Die Žuta tabija. Mala hat sich gefragt.
-2. **Denkrichtung:** Erst ich. Was will ich? Ehrlich.
-3. **Konkreter Ansatz:** „Es gibt kein Falsches. Es gibt nur ‚nur müde‘.“
-4. **Nächster Schritt:** Antworten. Jede der drei Antworten ist ehrlich.
+1. **Problem einordnen:** Die Žuta tabija. Mala wartet auf der Mauer.
+2. **Denkrichtung:** Papa ist an ihrer Stelle gestorben. War sie nur seinetwegen bei mir?
+3. **Konkreter Ansatz:** Fragen und antworten. Ehrlich.
+4. **Nächster Schritt:** Eine der Antworten wählen. Keine ist falsch.
 
 ### Der Samstag `h5l3`
 
@@ -2977,12 +3022,12 @@ Offen, wenn: `G.phase==='k5_d2_n' && F(G,'k5.n2.done') && !F(G,'k5.sat.started')
 
 ### Zehn nach elf `h5m`
 
-Offen, wenn: `G.phase==='k5_sat' && !F(G,'k5.sat.tickets')`
+Offen, wenn: `G.phase==='k5_sat' && !F(G,'k5.sat.knock')`
 
-1. **Problem einordnen:** Heute ist ihr Samstag.
-2. **Denkrichtung:** Wo hat Mama Lana die Tür aufgemacht?
-3. **Konkreter Ansatz:** Um elf in den siebten Stock. Šehić sperrt auf.
-4. **Nächster Schritt:** Im siebten Stock Mama an der alten Tür Malas Dose geben. Dann nichts mehr tun.
+1. **Problem einordnen:** Heute ist Lanas Geburtstag. Um zehn nach elf.
+2. **Denkrichtung:** Nada hat erzählt, wie Lana an jedem Geburtstag an ihre Tür geklopft hat.
+3. **Konkreter Ansatz:** *je nach Stand:* „k5.sat.atDoor“ / „Zweimal kurz, einmal lang. Das Lange zuletzt.“ / „Zweimal kurz. Einmal lang. Das Lange zuletzt.“ / „Nach Bistrik, an Nadas Tür. Mala kann nicht klopfen. Ich schon.“
+4. **Nächster Schritt:** *je nach Stand:* „k5.sat.atDoor“ / „Nadas Tür benutzen und „Klopf. Klopf. Klooopf.“ wählen.“ / „Mit dem Stadtplan nach „Bistrik – Nada“ fahren.“
 
 ### Nadas Küche `h5n`
 
@@ -2995,19 +3040,28 @@ Offen, wenn: `G.phase==='k5_sat' && F(G,'k5.sat.knock') && !F(G,'k5.sat.drawn')`
 
 ### Hinauf zu Ruža `h5q`
 
-Offen, wenn: `G.phase==='k5_sat' && F(G,'k5.sat.rode') && !F(G,'k5.sat.gate')`
+Offen, wenn: `G.phase==='k5_sat' && F(G,'k5.sat.rode') && !F(G,'k5.sat.atGate')`
 
-1. **Problem einordnen:** Jeder Samstag hat oben aufgehört. Bei Großmutter, in Vratnik.
-2. **Denkrichtung:** Mala will hinauf. Zu Fuß, wie früher.
+1. **Problem einordnen:** Hajras Taschen. Das Mittagessen ist unter Ružas Dach, in Vratnik.
+2. **Denkrichtung:** Zu Fuß hinauf. Die Hände voll.
 3. **Konkreter Ansatz:** Die Gasse nach Vratnik, am oberen Ende des Platzes.
 4. **Nächster Schritt:** Die Gasse nach Vratnik benutzen.
+
+### Ružas Tor `h5v`
+
+Offen, wenn: `G.phase==='k5_sat' && F(G,'k5.sat.atGate') && !F(G,'k5.sat.tor')`
+
+1. **Problem einordnen:** Die Hände sind voll. Ich kann nicht klopfen.
+2. **Denkrichtung:** Wer kann klopfen, wenn ich es nicht kann?
+3. **Konkreter Ansatz:** Mala klopft. Zweimal kurz, einmal lang. *(Mala: Ich klopfe. Diesmal hört man es.)*
+4. **Nächster Schritt:** Zu Mala wechseln und Ružas Tor spüren. *(Mala: Ružas Tor spüren.)*
 
 ### Unter Ružas Dach `h5r`
 
 Offen, wenn: `G.phase==='k5_sat' && F(G,'k5.sat.gate') && !F(G,'k5.sat.done')`
 
 1. **Problem einordnen:** Alle sitzen in Ružas Küche. Sechs Tassen.
-2. **Denkrichtung:** Mama hat etwas auf dem Herzen. Ich sehe es an ihren Händen.
+2. **Denkrichtung:** Die Fahrscheine sind noch in meiner Tasche.
 3. **Konkreter Ansatz:** Mama am Tisch.
 4. **Nächster Schritt:** Mit Mama reden.
 
@@ -3025,7 +3079,7 @@ Offen, wenn: `G.phase==='k5_epi' && !F(G,'k5.e.water')`
 Offen, wenn: `G.phase==='k5_epi' && F(G,'k5.e.funeral') && !F(G,'k5.e.done')`
 
 1. **Problem einordnen:** Das Fenster neben dem Tisch ist beschlagen.
-2. **Denkrichtung:** Lana hat mir das Zeichnen beigebracht. Die Räder habe ich nie gekonnt.
+2. **Denkrichtung:** Lana hat Räder nie gemalt. Papa schon. Ich habe es nie gekonnt.
 3. **Konkreter Ansatz:** Das Fenster in Ružas Küche.
 4. **Nächster Schritt:** Das Fenster benutzen.
 
@@ -3033,7 +3087,7 @@ Offen, wenn: `G.phase==='k5_epi' && F(G,'k5.e.funeral') && !F(G,'k5.e.done')`
 
 Offen, wenn: `P(G,['k5_pro','k5_d1','k5_d2','k5_d2_n','k5_epi','k5_fun','k5_sat']) && !!(M.k5DayReady && M.k5DayReady(G))`
 
-1. **Problem einordnen:** *je nach Stand:* „Mama hat Haus 7 gesehen, Nada weiß, dass wir da sind.“ / „Für den Donnerstag ist alles getan. Es wird Abend.“ / „Hamdija ist gegangen, die Tafel ist fertig. Es ist bald zwei.“ / „Ich weiß, wem die Fahrscheine gehören. Der Abend geht zu Ende.“ / „Das Wasser ist in Ružas Küche. Gleich ist elf.“ / „Das Begräbnis ist vorbei.“ / „Der Samstag ist zu Ende.“ / „Für jetzt ist alles getan.“
+1. **Problem einordnen:** *je nach Stand:* „Mama hat unsere alte Tür gesehen.“ / „Für den Donnerstag ist alles getan. Es wird Abend.“ / „Hamdija und Senada sind gegangen, die Tafel ist fertig, Nada hat mir die Seite gegeben. Es ist bald zwei.“ / „Der Abend geht zu Ende.“ / „Das Wasser ist in Ružas Küche. Gleich ist elf.“ / „Das Begräbnis ist vorbei.“ / „Der Samstag ist zu Ende.“ / „Für jetzt ist alles getan.“
 2. **Denkrichtung:** Der Rest kommt von selbst.
 3. **Konkreter Ansatz:** Nichts mehr suchen.
 4. **Nächster Schritt:** Einen Moment warten: Der nächste Abschnitt beginnt von selbst.
