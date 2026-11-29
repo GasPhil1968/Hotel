@@ -31,7 +31,7 @@ Object.assign(M.INTRO,{
   milka:{u:'Eine sehr alte Frau auf einer Bank, um die herum Tauben sitzen.',
     m:async function(A){ var Mi=A.npc('milka'); await Mi.say('Setzen Sie sich, junger Mann, oder gehen Sie weiter. Die Tauben mögen keine Unentschlossenen.'); await A.m('Marko.'); await Mi.say('Milka. Obala vierzehn, zweiter Stock, seit neunundvierzig. Ich habe alle Brücken überlebt. Fast.'); }},
   dragica:{auto:true, u:'Eine alte Frau im rosa Morgenmantel in einem Sessel neben dem Heizkörper.',
-    m:async function(A){ var D=A.npc('dragica'); await D.say('Moment, Moment, Moment. Komm her. Ins Licht.'); await A.wait(800); await D.say('Mali Marko vom Siebten!'); A.note('s3_dragica'); await A.m('…Ja.'); await D.say('Dragica! Teta Dragica! Ich habe dir das Radfahren beigebracht, auf dem Hof, und du bist in die Pappeln gefahren.'); await D.say('Siebzehn Jahre! Und du hast die gleichen Ohren.'); }},
+    m:async function(A){ var D=A.npc('dragica'); await D.say('Moment, Moment, Moment. Komm her. Ins Licht.'); await A.wait(800); await D.say('Marko! Marko vom Siebten!'); A.note('s3_dragica'); await A.m('…Ja.'); await D.say('Dragica! Teta Dragica! Ich habe dir das Radfahren beigebracht, auf dem Hof, und du bist in die Pappeln gefahren.'); await D.say('Siebzehn Jahre! Und du guckst immer noch, als hättest du etwas kaputt gemacht.'); }},
   sehic:{u:'Ein korrekter Herr mit Krawatte und einem Schlüsselbund am Gürtel.',
     m:async function(A){ var S=A.npc('sehic'); await S.say('Sie sind nicht von hier.'); await A.m('Doch. Früher.'); await S.say('Sulejman Šehić. Vorsitzender des Hausrats. Wenn Sie etwas wollen: schriftlich. Wenn Sie etwas kaputt machen: auch schriftlich.'); }},
   mirza:{u:'Ein junger Mann in blauer Arbeitsjacke mit einem Besen. Seine linke Hand trägt einen Handschuh, dem zwei Finger fehlen.',
@@ -40,7 +40,6 @@ Object.assign(M.INTRO,{
     m:async function(A){ var Se=A.npc('selma'); await Se.say('Wenn Sie wegen des Aufzugs hier sind: Er geht nicht. Er ist nie gegangen.'); await A.m('Ich bin nicht wegen des Aufzugs hier.'); await Se.say('Schade. Selma. Dritter Stock. Mit Baby und ohne Aufzug.'); }},
   damir:{auto:true, u:'Ein Straßenbahnfahrer in Pause, Zigarette, Uniform offen.',
     m:async function(A){ var D=A.npc('damir'); await D.say('Die Bahn fährt in vier Minuten. Ohne mich nicht.'); await A.m('Ich will nicht mitfahren.'); await D.say('Damir. Linie drei, seit elf Jahren. Ich fahre nach vorn, nicht zurück. Was wollen Sie?'); }},
-  nada:{u:'Eine schmale grauhaarige Frau am Küchentisch.', m:async function(A){ } },
   tomaz:{u:'Ein junger Mann in Cordjacke unter der Uhr. Siebziger Jahre, durch und durch.',
     m:async function(A){ var T=A.npc('tomaz'); eat(A,'tzFirst'); await T.say('Oprostite … koliko je ura?'); await A.m('Zehn vor elf.'); await T.say('Elf? Nein. Sehen Sie, die Kula. Es ist noch nicht sieben.'); A.note('s1_tomaz'); await T.say('Tomaž. Ich warte auf jemanden.'); },
     g:async function(A){ var T=A.npc('tomaz'); eat(A,'tzFirst'); await T.say('Du bist auch nicht von hier, Mädchen.'); await A.g('Doch. Glaube ich.'); await T.say('Tomaž. Ich warte auf Emina. Um sieben.'); A.note('s1_tomaz'); }},
@@ -49,6 +48,8 @@ Object.assign(M.INTRO,{
   zora:{u:'Vor der Tafel ist es kälter als im Rest des Raums.',
     g:async function(A){ var Z=A.npc('zora'); eat(A,'zrFirst'); await Z.say('Hodžić Mirza? Karić Selma? Kovač Damir?'); await A.wait(800); await Z.say('Niemand.'); await Z.face('L'); await Z.say('Ah, du. Zora Marić. Lehrerin. Du bist zu spät. Setz dich.'); A.note('s3_roll'); }},
   alija:{u:'Eine Betonplatte mit vier abgesägten Stahlstümpfen.',
-    g:async function(A){ var Al=A.npc('alija'); eat(A,'alFirst'); await Al.say('Novine? Karte?'); await A.g('Sie verkaufen noch?'); await Al.say('Alija. Kiosk Alija, seit dreiundsechzig. Immer offen. Auch wenn keine Bahn fährt.'); await A.wait(600); await Al.say('Dich kenne ich doch. Die Kleine vom Neunten. Mit dem Mali.'); }}
+    g:async function(A){ var Al=A.npc('alija'); eat(A,'alFirst'); await Al.say('Novine? Karte?'); await A.g('Sie verkaufen noch?'); await Al.say('Alija. Kiosk Alija, seit dreiundsechzig. Immer offen. Auch wenn keine Bahn fährt.'); await A.wait(600); await Al.say('Dich kenne ich doch. Die mit den nassen Schuhen.'); }},
+  bekir:{u:'Neben dem Bus ist es kälter als anderswo.',
+    g:async function(A){ var Bk=A.npc('bekir'); await A.narrate('Mala klopft an die Tür des alten Busses. Zweimal kurz, einmal lang.'); await A.wait(700); await Bk.say('Ja, ja. Ich komme.'); }}
 });
 })(M);

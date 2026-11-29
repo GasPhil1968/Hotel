@@ -32,10 +32,10 @@ async function build(html) {
     await FX.load(D, 'k2_14_zwei_siebenen.json', { delNotes: ['s1_bracelet'] }); await drain();
     seqs.push({ src: 'variante:K2-B05', states: [await snap('K2-B05 Zwei Siebenen ohne das Armband')] });
   }
-  // K2-B07 (f4): Wärmefach aufgebrochen, Nachricht ungelesen im Gepäck (Spielstand von vor P01)
+  // K2-B07 (f7, Kanon 11/2026): in Großmutters Küche, Herd gespürt, das Wärmefach noch zu (Stemmeisen in der Tasche)
   {
-    await FX.load(D, 'k2_58_finale.json', { pos: 'kuca', addInv: ['rcm', 'key_kuca', 'chisel'], addNotes: ['f2_postcard', 'f2_oven'], delNotes: ['f2_rcm'], setFlags: { 'k2.f2.kuca': true }, rooms: { kuca: { msgTaken: true } } }); await drain();
-    seqs.push({ src: 'variante:K2-B07', states: [await snap('K2-B07 Wärmefach leer, Nachricht ungelesen')] });
+    await FX.load(D, 'k2_58_finale.json', { pos: 'kuca', addInv: ['key_kuca', 'chisel', 'photo_full'], addNotes: ['f2_photo', 'f2_oven'], setFlags: { 'k2.f2.kuca': true, 'k2.f2.opened': true } }); await drain();
+    seqs.push({ src: 'variante:K2-B07', states: [await snap('K2-B07 Herd gespürt, Wärmefach zu')] });
   }
   // K5-B02: beide Sätze gesagt, ohne „Zwei Hälften“
   {
@@ -62,7 +62,7 @@ async function build(html) {
   // K1 Fall 3: der Anruf wurde beim Laden unterbrochen, Marko ist unterwegs (k3_call)
   await vary('K1-Anruf', [async () => { await FX.load(D, 'k1_53_fall3.json', { delFlags: ['c3.call'], pos: 'riva' }); await drain(); return 'K1 Fall 3, Anruf noch nicht angenommen'; }]);
   // K2: das Versprechen geschlossen, noch nicht mit Mala gesprochen (m1f)
-  await vary('K2-Versprechen', [async () => { await FX.load(D, 'k2_34_versprechen.json', { delNotes: ['m2_f_ninth'] }); await drain(); return 'K2 Ein Versprechen, Malas Splitter fehlt noch'; }]);
+  await vary('K2-Versprechen', [async () => { await FX.load(D, 'k2_34_versprechen.json', { delNotes: ['m2_f_promise'] }); await drain(); return 'K2 Ein Versprechen, Malas Splitter fehlt noch'; }]);
   // K3, Spielstände von vor der Soll-Liste: Peilungsschlüsse und „Skela“ noch nicht gezogen (d1c, d1f, d1h)
   await vary('K3-alt', [
     async () => { await FX.load(D, 'k3_029_peilung3.json', { delNotes: ['l3_flat', 'l3_m3', 'l3_area'], delFlags: ['k3.peil.partizan'] }); await drain(); return 'K3 alter Stand: zwei Peilungen, Schluss fehlt'; },

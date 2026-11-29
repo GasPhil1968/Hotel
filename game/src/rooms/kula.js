@@ -86,10 +86,10 @@ M.afterLimbo_tomaz=async function(A){ A.G.flags['mala.lock']=false; A.setFlag('k
   await A.wait(900); await E.say('Danke, Übersetzer.'); await E.say('Lejla sagt, Sie können Deutsch und Slowenisch und Kurrent und Gott weiß was. Aber das hier haben Sie nicht übersetzt. Das haben Sie gefunden.'); await A.wait(500);
   E.idle(null); await E.walk(bp[0]+200,bp[1]+4); if (E.actor) E.actor.fadeOut=A.gt; await A.wait(600); A.despawn('emina');
   A.setFlag('k2.s1.done'); await A.wait(800);
-  // Malas Splitter: eine Uhr mit leuchtenden Ziffern
-  await A.g('Marko.'); await A.m('Hm?'); await A.g('Wir haben uns auch unter einer Uhr getroffen. Ich weiß nicht, wer wir.'); await A.wait(700);
-  await A.memory({title:'Splitter',tint:'ghost',draw:M.mem&&M.mem.k2_clock,lines:['Eine Uhr, hoch oben, mit grün leuchtenden Ziffern. Darunter Beton und Balkone.','Zwei Kinder, die zu ihr hinaufsehen. „Es ist zehn nach elf. Wir kommen zu spät.“','Sie rennen.']});
-  A.note('m2_f_clock'); await A.g('Eine Uhr mit leuchtenden Ziffern. Nicht so eine wie die Kula. Eine an einem Haus.'); await A.m('An welchem Haus?'); await A.g('Ich weiß es nicht.'); await A.wait(600); await A.m('Ich bringe dich nach Hause. Zu Hajra.'); A.save(); };
+  // Malas Splitter: auch sie hat einmal auf eine Uhrzeit gewartet, auf eine Abfahrt um Mitternacht
+  await A.g('Marko.'); await A.m('Hm?'); await A.g('Ich habe auch einmal auf eine Uhrzeit gewartet. Nicht auf jemanden. Auf etwas, das abfährt.'); await A.wait(700);
+  await A.memory({title:'Splitter',tint:'ghost',draw:M.mem&&M.mem.k2_midnight,lines:['Eine Uhr in einer dunklen Halle. Kein Licht außer einer Taschenlampe.','Es ist zehn vor zwölf. Neun vor zwölf. Ich zähle rückwärts.','Ich will, dass es nie zwölf wird.']});
+  A.note('m2_f_midnight'); await A.g('Mitternacht. Ich wollte, dass sie nie kommt.'); await A.m('Was ist um Mitternacht abgefahren?'); await A.g('Ich weiß es nicht.'); await A.wait(600); await A.m('Ich bringe dich nach Hause. Zu Hajra.'); A.save(); };
 // ---------------------------------------------------------------- Lejla in der Nacht: sie ist der Großmutter vorausgegangen und sitzt im Dunkeln auf der Stufe der Kafana
 function lejlaNightHere(G){ return G.phase==='k2_s1_n' && !!G.flags['k2.s1.emina'] && !G.flags['k2.s1.gone']; }
 async function talkLejlaNight(A){ var L=A.npc('lejla');

@@ -36,13 +36,13 @@ async function run(A,fn){ var E=M.E, wb=E.busy; E.busy=true; try{ await fn(A); }
 
 // ---------------------------------------------------------------- Übernahme aus Sarajevo
 var C2KEY='mala.c2end';
-M.storeC2End=function(G){ try{ var d={ at:Date.now(), confess:G.flags['k2.f2.confess'], whyMostar:G.flags['k2.epi.whyMostar'], hajra:!!(G.seen&&G.seen['pansion:hjEpi']),
+M.storeC2End=M.storeC2End||function(G){ try{ var d={ at:Date.now(), confess:G.flags['k2.f2.confess'], whyMostar:G.flags['k2.epi.whyMostar'], hajra:!!(G.seen&&G.seen['pansion:hjEpi']),
     ana:!!G.flags['k2.f2.ana'], father:!!G.flags['k2.i.father'], playMs:G.playMs||0 }; localStorage.setItem(C2KEY,JSON.stringify(d)); }catch(e){} };
 var end2=M.endChapter2;
 if (end2) M.endChapter2=async function(A){ var G=A.G; await end2(A); M.storeC2End(G); M.E.afterCredits='ch3'; };
 M.k3CarryRead=function(){ var d=null; try{ d=JSON.parse(localStorage.getItem(C2KEY)||'null'); }catch(e){ d=null; }
   var c={ confess:'came', whyMostar:'bridge', hajra:false, ana:false, father:false, fromSave:false };
-  if (d && d.confess){ c.confess=['came','ruza','forgot'].indexOf(d.confess)>=0?d.confess:'came'; c.whyMostar=['bridge','feel','truck'].indexOf(d.whyMostar)>=0?d.whyMostar:'bridge';
+  if (d && (d.confess || d.v>=2)){ c.confess=['came','ruza','forgot'].indexOf(d.confess)>=0?d.confess:'came'; c.whyMostar=['bridge','feel','truck'].indexOf(d.whyMostar)>=0?d.whyMostar:'bridge';
     c.hajra=!!d.hajra; c.ana=!!d.ana; c.father=!!d.father; c.fromSave=true; }
   return c; };
 Object.defineProperty(M,'k3Carry',{configurable:true,get:function(){ var G=M.GS||{flags:{}}, F=G.flags||{};

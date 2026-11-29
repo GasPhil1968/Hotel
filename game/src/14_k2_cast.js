@@ -1425,6 +1425,17 @@ M.defineChar('kontrolor',{
     else if (p.v==='S'){ b.px(X+hx+2+g.shx,t+1,P.r3); b.vl(X+hx+3+g.shx,t+3,t+5,P.s6); b.px(X+hx+3+g.shx,t+3,P.b2);
       var nx=X+p.nh[0], ny=Y+p.nh[1]; if (!p.it){ b.hl(nx+2,nx+3,ny+1,P.m3); b.px(nx+4,ny,P.m4); b.px(nx+4,ny+2,P.m2); } } } });
 
+// ---------------------------------------------------------------- BEKIR OMEROVIĆ (Geist, Kanon 11/2026): Busfahrer der Busnacht, dunkelgraues Haar, braune Lederjacke, Fahrtenbuch unter dem Arm
+// Kopf wie beim Kontrolleur (älterer Mann), andere Farben; das Fahrtenbuch als kleiner Block an der Seite
+M.defineChar('bekir',{
+  legend:L({H:P.k2,h:P.m1,j:P.m2,S:P.p4,s:P.p3,t:P.p2,m:P.p1}),
+  heads:{S:HS(koS),F:HS(koF),B:{n:koB}}, neck:{S:[6,13],F:[5,13],B:[5,13]},
+  torso:{w:12,len:13,col:[P.e1,P.e2,P.e0],open:P.s4,collar:[P.e0,P.e0],side:8,belly:2},
+  cols:{trou:[P.m0,P.m1,P.k2],trouF:[P.k2,P.m0,P.k1],sleeve:[P.e1,P.e2,P.e0],sleeveF:[P.e0,P.e1,P.k1],hand:[P.p4,P.p3],handF:[P.p3,P.p2],shoe:P.k2},
+  post:function(b,p,X,Y,hx,hy){ var g=geo(M.CHARS.bekir,p,hx,hy), t=Y+g.top;
+    if (p.v==='F'){ b.rect(X+hx+4,t+5,3,5,P.w1); b.vl(X+hx+4,t+5,t+9,P.k2); }
+    else if (p.v==='S'){ b.rect(X+hx-3+g.shx,t+4,2,5,P.w1); } } });
+
 // ---------------------------------------------------------------- BABICA: alte Frau in der Straßenbahn, Kopftuch (unter dem Kinn gebunden), Mantel, Einkaufstasche aus Stoff
 var bbS=[
 "............",

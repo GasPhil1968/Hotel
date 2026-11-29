@@ -1,5 +1,7 @@
 # MALA – Kapitel 2: Sarajevo · Komplettlösung
 
+> **Kanon geändert 11/2026** (siehe `design/KANON_MALA.md` und `design/K2_UMBAU.md`): Mala und Marko sind sich fremd. Malas Spur, das Finale und der Epilog sind neu; Fall 1 bis 3 bleiben.
+
 Diese Lösung verrät alles. Wer erst einmal nur einen Schubs braucht, findet im Spiel unter **Menü → Hinweis …** drei Stufen für jedes offene Problem.
 
 **Bedienung in Kürze:**
@@ -32,7 +34,7 @@ Diese Lösung verrät alles. Wer erst einmal nur einen Schubs braucht, findet im
 
 **3. Die Bank an der Drei**
 - **[M]** Mit Mala reden: Sie sitzt auf der Bank der Linie 3.
-- **[M]** Den **entwerteten Fahrschein** auf Mala ziehen. Der Splitter „Samstags. Wir.“ erscheint, und Mala kommt wieder mit.
+- **[M]** Den **entwerteten Fahrschein** auf Mala ziehen. Der Splitter „Ein Stern“ erscheint (in ihrer Dose ist etwas mit einem sternförmigen Loch), und Mala kommt wieder mit.
 - **[M]** Rade (Fahrdienstleiter) fragen: „Ich suche Kovači …“. Er kannte Großmutter Ruža. Die Pension erscheint auf dem Stadtplan.
 
 **4. Kovači**
@@ -81,7 +83,7 @@ Diese Lösung verrät alles. Wer erst einmal nur einen Schubs braucht, findet im
 - **[M]** Das Regal mit den Takvimen lesen: 14.11.1972, Sonnenuntergang 16:16.
 - **Verbinden:** Zwei Siebenen + Takvim → **23:16**.
 - **[M]** In der Fotokiste das Foto „Alipašino Polje, 1987“ nehmen. Es gehört zu Malas Spur.
-- **[M]** Das Foto auf Mala ziehen → Splitter „Halt dich fest, Mali!“.
+- **[M]** Das Foto auf Mala ziehen → Splitter „Der Kiosk“: Dort hat sie im Winter etwas gekauft.
 
 **Zurück in der Kafana**
 - **[M]** Šaćir (laut!) nach dem jungen Soldaten fragen: Er saß ab sieben in der Kafana, Halid schloss schon um elf.
@@ -121,28 +123,26 @@ Diese Lösung verrät alles. Wer erst einmal nur einen Schubs braucht, findet im
 - Vor dem Hinübergehen gibt Tomaž Marko Eminas Zettel. Er bleibt echt: Wer losgelassen hat, kann etwas hergeben. Nach der Zwischenwelt gibt Marko ihn Emina, die ihn vor 39 Jahren geschrieben hat.
 - **[G]** Tomaž **hinüberbringen**, Malas Hand nehmen.
 - **Zwischenwelt:** **[M]** das Zifferblatt benutzen und den Zeiger auf **sieben** stellen. Tomaž geht ins Licht. Durch das Tor zurück.
-- Emina auf der Bank antworten (jede Antwort ist richtig). Malas Splitter: eine Uhr mit leuchtenden Ziffern.
+- Emina auf der Bank antworten (jede Antwort ist richtig). Malas Splitter: Sie hat einmal auf eine Abfahrt um Mitternacht gewartet.
 - **[M]** In der Pension Bett → **Zweiter Fall**.
 
 ---
 
 ## Malas Spur (ab dem zweiten Tag, in beliebiger Reihenfolge mit Fall 2)
 
-Die Spur kann man vor, zwischen oder nach den Schritten von Fall 2 gehen, sogar erst im dritten Akt. Spätestens für „Lana Delić?“ im dritten Fall braucht man ihr Ergebnis („Neunter Stock“). Beide Reihenfolgen sind im automatischen Test durchgespielt.
+Die Spur kann man vor, zwischen oder nach den Schritten von Fall 2 gehen, sogar erst im dritten Akt (Sanjas Anruf öffnet Alipašino Polje dann ebenfalls). Beide Reihenfolgen sind im automatischen Test durchgespielt.
 
 1. **[M]** Rade das Foto zeigen. Er erzählt:
    - die alte Haltestelle;
    - die **Uhr auf dem Siebener** (Haus 7, B-Phase);
-   - die **zwei Kinder** um 11:10, „Mali“.
-   (Fragt man Rade zuerst nach Malas Splitter „Uhr mit leuchtenden Ziffern“, erkennt er die Uhr auch ohne Foto; das Foto erzählt dann noch von den zwei Kindern.)
-2. **Verbinden:** Uhr mit leuchtenden Ziffern + Das Hochhaus mit der Uhr → **Mala kennt das Siebener**. Alipašino Polje erscheint auf dem Stadtplan.
-3. **[M]** Nach Alipašino Polje fahren. Marko erinnert sich: Er hat im Siebener gewohnt.
-4. **[G]** Mit dem Geist **Alija** an der alten Kioskstelle reden und fragen, was die Kleine zuletzt gekauft hat → zwei Fahrscheine „für später“.
-5. **[M]** Mit Mala reden: „Darf ich sehen, was in deiner Dose ist?“ → ihr Fahrschein vom **12.11.93**.
-6. **Verbinden:** Die zwei Kinder + Ich habe im Siebener gewohnt → **Mali**.
-7. **[M]** Rade fragen, ob im November 1993 Bahnen fuhren: keine einzige.
-8. **Verbinden:** Malas Fahrschein + Keine Bahn → **Ein Versprechen**.
-9. **[M]** Mit Mala reden → Splitter „Neunter Stock“.
+   - den Kiosk daneben: Alija, der auch im Krieg Fahrscheine verkaufte.
+2. **Verbinden:** Foto: Haltestelle 1987 + Das Hochhaus mit der Uhr (oder die alte Haltestelle + die Uhr) → **Da habe ich gewohnt**. Markos eigene Erinnerung: Alipašino Polje erscheint auf dem Stadtplan.
+3. **[M]** Nach Alipašino Polje fahren. Mala kennt das Haus nicht, aber die Stelle neben der Haltestelle.
+4. **[G]** Mit dem Geist **Alija** an der alten Kioskstelle reden und fragen, was sie bei ihm gekauft hat → zwei Fahrscheine, im November, als keine Bahn fuhr, „für die erste Drei nach dem Krieg“. Sie kam von weit her, zu Fuß. Für wen der zweite war, hat sie nicht gesagt: „Für einen, der wartet.“
+5. **[M]** Mit Mala reden: „Darf ich sehen, was in deiner Dose ist?“ → ein Fahrschein, hinten „Za prvu trojku poslije rata. 12.11.93.“ Darunter liegt ein zweiter, den sie noch nicht zeigt.
+6. **[M]** Rade fragen, ob im November 1993 Bahnen fuhren: keine einzige.
+7. **Verbinden:** Malas Fahrschein + Keine Bahn → **Ein Versprechen**.
+8. **[M]** Mit Mala reden → Splitter „versprochen“: Sie hat es jemandem versprochen und es nicht gehalten. Wem, weiß sie nicht.
 
 ---
 
@@ -165,7 +165,7 @@ Die Spur kann man vor, zwischen oder nach den Schritten von Fall 2 gehen, sogar 
 **Miljacka (Obala)**
 - **[M]** Milka auf der Bank nach dem Professor fragen, dann nach dem August 1992 → er fing die Asche auf.
 - **Verbinden:** Asche + Reliquie → **Im Buch liegen die Seiten**.
-- **[G]** Auf der Brückenmitte spüren (Malas Splitter: das schwarze Blatt).
+- **[G]** Auf der Brückenmitte spüren (Malas Splitter: das schwarze Blatt, das sie aufgehoben hat).
 - **[M]** Amra am Bauzaun fragen, was sie macht: Sie hat eine Bauakte in Kurrent.
 
 **Wieder im Antiquariat**
@@ -195,8 +195,10 @@ Die Spur kann man vor, zwischen oder nach den Schritten von Fall 2 gehen, sogar 
 
 ## Zwischenspiel – Die Gelbe Bastei
 
-- **[M]** Die Bank benutzen. Das Gespräch nimmt die Antworten aus Split auf. Die Themen sind frei wählbar; „von meinem Vater erzählen“ ist optional.
-  - „(Zur Vijećnica hinuntersehen.)“: Marko erinnert sich an ein Mädchen mit Asche im Haar, das ihm im August 1992 ein verkohltes Blatt brachte. Wer das auslässt, bekommt die Erinnerung beim Öffnen des Kartons, am verkohlten Blatt.
+- Auf dem Weg die Gasse hinauf bleibt Mala einmal an Großmutters Tor stehen und hebt die Hand, als wollte sie klopfen. Sie weiß nicht, warum (keine Handlung nötig).
+- **[M]** Die Bank benutzen. Das Gespräch nimmt die Antworten aus Split auf. Die Themen sind frei wählbar; „von meinem Vater erzählen“ ist optional (Frühjahr 1993, Wasser holen, an der Brauerei; wirkt bis Kapitel 3 und 4 nach).
+  - „(Zur Vijećnica hinuntersehen.)“: Marko erinnert sich, wie er im August 1992 selbst ein verkohltes Blatt gefangen hat. Wer das auslässt, bekommt die Erinnerung beim Öffnen des Kartons.
+- Mala erzählt von ihrer Dose: Einer der zwei Fahrscheine ist für jemanden, sie weiß nicht mehr, für wen.
 - Am Ende: „Ich lasse ihn mir schicken.“ Der Karton aus Split.
 - Pension, Bett → **Dritter Fall**.
 
@@ -209,13 +211,11 @@ Die Spur kann man vor, zwischen oder nach den Schritten von Fall 2 gehen, sogar 
 
 **Haus 7, Eingangshalle**
 - **[M]** Dragica fragen, wer noch hier wohnt und was im Keller war: Zoras Kellerschule.
-- **[M]** Das **Hausbuch** lesen: im 7. Stock die Vukovićs, im 9. Stock die Delićs mit Lana.
-- **Verbinden:** Register aus Split + Hausbuch → **Lana Delić?** Das geht mit dem Splitter „Neunter Stock“, mit Zoras Helferin (Register + „Zoras Helferin“) oder wenn Mala am Aufzug vom neunten Stock gesprochen hat. Spätestens Zora ruft im Keller „Lana Delić“ beim Namen; wer den Schluss bis dahin nicht gezogen hat, bekommt ihn dort.
+- **[M]** Das **Hausbuch** lesen (optional): im 7. Stock die Vukovićs, dazu alle aus dem Keller.
 
 **Der Keller**
 - **[G]** Durch die Stahltür gehen und mit der Lehrerin Zora reden: Zeugnisse **mit Stempel**, wenn alle da sind; den Schlüssel findet sie, „wenn es klingelt“.
-- **[G]** Die Tafel ansehen: eine Straßenbahn mit 3.
-- **Verbinden:** Kreide aus Split + Die Tafel → **Dieselbe Drei**.
+- **[G]** Die Tafel ansehen (optional): Rechnungen, ein Gedicht, eine Straßenbahn mit 3.
 
 **Šehić**
 - **[G]** An Šehićs Tür lauschen → Hanka.
@@ -230,7 +230,7 @@ Die Spur kann man vor, zwischen oder nach den Schritten von Fall 2 gehen, sogar 
 - **[M]** In den Keller (dunkel, nur in Malas Schein sichtbar):
   - unter dem Pult den kleinen Schlüssel nehmen;
   - den Schrank öffnen → **Klassenbuch** und **Zeugnisse**;
-  - das Klassenbuch lesen: Namen, „Mirza H. – verwundet. Meine Schuld.“, Lana als Helferin, Marko als Schüler.
+  - das Klassenbuch lesen: Namen, „Begić Amina – kommt nicht mehr“, „Mirza H. – verwundet. Meine Schuld.“, Marko als Schüler.
 
 **Die Schüler gewinnen**
 - **Mirza:**
@@ -246,62 +246,61 @@ Die Spur kann man vor, zwischen oder nach den Schritten von Fall 2 gehen, sogar 
 **Die letzte Stunde**
 - **[M]** Im Keller das **Klassenbuch auf das Pult** ziehen. Marko ruft die Namen auf:
   - Selma, Damir, dann Mirza. Zora begreift.
-  - „Lana Delić“ → Mala antwortet „Prisutna“.
+  - „Begić, Amina“: niemand. Mala antwortet für sie: „Prisutna.“ Zora: „Du bist nicht Amina.“ – „Aber jemand muss antworten.“
   - „Marko Vuković“.
-- Zora: „Wir Toten erinnern uns mit den Lebenden.“
+- Zora zu Mala: „Wir Toten hängen nicht an Orten. Wir hängen an dem, was wir versprochen haben. Du hast auch etwas versprochen.“
 - **[G]** Zora hinüberbringen.
 - **Zwischenwelt:** **[M]** die Schulbank mit der Glocke benutzen. Zora läutet: „Die Stunde ist aus.“
 - Den Schlüssel kann man Šehić am nächsten Tag zurückgeben (optional, mit schöner Antwort).
-- Im Keller die **Bänke benutzen** (der Tisch hinten mit dem eingeritzten M): Marko erinnert sich an die Kellerschule, an ein Mädchen mit Zopf und an „Die Räder, Mali“. Wer das nicht tut, bekommt die Erinnerung beim Lesen des Klassenbuchs, an seinem eigenen Namen.
+- Im Keller die **Bänke benutzen** (der Tisch hinten mit dem eingeritzten M): Marko erinnert sich an die Kellerschule und an Zoras „Vuković, die Räder sind rund“. Wer das nicht tut, bekommt die Erinnerung beim Lesen des Klassenbuchs, an seinem eigenen Namen.
 - Pension, Bett → **Finale**.
 
 ---
 
 ## Finale – Malas Spur (Mittwoch, klar)
 
+Die drei Stränge (Karton und Küche, Bekirs Fall, die Dose) lassen sich in beliebiger Reihenfolge spielen. Die letzte Nacht beginnt, wenn Mala beide Fahrscheine gezeigt hat und Marko seine alte Schülerkarte hat.
+
 **Das Paket**
 - **[M]** Das **Handy auf die Steckdose** ziehen. Beim Hinausgehen kommt die SMS: Paket 4471.
 - **[M]** Am Busbahnhof bei Fadila das Paket abholen.
-- **[M]** Den **Karton** öffnen. Das geht erst, wenn man „Lana Delić?“ und Zoras Satz kennt. Darin:
-  - Markos halbes Foto, der gestreifte Pullover, eine Kinderzeichnung, das verkohlte Blatt;
-  - ein **alter Fahrschein** mit Alijas Stern.
+- **[M]** Den **Karton** öffnen (nach dem dritten Fall). Darin Markos eigene Sachen: **das Foto** (Großmutter Ruža, Marko mit zehn, die Drei, 1988), der gestreifte Pullover, eine Kinderzeichnung, das verkohlte Blatt. Auf dem Foto hält Großmutter seine **Schülerkarte**. Wo ist sie geblieben?
 
-**Die zwei Hälften**
-- **[M]** Den alten Fahrschein auf Mala ziehen. Sie öffnet die Dose ganz.
-- Die zwei Hälften **zusammenlegen**: Eine Hälfte antippen dreht sie, „Tauschen“ legt sie um. Markos Hälfte (Großmutter, der Junge, die Drei) hat links einen glatten Rand und rechts den Riss; sie gehört nach links. Lanas Hälfte steht zu Beginn auf dem Kopf.
-- Erinnerungen: die Samstage und die zwei Fahrscheine; Keller und Blatt kamen schon vorher. **Lana.** Die Nacht des Busses kommt erst in der letzten Drei.
+**Bekirs Fall (Busbahnhof)**
+- **[G]** Neben dem Bus steht für Mala ein Geist: **Bekir**, Busfahrer, der wissen will, ob das schon Sarajevo ist. Mala klopft an seine Bustür.
+- **[G]** Ihn nach seinem **Fahrtenbuch** fragen: Sarajevo ab 0:00, Split an 28.11.1993, Rückfahrt am 29.11., bei „Sarajevo, an“ steht nichts.
+- **[G]** Fragen, wer in seinem Bus war: 47 Namen auf der Liste, 48 im Bus. **Eine, die nicht fahren wollte**: „Ich habe es einem versprochen, der nicht mehr fragen kann.“ Kein Name.
+- **[M]** Fadila nach den alten Büchern von 1993 fragen und das **Buch** lesen: Der Bus kam am 2.12.1993 leer zurück, der Fahrer „ostao na putu“, unterwegs geblieben.
+- **Verbinden:** Bekirs Fahrtenbuch + Fadilas Buch → **Der Bus kam an. Bekir nicht.**
+- **[G]** Bekir darauf ansprechen. Er glaubt es erst, wenn es ordentlich im Buch steht.
+- **[M]** Am Busbahnhof den **Kugelschreiber auf Fadilas Buch** ziehen und die Zeile ausfüllen: **48** Fahrgäste, Split an **28.11.**, zurück in Sarajevo **2.12.1993**, Fahrer **Bekir O.** Fadila stempelt „Primljeno“. Bekir begreift, steigt ein und fährt ins Licht.
 
-**Nada und Lanas Zimmer**
-- **[M]** Haus 7, Treppe: Nada öffnet, wenn man das Foto unter der Tür durchschiebt.
-- **[M]** Um Lanas Zimmer bitten, die **Postkarte** lesen („Ich hole Mali“) und Nada fragen, was geschehen ist (vermisst).
-- **[G]** In Lanas Zimmer den Schreibtisch spüren (optional, sehr schön).
+**Die Achtundvierzigste**
+- **Verbinden:** Eine, die nicht fahren wollte + Register Hotel Palma → **Die Achtundvierzigste** (Ankunft in Split am 28.11.1993, wie im Register). Es war Mala.
+- **[G]** Am Busbahnhof den **Bus spüren** (die letzte Reihe): Malas eigene Erinnerung an die Nacht des Busses. Danach öffnet sie die Dose ganz: **zwei Fahrscheine** für die erste Drei nach dem Krieg. Einer ist ihrer, der andere für den, dem sie es versprochen hat.
 
 **Großmutters Küche**
-- **[M]** Hajra um den Schlüssel zu Großmutters Haus bitten.
+- **[M]** Hajra um den Schlüssel zu Großmutters Haus bitten (geht, sobald das Foto bekannt ist).
 - In Vratnik das Tor aufschließen.
-- **[G]** Den Herd spüren: Großmutter legt im Januar 1994 ein Formular ins Wärmefach.
-- **[M]** Das **Stemmeisen** auf das Wärmefach ziehen → **Rotkreuz-Nachricht**; Marko faltet sie gleich auf und liest sie.
+- **[G]** Den Herd spüren: Großmutter legt im Januar 1994 eine kleine Karte ins Wärmefach, „Za poslije. Kad tramvaj opet krene.“
+- **[M]** Das **Stemmeisen** auf das Wärmefach ziehen → **Markos Schülerkarte** von 1992, hinten Papas Schrift: „Ne gubi!“
   - Wer das Stemmeisen schon zurückgegeben hat: Nedžad leiht es noch einmal („Darf ich mir das Stemmeisen noch einmal leihen?“, im Finale sagt er es von selbst).
-- **Verbinden:**
-  - Rotkreuz-Nachricht + Postkarte → **Sie kam mich holen**;
-  - dann + Register → **Darum steht bei Abreise nichts**.
-- Beim Hinausgehen bittet Mala um eine letzte Fahrt: „Heute Nacht.“
+- Sind beide Fahrscheine gezeigt und die Karte gefunden, bittet Mala beim Hinausgehen um eine Fahrt mit der Drei: „Heute Nacht.“ (Auch über das Gespräch mit Mala: „Fahren wir. Mit der Drei.“)
 
 **Die letzte Fahrt der Drei**
-- **[M]** In Alipašino Polje Mala um ihren **Fahrschein** bitten.
-- **[M]** An der Haltestelle einsteigen. Bevor die Türen schließen, erkennt **Alija** seine gelochten Fahrscheine, begreift, welches Jahr es ist, und macht seinen Kiosk zu (Erkenntnis, ohne Zutun).
-- **[M]** In der Bahn **beide Fahrscheine** (den alten und Malas) auf den Entwerter ziehen.
-- Fahrt durch die Stadt. An einer leeren Haltestelle die Erinnerung an die Nacht des Busses, dann das Geständnis. Es hat keine falsche Antwort.
-- **[M]** In der Baščaršija aussteigen und die Bank benutzen: Mala sagt ihren Namen, der letzte Splitter (die Brücke), die Leine zeigt nach Südwesten.
+- **[M]** In Alipašino Polje an der Haltestelle einsteigen. Bevor die Türen schließen, sieht **Alija** Malas Dose, begreift, welches Jahr es ist, und macht seinen Kiosk zu (Erkenntnis, ohne Zutun).
+- **[M]** In der Bahn dem Fahrer Damir in der **Kabine** die alte Schülerkarte zeigen („Heute gilt alles“). Malas Fahrscheine bleiben ungelocht: Sie gehören der ersten Drei nach dem Krieg.
+- Fahrt durch die Stadt. An einer leeren Haltestelle erzählt Mala von der Busnacht und ihrem gebrochenen Versprechen. Marko hört zu; es gibt keine falsche Antwort.
+- **[M]** In der Baščaršija aussteigen und die Bank benutzen: der letzte Splitter (ein Lastwagen, eine Brücke, die nicht mehr da war, Wasser), die Leine zeigt nach Südwesten.
 
 ---
 
 ## Epilog – Der erste Schnee
 
-- **[M]** Haus 7, Treppe zu Nada. Die **Rotkreuz-Nachricht** auf Nada ziehen → „Bring sie mir nach Hause.“ (Vor der letzten Nacht nimmt Nada die Nachricht nicht an: „Nicht jetzt, Mali.“)
-- Optional: aus der Pension Ana in München anrufen (geht auch schon im Finale).
+- **[M]** Haus 7, Eingangshalle: mit **Dragica** reden. Sie fragt, warum Mostar (jede Antwort geht) und gibt eine Dose Vanilice für Markos Mutter mit („Die Dose will ich zurück. Voll.“).
+- Optional: aus der Pension Ana in München anrufen (geht auch schon im Finale), Hajra gibt etwas „für zwei“ mit.
 - **[M]** Busbahnhof, bei Fadila eine Fahrkarte nach Mostar kaufen: „Hin und zurück.“
-- **[M]** Den Bus benutzen. Letztes Gespräch mit Mala, Abfahrt.
+- **[M]** Den Bus benutzen. Letztes Gespräch mit Mala (diesmal will sie vorn sitzen), Abfahrt.
 - *Ende des zweiten Kapitels – Fortsetzung: Mostar.*
 
 ---
@@ -309,13 +308,13 @@ Die Spur kann man vor, zwischen oder nach den Schritten von Fall 2 gehen, sogar 
 ## Optionales, das man leicht übersieht
 
 - In der Kafana das Radio einschalten (Sevdah).
-- Auf der Bastei in Geistersicht die Bank ansehen („M + M 91“).
+- Mala im Busbahnhof bei Tag an den Bus schicken (Geistersicht): Für sie steht dort ein alter Bus mit Pappe in den Fenstern.
 - In Großmutters Küche die Kredenz öffnen (zwei Tassen).
 - In der Straßenbahn das Gelenk benutzen.
 - Am Sebilj trinken.
-- Die Anrufe bei Ana und Petar.
+- Die Anrufe bei Ana (nach dem Fund der Schülerkarte: „Ne gubi“) und Petar.
 - Die Fotos auf Hajras Wand.
-- Dragica das ganze Foto zeigen: Sie hat es gemacht.
+- Dragica, Hajra oder Rade das Foto zeigen: Großmutter hält Markos Schülerkarte.
 - Gegenstände auf Mala ziehen: Zu fast jedem Ding im Inventar hat sie etwas zu sagen.
 - Am ersten Regenmorgen in der Pension ruft Vesna aus Split an (die Antwort ist frei).
 - Jede Figur hat neben den Fallgesprächen eigene Themen: Fikret und Fußball, Hajras Küche, Rades Fahrgäste, Šaćirs Domino, Milkas Tauben, Amras Restaurierung und andere.

@@ -6,27 +6,38 @@ function day(G){ return G.phase==='k2_s3'||G.phase==='k2_fin'||G.phase==='k2_epi
 function s3(G){ return G.phase==='k2_s3'; }
 // ---------------------------------------------------------------- Dragica
 async function talkDragica(A){ var D=A.npc('dragica'), p=A.G.phase;
-  if (p==='k2_epi') return D.say(A.cycle('drE',['Mali Marko. Gehst du wieder? Komm wieder. Ich bin dann noch da. Ich bin immer da.','Nada hat heute Morgen gesungen. Im Treppenhaus. Ich habe es gehört. Neun Stockwerke hoch.']));
-  if (p==='k2_fin') return D.say(A.cycle('drF',['Nada hat mich heute gegrüßt. Zum ersten Mal seit Jahren. Was hast du mit ihr gemacht?','Der Keller ist wieder zu. Šehić hat aber das Schloss geölt. Das sagt alles.']));
+  if (p==='k2_epi') return dragicaEpi(A,D);
+  if (p==='k2_fin') return D.say(A.cycle('drF',['Selma hat ihr Zeugnis eingerahmt. Mit Glas! Für ein Zeugnis aus einem Keller.','Der Keller ist wieder zu. Šehić hat aber das Schloss geölt. Das sagt alles.']));
   await A.menuLoop(function(){ return [
-    {t:'Wer wohnt hier noch von früher?',once:'dr1',go:async function(A){ await D.say('Früher? Ich. Šehić, unser Hausrat, Gott schütze uns. Nada vom Neunten, die mit keinem redet, seit ihre Tochter weg ist. Und ein paar Kinder von damals, die jetzt selbst Kinder haben.'); A.note('s3_nada');
+    {t:'Wer wohnt hier noch von früher?',once:'dr1',go:async function(A){ await D.say('Früher? Ich. Šehić, unser Hausrat, Gott schütze uns. Die Begić vom Dritten, die nur noch zu zweit sind. Und ein paar Kinder von damals, die jetzt selbst Kinder haben.');
         await D.say('Die anderen sind in Schweden, in Amerika, auf dem Friedhof. Wie überall.'); }},
     {t:'Was war im Keller?',once:'dr2',go:async function(A){ await D.say('Im Schutzraum? Schule!'); await D.say('Die Lehrerin Zora, vom Vierten, hat da unten drei Jahre lang Schule gehalten. Bei Kerzenlicht, mit einem Ofen aus einem Ölfass. Alle Kinder aus dem Haus. Und aus den Nachbarhäusern.'); A.note('s3_zora');
-        await D.say('Du warst auch da unten, Mali. Achte Klasse. Du hast immer hinten gesessen und Straßenbahnen gemalt. Oder malen lassen.'); await A.m('Ich erinnere mich nicht.'); await D.say('Ich schon. Ich erinnere mich für alle. Das ist mein Beruf.'); }},
+        await D.say('Du warst auch da unten, Marko. Achte Klasse. Du hast immer hinten gesessen und Straßenbahnen gemalt. Oder malen lassen.'); await A.m('Ich erinnere mich nicht.'); await D.say('Ich schon. Ich erinnere mich für alle. Das ist mein Beruf.'); }},
     {t:'Kann ich das Hausbuch sehen?',once:'dr3',go:async function(A){ await D.say('Das im Glaskasten? Das ist von einundneunzig. Šehić hat es nie ausgetauscht. „Damit man weiß, wer hier gewohnt hat“, sagt er.'); await D.say('Schau. Es beißt nicht. Šehić schon.'); }},
     {t:'Was ist mit Zora passiert?',once:'dr4',if:A.hasNote('s3_zora'),go:async function(A){ await D.say('Gestorben, achtundneunzig. Herz. Sie war nicht alt.'); await A.wait(600); await D.say('Sie hat nach dem Krieg nie wieder unterrichtet. Sie hat gesagt, sie hat ein Kind nicht beschützt. Mehr hat sie nicht gesagt.'); }},
-    A.askOpt({ m2_lana:async function(A){ await D.say('Lana Delić. Vom Neunten.'); await A.wait(900); await D.say('Das Mädchen mit dem Zopf. Sie hat dich jeden Samstag zur Drei gebracht. Wie eine große Schwester, die du nicht hattest. Ana war ja noch klein.'); await A.wait(700);
-        await D.say('Dreiundneunzig ist sie mit einem Bus weg. Und im Januar ist sie zurück. Und nie angekommen.'); await A.wait(600); await D.say('Frag Nada nicht. Frag sie nie. Sie wird dich die Treppe hinunterwerfen, neun Stockwerke.'); },
-      m2_marko7:'Siebter Stock, links. Deine Mutter hat die besten Pita gemacht. Dein Vater hat jeden Sonntag das Auto gewaschen, obwohl es nie gefahren ist.', m2_f_ninth:'Neunter Stock. Der Aufzug ging nie. Nie! Fünfundzwanzig Jahre Aufzug, und er ging nie.',
+    A.askOpt({ m2_marko7:'Siebter Stock, links. Deine Mutter hat die besten Pita gemacht. Dein Vater hat jeden Sonntag das Auto gewaschen, obwohl es nie gefahren ist.',
+      m2_pupil:'Hinten gesessen, Straßenbahnen gemalt, nie aufgepasst. Und trotzdem alles gewusst. Zora hat sich über dich geärgert und dich gemocht.',
+      m2_split_register:'Ein Hotel in Split? Da waren viele von hier. Wer einen Platz im Bus bekam, ist gefahren. Wer nicht, hat Wasser getragen.',
       s3_hanka:'Hanka, Šehićs Frau. Sie hat da unten gesessen, jede Nacht, mit den Kindern. Sie hat gesungen. Sie ist vierundneunzig gestorben, im Keller, beim Singen. Herz.', s3_guilt:'Mirza? Der kleine Mirza? Der war verwundet, ja. Zora hat ihn hereingetragen. Wieso Schuld? Das war keine Schuld.',
       s3_bell:'Die Klingel! Wenn oben jemand gedrückt hat, hat es unten geläutet, und alle Kinder sind gerannt. Nach unten, nicht nach oben. Ich habe gedrückt, oft.' },'Das weiß ich nicht. Und ich weiß fast alles.'),
     ...M.k2Extra('dragica',A,D),
-    {t:'Danke, teta Dragica.',bye:true,go:async function(A){ await D.say('Komm wieder, Mali. Bring Kuchen mit.'); }}
+    {t:'Danke, teta Dragica.',bye:true,go:async function(A){ await D.say('Komm wieder, Marko. Bring Kuchen mit.'); }}
   ]; }); }
+// ---------------------------------------------------------------- Dragica im Epilog: Abschied, „Warum Mostar?“, die Dose für Jasna
+async function dragicaEpi(A,D){ if (A.flag('k2.epi.dragica')) return D.say(A.cycle('drE',['Geh. Und komm wieder. Ich bin dann noch da. Ich bin immer da.','Die Dose will ich zurück. Voll. Sag ihr das.']));
+  await D.say('Da bist du ja. Mirza sagt, du fährst.'); await A.m('Nach Mostar. Heute.'); await D.say('Mostar.'); await A.wait(600); await D.say('Was willst du in Mostar? Da gibt es eine Brücke, und die haben sie auch neu gebaut.');
+  var c=await A.choose([{t:'Jemand hat mir von einer Brücke erzählt, die nicht mehr da war.',id:'bridge'},{t:'Ich weiß es nicht. Ich spüre es.',id:'feel'},{t:'Im Winter dreiundneunzig ist ein Lastwagen über Mostar gefahren. Ich will wissen, wohin.',id:'truck'}],{title:'Dragica'}); A.G.flags['k2.epi.whyMostar']=c;
+  if (c==='bridge'){ await D.say('Die Alte Brücke ist im November dreiundneunzig gefallen. Das weiß jedes Kind.'); await A.wait(600); await D.say('Wenn es nicht die ist, dann such die andere. Es gibt immer eine, von der keiner redet.'); }
+  else if (c==='feel'){ await D.say('Spüren.'); await A.wait(600); await D.say('Dein Großvater hat auch immer gespürt. Meistens das Wetter. Er lag fast immer richtig.'); }
+  else { await D.say('Im Winter dreiundneunzig? Über die Berge?'); await A.wait(600); await D.say('Da sind Lastwagen gefahren, die keiner gezählt hat. Und Leute mit, die keiner gezählt hat.'); }
+  await A.wait(800); await D.say('Warte.'); await D.anim('knit'); await A.wait(500); A.sfx('tin');
+  await A.narrate('Sie holt unter der Häkeldecke eine Blechdose hervor und drückt sie mir in die Hand. Vanilice, mit Puderzucker, noch warm.'); await D.say('Für deine Mutter. Sag ihr, Dragica hat gebacken. Und die Dose will ich zurück.'); await A.wait(500); await D.say('Voll.');
+  await A.m('Ich sage es ihr.'); A.setFlag('k2.epi.dragica'); await D.say('Und zieh dir was an. In Mostar regnet es immer, wenn man ankommt.'); A.save();
+  if (A.G.malaOn){ await A.wait(700); await A.narrate('Dragica sieht an mir vorbei, zur Tür, wo niemand steht. Sie nickt, ganz kurz, wie man jemandem zunickt, den man nicht kennt.'); } }
 // ---------------------------------------------------------------- Das Hausbuch
-async function readHousebook(A){ await A.doc({style:'register',title:'KUĆNA KNJIGA · Zgrada 7 · 1991',lines:['5. sprat: Hodžić (Senad, Fata, Mirza)','6. sprat: Karić (Edin, Mersiha, Selma)','7. sprat: Vuković (Zoran, Jasna, Marko, Ana)','8. sprat: Kovač (Ivo, Branka, Damir)','9. sprat: Delić (Esad, Nada, Lana)','4. sprat: Marić (Zora), učiteljica']});
-  if (!A.hasNote('m2_housebook')){ A.note('m2_housebook'); await A.m('Siebter Stock: Vuković, Zoran, Jasna, Marko, Ana. Meine Familie, in einer fremden Schrift.'); await A.wait(600); await A.m('Neunter Stock: Delić. Esad, Nada, Lana.');
-    if (A.G.malaOn){ await A.wait(800); await A.g('Lana.'); await A.wait(600); await A.g('Das klingt wie jemand anderes.'); } } }
+async function readHousebook(A){ await A.doc({style:'register',title:'KUĆNA KNJIGA · Zgrada 7 · 1991',lines:['3. sprat: Begić (Hamo, Saliha, Amina)','4. sprat: Marić (Zora), učiteljica','5. sprat: Hodžić (Senad, Fata, Mirza)','6. sprat: Karić (Edin, Mersiha, Selma)','7. sprat: Vuković (Zoran, Jasna, Marko, Ana)','8. sprat: Kovač (Ivo, Branka, Damir)']});
+  if (A.first('k2hbRead')){ await A.m('Siebter Stock: Vuković, Zoran, Jasna, Marko, Ana. Meine Familie, in einer fremden Schrift.'); await A.wait(600); await A.m('Und alle aus dem Keller: Zora vom Vierten, Mirza, Selma, Damir. Ein Haus voller Namen.');
+    if (A.G.malaOn){ await A.wait(800); await A.g('Vier Namen im Siebten.'); await A.wait(500); await A.g('Und jetzt stehst nur du davor.'); } } }
 // ---------------------------------------------------------------- Šehić und der Schlüssel
 async function talkSehic(A){ var S=A.npc('sehic');
   if (A.G.phase==='k2_fin'){ if (A.flag('k2.s3.keyBack')){ return S.say(A.cycle('shF',['Ich habe das Schloss geölt. Man weiß ja nie.','Hanka hätte gesungen. Gestern. Ich habe es gehört, glaube ich.'])); } }
@@ -90,6 +101,12 @@ async function talkSelma(A){ var Se=A.npc('selma');
     ...M.k2Extra('selma',A,Se),
     {t:'Bis später.',bye:true}
   ]; }); }
+// ---------------------------------------------------------------- Die Treppe: Markos alte Tür im siebten Stock (Kanon 11/2026: oben ist keine weitere Wohnung zu betreten)
+async function climbStairs(A){ var p=A.G.phase; if (p==='k2_fin_n') return A.m('Nicht nach oben. Heute Nacht fährt die Drei.'); if (p==='k2_s3_n') return A.m('Heute Nacht nicht. Unten warten sie.');
+  if (!A.first('k2stairs')) return A.m(A.cycle('stUp',['Oben wohnen andere. Das ist richtig so.','Sieben Stockwerke. Ich weiß, wie die Tür aussieht. Das reicht.']));
+  await A.fade(6,500); A.sfx('steps'); await A.wait(800); await A.fade(0,400);
+  await A.narrate('Siebter Stock. Unsere Tür. Ein anderer Name daran: „KOVAČEVIĆ“. Eine Fußmatte mit einer Katze. Drinnen läuft ein Fernseher.'); await A.m('Ich klopfe nicht.');
+  if (A.G.malaOn){ await A.wait(700); await A.g('Willst du nicht klingeln?'); await A.m('Und dann? „Guten Tag, ich habe hier gewohnt, darf ich in mein Zimmer?“'); await A.g('Ja. Genau so.'); await A.wait(600); await A.m('Nein.'); await A.g('Feigling.'); await A.m('Ja.'); } }
 // ---------------------------------------------------------------- Die Klingel (Synchronrätsel)
 async function pressBell(A){ A.sfx('doorbellFar'); await A.wait(500);
   if (!A.flag('k2.s3.inShelter')){ await A.m('Ein Summen irgendwo tief im Haus. Dann nichts.'); return; }
@@ -105,9 +122,9 @@ var HS=[
  {id:'exit',name:'Haustür',exit:{to:'neboder'},look:'Die Haustür. Draußen Nebel und Pappeln.',canExit:async function(A){ if (A.G.phase==='k2_s3_n' && !A.flag('k2.s3.done')){ await A.m('Heute Nacht nicht. Unten warten sie.'); return false; } return true; }},
  {id:'dragica',npc:'dragica',name:'Dragica',hgt:36,vis:function(S,G){ return day(G); },talk:talkDragica,
    look:'Eine alte Frau im rosa Morgenmantel in einem Sessel neben dem Heizkörper, eine Häkeldecke über den Knien, eine Brille wie zwei Fernseher. Sie sieht alles, was durch diese Tür kommt.',
-   give:{ photo_full:async function(A){ var D=A.npc('dragica'); await D.say('Lana und der Mali. Und Ruža.'); await A.wait(800); await D.say('Das habe ich gemacht! Das Foto! Mit der Kamera von Esad, vor der Drei. Neunzehnhundertachtundachtzig.'); await A.wait(600); await D.say('Sie hat es zerrissen, im November. Ich habe es gesehen. Sie hat geweint und gelacht und gesagt: Wenn wir uns wiedersehen, passt es.'); },
+   give:{ photo_full:async function(A){ var D=A.npc('dragica'); await D.say('Ruža. Und du, mit dem Pullover, den sie dir gestrickt hat.'); await A.wait(800); await D.say('Das hat dein Vater gemacht, sicher. Der hat alles fotografiert, was Räder hatte.'); await A.wait(600); await D.say('Und Ruža hält deine Karte fest. Die hast du jede Woche verloren. Jede Woche!'); },
      dnevnik:'Dragica: „Zoras Klassenbuch! Gott. Sie hat jeden Namen jeden Tag aufgerufen. Auch die, die nicht mehr kamen.“' },
-   g:{look:'Sie erinnert sich für alle. Sie ist sehr müde davon.',listen:async function(A){ await A.g('Sie redet mit dem Kanarienvogel. „Pjevaj, Mali, pjevaj.“ Sing, Kleiner. Er heißt auch Mali.'); }}},
+   g:{look:'Sie erinnert sich für alle. Sie ist sehr müde davon.',listen:async function(A){ await A.g('Sie redet mit dem Kanarienvogel. „Pjevaj, Žuti, pjevaj.“ Sing, Gelber.'); }}},
  {id:'sehic',npc:'sehic',name:'Šehić',hgt:46,vis:function(S,G){ return s3(G)||G.phase==='k2_fin'; },talk:talkSehic,
    look:'Ein korrekter älterer Herr in beiger Strickjacke und Krawatte vor seiner Wohnungstür, Schlüsselbund am Gürtel. Er sieht aus, als würde er gleich einen Beschluss fassen.',
    give:{ key_shelter:function(A){ return A.flag('k2.s3.done')?returnKey(A,A.npc('sehic')):A.m('Noch nicht. Erst heute Nacht.'); } },
@@ -124,25 +141,16 @@ var HS=[
    look:'Eine junge Frau im grauen Parka, eine Hand am Kinderwagen, in der anderen eine Einkaufstüte. Sie sieht zum Aufzug, als könnte er sich anders entscheiden.',
    g:{look:'Sie hat da unten lesen gelernt. Bei Kerzenlicht. Sie liest ihrem Kind jeden Abend vor.'}},
  {id:'damir',npc:'damir',name:'Damir',hgt:48,vis:function(S,G){ return G.phase==='k2_s3_n'&&!G.flags['k2.s3.down']&&!!G.flags['k2.s3.damir']; },talk:async function(A){ await A.npc('damir').say('Ich bin hier. Fahren wir.'); },look:'Damir, in Uniform, mit einer Kerze in einem Marmeladenglas. Er sieht jünger aus. Er sieht aus wie dritte Klasse.'},
- {id:'mailboxes',name:'Briefkästen',look:'Briefkästen aus Blech, sechzig Stück, manche mit Namen, manche mit Aufklebern, einer mit einem Herz aus Edding. Bei „Delić“ ist der Name fast verblasst.',g:{look:'Delić. Sie hat jeden Tag nachgesehen. Bis heute.'}},
+ {id:'mailboxes',name:'Briefkästen',look:'Briefkästen aus Blech, sechzig Stück, manche mit Namen, manche mit Aufklebern, einer mit einem Herz aus Edding. Bei „Vuković“ klebt noch ein Zettel von zweiundneunzig: „Pošta za Vukoviće – kod Dragice.“',g:{look:'So viele Kästen, in die keiner mehr etwas wirft.'}},
  {id:'housebook',name:'Hausbuch',look:'Ein Glaskasten mit einer Tafel: „KUĆNA KNJIGA – STANARI“. Darunter vergilbte Seiten, nach Stockwerken.',read:function(A){ return readHousebook(A); },use:function(A){ return readHousebook(A); },
    g:{look:'Lauter Namen. Manche sind nur noch hier.'}},
  {id:'notices',name:'Schwarzes Brett',look:'Zettel des Hausrats, alle unterschrieben von S. Šehić: „Lift – Reparatur beantragt (1993)“, „Kellerschlüssel nur mit Beschluss“, „Bitte Licht ausmachen. Strom kostet.“',
    read:'„Beschluss des Hausrats vom 4.3.1998: Der Schutzraum bleibt bis auf Weiteres verschlossen. Gez. S. Šehić, Vorsitzender.“',g:{look:'Ein Zettel von 1993 hängt noch: „Kellerschule: Unterricht 9–12 Uhr. Bitte leise auf der Treppe.“'}},
- {id:'elevator',name:'Aufzug',look:'Der Aufzug. „VAN FUNKCIJE“ auf einem Zettel, der so alt ist, dass er selbst ein Denkmal ist.',use:'Ich drücke den Knopf. Nichts. Natürlich nichts.',g:{look:async function(A){ await A.g('Seit dem Krieg ging er nicht mehr. Neunter Stock. Ich habe die Stufen gezählt. Hundertvierundvierzig.'); A.setFlag('k2.lift.ninth'); }}},
- {id:'stairs',name:'Treppe',exit:{to:'stan'},look:'Die Treppe nach oben. Neun Stockwerke bis zu den Delić.',canExit:async function(A){ if (A.G.phase==='k2_s3' && !A.flag('k2.s3.nadaTried')){ A.setFlag('k2.s3.nadaTried'); await A.fade(6,500); A.sfx('steps'); await A.wait(800); await A.fade(0,400);
-       await A.narrate('Neunter Stock. Eine Tür mit dem Namen „DELIĆ“. Ich klopfe. Schritte. Durch die Tür eine Frauenstimme: „Ich kaufe nichts. Ich unterschreibe nichts. Gehen Sie.“'); await A.m('Frau Delić, ich …'); await A.narrate('„Gehen Sie.“ Die Schritte entfernen sich.'); if (A.G.malaOn){ await A.wait(800); await A.g('…Die Stimme.'); await A.g('Ich kenne die Stimme.'); } return false; }
-     if (A.G.phase==='k2_s3' || A.G.phase==='k2_s3_n'){ await A.m('Nada öffnet nicht. Nicht für einen Fremden.'); return false; }
-     if (A.G.phase==='k2_fin' && !A.flag('k2.f2.nadaOpen')){ if (!A.hasNote('f2_photo')){ await A.fade(6,400); A.sfx('steps'); await A.wait(600); await A.fade(0,400); await A.narrate('Neunter Stock. Ich klopfe. „Ich kaufe nichts.“ Die Schritte entfernen sich wieder.'); await A.m('Sie öffnet keinem Fremden. Ich bin ein Fremder.'); return false; }
-       await A.fade(6,400); A.sfx('steps'); await A.wait(700); await A.fade(0,400); await A.narrate('Neunter Stock. Ich klopfe. „Ich kaufe nichts. Ich unterschreibe nichts.“'); await A.m('Frau Delić. Ich möchte Ihnen nur etwas zeigen. Unter der Tür.');
-       await A.narrate('Ich schiebe das Foto unter der Tür durch. Eine lange Stille. Dann eine Kette, ein Riegel, noch ein Riegel.'); A.setFlag('k2.f2.nadaOpen'); return true; }
-     // Analyse K2-B11 (P24): Nadas Wohnung steht nur offen, wenn Nada da ist und öffnet (Finale, Epilog); vorher und in der letzten Nacht nicht
-     if (A.G.phase==='k2_fin_n'){ await A.m('Nicht nach oben. Heute Nacht fährt die Drei, und wir fahren mit.'); return false; }
-     if (A.G.phase!=='k2_fin' && A.G.phase!=='k2_epi'){ await A.m('Oben bei den Delić klopfe ich nicht ohne Grund.'); return false; }
-     return true; },
-   g:{look:'Hundertvierundvierzig Stufen. Ich habe sie gezählt, jeden Tag, damit ich nicht an anderes denke.'}},
+ {id:'elevator',name:'Aufzug',look:'Der Aufzug. „VAN FUNKCIJE“ auf einem Zettel, der so alt ist, dass er selbst ein Denkmal ist.',use:'Ich drücke den Knopf. Nichts. Natürlich nichts.',g:{look:'Seit dem Krieg geht er nicht. Wer oben wohnte, hat das Wasser die Treppe hinaufgetragen. Zwanzig Liter, Stufe für Stufe.'}},
+ {id:'stairs',name:'Treppe',look:'Die Treppe nach oben. Sieben Stockwerke bis zu unserer alten Tür.',use:function(A){ return climbStairs(A); },
+   g:{look:'Treppen, auf denen man Wasser getragen hat. Ich spüre jede Stufe. Nicht meine.'}},
  {id:'chair',name:'Sessel',look:'Dragicas Sessel, mit einer Häkeldecke und einem Kissen, auf dem „Sarajevo 84“ steht. Ein Thron.',g:{look:'Sie sitzt hier, damit jemand da ist, wenn jemand nach Hause kommt.'}},
- {id:'birdcage',name:'Vogelkäfig',look:'Ein Kanarienvogel in einem Käfig, gelb wie eine Zitrone. Auf einem Schild am Käfig: „MALI“.',talk:'„Pi pi.“ Er sieht mich an, als hätte ich ihn falsch ausgesprochen.',g:{look:'Er heißt Mali. Sie hat ihn so genannt, sagt sie, nach einem Jungen aus dem Haus.'}},
+ {id:'birdcage',name:'Vogelkäfig',look:'Ein Kanarienvogel in einem Käfig, gelb wie eine Zitrone. Auf einem Schild am Käfig: „ŽUTI“.',talk:'„Pi pi.“ Er sieht mich an, als hätte ich ihn falsch ausgesprochen.',g:{look:'Er heißt Žuti. Er singt, wenn jemand die Treppe hinaufgeht. Bei mir singt er nicht.'}},
  {id:'radiator',name:'Heizkörper',look:'Ein Heizkörper, der röchelt. Er heizt den Flur und Dragicas Knie.',g:{look:'Im Krieg war er kalt. Drei Winter lang.'}},
  {id:'domar_door',name:'Hausmeisterraum',look:'Eine Tür mit Schild „DOMAR“ und einem Vorhängeschloss, das offen hängt.',open:'Mirzas Reich. Werkzeug, Glühbirnen, Kisten. Ich gehe nicht ungefragt hinein.',g:{look:'Drinnen ist eine Kiste mit Dingen aus einer Schule, die es nicht mehr gibt.'}},
  {id:'shelter_door',name:'Stahltür',exit:function(S,G){ return (G.inv.indexOf('key_shelter')>=0||S.shelterOpen)?{to:'skloniste'}:null; },gexit:{to:'skloniste'},
@@ -152,7 +160,7 @@ var HS=[
    canExit:async function(A){ if (!A.S.shelterOpen && A.has('key_shelter')){ await A.room.byId.shelter_door.open(A); } if (A.G.phase==='k2_s3_n' && A.flag('k2.s3.gathered')) A.setFlag('k2.s3.down'); return true; },
    g:{look:'Kreidepfeile auf der Tür. „ŠKOLA →“. Für mich ist sie offen.'}},
  {id:'bell_button',name:'Klingelknopf',look:'Ein alter Klingelknopf neben der Stahltür, mit einem vergilbten Zettel: „ŠKOLA“.',push:function(A){ return pressBell(A); },use:function(A){ return pressBell(A); },
-   g:{look:'Den hat jemand gedrückt, wenn die Pause vorbei war. Wir sind gerannt.'}},
+   g:{look:'Den hat jemand gedrückt, wenn die Pause vorbei war. Dann sind alle gerannt.'}},
  {id:'stroller',name:'Kinderwagen',vis:function(S){ return !S.strollerGone; },look:'Ein Kinderwagen am Fuß der Treppe. Darin schläft ein Baby, mit einer Mütze, auf der ein Bär ist.',take:'Ich nehme keine fremden Babys. Nicht mal mit Wagen.',use:function(A){ return talkSelma(A); },g:{look:'Ein Baby. Es schläft. Es hat keine Ahnung von irgendwas. Gut so.'}},
  {id:'lightswitch',name:'Lichtschalter',look:'Ein Lichtschalter mit einem orangefarbenen Lämpchen. Wer drückt, hat eine Minute Licht im Treppenhaus.',push:async function(A){ A.sfx('click'); await A.m('Eine Minute Licht. Dann zählt das Haus wieder nach.'); },use:async function(A){ A.sfx('click'); await A.m('Licht. Für eine Minute.'); },
    g:{look:'Eine Minute. Man ist gerannt, um vor dem Dunkel oben zu sein.'}},
