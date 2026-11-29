@@ -76,7 +76,7 @@ Nadas Wohnung liegt in Bistrik, ein Altbau am Hang unter der Brauerei, dritter S
 - Mala, in der Küchentür, lange: „…Ja.“ Dann: „Im Register in Split stand ein L. Du hast gesagt: Da stand ein L. Ich habe gesagt: Da stehen viele Buchstaben.“
 - Mala: „Sag weiter Mala. Das andere ist ihrs.“
 - **Lanas Zimmer:** Straßenbahnen an der Wand, die Drei mit Gesichtern in allen Fenstern. Im letzten Skizzenbuch ist hinten eine Seite herausgerissen.
-- Nada, eher beiläufig: „Rodila se u deset i deset. Na rođendan je uvijek kucala na moja vrata u deset i deset. Dvaput kratko, jednom dugo.“ – „Sie ist um zehn nach elf geboren. An ihrem Geburtstag hat sie immer um zehn nach elf an meine Tür geklopft. Zweimal kurz, einmal lang.“ Mala sieht Marko an. Sie hat in München so geklopft.
+- Nada, eher beiläufig: „Rodila se u jedanaest i deset. Na rođendan je uvijek kucala na moja vrata u jedanaest i deset. Dvaput kratko, jednom dugo.“ – „Sie ist um zehn nach elf geboren. An ihrem Geburtstag hat sie immer um zehn nach elf an meine Tür geklopft. Zweimal kurz, einmal lang.“ Mala sieht Marko an. Sie hat in München so geklopft.
 - Nada: „Sutra u dva je ukop. Na Barama.“ – „Morgen um zwei ist das Begräbnis. Auf Bare.“
 - Notizen `f5_name` **Lana Delić**, `f5_page` **Die fehlende Seite**, `f5_klopf` **Zehn nach elf**.
 
