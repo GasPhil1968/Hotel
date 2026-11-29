@@ -47,7 +47,7 @@ async function talkMalaEnd(A){
   A.sfx('pa'); await A.voice('„Autobus za Mostar i Sarajevo, peron tri.“',P.s4); A.sfx('bus');
   if (A.mala) await A.animG('look'); A.sfx('horn'); await A.wait(900); await A.g('…'); await A.m('Die Fähre.'); await A.g('Ich weiß.'); await A.wait(600); await A.g('Diesmal bleibe ich.');
   await A.fade(8,1600); A.music('end'); M.E.fade=0;
-  await A.memory({title:'Im Bus',tint:'memory',draw:M.mem.bus,lines:['Der Bus fährt am Hafen entlang nach Osten. Hinter den Bergen wird es hell.','Marko sieht aus dem Fenster. Neben ihm sitzt niemand. Für alle anderen.','Als er hinaussieht, öffnet Mala ihre Dose.','Darin liegen ein Straßenbahnticket aus Sarajevo und ein halbes Foto. Ein gestreifter Ärmel. Ein Stück Straßenbahn.','Sie macht die Dose wieder zu.']});
+  await A.memory({title:'Im Bus',tint:'memory',draw:M.mem.bus,lines:['Der Bus fährt am Hafen entlang nach Osten. Hinter den Bergen wird es hell.','Marko sieht aus dem Fenster. Neben ihm sitzt niemand. Für alle anderen.','Als er hinaussieht, öffnet Mala ihre Dose.','Darin liegen zwei Straßenbahnfahrscheine aus Sarajevo, Linie 3. Auf die Rückseite des einen hat jemand mit Bleistift etwas geschrieben.','Sie macht die Dose wieder zu.']});
   await A.card({kicker:'',title:'Ende des ersten Kapitels',sub:'Fortsetzung: Sarajevo',ms:5200});
   await A.endChapter(); }
 M.talkMalaEnd=talkMalaEnd;

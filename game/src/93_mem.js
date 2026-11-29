@@ -157,12 +157,12 @@ M.mem.bus=function(b){ var w=b.w,h=b.h;
   // Sitzlehnen vorn
   fill(b,0,66,w,h-66,function(x,y){ var u=((x>>2)+(y>>2))%2; return u?P.c1:P.c2; });
   b.rect(0,64,w,3,P.k2); b.rect(110,64,4,h-64,P.k2);
-  // Malas Hände, die offene Dose (Blech, Deckel hochgeklappt), darin ein Ticket und ein halbes Foto
+  // Malas Hände, die offene Dose (Blech, Deckel hochgeklappt), darin zwei Fahrscheine der Linie 3
   var tx=128,ty=76,tw=40,th=20; b.rect(tx-4,ty+th-2,tw+8,6,P.v1); // Schoß
   b.poly([[tx+1,ty],[tx+tw-1,ty],[tx+tw+2,ty-13],[tx+4,ty-13]],P.m3); b.hl(tx+4,tx+tw+1,ty-13,P.m4); b.poly([[tx+4,ty-1],[tx+tw-4,ty-1],[tx+tw-2,ty-10],[tx+6,ty-10]],P.m2); // Deckel innen
   b.rect(tx,ty,tw,th,P.m2); b.hl(tx+1,tx+tw-2,ty,P.m4); b.px(tx,ty,P.k1); b.px(tx+tw-1,ty,P.k1); b.px(tx,ty+th-1,P.k1); b.px(tx+tw-1,ty+th-1,P.k1); b.rect(tx+2,ty+2,tw-4,th-4,P.m0);
   b.rect(tx+4,ty+4,14,7,P.s5); b.hl(tx+4,tx+17,ty+6,P.r3); b.px(tx+6,ty+9,P.s2); b.px(tx+9,ty+9,P.s2); b.px(tx+12,ty+9,P.s2); // Straßenbahnticket
-  b.poly([[tx+19,ty+4],[tx+35,ty+3],[tx+35,ty+16],[tx+24,ty+16]],P.s4); for (var sy2=ty+6;sy2<ty+15;sy2+=2) b.hl(tx+27,tx+33,sy2,P.n1); b.rect(tx+21,ty+8,5,5,P.b1); b.line(tx+19,ty+4,tx+24,ty+16,P.s6); // halbes Foto: Ärmel, Straßenbahn
+  b.rect(tx+20,ty+7,14,7,P.s5); b.hl(tx+20,tx+33,ty+9,P.r3); b.px(tx+22,ty+12,P.s2); b.px(tx+25,ty+12,P.s2); b.px(tx+28,ty+12,P.s2); for (var sy2=ty+8;sy2<ty+13;sy2+=2) b.hl(tx+30,tx+33,sy2,P.k2);   // zweiter Fahrschein, Rückseite mit Bleistift (Kanon 11/2026: keine Fotohälfte)
   b.ellipse(tx-3,ty+12,5,5,P.x4); b.ellipse(tx+tw+2,ty+12,5,5,P.x4); b.rect(tx-14,ty+10,10,9,P.v2); b.rect(tx+tw+6,ty+10,10,9,P.v2); // Hände, Ärmel
   M.light(b,M.lf.sum(M.lf.k(-0.6),M.lf.pool(120,30,140,70,1.6,0.9)));
   edgeDark(b,1.8); };
