@@ -18,7 +18,7 @@ var KINDS=[
   ['thing',  /^(Tassen|Zwei Tassen|Kaffeetassen|Džezve|Džezva|Kaffeedose|Aschenbecher|Gießkanne|Wassergläser|Glas Wasser|Kisten|Schuhkarton|Spielsachen|Kinderwagen|Nähkorb|Tücher|Tuch|Schlitten|Ruder|Werkzeug|Leiter|Amboss|Netze|Fischkisten|Vogelkäfig|Tabletts|Kupfertabletts|Kupferteller)\b/]
 ];
 var NEVER=/Lana|Mala|Grab|Gräber|Urne/;   // Malas eigene Dinge und die Toten: dort darf kein „nichts“ stehen
-var NO_ROOMS={ stan:1, stan5:1, kuca:1, kuca5:1, haustor:1, haustor5:1, stiege5:1, neboder:1, neboder5:1, skloniste:1, tramvaj:1, tramvaj5:1, carsija5:1,
+var NO_ROOMS={ stan:1, stan5:1, stanb5:1, stiegeb5:1, kuca:1, kuca5:1, haustor:1, haustor5:1, stiege5:1, neboder:1, neboder5:1, skloniste:1, tramvaj:1, tramvaj5:1, carsija5:1,
   institut:1, vermisst:1, bare:1, riva:1, zelenika_in:1 };
 var LINES={
   seat:   ['Hier haben viele gesessen. Keiner ist geblieben.','Warm von vielen. Niemand Bestimmtes.','Nur Warten. Fremdes Warten, schon kalt.'],

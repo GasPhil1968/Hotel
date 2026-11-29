@@ -41,13 +41,13 @@ module.exports = { id: 'BUG-017', title: 'Beinahe-Treffer und weitere Wege in Ka
   const c4b = await comb(D, 's4_peppino', 's4_umschlag'); const c4a = await comb(D, 's4_ausweis', 's4_umschlag');
   check('K4-B03 Ausweis und Briefe', c4a && c4a.ok && c4a.to === 's4_name' && c4b && !c4b.ok && /Wie wird aus dem einen der andere/.test(c4b.t || ''), JSON.stringify([c4a, c4b]));
   // K5-B03: „Damit man sie findet“ und Nadas Tafel ergeben die zwei Hälften
-  await FX.load(D, 'k5_022_beide.json', {}); await D.settle(); const c5 = await comb(D, 's5_beide', 's5_tafel');
+  await FX.load(D, 'k5n_025_beide.json', {}); await D.settle(); const c5 = await comb(D, 's5_beide', 's5_tafel');
   check('K5-B03 Tafel als zweiter Weg', c5 && c5.ok && c5.to === 's5_teile', JSON.stringify(c5));
   // K5-B05: Marko hebt eine Ecke der Plane
-  await FX.load(D, 'k5_005_vratnik.json', {}); await D.settle(); await clear(D); await D.act('use', 'garden'); await D.drain();
+  await FX.load(D, 'k5n_005_vratnik.json', {}); await D.settle(); await clear(D); await D.act('use', 'garden'); await D.drain();
   check('K5-B05 Plane anheben', /Ich hebe eine Ecke der Plane/.test(await FX.said(D)));
   // K5-B06: nachts mit dem Kanister am Brückenkopf anstellen
-  await FX.load(D, 'k5_026_nacht.json', { pos: 'pivara' }); await D.settle(); await D.act('use', 'bridge', 'kanister'); await D.drain();
+  await FX.load(D, 'k5n_028_nach_atem.json', { pos: 'pivara' }); await D.settle(); await D.act('use', 'bridge', 'kanister'); await D.drain();
   check('K5-B06 Kanister am Brückenkopf', await D.ev(() => !!M.GS.flags['k5.b.met']));
   return { ok: all, detail: out.join('; ') };
 } };

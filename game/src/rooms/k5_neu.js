@@ -1,5 +1,6 @@
-/* ===== rooms/k5_neu.js — Kapitel 5: die neuen Orte. An der Brauerei (pivara, Hamdija am Hahn), die Gerichtsmedizin (institut,
-   Frau Kolars Büro; Bild der Vermisstenstelle aus Kapitel 2), der Friedhof Bare (bare). ===== */
+/* ===== rooms/k5_neu.js — Kapitel 5: die neuen Orte. An der Brauerei (pivara, Hamdija am Hahn, Senada mit dem Kinderwagen), die
+   Gerichtsmedizin (institut, Frau Kolars Büro; Bild der Vermisstenstelle aus Kapitel 2), der Friedhof Bare (bare).
+   Kanon 11/2026: Die Mitte der Gasse ist die Stelle, an der die Spitze der Schlange stand (Malas Nachhall „19. April, vorn“). ===== */
 (function(M){
 'use strict';
 function F(A,k){ return !!A.flag(k); }
@@ -11,8 +12,9 @@ if (M.ART.vermisst && !M.ART.institut) M.ART.institut=M.ART.vermisst;
 
 // ================================================================ An der Brauerei
 function hamdijaHere(G){ var p=ph(G); if (!f(G,'k5.b.met') || f(G,'k5.b.gone') || f(G,'k5.b.away')) return false; return p==='k5_n1'||p==='k5_d2'; }
+function senadaHere(G){ return ph(G)==='k5_d2' && f(G,'k5.b.gone') && !f(G,'k5.sen.gone'); }
 var HS_PV=[
- {id:'exit',name:'Zum Stadtplan',exit:{to:'map'},canExit:async function(A){ return M.k5PivaraExit?await M.k5PivaraExit(A):true; },look:'Die Brücke über die Miljacka, zurück in die Stadt.',g:{look:'Über die Brücke. Da kam er her, mit zwei Kanistern.'}},
+ {id:'exit',name:'Zum Stadtplan',exit:{to:'map'},canExit:async function(A){ return M.k5PivaraExit?await M.k5PivaraExit(A):true; },look:'Die Brücke über die Miljacka, zurück in die Stadt.',g:{look:'Über die Brücke. Da stand das Ende der Schlange. Da stand er.'}},
  {id:'tap',name:'Hahn',look:function(A){ return A.m(ph(A.G)==='k5_epi'?'Der Messinghahn in der Nische. Keiner steht an. Das Wasser läuft, wenn man will.':'Ein Messinghahn in einer Nische der Mauer, darunter ein steinerner Trog. Leute füllen Plastikflaschen. Das beste Wasser der Stadt, sagt Hajra.'); },
    use:function(A){ return M.k5Tap?M.k5Tap(A):A.m('Wasser.'); },with:{ kanister:function(A){ return M.k5TapCan?M.k5TapCan(A):A.m('Wasser.'); } },
    g:{look:'Der Hahn. Hier haben alle gestanden.',sense:function(A){ return M.k5SenseTap?M.k5SenseTap(A):A.g('Wasser.'); },listen:function(A){ return A.g(f(A.G,'k5.b.gone')?'Es plätschert. Sonst nichts.':'Kanister. Viele. Und einer, der ruft.'); }}},
@@ -24,15 +26,20 @@ var HS_PV=[
    g:{look:'Hinter der Mauer. Da war es weich.',sense:'Sieben. Er hat sie hingelegt, einen nach dem anderen. Mit den Händen, die nass waren.'}},
  {id:'linden',name:'Linde',look:'Eine alte Linde über der Mauer. Im März kahl, mit einem Schimmer von Grün an den Spitzen.',g:{look:'Unter der Linde. Ispod lipe.'}},
  {id:'building',name:'Brauerei',look:'Die Brauerei, gelber Backstein, hohe Bogenfenster, ein Schornstein. Es riecht nach Malz. Warm und süß, wie Brot, das man zu lange gebacken hat.',
-   g:{look:'Malz. So hat sein Ärmel gerochen.',sense:'Im Krieg hat sie Wasser gegeben, als die Stadt keins hatte. Die Leute haben Schlange gestanden, über die Brücke hinaus.'}},
+   g:{look:'Malz. Der ganze Tag hat danach gerochen.',sense:'Im Krieg hat sie Wasser gegeben, als die Stadt keins hatte. Die Leute haben Schlange gestanden, über die Brücke hinaus.'}},
  {id:'bridge',name:'Brückenkopf',look:'Der Kopf der Brücke über die Miljacka. Bis hierher stand die Schlange damals. Bis hierher und weiter.',
    with:{ kanister:function(A){ return M.k5QueueCan?M.k5QueueCan(A):A.m('Hier stand man an.'); } },   // Analyse K5-B06 (P16): hinten anstellen, wo die Schlange stand
    g:{look:'Hier stand der Junge. Hinten. Mit zwei blauen Kanistern.',sense:function(A){ return M.k5SenseBridge?M.k5SenseBridge(A):A.g('Wasser. Unten.'); }}},
- {id:'middle',name:'Mitte der Gasse',look:'Die Mitte der Gasse, zwischen Brücke und Hahn. Kopfsteinpflaster, frisch verlegt. Nur ein Fleck ist anders, heller.',
+ {id:'middle',name:'Mitte der Gasse',look:function(A){ return A.m(A.G.notes.indexOf('b5_tausch')>=0?'Die Stelle, an der die Schlange anfing. Ein heller Fleck im Pflaster. Da hat sie gestanden. Dann Papa.':'Die Mitte der Gasse, zwischen Brücke und Hahn. Kopfsteinpflaster, frisch verlegt. Nur ein Fleck ist anders, heller.'); },
    use:function(A){ return M.k5QueueCan?M.k5QueueCan(A):A.m('Hier stand man an.'); },with:{ kanister:function(A){ return M.k5QueueCan?M.k5QueueCan(A):A.m('Hier stand man an.'); } },
-   g:{look:'Da will ich nicht hin.',sense:function(A){ return M.k5SenseMiddle?M.k5SenseMiddle(A):A.g('Nein.'); }}},
+   g:{look:function(A){ return A.g(A.G.notes.indexOf('b5_tausch')>=0?'Vorn. Da habe ich gestanden. Mit meinen Flaschen.':(f(A.G,'k5.sen.gone')?'Vorn. Da fing die Schlange an.':'Da will ich nicht hin.')); },sense:function(A){ return M.k5SenseMiddle?M.k5SenseMiddle(A):A.g('Nein.'); }}},
  {id:'bench',name:'Bank',look:'Eine Bank an der Mauer. Darauf ein alter Mann mit zwei Fünfliterflaschen, der wartet, bis die Touristen fertig sind.',g:{look:'Er wartet. Er hat Zeit.'}},
  {id:'lamp',name:'Laterne',look:'Eine Laterne. Abends wirft sie einen gelben Kreis auf das Pflaster, genau bis zum Hahn.',g:{look:'Licht bis zum Hahn. Nicht weiter.'}},
+ {id:'senada',npc:'senadaH',name:'Senada',uname:'Leere Stelle neben dem Hahn',talk:function(A){ return M.k5TalkSenada?M.k5TalkSenada(A):A.m('…'); },
+   look:function(A){ return A.m(f(A.G,'k5.sen.named')?'Senada Hodžić. Der Kinderwagen steht still. Sie hat die Hände am Griff und schiebt nicht.':'Eine junge Frau in einem verwaschenen grünen Mantel, eine Strickmütze. Sie schiebt einen leeren Kinderwagen voller Kanister, zwei Schritte vor, zwei zurück.'); },
+   give:{ kanister:function(A){ return A.npc('senadaH').say('Imam ja svoje. – Ich habe meine eigenen.'); }, liste:function(A){ return A.npc('senadaH').say('Broj pet. Ništa u džepu. – Nummer fünf. Nichts in der Tasche. Das bin ich.'); },
+     seite_1993:function(A){ return A.npc('senadaH').say('Ona je crtala. Cijelo vrijeme. – Sie hat gezeichnet. Die ganze Zeit.'); } },
+   g:{look:function(A){ return M.k5SenadaFind?M.k5SenadaFind(A):A.g('Eine Frau.'); },sense:function(A){ return M.k5SenadaSense?M.k5SenadaSense(A):A.g('Ein Griff.'); },talk:function(A){ return M.k5SenadaG?M.k5SenadaG(A):A.g('…'); }}},
  {id:'hamdija',npc:'hamdija',name:'Hamdija',uname:'Leere Stelle am Hahn',talk:function(A){ return M.k5TalkHamdija?M.k5TalkHamdija(A):A.m('…'); },
    look:'Ein Mann um die fünfzig in brauner Gummischürze, die Ärmel nass bis zum Ellbogen. Schnurrbart, Gummistiefel. Er sieht auf die Kanister, nicht auf die Gesichter.',
    give:{ kanister:function(A){ return M.k5TalkHamdija?M.k5TalkHamdija(A):A.m('…'); }, liste:function(A){ return A.npc('hamdija').say('Moja lista. Meine Liste. Bring sie hin, wo sie hingehört.'); },
@@ -42,7 +49,9 @@ var HS_PV=[
 M.room('pivara',{ name:'An der Brauerei', scape:'k5_pivara', music:function(G){ return ph(G)==='k5_epi'?'k4_epi':(ph(G)==='k5_n1'?'k2_duh':'k2_istraga'); },
   state:function(G){ return {flow:f(G,'k5.e.flow'),boxOpen:f(G,'k5.b.opened')}; },
   load:function(A){ var r=M.ROOMS['pivara']; if (r && r.state) Object.assign(A.S,r.state(A.G)); },
-  actors:function(S,G){ if (!hamdijaHere(G)) return []; var p=M.apos('pivara','hamdija',[214,118,'L']); return [{id:'hamdija',ch:'hamdija',x:p[0],y:p[1],f:p[2]||'L',name:'Hamdija',ghost:true,reveal:true,speechY:46,routine:false}]; },
+  actors:function(S,G){ var L=[]; if (hamdijaHere(G)){ var p=M.apos('pivara','hamdija',[214,118,'L']); L.push({id:'hamdija',ch:'hamdija',x:p[0],y:p[1],f:p[2]||'L',name:'Hamdija',ghost:true,reveal:true,speechY:46,routine:false}); }
+    if (senadaHere(G)){ var q=M.apos('pivara','senada',[164,120,'R']); L.push({id:'senadaH',ch:'senadaH',x:q[0],y:q[1],f:q[2]||'R',name:'Senada',ghost:true,reveal:true,speechY:46,routine:false,idle:f(G,'k5.sen.named')?null:'rock'}); }
+    return L; },
   hotspots:HS_PV,
   enter:async function(A,from){ if (M.k5PivaraEnter) await M.k5PivaraEnter(A,from); }
 });

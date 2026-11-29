@@ -1,6 +1,9 @@
-/* ===== 97_k5_b.js — Kapitel 5, Szenen II: An der Brauerei (Nachhall, Hamdija in der Nacht, der neunzehnte April, die Liste,
-   der Übergang), die Gerichtsmedizin, Nedžad und die Tafel, Rade und Damir, die Einigung über das Grabzeichen, Vlado montiert,
-   Lanas Begräbnis, das Totenmahl, die Nacht auf der Žuta tabija („Bis es hell wird“). Vorgaben: KAPITEL5_KONZEPT.md 7.1, 7.2, 9.2. ===== */
+/* ===== 97_k5_b.js — Kapitel 5, Szenen II (Kanon 11/2026, design/K5_ENTHUELLUNG.md 3.3, 3.4, 3.6, 3.7):
+   An der Brauerei: Nachhall, Hamdija in der Nacht und am Tag, die Liste (Nummer drei mit den Flaschen DELIĆ, Nummer fünf die Frau mit
+   dem Kinderwagen), Hamdijas Abschied („Nisam te ja držao, mali.“ – „Pitaj nju.“), Senada Hodžić (neuer Geist: der Name des Kindes am
+   Griff, Hajra und Dragica, sie wird bei ihrem Namen gerufen und erzählt den Tausch), Malas Nachhall vorn: Schlag 3 „Der Tausch“.
+   Die Gerichtsmedizin: „Zdravo, Zorane“ und Schlag 2 „Die Flaschen“. Nedžad und die Tafel, Rade und Damir, Lanas Begräbnis,
+   die Nacht auf der Žuta tabija: Schlag 4 „Der Bruch“ (Ende wie bisher: Morgengrauen, die Dose, „Beides“). ===== */
 (function(M){
 'use strict';
 function F(A,k){ return !!A.flag(k); }
@@ -11,19 +14,20 @@ function gHere(A){ return A.G.malaOn && A.malaHere() && !A.isMala(); }
 function gIn(A){ return A.G.malaOn && A.malaHere(); }
 function C(){ return M.k5Carry||{}; }
 async function dayCheck(A){ if (M.k5DayCheck) await M.k5DayCheck(A); }
-function mealCheck(A){ if (F(A,'k5.e.mealJ') && F(A,'k5.e.mealN') && !F(A,'k5.e.meal')) A.setFlag('k5.e.meal'); }
 
 // ================================================================ An der Brauerei
 M.k5PivaraEnter=async function(A,from){ var p=ph(A);
   if (A.isMala()) return;
   if (p==='k5_d1' || (p==='k5_n1' && !F(A,'k5.b.met'))){ A.headache(3500);
-    if (A.first('k5pv1')){ await A.m('Die Brauerei. Gelber Backstein, ein Schornstein. Es riecht nach Malz, warm und süß.'); await A.m('Und mein Kopf pocht. Zum ersten Mal seit acht Wochen.');
+    if (A.first('k5pv1')){ await A.m('Die Brauerei. Gelber Backstein, ein Schornstein. Es riecht nach Malz, warm und süß. Unterhalb, am Hang, liegt Bistrik. Nadas Haus.'); await A.m('Und mein Kopf pocht. Zum ersten Mal seit acht Wochen.');
       if (A.G.malaOn){ await A.g('Hier ist einer. Aber er zeigt sich nicht.'); await A.g('Er wartet auf etwas.'); } return; }
     if (p==='k5_n1' && A.first('k5pvN')){ await A.m('Nachts. Keiner am Hahn. Das Wasser läuft in den Trog, leise, als wollte es keinen wecken.');
       // Analyse K5, toter Text (P24): der Satz fiel auch mit gefülltem Kanister; Ružas Garten ist nachts nur in diesem Fall erreichbar (96_k5_story.js)
       if (!inv(A,'kanister') && !inv(A,'kanister_voll') && A.G.malaOn) await A.g('Ohne Kanister zeigt er sich nicht. In Ružas Garten liegt der zweite.'); }
     return; }
   if (p==='k5_d2' && F(A,'k5.b.met') && !F(A,'k5.b.gone') && A.first('k5pvD2')){ await A.m('Am Tag. Hamdija steht am Hahn, nass bis zu den Ellbogen, und ordnet Kanister, die keiner sieht. Touristen füllen Flaschen durch ihn hindurch.'); if (A.G.malaOn) await A.g('Er wartet immer noch. Auf die Familien.'); return; }
+  if (p==='k5_d2' && F(A,'k5.b.gone') && !F(A,'k5.sen.gone') && !A.isFound('senadaH') && A.first('k5pvSen')){ if (A.G.malaOn){ await A.g('Da ist noch eine. Neben dem Hahn. Mit einem Kinderwagen.'); await A.g('Ich sehe sie. Du nicht. Noch nicht.'); } return; }
+  if (p==='k5_d2' && F(A,'k5.sen.gone') && !has(A,'b5_tausch') && A.first('k5pvVorn')){ if (A.G.malaOn){ await A.g('Jetzt.'); await A.g('Vorn. Da, wo die Schlange anfing.'); } return; }
   if (p==='k5_epi' && M.k5EpiPivara) return M.k5EpiPivara(A,from); };
 M.k5PivaraExit=async function(A){ if (ph(A)==='k5_epi' && M.k5EpiPivaraExit) return await M.k5EpiPivaraExit(A); return true; };
 M.k5Tap=async function(A){ var p=ph(A);
@@ -36,25 +40,25 @@ M.k5QueueCan=async function(A){ var p=ph(A);
   if (!inv(A,'kanister')) return A.m('Womit soll ich mich anstellen? Mit den Händen?');
   if (p==='k5_d1'){ await A.m('Ich stelle mich mit dem Kanister an. Hinter mir Touristen mit Flaschen. Nichts passiert, außer dass einer ein Foto macht.'); if (gHere(A)) await A.g('Nicht am Tag. Nachts war die Schlange. Im Dunkeln.'); return; }
   if (p==='k5_n1' && !F(A,'k5.b.met')) return hamdijaAppear(A);
-  if (F(A,'k5.b.away') && !F(A,'k5.b.gone')){ A.setFlag('k5.b.away',false); A.G.flags['k5.b.away']=false; spawnH(A);
+  if (F(A,'k5.b.away') && !F(A,'k5.b.gone')){ A.G.flags['k5.b.away']=false; spawnH(A);
     await A.narrate('Ich stelle mich wieder an, hinten, mit dem Kanister. Es klappert. Er ist wieder da.'); await A.npc('hamdija').say('U red. Jedan po jedan.'); return; }
   if (F(A,'k5.b.met') && !F(A,'k5.b.gone')) return A.npc('hamdija').say('Čekaj, mali. Hinten. Alle warten.');
   return A.m('Ich fülle ihn halb. Für Hajras Blumen. Sie wird schimpfen, dass es zu schade ist.'); };
 function spawnH(A){ var p=M.apos('pivara','hamdija',[214,118,'L']); A.spawn({id:'hamdija',ch:'hamdija',x:p[0],y:p[1],f:p[2]||'L',name:'Hamdija',ghost:true,reveal:true,speechY:46,routine:false}); }
-async function hamdijaAppear(A){ var G=A.G;
+async function hamdijaAppear(A){
   await A.narrate('Ich stelle mich an, hinten, wo die Brücke anfängt, den blauen Kanister in der Hand. Keiner ist da.'); await A.wait(800);
   await A.narrate('Dann klappert es. Kanister, viele, in einer Reihe, die es nicht gibt. Und eine Stimme.');
   A.setFlag('k5.b.met'); A.found('hamdija'); spawnH(A); var H=A.npc('hamdija'); await A.wait(500);
   await H.say('Kanister? U red.'); await A.m('„Kanister? In die Reihe.“');
   await A.narrate('Ein Mann in brauner Gummischürze, die Ärmel nass bis zum Ellbogen. Schnurrbart, Gummistiefel. Er sieht nicht mich an. Er sieht den Kanister an.');
   await H.say('Vuković?'); await A.wait(300);
-  await H.say('Inženjer je otišao naprijed pitati za pritisak. Ti čekaj.'); await A.m('„Der Ingenieur ist nach vorn, nach dem Druck fragen. Du wartest.“');
+  await H.say('Inženjer je otišao naprijed. Ti čekaj.'); await A.m('„Der Ingenieur ist nach vorn. Du wartest.“');
   await A.wait(600); await A.m('Der Ingenieur. Papa.');
   await H.say('Hamdija. Sa punionice. Ja punim, ti čekaš. Tako je.'); await A.m('„Hamdija. Von der Abfüllung. Ich fülle, du wartest. So ist das.“');
   A.note('b5_hamdija');
   if (gIn(A)){ await A.wait(300); await A.g('Für ihn ist April. Dreiundneunzig. Er sieht dich nicht. Er sieht den Kanister.'); }
   A.save(); }
-// Analyse K5-B09 (P17): „Sie haben mir danach beide Kanister gefüllt“ erst mit dem eigenen Schluss „Wer mich festhielt“ (b5_wer)
+// Analyse K5-B09 (P17): „Sie haben mir danach beide Kanister gefüllt“ erst mit dem eigenen Schluss „Eine kleine Hand“ (b5_wer)
 M.k5TalkHamdija=async function(A){ var H=A.npc('hamdija'), p=ph(A);
   if (!F(A,'k5.b.met')) return A.m('Da ist keiner.');
   if (F(A,'k5.b.away')) return A.m('Er ist weg. Ich muss mich neu anstellen.');
@@ -77,18 +81,18 @@ async function flicker(A){ var H=A.npc('hamdija'); if (H.actor) H.agitate(1600);
 async function trust(A){ var H=A.npc('hamdija');
   await A.wait(600); await A.narrate('Hamdija dreht sich um. Zum ersten Mal sieht er nicht den Kanister an.'); await A.wait(700);
   await H.say('Ti si mali.'); await A.m('„Du bist der Kleine.“'); await A.wait(800);
-  await H.say('Rekao sam ti da ne gledaš.'); await A.m('„Ich habe dir gesagt, du sollst nicht hinschauen.“'); await A.m('Ich habe hingeschaut.'); await A.wait(500);
-  await H.say('Znam.'); await A.wait(600); await H.say('Otvori.'); await A.m('„Mach auf.“'); A.setFlag('k5.b.trust'); A.save(); }
-M.k5Box=async function(A){ var p=ph(A);
+  await H.say('Gledao si. Znam. Svi su gledali.'); await A.m('„Du hast hingeschaut. Ich weiß. Alle haben hingeschaut.“'); await A.wait(500);
+  await H.say('Otvori.'); await A.m('„Mach auf.“'); A.setFlag('k5.b.trust'); A.save(); }
+M.k5Box=async function(A){
   if (F(A,'k5.b.opened')) return A.m('Leer. Nur ein Rand aus Rost, wo neunzehn Jahre ein Glas stand.');
   if (!F(A,'k5.b.met')) return A.m(A.cycle('k5box0',['Ein Vorhängeschloss, verrostet. Ich breche hier nichts auf. Nicht vor den Touristen.','Ein Zählerkasten, denke ich. Oder etwas, das so tut.']));
   if (!F(A,'k5.b.trust')){ if (F(A,'k5.b.away')) return A.m('Ein verrostetes Schloss. Ich lasse es. Er soll es selbst erlauben.'); var H=A.npc('hamdija'); await H.say('Ne diraj kutiju!'); await A.m('„Fass den Kasten nicht an!“'); await flicker(A); return; }
   A.setFlag('k5.b.opened'); A.set('boxOpen',true); A.sfx('lock'); A.rebuild();
-  await A.narrate('Das Schloss ist nur noch Rost. Es gibt nach, als hätte es gewartet. Im Kasten steht ein Einmachglas, darin Papier, zusammengerollt, mit einem Gummi aus einem Einmachglas.');
+  await A.narrate('Das Schloss ist nur noch Rost. Es gibt nach, als hätte es gewartet. Im Kasten steht ein Einmachglas, darin Papier, zusammengerollt.');
   A.give('liste'); A.sfx('paper'); await A.doc(M.K5_DOCS.liste); A.note('b5_liste');
-  await A.m('Sieben Zeilen. Nummer drei: „Mann, etwa vierzig, blaue Jacke. Rechenschieber Z. V. in der Tasche. Der Sohn hat das Wasser nach Hause getragen.“');
-  await A.wait(500); await A.m('Er hat aufgeschrieben, dass ich das Wasser nach Hause getragen habe.');
-  if (gIn(A)){ await A.wait(400); await A.g('Er hat sich geschämt. Weil er gezählt hat statt zu weinen.'); await A.wait(300); await A.g('Er muss sich nicht schämen.'); }
+  await A.m('Sieben Zeilen. Nummer drei: „Mann, etwa vierzig, blaue Jacke, Brille. Rechenschieber Z. V. in der Tasche. In den Händen zwei Flaschen DELIĆ.“');
+  await A.wait(600); await A.m('In den Händen. Nicht in der Tasche.');
+  if (gIn(A)){ await A.wait(600); await A.g('…'); await A.wait(400); await A.g('Er hat gezählt, statt zu weinen. Er muss sich nicht schämen.'); }
   var H=A.npc('hamdija'); if (H.actor){ await A.wait(300); await H.say('Nosi to gdje treba.'); await A.m('„Bring das dahin, wo es hingehört.“'); }
   A.save(); };
 M.k5BoxG=async function(A){
@@ -98,17 +102,21 @@ M.k5BoxG=async function(A){
   await A.g('Ich gehe hinein. Für mich ist Blech kein Hindernis.'); await A.wait(300);
   await A.memory({title:'Nachhall – das Einmachglas',tint:'ghost',draw:M.mem&&M.mem.k4_zaehlen,lines:['Kerzenlicht in der Mälzerei. Ein Mann sitzt auf einem Malzsack, ein Lieferbuch auf den Knien.','Er schreibt. Er zählt halblaut, und die Zahl wird jedes Mal leiser.','„Sedam.“']});
   A.note('b5_kasten'); await A.g('„Sieben.“ Im Kasten ist ein Einmachglas. Darin Papier, zusammengerollt.'); };
+// Nachhall am Tag (Freitag): am Hahn (vorn), in der Mitte (der Ton), an der Brücke (hinten). Malas eigene Erinnerung bleibt zu, bis Senada gesprochen hat.
 M.k5SenseTap=async function(A){ var p=ph(A);
-  if (F(A,'k5.b.gone')||p==='k5_epi') return A.g('Es läuft. Keiner wartet.');
+  if (F(A,'k5.b.gone')||p==='k5_epi'){ if (p==='k5_d2' && !F(A,'k5.sen.gone')) return M.k5SenadaFind(A); return A.g('Es läuft. Keiner wartet.'); }
   if (!has(A,'b5_reihe')){
     await A.memory({title:'Nachhall – der Hahn',tint:'ghost',draw:M.mem&&M.mem.k4_april,lines:['Nacht. Eine Schlange bis über die Brücke. Kanister klappern, Plastik auf Stein.','Eine Männerstimme, laut, damit es alle hören:','„Kanisteri u red! Jedan po jedan!“']});
     A.note('b5_reihe'); await A.m('„Kanister in die Reihe! Einer nach dem anderen!“'); await A.g('Er zeigt sich nicht. Er wartet auf Kanister.'); A.save(); await dayCheck(A); return; }
   if (p==='k5_d2' && F(A,'k5.b.met') && !F(A,'k5.b.t1')){
-    await A.memory({title:'Nachhall – der neunzehnte April, am Hahn',tint:'ghost',draw:M.mem&&M.mem.k4_april,lines:['Mittag. Sonne. Am Hahn hebt Hamdija die Hand.','„Ima pritiska!“ – Der Druck ist da!','Ein Mann in blauer Jacke dreht sich um. Nach hinten. Er ruft etwas, und er sieht dabei einen Jungen an.']});
-    A.setFlag('k5.b.t1'); await A.g('Er hat sich umgedreht. Zu dir.'); return tagCheck(A); }
-  if (F(A,'k5.b.t1')) return A.g('Der Hahn. Die erhobene Hand.');
+    await A.memory({title:'Nachhall – der neunzehnte April, am Hahn',tint:'ghost',draw:M.mem&&M.mem.k4_april,lines:['Mittag. Sonne, der erste warme Tag. Am Hahn hebt Hamdija die Hand: „Ima pritiska!“ – Der Druck ist da!','Ganz vorn steht eine mit zwei Flaschen. Sie steht da, seit es hell ist.','Ein Mann in blauer Jacke kommt nach vorn, zu ihr. Er sagt etwas. Dann sieht er nach hinten. Zu einem Jungen.']});
+    A.setFlag('k5.b.t1'); await A.g('Er hat nach hinten gesehen. Zu dir.'); return tagCheck(A); }
+  if (F(A,'k5.b.t1')) return A.g('Der Hahn. Die erhobene Hand. Eine, die vorn steht.');
   return A.g('Kanister. Viele. Und einer, der ruft.'); };
 M.k5SenseMiddle=async function(A){ var p=ph(A);
+  if (p==='k5_d2' && F(A,'k5.sen.gone') && !has(A,'b5_tausch')) return vorn(A);
+  if (p==='k5_d2' && F(A,'k5.sen.named') && !F(A,'k5.sen.gone')) return A.g('Erst sie. Sie wartet schon länger als ich.');
+  if (p==='k5_d2' && has(A,'b5_tausch')) return A.g('Vorn. Da, wo ich stand. Jetzt weiß ich es.');
   if (!(p==='k5_d2' && F(A,'k5.b.met')) || F(A,'k5.b.gone')) return A.g('Nein. Da will ich nicht hin.');
   if (F(A,'k5.b.t2')) return A.g('Laut. Dann nicht mehr laut. Mehr zeige ich nicht.');
   await A.g('Da will ich nicht hin.'); await A.m('Ich gehe mit.'); await A.narrate('Ich stelle mich neben sie, in die Mitte der Gasse, auf den hellen Fleck im Pflaster.');
@@ -116,59 +124,150 @@ M.k5SenseMiddle=async function(A){ var p=ph(A);
   await A.g('Mehr zeige ich nicht.'); A.setFlag('k5.b.t2'); return tagCheck(A); };
 M.k5SenseBridge=async function(A){ var p=ph(A);
   if (!(p==='k5_d2' && F(A,'k5.b.met')) || F(A,'k5.b.gone')) return A.g('Wasser unten. Viel Wasser.');
-  if (F(A,'k5.b.t3')) return A.g('Der Junge mit den zwei Kanistern. Die Hand auf seinen Augen.');
-  await A.memory({title:'Nachhall – der neunzehnte April, an der Brücke',tint:'ghost',draw:M.mem&&M.mem.k4_april,lines:['Am Ende der Schlange, an der Brücke, ein Junge mit zwei blauen Kanistern.','Von vorn kommt einer gelaufen, die Ärmel nass, und legt ihm die Hand über die Augen. „Nemoj gledati, mali.“',
-    'Später steht der Junge wieder in der Reihe. Derselbe Mann füllt ihm am Hahn beide Kanister. Keiner sagt etwas.']});
-  A.setFlag('k5.b.t3'); await A.g('Er hat dich festgehalten. Und dann hat er dir das Wasser gegeben.'); return tagCheck(A); };
+  if (F(A,'k5.b.t3')) return A.g('Der Junge mit den zwei Kanistern. Eine kleine Hand auf seinen Augen.');
+  await A.memory({title:'Nachhall – der neunzehnte April, an der Brücke',tint:'ghost',draw:M.mem&&M.mem.k4_april,lines:['Am Ende der Schlange, an der Brücke, ein Junge mit zwei blauen Kanistern. Hinter ihm kratzt ein Stift auf Papier.','Dann ist es laut. Eine Hand legt sich ihm über die Augen. Eine kleine Hand, mit Bleistift an den Fingern. „Nemoj gledati, mali.“',
+    'Später steht der Junge am Hahn. Der Mann mit der Schürze füllt ihm beide Kanister. Keiner sagt etwas. Eine kleine Hand nimmt einen davon.']});
+  A.setFlag('k5.b.t3'); await A.g('Eine kleine Hand. Nicht seine.'); await A.wait(400); await A.g('Ich weiß nicht, wessen. Der Deckel ist noch zu.'); return tagCheck(A); };
 async function tagCheck(A){ if (has(A,'b5_tag')||!F(A,'k5.b.t1')||!F(A,'k5.b.t2')||!F(A,'k5.b.t3')) return;
-  A.note('b5_tag'); await A.wait(400); await A.m('Papa hat sich umgedreht. Zu mir. Er hat „Druck“ gerufen, weil der Druck da war.'); await A.m('Ich habe es nicht gehört. Ich habe gedacht, er sagt: Druck. Er hat es gesagt.'); A.save(); }
+  A.note('b5_tag'); await A.wait(400); await A.m('Papa ist nach vorn gegangen. Zu einer, die da stand. Und hinten hat mich jemand festgehalten. Nicht der Mann am Hahn.'); A.save(); }
 async function found(A){ var H=A.npc('hamdija');
-  await A.m('Sie sind gefunden. Alle sieben. Zweitausenddrei, an der Mauer, unter der Linde.'); await A.m('Und die letzten drei bekommen jetzt ihre Namen. Mit Ihrer Liste.');
+  await A.m('Sie sind gefunden. Alle sieben. Zweitausenddrei, an der Mauer, unter der Linde.'); await A.m('Und die letzten bekommen jetzt ihre Namen. Mit Ihrer Liste.');
   await A.wait(600); await H.say('Koja je godina?'); await A.m('„Welches Jahr ist es?“'); await A.m('Zweitausendzwölf.');
   await A.wait(900); await A.narrate('Hamdija wird ruhig. Das Flackern hört auf. Er wischt sich die Hände an der Schürze ab, obwohl sie nass bleiben.');
   await H.say('Ti si gledao, a ja sam pisao.'); await A.m('„Du hast hingeschaut, und ich habe geschrieben.“');
   await A.m('Der Rechenschieber. Daran haben sie ihn erkannt.'); await A.wait(400);
-  await H.say('Bio je u ruci. Stavio sam mu ga u džep, da ga ne izgubi.'); await A.m('„Er war in seiner Hand. Ich habe ihn ihm in die Tasche gesteckt, damit er ihn nicht verliert.“');
+  await H.say('Bio je na zemlji. Stavio sam mu ga u džep, da ga ne izgubi.'); await A.m('„Er lag auf der Erde. Ich habe ihn ihm in die Tasche gesteckt, damit er ihn nicht verliert.“');
+  if (has(A,'b5_flaschen')){ await A.wait(400); await A.m('Und die Flaschen. DELIĆ.'); await H.say('Bile su mu u rukama. Držao ih je čvrsto. Mislio sam da su njegove.'); await A.m('„Er hatte sie in den Händen. Er hat sie festgehalten. Ich dachte, es sind seine.“'); }
   A.setFlag('k5.b.ready'); A.save();
   if (gIn(A)){ await A.wait(400); await A.g('Er kann jetzt gehen. Ich mache ihm Licht. Am Hahn.'); } }
 M.k5CrossHamdija=async function(A){ var H=A.npc('hamdija'), G=A.G; if (!F(A,'k5.b.ready')||F(A,'k5.b.gone')) return A.g('Noch nicht.');
   G.flags['mala.lock']=true; A.music('k2_duh');
   var p=H.actor?[Math.round(H.x),Math.round(H.y)]:M.apos('pivara','hamdija',[214,118,'L']);
-  await A.g('Komm.'); await H.say('A mali?'); await A.m('„Und der Kleine?“'); await A.g('Er kommt mit. Bis an den Rand.');
+  await A.g('Komm.'); await H.say('A mali?'); await A.m('„Und der Kleine?“');
+  await A.m('Eine Frage noch. Wer hat mich festgehalten? Damals. Waren Sie das?');
+  await A.wait(600); await H.say('Nisam te ja držao, mali. Ja sam bio naprijed, kod slavine.'); await A.m('„Nicht ich habe dich gehalten, Kleiner. Ich war vorn, am Hahn.“');
+  await A.wait(500); await H.say('Pitaj nju.'); await A.m('„Frag sie.“');
+  await A.narrate('Er sieht zu der Stelle neben dem Hahn. Da ist nichts. Für mich ist da nichts.');
+  await A.g('Er kommt mit. Bis an den Rand.');
   await A.crossOpen(p[0]-16,p[1]+3,{w:18,h:74});
   await A.m('Was sehen Sie im Licht?'); await A.wait(600);
   await H.say('Česma. Teče.'); await A.wait(500); await H.say('I niko ne čeka.'); await A.m('„Der Hahn. Er läuft. Und keiner wartet.“');
   await A.wait(500); try{ await H.walk(p[0]-16,p[1]); }catch(e){} A.sfx('shimmer'); A.despawn('hamdija'); await A.crossClose();
-  A.setFlag('k5.b.gone'); G.flags['mala.lock']=false; A.music('k2_istraga');
-  await A.wait(600); await A.m('Mein Kopf ist still.');
-  await A.g('Er ist geblieben, bis sie gefunden waren.'); await A.wait(400); await A.g('Ich bin geblieben, bis Mama mich begräbt.');
+  A.setFlag('k5.b.gone'); G.flags['mala.lock']=false; A.music('k2_istraga'); A.rebuild();
+  await A.wait(600); await A.m('Mein Kopf ist still. Fast.');
+  await A.g('Fast. Da ist noch eine. Neben dem Hahn, mit einem Kinderwagen. Er hat sie angesehen.'); await A.wait(400); await A.g('Ich sehe sie. Du nicht. Noch nicht.');
   A.save(); await dayCheck(A); };
 M.k5HamdijaG=async function(A){ if (F(A,'k5.b.ready')) return A.g('Er ist bereit. Er weiß es nur noch nicht.'); if (F(A,'k5.b.trust')) return A.g('Er hat dich erkannt. Jetzt fehlen ihm nur noch die anderen.'); return A.g('Er hört mich nicht. Er hört nur Kanister. Und dich, weil du einen hast.'); };
-// Mala bringt Hamdija hinüber (Verb „Hinüberbringen“ am Hamdija-Hotspot)
-(function(){ var R=M.ROOMS.pivara; if (!R) return; var h=R.hotspots.find(function(x){ return x.id==='hamdija'; }); if (!h) return; h.g=h.g||{};
-  h.g.cross=function(A){ return M.k5CrossHamdija(A); }; h.g.crossIf=function(S,G){ return !!G.flags['k5.b.ready'] && !G.flags['k5.b.gone']; }; })();
+// Mala bringt Hamdija und Senada hinüber (Verb „Hinüberbringen“)
+(function(){ var R=M.ROOMS.pivara; if (!R) return; var h=R.hotspots.find(function(x){ return x.id==='hamdija'; }); if (h){ h.g=h.g||{};
+  h.g.cross=function(A){ return M.k5CrossHamdija(A); }; h.g.crossIf=function(S,G){ return !!G.flags['k5.b.ready'] && !G.flags['k5.b.gone']; }; }
+  var s=R.hotspots.find(function(x){ return x.id==='senada'; }); if (s){ s.g=s.g||{}; s.g.cross=function(A){ return M.k5CrossSenada(A); }; s.g.crossIf=function(S,G){ return !!G.flags['k5.sen.named'] && !G.flags['k5.sen.gone']; }; } })();
 
-// ================================================================ Gerichtsmedizin
+// ================================================================ Senada Hodžić, die Frau mit dem Kinderwagen (neuer Geist)
+M.k5SenadaFind=async function(A){ if (A.isFound('senadaH')) return A.g('Sie ist da. Neben dem Hahn. Zwei Schritte vor, zwei zurück.');
+  if (!A.isMala()) return A.m('Neben dem Hahn ist nichts. Mala sieht da etwas. Ich nicht.');
+  A.found('senadaH'); A.setFlag('k5.sen.met'); A.sfx('shimmer');
+  await A.narrate('Neben dem Hahn steht eine junge Frau in einem verwaschenen grünen Mantel. Sie schiebt einen Kinderwagen ohne Kind, voller Kanister. Zwei Schritte vor, zwei zurück. Sie wartet, dass sie dran ist.');
+  await A.g('Da. Jetzt siehst du sie auch.'); await A.wait(300); await A.g('Sie sieht nicht auf. Sie sieht auf den Wagen. Immer auf den Wagen.'); A.save(); };
+M.k5SenadaSense=async function(A){ if (!A.isFound('senadaH')) return M.k5SenadaFind(A);
+  if (has(A,'b5_amra')) return A.g('Amra. Acht Striche. Einer für jeden Monat.');
+  await A.memory({title:'Nachhall – der Kinderwagen',tint:'ghost',draw:M.mem&&M.mem.k4_april,lines:['Ein Griff aus Holz, abgegriffen. Eine Nadel ritzt Buchstaben hinein, im Kerzenlicht.','A. M. R. A. Darunter acht kleine Striche.','Später schiebt eine Frau den Wagen über den Schnee zum Wasser. Er ist leer. Dann voller Kanister. In einen Kinderwagen gehen vier.']});
+  A.note('b5_amra'); await A.g('Amra. Das ist der Name des Kindes. Nicht ihrer.'); await A.wait(300); await A.g('Sie will bei ihrem eigenen gerufen werden. Nicht „die mit dem Kinderwagen“. Wer kannte eine Mutter, deren Kind Amra hieß?'); A.save(); };
+M.k5TalkSenada=async function(A){ var S=A.npc('senadaH');
+  if (!A.isFound('senadaH')) return A.m('Da ist keiner.');
+  if (F(A,'k5.sen.named')) return S.say(A.cycle('k5snN',['Sad mogu na red.','Hvala ti, sine.']));
+  await A.menuLoop(function(){ return [
+    {t:'Wie heißen Sie?',once:'k5sn1',go:async function(A){ await S.say('Kad dođem na red, reći ću.'); await A.m('„Wenn ich dran bin, sage ich es.“'); }},
+    {t:'Frau … mit dem Kinderwagen?',once:'k5sn2',go:async function(A){ await A.narrate('Sie sieht nicht auf.'); await S.say('Ja nisam „ona s kolicima“.'); await A.m('„Ich bin nicht ‚die mit dem Kinderwagen‘.“'); if (gHere(A)){ await A.wait(300); await A.g('So haben sie sie genannt. Die Leute in der Schlange. Das will sie nicht mehr hören.'); } }},
+    {t:'Waren Sie am neunzehnten April hier?',once:'k5sn3',go:async function(A){ await S.say('Svaki dan sam ovdje. Svaki dan je devetnaesti.'); await A.m('„Ich bin jeden Tag hier. Jeden Tag ist der neunzehnte.“'); }},
+    {t:'Amra?',once:'k5sn4',if:has(A,'b5_amra'),go:async function(A){ await A.narrate('Ihre Hände schließen sich um den Griff. Sie schiebt nicht mehr.'); await S.say('Amra spava. Nemoj je buditi.'); await A.m('„Amra schläft. Weck sie nicht.“'); if (gHere(A)){ await A.wait(300); await A.g('Das ist das Kind. Nicht sie. Sie will ihren eigenen Namen hören.'); } }},
+    {t:'Senada?',once:'k5sn5',if:has(A,'b5_kovaci')&&!has(A,'b5_senada'),go:async function(A){ await A.narrate('Sie hebt den Kopf, halb. Dann senkt sie ihn wieder.'); await S.say('Senada … koja? Ima nas puno.'); await A.m('„Senada … welche? Wir sind viele.“'); if (gHere(A)){ await A.wait(300); await A.g('Fast. Ganz. Sie will ihn ganz hören.'); } }},
+    {t:'Senada Hodžić.',if:has(A,'b5_senada'),go:async function(A){ await named(A); return 'bye'; }},
+    {t:'Ich warte.',bye:true,go:async function(A){ await S.say(A.cycle('k5snB',['Čekaj. Svi čekaju.','Iza mene je red.'])); }}
+  ]; }); };
+async function named(A){ var S=A.npc('senadaH');
+  await A.wait(500); await A.narrate('Der Kinderwagen bleibt stehen. Zum ersten Mal. Sie sieht mich an.');
+  await S.say('Kako znaš?'); await A.m('„Woher weißt du das?“'); await A.m('Von Dragica. Aus Haus 7. Und von Hajra, aus der Kovači.');
+  await S.say('Dragica. Još je živa?'); await A.m('„Dragica. Lebt sie noch?“'); await A.m('Sie sitzt unten auf ihrem Stuhl und löst ein Kreuzworträtsel seit 1984.');
+  await A.wait(400); await A.narrate('Senada lacht. Kurz. Dann sieht sie nach vorn, zur Mitte der Gasse.');
+  await A.wait(700); await S.say('Ispred mene je bila jedna cura. S dvije boce. Došao je jedan u plavoj jakni i uzeo joj ih.'); await A.m('„Vor mir stand ein Mädchen. Mit zwei Flaschen. Einer in blauer Jacke kam und nahm sie ihr ab.“');
+  await A.wait(600); await S.say('Rekao je: idi nazad, tamo je moj mali. Ona je rekla: nije moj. On je rekao: sad jeste.'); await A.m('„Er hat gesagt: Geh nach hinten, da steht mein Kleiner. Sie hat gesagt: Das ist nicht meiner. Er hat gesagt: Jetzt schon.“');
+  await A.wait(900); await S.say('Ona je otišla. On je stao na njeno mjesto. Ja sam stajala iza njega.'); await A.m('„Sie ist gegangen. Er hat sich an ihren Platz gestellt. Ich stand hinter ihm.“');
+  await A.wait(1200); await A.m('…');
+  if (gHere(A)){ await A.wait(600); await A.narrate('Mala steht neben mir. Sie bewegt sich nicht.'); }
+  await A.wait(500); await S.say('Sad mogu na red.'); await A.m('„Jetzt kann ich dran sein.“');
+  A.setFlag('k5.sen.named'); A.save(); }
+M.k5CrossSenada=async function(A){ var S=A.npc('senadaH'), G=A.G; if (!F(A,'k5.sen.named')||F(A,'k5.sen.gone')) return A.g('Noch nicht.');
+  G.flags['mala.lock']=true; A.music('k2_duh');
+  var p=S.actor?[Math.round(S.x),Math.round(S.y)]:M.apos('pivara','senada',[164,120,'R']);
+  await A.g('Senada. Komm.'); await A.crossOpen(p[0]+20,p[1]+3,{w:18,h:74});
+  await A.wait(600); await S.say('Amra je budna.'); await A.m('„Amra ist wach.“');
+  await A.wait(500); await A.narrate('Senada lässt den Griff des Kinderwagens los. Zum ersten Mal seit neunzehn Jahren hat sie die Hände frei.');
+  try{ await S.walk(p[0]+20,p[1]); }catch(e){} A.sfx('shimmer'); A.despawn('senadaH'); await A.crossClose();
+  A.setFlag('k5.sen.gone'); G.flags['mala.lock']=false; A.music('k2_istraga'); A.rebuild();
+  await A.wait(700); await A.m('Mein Kopf ist still.');
+  await A.wait(500); await A.g('Ein Mädchen mit zwei Flaschen.'); await A.wait(600); await A.g('Ich gehe jetzt nach vorn.');
+  A.save(); };
+M.k5SenadaG=async function(A){ if (!A.isFound('senadaH')) return M.k5SenadaFind(A); if (F(A,'k5.sen.named')) return A.g('Sie hat ihren Namen. Sie kann gehen. Ich mache ihr Licht.'); return A.g('Sie hört mich. Sie sieht mich nicht an. Sie sieht auf den Wagen.'); };
+
+// ================================================================ Schlag 3: Der Tausch. Malas Nachhall vorn
+async function vorn(A){ var G=A.G;
+  A.setFlag('k5.t.vorn'); A.music('silence');
+  await A.narrate('Mala geht. Nicht nach hinten, zur Brücke. Nach vorn, auf den hellen Fleck im Pflaster, wo die Schlange anfing. Sie stellt sich hin, als wäre sie die Nächste.');
+  await A.wait(1200);
+  await A.memory({title:'19. April, vorn',tint:'ghost',draw:M.mem&&M.mem.k5_vorn,lines:[
+    'Der erste warme Tag. Ich stehe vorn, seit es hell ist. Zwei Flaschen, mein Name drauf, in Rot. Ich bin die Nächste.',
+    'Ein Mann in blauer Jacke, Brille, nimmt mir die Flaschen aus der Hand. Er riecht nach Kreide. „Idi nazad, tamo je moj mali. Pazi na njega.“',
+    '„Nije moj.“ – „Sad jeste.“ Er lächelt nicht. Er meint es.',
+    'Ich gehe nach hinten. Ein Junge mit zwei blauen Kanistern, rote Buchstaben. Ich zeichne seinen Rücken.',
+    'Der Knall ist vorn. Da, wo ich war.',
+    'Ich halte dem Jungen die Augen zu, weil ich weiß, wer da vorn liegt. Und weil ich es ihm nicht sagen kann.']});
+  await A.wait(2400); await A.narrate('Lange nichts. Kein Kopfweh. Nur Leere.');
+  await A.wait(900); await A.m('Er hat dich nach hinten geschickt.');
+  await A.wait(600); await A.g('Er hat mich an deine Stelle geschickt. Und sich an meine gestellt.');
+  await A.wait(700); await A.m('Für Dragica. Er hat gesagt: für Dragica.'); await A.g('Er hat dich auch weggeschickt. Er wusste, wo es gefährlich ist. Er war Ingenieur.');
+  await A.wait(900); await A.g('Ich hätte da liegen sollen. Mit meinen Flaschen.');
+  var c=await A.choose([{t:'Du hast es gewusst. Die ganze Zeit.',id:'a'},{t:'Er hat dich gerettet.',id:'b'},{t:'(Weggehen.)',id:'c',silent:true}],{title:'Vorn'});
+  A.setFlag('k5.t.choice',c);
+  if (c==='a'){ await A.wait(400); await A.g('Ich habe es vergessen. Mit allem anderen.'); await A.wait(500); await A.g('Ich weiß nicht, ob das besser ist.'); }
+  else if (c==='b'){ await A.wait(700); await A.g('Für neun Monate.'); }
+  else { await A.narrate('Ich gehe aus der Gasse. Bis zur Brücke. Mala bleibt vorn stehen. Sie folgt mir nicht.'); await A.wait(1600); await A.narrate('Erst nach einer langen Weile steht sie neben mir am Geländer. Keiner sagt etwas.'); }
+  A.note('b5_tausch'); A.music('k2_istraga'); A.save(); await dayCheck(A); }
+
+// ================================================================ Gerichtsmedizin: „Zdravo, Zorane“ und Schlag 2 „Die Flaschen“
 M.k5InstEnter=async function(A,from){ var p=ph(A), K=A.npc('kolar');
   if (A.isMala()) return;
   if (p==='k5_d2' && !F(A,'k5.d2.inst')) return instScene(A);
   if (A.first('k5inX')) await K.say('Herr Vuković. Setzen Sie sich. Der Kaffee ist aus dem Automaten. Ich rate ab.'); };
 M.k5InstExit=async function(A){ return true; };
-async function instScene(A){ var K=A.npc('kolar'), c=C();
+async function instScene(A){ var K=A.npc('kolar'), c=C(), G=A.G;
   A.setFlag('k5.d2.instIn'); var n=M.apos('vermisst','nada',[120,120,'R']); A.spawn({id:'jasna',ch:'jasnaC',x:n[0],y:n[1],f:n[2]||'R',name:'Mama',idle:'sit',talk:'sitTalk',speechY:36}); var J=A.npc('jasna');
-  // Analyse K5 (P24): „Sie sind pünktlich“ galt immer, auch wer erst mittags kam
   await K.say('Gospođo Vuković. Gospodine Vuković. Danke, dass Sie gekommen sind. Alle beide. Das sind hier wenige.');
-  await A.wait(300); await A.narrate('Frau Kolar führt uns einen hellen Gang entlang, in einen Raum ohne Fenster. Auf einem Tisch eine weiße Kiste mit einer Nummer. Daneben, in einem Beutel, ein Rechenschieber. Eingeritzt: Z. V.');
+  await A.wait(300); await A.narrate('Frau Kolar führt uns einen hellen Gang entlang, in einen Raum ohne Fenster. Auf einem Tisch eine weiße Kiste mit einer Nummer.');
   await J.say('Ich will ihn sehen.'); await A.wait(500);
   await A.narrate('Frau Kolar nickt. Mama legt die Hand auf den Deckel. Sie macht ihn nicht auf. Sie lässt die Hand lange liegen.'); await A.wait(900);
   await J.say('Zdravo, Zorane.'); await A.wait(800);
-  if (A.G.malaOn){ await A.g('Hier ist keiner. Er ist nirgends geblieben.'); await A.wait(300); await A.g('Er wartet nicht. Das hast du in München gesagt. Es stimmt.'); }
-  await A.narrate('Zurück im Büro. Frau Kolar schiebt Mama den Beutel über den Tisch.');
+  if (G.malaOn){ await A.g('Hier ist keiner. Er ist nirgends geblieben.'); await A.wait(300); await A.g('Er wartet nicht. Das hast du in München gesagt. Es stimmt.'); }
+  await A.narrate('Frau Kolar gibt Mama einen Beutel. Darin ein Rechenschieber, Holz, abgegriffen. Eingeritzt: Z. V.');
   await K.say('Der Rechenschieber gehört Ihnen. Daran haben wir ihn zuerst erkannt.');
+  await J.say('Er hat auf alles seinen Namen geschrieben.'); await A.wait(600);
+  await K.say('Und das hier. Es lag bei ihm. Wir haben es aufbewahrt, weil es nicht zu ihm passt.');
+  await A.narrate('Ein zweiter Beutel. Zwei Plastikflaschen, eineinhalb Liter, verblichen, milchig vom Boden. Mit rotem Filzstift, in großen Buchstaben:');
+  await A.doc(M.K5_DOCS.flaschen);
+  await K.say('Ich habe es Ihnen im Dezember erzählt. Zuerst dachten wir, er heißt so.');
+  await A.wait(800); await A.m('DELIĆ.'); await A.wait(1200); await A.m('…DELIĆ.');
+  if (G.malaOn){ await A.wait(1600); await A.g('…Das sind meine.'); }
+  else { await A.wait(1600); await A.m('Lana Delić.'); }
+  // Schwarzblende, drei Sekunden ohne Ton
+  A.music('silence'); await A.fade(8,250); await A.wait(3000); await A.fade(0,900);
+  A.note('b5_flaschen'); A.setFlag('k5.d2.bottles');
+  await A.narrate('Danach, im Gang. Ich kann nicht reden. Mama hat den Beutel mit dem Rechenschieber im Arm wie einen Vogel.');
+  await J.say('Delić? Wer ist Delić?'); await A.m('Später, Mama.');
+  if (G.malaOn){ await A.wait(700); await A.g('Ich weiß es nicht. Ich weiß nur, dass ich sie beschriftet habe. Mit dem roten Stift. An einem Morgen, an dem es warm war.'); }
+  await A.narrate('Zurück im Büro.'); A.music('k3_epi');
   if (c.sample) await K.say('Mit Ihrer Probe aus Mostar ist es jetzt sicher. Nicht wahrscheinlich. Sicher.');
   else if (c.sample2) { await K.say('Mit Ihrer Probe aus dem Konsulat ist es jetzt sicher.'); await K.say('Nicht mehr wahrscheinlich. Sicher.'); }
   else await K.say('Mit der Probe Ihrer Mutter ist es jetzt sicher. Nicht wahrscheinlich. Sicher.');
-  await J.say('Er hat auf alles seinen Namen geschrieben.'); await A.wait(500);
   await A.m('Das Grab an der Brauerei. Wer lag noch dort?');
   await K.say('Sieben Tote. Vier haben einen Namen. Drei nicht.'); await A.m('Und wenn es eine Liste gäbe?');
   await K.say('Eine Liste mit Beschreibungen? Dann hätten wir eine Spur. Aber damals hat keiner geschrieben. Damals hat man gegraben.');
@@ -178,16 +277,19 @@ M.k5JasnaInst=async function(A){ var J=A.npc('jasna'); return J.say(A.cycle('k5j
 M.k5TalkKolar=async function(A){ var K=A.npc('kolar'), p=ph(A);
   await A.menuLoop(function(){ return [
     {t:'Ich habe eine Liste.',if:inv(A,'liste'),go:async function(A){ await M.k5GiveListe(A); return 'bye'; }},
+    {t:'Nummer fünf heißt Senada Hodžić.',if:has(A,'b5_senada')&&F(A,'k5.b.listKolar')&&!F(A,'k5.sen.kolar'),go:async function(A){ A.setFlag('k5.sen.kolar');
+      await K.say('Hodžić.'); await A.narrate('Frau Kolar blättert in einem Ordner. Sie blättert lange.'); await K.say('Ein Bruder. Mirza Hodžić. Probe von zweitausendvier. Er hat jedes Jahr angerufen.'); await K.say('Dann rufe ich ihn heute an. Bevor er wieder anruft.'); A.save(); }},
+    {t:'Die Flaschen …',once:'k5ko3',if:F(A,'k5.d2.bottles'),go:async function(A){ await K.say('DELIĆ. Ich habe den Namen damals in alle Listen gegeben. Im April dreiundneunzig hat in Bistrik keiner eine Delić vermisst. Die Delićs hatten ihre Tochter ja noch.'); await A.wait(300); await K.say('Bis zum Winter.'); }},
     {t:'Die drei ohne Namen …',once:'k5ko1',if:has(A,'b5_drei')&&!F(A,'k5.b.listKolar'),go:async function(A){ await K.say('Drei Nummern. Zwei Männer, eine junge Frau. Wir haben Proben von elf Familien, die noch suchen. Ohne Beschreibung ist das ein Raten mit Röhrchen.'); }},
-    {t:'Kommen Sie heute um zwei?',once:'k5ko2',if:p==='k5_d2',go:async function(A){ await K.say('Nach Bare? Ja. Ich komme zu allen, die ich gefunden habe. Die meisten Familien wundern sich. Sie nicht.'); }},
+    {t:'Kommen Sie heute um zwei?',once:'k5ko2',if:p==='k5_d2',go:async function(A){ await K.say('Nach Bare? Ja. Ich komme zu allen, die ich gefunden habe. Die meisten Familien wundern sich. Frau Delić nicht.'); }},
     {t:'Danke, Frau Kolar.',bye:true,go:async function(A){ await K.say(A.cycle('k5koB',['Molim. Gehen Sie vorsichtig. Draußen ist Glatteis, und hier drinnen ist Papier.','Molim.'])); }}
   ]; }); };
 M.k5GiveListe=async function(A){ var K=A.npc('kolar');
   if (F(A,'k5.b.listKolar')) return K.say('Die Liste ist bei mir. Sie ist in guten Händen. In meinen.');
   await A.narrate('Ich lege das Blatt auf den Tisch. Frau Kolar setzt die Lesebrille auf, nimmt sie ab, setzt sie wieder auf.');
   await K.say('Otpremnica. Ein Lieferschein der Brauerei. Neunzehnter, zwanzigster April.'); await A.wait(600);
-  await K.say('Grüne Weste, ein Kamm. Blaue Mütze, eine Uhr ohne Glas. Grauer Mantel, eine Brille im Etui.'); await A.wait(400);
-  await K.say('Drei Beschreibungen passen zu Nummern ohne Namen. Das reicht für einen Abgleich mit den Familien, die noch suchen.');
+  await K.say('Blaue Mütze, eine Uhr ohne Glas. Grauer Mantel, eine Brille im Etui. Das reicht für einen Abgleich mit den Familien, die noch suchen.');
+  await A.wait(400); await K.say('Nummer fünf. Eine Frau mit einem Kinderwagen ohne Kind. Nichts in der Tasche. Da habe ich nichts. Kein Ding, keinen Namen.');
   await A.wait(500); await K.say('Wer hat das geschrieben?'); await A.m('Der Mann von der Abfüllung. H. S.');
   await K.say('Wo ist er?'); await A.m('An der Brauerei. Er wartet.'); await A.wait(400); await K.say('Dann sagen Sie ihm, er muss nicht mehr warten.');
   A.take('liste'); A.setFlag('k5.b.listKolar'); A.save(); };
@@ -215,22 +317,22 @@ async function engrave(A){ var N=A.npc('nedzad');
   var res=await A.puzzle({title:'Die Tafel',hint:'Nedžad graviert genau, was ich ihm vorgebe. Tippe auf eine Zeile, um eine andere zu wählen.',button:'So gravieren',
     slots:[['LANA DELIĆ','LANA „MALA“ DELIĆ','MALA'],['3. 3. 1976','1976 – 1994','3. 3. 1976 – 15. 1. 1994'],['(keine dritte Zeile)','STIGLA JE','MALI ČEKA']],
     init:[1,2,1],
-    // Analyse K5-B12 (P24): Die Absagen zitierten Sätze, die nie gefallen sind. Jetzt denkt Marko selbst, oder wer dabei ist, sagt es jetzt.
+    // Analyse K5-B12 (P24): Die Absagen zitieren keine Sätze, die nie gefallen sind.
     check:function(sel){ var gm=A.G.malaOn&&A.malaHere&&A.malaHere();
       var msg=[[null,'„Mala“ steht schon auf Zlatas Brett. Zweimal ist einmal zu viel.','Oben gehört ihr Name hin, so wie Nada sie gerufen hat. Nicht „Mala“.'],
         [null,'Sie hatte einen Geburtstag, den dritten März. Ein Jahr allein ist kein Geburtstag.','Nedžad: „Dann steht der Fünfzehnte zweimal da. Einmal auf dem Messing, einmal auf dem Holz. Einmal reicht.“'],
-        [null,'„Stigla je“, sie ist angekommen. Das darf erst dastehen, wenn es stimmt. Und sagen soll es Nada, nicht ich.',gm?'Mala: „Nein. Er wartet nicht mehr.“':'„Mali čeka“, der Kleine wartet. Ich warte nicht mehr. Das gehört nicht auf ihre Tafel.']];
+        [null,'„Stigla je“, sie ist angekommen. Das darf erst dastehen, wenn es stimmt. Und sagen soll es Nada, nicht ich.',gm?'Mala: „Nein. Den Satz habe ich in Skela gesagt. Für einen, der wartet. Nicht für Messing.“':'„Mali čeka“, der Kleine wartet. Ihr Satz aus Skela. Er gehört nicht auf ihre Tafel.']];
       for (var i=0;i<sel.length;i++) if (sel[i]!==0) return {ok:false,bad:i,msg:msg[i][sel[i]]}; return {ok:true}; }});
   if (!res){ await N.say('Überlegen Sie. Bis zwölf haben Sie Zeit. Ich nicht.'); return; }
   A.setFlag('k5.s.engraved'); A.sfx('crank'); await A.narrate('Nedžad setzt den Stichel an. Er schlägt, Buchstabe für Buchstabe, und spricht jeden leise mit. Das Ć zuletzt, mit einem eigenen Schlag für den Strich.');
   await A.wait(600); await N.say('LANA DELIĆ. Dritter März neunzehnhundertsechsundsiebzig. Und darunter nichts.'); await N.say('Darunter ist das Brett. Ich habe es gehört. Zweiunddreißig Zentimeter, sagt Vlado. Dann sitzt sie genau darauf.');
   await A.wait(400); await A.narrate('Kurz vor zwölf wickelt er die Tafel in Zeitungspapier. Sie ist schwerer, als sie aussieht.');
   if (gHere(A)){ await A.wait(300); await A.g('…'); await A.g('Keine dritte Zeile. Gut.'); }
-  await N.say('Ich habe dreiundvierzig Jahre Namen graviert. Hochzeiten, Geburten, „Für Mama“. Sie war die Erste, die zwei hat und einen braucht.'); A.save(); }
+  await N.say('Ich habe dreiundvierzig Jahre Namen graviert. Hochzeiten, Geburten, Jahrestage. Sie war die Erste, die zwei hat und einen braucht.'); A.save(); }
 
 // ================================================================ Baščaršija: Rade, Damir
 M.k5CarsijaEnter=async function(A,from){ var p=ph(A); if (A.isMala()) return;
-  if ((p==='k5_d1'||p==='k5_d2') && A.first('k5ca1')){ await A.m('Die Endstation der Drei. Die Schleife um das Blumenbeet, das Häuschen, Rade mit seinem Heft.'); if (A.G.malaOn){ await A.g('Hier habe ich gesessen. Auf der Bank. Und bin nie eingestiegen.'); await A.g('Dann war es die falsche Zeit.'); } return; }
+  if ((p==='k5_d1'||p==='k5_d2') && A.first('k5ca1')){ await A.m('Die Endstation der Drei. Die Schleife um das Blumenbeet, das Häuschen, Rade mit seinem Heft.'); if (A.G.malaOn){ await A.g('Hier habe ich gesessen. Im Winter, auf der Bank. Und bin nie eingestiegen.'); await A.g('Ich habe auf eine bestimmte gewartet. Ich wusste nicht, auf welche.'); } return; }
   if (p==='k5_sat' && M.k5SatCarsija) return M.k5SatCarsija(A,from); };
 M.k5CarsijaStop=async function(A){ if (ph(A)==='k5_sat' && M.k5SatCarsijaStop) return M.k5SatCarsijaStop(A); return A.m(A.cycle('k5cs',['Eine Drei steht in der Schleife und wartet auf ihre Minute. Ich steige nicht ein. Noch nicht.','Die Drei kommt, wann sie kommt. Heute nicht für mich.'])); };
 M.k5TalkRade=async function(A){ var R=A.npc('rade'), p=ph(A);
@@ -238,76 +340,34 @@ M.k5TalkRade=async function(A){ var R=A.npc('rade'), p=ph(A);
   await A.menuLoop(function(){ return [
     {t:'Haben Sie noch die alten Hefte?',once:'k5ra1',go:async function(A){ await R.say('Alle. Seit 1979. Im Keller vom Depot, in Kartons, nach Jahren. Keiner will sie. Ich schon.');
       await A.narrate('Rade bückt sich unter den Tisch und holt ein Heft mit braunem Umschlag hervor. 1993. Er blättert, ohne zu suchen.');
-      await R.say('Subota, jedanaest i deset. Dvoje djece.'); await A.m('„Samstag, elf Uhr zehn. Zwei Kinder.“'); await A.wait(400);
-      await R.say('Der Kleine am Fenster. Sie daneben. Immer.'); A.note('f5_plaetze'); A.setFlag('k5.d1.radeHeft');
-      if (gHere(A)){ await A.wait(400); await A.g('Er hat uns gezählt. Jeden Samstag. Zwei.'); } }},
+      await R.say('Devetnaesti april. Nema tramvaja, nema struje.'); await A.m('„Neunzehnter April. Keine Bahnen, kein Strom.“'); await A.wait(400);
+      await R.say('An dem Tag habe ich Leute gezählt. Die zur Pivara gingen, mit Kanistern. Hundertzwölf hin. Hundertfünf zurück.'); A.setFlag('k5.d1.radeHeft');
+      if (gHere(A)){ await A.wait(500); await A.g('Hundertfünf. Ich war bei denen, die zurückkamen.'); } }},
+    {t:'Gab es im Krieg Fahrscheine?',once:'k5ra3',if:has(A,'f5_dose'),go:async function(A){ await R.say('Bahnen gab es keine. Fahrscheine schon. Am Kiosk beim Depot, im Herbst dreiundneunzig. Für später, hat die Frau gesagt.'); await R.say('Die Leute haben sie gekauft wie Lose. Für die erste Drei nach dem Krieg.'); if (gHere(A)){ await A.wait(300); await A.g('Zwei. Ich habe zwei gekauft.'); } }},
     {t:'Zählen Sie noch?',once:'k5ra2',go:async function(A){ await R.say('Bahnen. Leute. Was ich sehe. Einmal habe ich etwas gezählt, das ich nicht gesehen habe. Das war im Dezember. Seitdem zähle ich genauer.'); }},
     {t:'Auf Wiedersehen.',bye:true,go:async function(A){ await R.say(A.cycle('k5raB',['Doviđenja. Die nächste kommt in neun Minuten.','Ja.'])); }}
   ]; }); };
 M.k5TalkDamir=async function(A){ var D=A.npc('damir');
   await A.menuLoop(function(){ return [
-    {t:A.G.phase==='k5_d2'?'Heute ist ein Begräbnis. Auf Bare. Um zwei.':'Am Freitag ist ein Begräbnis. Auf Bare. Um zwei.',once:'k5dm1',go:async function(A){ await D.say('Wessen?'); await A.m('Lana Delić. Die Kleine von der Drei. Samstags, zehn nach elf.'); await A.wait(500);
+    {t:A.G.phase==='k5_d2'?'Heute ist ein Begräbnis. Auf Bare. Um zwei.':'Morgen ist ein Begräbnis. Auf Bare. Um zwei.',once:'k5dm1',go:async function(A){ await D.say('Wessen?'); await A.m('Lana Delić. Sie hat Straßenbahnen gezeichnet. Immer die Drei.'); await A.wait(500);
       await D.say('Um zwei habe ich Pause. Ich komme in Uniform. Meine Mutter sagt, die Toten mögen Uniformen. Sie sehen dann, dass man von der Arbeit kommt.'); A.setFlag('k5.d2.damir'); }},
     {t:'Fahren Sie samstags die Drei?',once:'k5dm2',go:async function(A){ await D.say('Meistens. Samstags fahren die Alten in die Stadt, mit Taschen, und die Jungen aus der Stadt, mit Kopfschmerzen.'); }},
     {t:'Bis bald, Damir.',bye:true,go:async function(A){ await D.say('Doviđenja. Und halten Sie sich fest. Immer festhalten.'); }}
   ]; }); };
 
-// ================================================================ Freitag bei Nada: zwei Namen (Konzept 7.1)
-M.k5StanD2Enter=async function(A,from){ if (A.isMala()) return; if (A.first('k5sn2')){ await A.narrate('Nada steht in der Küche. Zlata steht draußen auf dem Balkon, im Mantel, und raucht nicht, weil sie nie geraucht hat. Zwischen ihnen die Balkontür und achtzehn Jahre.');
-  if (A.G.malaOn) await A.g('Ich sage nichts. Ich habe es versprochen.'); } };
-M.k5StanTalkD2=async function(A,id){ if (id==='nada') return nadaD2(A); if (id==='zlata') return zlataD2(A); if (id==='vlado') return vladoD2(A); return A.npc(id).say('…'); };
-// Analyse K5-B02: Haben beide gehört, was die andere wollte, sagt Marko, was noch fehlt – ohne den Schluss vorwegzunehmen
-async function twoNamesNext(A){ if (F(A,'k5.s.toNada') && F(A,'k5.s.toZlata') && !has(A,'s5_teile')){ await A.wait(500); await A.m('Beide wollen, dass man sie findet. Aber zwei Namen auf einem Pfosten? Was steht auf dem Brett schon – und was hat nur Nada?'); } }
-async function proposal(A){ if (!has(A,'s5_teile')){ await A.m('Ich weiß noch nicht, wie es aussehen soll. Zwei Namen auf einem Pfosten. Aber wie, ohne dass eine verliert?'); return false; }
-  var N=A.npc('nada'), Z=A.npc('zlata');
-  await A.narrate('Ich hole Zlata vom Balkon herein. Beide stehen in der Küche, Nada am Herd, Zlata an der Tür.');
-  await A.m('Das Brett hat den Tod. Den Fünfzehnten und den Namen, den sie am Ende selbst gesagt hat.'); await A.m('Die Tafel braucht nur, was nur Nada hat. Den Namen, mit dem sie gerufen wurde. Und die Geburt.');
-  await A.wait(700); await N.say('Oben ihr Name. Wie ich sie gerufen habe.'); await A.wait(400); await Z.say('Unten das Brett. Wie Bato es geschnitten hat.');
-  await A.wait(600); await A.narrate('Sie sehen sich an. Nicht zu nah. Dann nicken beide, gleichzeitig, als hätten sie es geübt.');
-  A.setFlag('k5.s.agreed'); await N.say('Geh zu Nedžad, Mali. Bevor wir es uns anders überlegen.'); A.save(); return true; }
-async function nadaD2(A){ var N=A.npc('nada');
-  await A.menuLoop(function(){ return [
-    {t:'Was soll auf der Tafel stehen?',once:'k5n21',go:async function(A){ await N.say('Ihr Name. Wie sie heißt. Auf dem Grab meiner Tochter steht, wie sie heißt.'); }},
-    {t:'Beide Namen. Oben und unten.',once:'k5n22',if:!F(A,'k5.s.toNada'),go:async function(A){ await N.say('Damit auf ihrem Grab steht, wie eine Fremde sie genannt hat?'); await A.wait(300); await N.say('Zlata ist gut zu ihr gewesen. Achtzehn Jahre. Aber sie war meine. Siebzehn Jahre lebendig.'); }},
-    {t:'„Mala“ ist der Name, den ich ihr gegeben habe.',once:'k5n23',if:!F(A,'k5.s.toNada'),go:async function(A){ await N.say('Dein Name. Auf ihrem Grab.'); if (A.G.malaOn){ await A.wait(300); await A.g('Das war ungeschickt.'); } }},
-    {t:'In Skela hat sie selbst „Mala“ gesagt. Zlata hat geschrieben, was sie gehört hat. Damit man sie findet.',if:has(A,'s5_beide')&&!F(A,'k5.s.toNada'),go:async function(A){ A.setFlag('k5.s.toNada');
-      await A.wait(500); await N.say('Selbst?'); await A.m('Zlata hat es erzählt. In Skela. Sie hat gefragt, und Lana hat „Mala“ gesagt.'); await A.wait(800);
-      await N.say('Damit man sie findet.'); await A.wait(600); await N.say('Wie ich. Siebzehn Januare.'); A.save(); await twoNamesNext(A); }},
-    {t:'Ein Vorschlag. Für euch beide.',if:F(A,'k5.s.toNada')&&F(A,'k5.s.toZlata')&&!F(A,'k5.s.agreed')&&has(A,'s5_teile'),go:async function(A){ if (await proposal(A)) return 'bye'; }},
-    {t:'Ich gehe zu Nedžad.',if:F(A,'k5.s.agreed')&&!F(A,'k5.s.engraved'),bye:true,go:async function(A){ await N.say('Geh. Bis zwölf.'); }},
-    {t:'Bis später, Nada.',bye:true,go:async function(A){ await N.say('Ja.'); }}
-  ]; }); }
-async function zlataD2(A){ var Z=A.npc('zlata');
-  await A.menuLoop(function(){ return [
-    {t:'Warum „Mala“?',once:'k5z21',go:async function(A){ await Z.say('Bei mir hieß sie Mala. So wollte sie es. Ich habe sie gefragt, wie sie heißt, und sie hat „Mala“ gesagt. Die Kleine. Sie hatte Fieber.'); }},
-    {t:'Beide Namen. Oben und unten.',once:'k5z22',if:!F(A,'k5.s.toZlata'),go:async function(A){ await Z.say('Dann steht sie da wie eine Fremde mit zwei Namen.'); await A.wait(300); await Z.say('Nein. Das Brett ist, wie es ist. Bato hat geschnitten, was sie gesagt hat.'); }},
-    {t:'Siebzehn Briefe. Jeder fängt mit ihrem Namen an. Damit man sie findet.',if:has(A,'s5_beide')&&!F(A,'k5.s.toZlata'),go:async function(A){ A.setFlag('k5.s.toZlata');
-      await A.wait(600); await Z.say('Siebzehn.'); await A.wait(600); await Z.say('Ich habe einmal schneiden lassen. Sie hat siebzehnmal geschrieben.'); await A.wait(400); await Z.say('Damit man sie findet. Wie ich.'); A.save(); await twoNamesNext(A); }},
-    {t:'Ein Vorschlag. Für euch beide.',if:F(A,'k5.s.toNada')&&F(A,'k5.s.toZlata')&&!F(A,'k5.s.agreed')&&has(A,'s5_teile'),go:async function(A){ if (await proposal(A)) return 'bye'; }},
-    {t:'Bis später, Zlata.',bye:true,go:async function(A){ await Z.say('Polako, sine.'); }}
-  ]; }); }
-async function vladoD2(A){ var V=A.npc('vlado');
-  if (!F(A,'k5.s.engraved')) return V.say('Pfosten ist fertig. Eiche. Fehlt Tafel.');
-  if (F(A,'k5.s.mounted')) return V.say('Hält. Länger als wir.');
-  await A.narrate('Ich wickle die Tafel aus dem Zeitungspapier. Vlado hat den Eichenpfosten in den Flur gestellt, das Brett schon darauf geschraubt.');
-  await V.say('Drži.'); await A.m('„Halt fest.“'); await A.narrate('Ich halte die Tafel über das Brett. Vlado schraubt. Vier Schrauben, Messing in Eiche. Zweiunddreißig Zentimeter, genau.');
-  await A.wait(500); await A.narrate('Oben: LANA DELIĆ · 3. 3. 1976. Darunter: MALA · 15.1.1994.');
-  A.setFlag('k5.s.mounted'); await V.say('Gut.'); await A.wait(300);
-  var N=A.npc('nada'), Z=A.npc('zlata'); await A.narrate('Nada kommt aus der Küche. Zlata vom Balkon. Sie stehen vor dem Pfosten, nebeneinander.');
-  if (A.G.malaOn){ await A.wait(400); await A.g('…'); }
-  A.save(); await dayCheck(A); }
-
 // ================================================================ Lanas Begräbnis (Friedhof Bare)
 M.k5BareEnter=async function(A,from){ if (A.isMala()) return; var p=ph(A); if (p==='k5_epi' && M.k5EpiBare) return M.k5EpiBare(A,from); };
 M.k5Funeral=async function(A){ if (F(A,'k5.fun.done')) return;
-  var N=A.npc('nada'), Z=A.npc('zlata'), K=A.npc('niko');
+  var N=A.npc('nada'), Z=A.npc('zlata'), J=A.npc('jasna');
   if (A.G.malaOn){ var mp=(M.ART.bare.actorPos||{}).mala||[206,119,'R']; A.placeG(mp[0],mp[1],mp[2]); }
-  await A.narrate('Bare. Ein Hang voller weißer Steine über der Stadt. Die Sonne ist durchgekommen, zum ersten Mal diese Woche.');
+  await A.narrate('Auf dem Weg hierher habe ich es Mama gesagt. Auf der Treppe unter den Zypressen. Sie ist stehen geblieben. Lange. Dann ist sie weitergegangen.');
+  await A.wait(600); await A.narrate('Bare. Ein Hang voller weißer Steine über der Stadt. Die Sonne ist durchgekommen, zum ersten Mal diese Woche.');
   await A.narrate('Alle sind da. Nada und Zlata. Vlado. Mama, Ana und die Kinder. Hajra, Dragica, Herr Šehić, Frau Kolar.');
   if (F(A,'k5.d2.damir')) await A.narrate('Am Weg steht Damir in Uniform, die Mütze in der Hand. Er hat Pause.');
+  await A.wait(400); await A.narrate('Mama steht nicht neben Nada. Ein paar Schritte abseits, neben Ana.');
   await A.wait(500); await A.narrate('Der Pfosten steht. Oben die Tafel: LANA DELIĆ · 3. 3. 1976. Darunter das Brett: MALA · 15.1.1994.');
   if (A.G.malaOn){ await A.wait(700); await A.g('Jetzt passen sie zusammen.'); }
-  await A.wait(500); await A.narrate('Kein Priester, kein Imam. Nada und Zlata haben sich darauf geeinigt, dass für Lana nur ihre Namen sprechen. Ein Mann von der Friedhofsverwaltung liest die Daten vor. Dann sagt keiner etwas. Das ist das Richtige.');
+  await A.wait(500); await A.narrate('Nada und Zlata haben sich darauf geeinigt, dass für Lana nur ihre Namen sprechen. Ein Mann von der Friedhofsverwaltung liest die Daten vor. Dann sagt keiner etwas. Das ist das Richtige.');
   await A.wait(700); await A.narrate('Zlata kniet sich hin und setzt einen Ableger vom Quittenbaum aus Skela neben den Pfosten. Sie bindet ihn an einen Stab.');
   A.setFlag('k5.fun.quince'); A.set('quince',true); A.rebuild();
   if (A.G.malaOn){ await A.wait(500); await A.g('Schief.'); await A.wait(500); await A.narrate('Zlata rückt ihn gerade, ohne aufzusehen. Sie weiß nicht, warum.'); }
@@ -316,66 +376,26 @@ M.k5Funeral=async function(A){ if (F(A,'k5.fun.done')) return;
   A.setFlag('k5.fun.earth',c==='earth');
   if (c==='earth') await A.narrate('Ich nehme die Schaufel. Die Erde ist nass vom Schnee und schwer. Sie fällt auf das Holz wie ein Klopfen.');
   else await A.narrate('Ich bleibe stehen. Die anderen werfen Erde, einer nach dem anderen. Ich sehe zu. Ich sehe hin.');
+  await A.wait(600); await A.narrate('Als die Erde fällt, tritt Mama einen Schritt näher. Dann noch einen. Bis sie neben Nada steht.');
+  if (inv(A,'seite_1993')){
+    var pg=await A.choose([{t:'(Die Seite ins Grab legen.)',id:'grave',silent:true},{t:'(Die Seite behalten.)',id:'keep',silent:true}],{title:'Die Seite'});
+    A.setFlag('k5.fun.page',pg);
+    if (pg==='grave'){ A.take('seite_1993'); await A.narrate('Ich lege die Seite auf die Erde. Ein Junge von hinten, zwei Kanister. Pazi na njega. Die nächste Schaufel deckt sie zu.'); if (A.G.malaOn){ await A.wait(500); await A.g('Danke. Ich brauche sie nicht mehr. Ich habe dich.'); } }
+    else { await A.narrate('Ich lasse die Seite in meiner Jacke. Zweimal gefaltet.'); if (A.G.malaOn){ await A.wait(500); await A.g('Behalt sie. Sie war immer für dich. Ich wusste es nur nicht.'); } } }
   if (A.G.malaOn){ await A.wait(700); await A.g('Du hast nicht weggesehen.'); }
-  await A.wait(500); await A.narrate('Nada und Zlata stehen nebeneinander. Nicht mehr „nicht zu nah“.');
+  await A.wait(500); await A.narrate('Nada und Zlata stehen nebeneinander. Nicht mehr „nicht zu nah“. Und daneben Mama.');
   A.setFlag('k5.fun.done'); A.save(); await dayCheck(A); };
 M.k5GraveUse=async function(A){ if (ph(A)==='k5_fun') return A.m('Ich stehe am Grab. Mehr gibt es nicht zu tun. Das ist viel.'); if (M.k5EpiGrave) return M.k5EpiGrave(A); return A.m('…'); };
 M.k5BareTalk=async function(A,id){ if (ph(A)==='k5_epi' && M.k5EpiBareTalk) return M.k5EpiBareTalk(A,id); return A.npc(id).say(A.cycle('k5bt'+id,['…','Ne sada.'])); };
-M.k5BareLook=async function(A,id){ var t={ nada:'Nada, ganz in Schwarz, die Hände ineinander.',zlata:'Zlata, im guten Mantel, Erde an den Knien.',jasna:'Mama. Sie steht ein Stück abseits, neben Ana.',ana:'Ana hält Niko an der Hand. Er zieht.',mia:'Mia, ernst, mit einer Blume, die sie nicht hergeben will.',niko:'Niko winkt.',
+M.k5BareLook=async function(A,id){ var t={ nada:'Nada, ganz in Schwarz, die Hände ineinander.',zlata:'Zlata, im guten Mantel, Erde an den Knien.',jasna:'Mama. Sie stand ein Stück abseits, neben Ana. Jetzt nicht mehr.',ana:'Ana hält Niko an der Hand. Er zieht.',mia:'Mia, ernst, mit einer Blume, die sie nicht hergeben will.',niko:'Niko winkt.',
   hajra:'Hajra, mit einem Blech Pita unter einem Tuch. Für nachher.',kolar:'Frau Kolar, am Rand. Sie kommt zu allen, die sie gefunden hat.',vlado:'Vlado, die Mütze in den Händen.',dragica:'Dragica, auf Šehićs Arm.',sehic:'Herr Šehić, mit Krawatte. Er hat sie zweimal gebunden.',damir:'Damir, in Uniform.',
   fra:'Fra Ivo, Franziskaner von Sveti Ante in Bistrik. Braune Kutte, darüber das weiße Chorhemd, eine violette Stola. In der Hand das Weihwasser.' }[id];
   return A.m(t||'…'); };
 
-// ================================================================ Das Totenmahl (Freitagabend bei Nada)
-M.k5Meal=async function(A){ if (F(A,'k5.meal.done')) return;
-  var N=A.npc('nada'), J=A.npc('jasna'), An=A.npc('ana'), H=A.npc('hajra');
-  await A.narrate('Das Totenmahl. Nadas Tisch, ausgezogen auf die volle Länge. Hajras Pita, Zlatas Kuchen, Mamas Sarma. Alle reden leise und essen viel.');
-  await A.wait(500);
-  if (inv(A,'dose_voll')){ A.take('dose_voll'); await A.narrate('Ich gebe Mama die Blechdose aus meiner Tasche. Sie steht auf und stellt sie vor Nada. Nadas Dose, aus München zurück.'); await J.say('Voll.'); await A.wait(500); await N.say('Hvala.'); }
-  else { await A.narrate('Mama legt ein Päckchen in Papier vor Nada.'); await J.say('Die Dose habe ich vergessen. Die Plätzchen nicht.'); await N.say('Hvala.'); }
-  await A.wait(400); await A.narrate('Mehr sagen sie nicht. Danach reden sie eine Viertelstunde über Plätzchen.');
-  await A.wait(500); await An.say('Nada. Das habe ich mitgebracht. Aus Mamas Kiste in München.'); await An.say('Lana hat es neunzehnhundertneunzig gemalt. Für Marko. Es lag zweiundzwanzig Jahre unter Papas Hemden.');
-  await A.narrate('Eine Straßenbahn auf Packpapier. In jedem Fenster ein Gesicht.'); await A.wait(700);
-  await N.say('Tako je crtala. Uvijek lica u prozorima.'); await A.m('„So hat sie gezeichnet. Immer Gesichter in den Fenstern.“');
-  A.note('f5_bild'); await A.narrate('Nada hängt die Zeichnung an den Kühlschrank, mit einem Magneten aus Dubrovnik.');
-  await A.wait(500); await J.say('Hajra. Sutra u podne, na okretištu. Sa dvije torbe. Kao Ruža.'); await A.m('„Hajra. Morgen Mittag, an der Endstation. Mit zwei Taschen. Wie Ruža.“');
-  await H.say('Zašto?'); await J.say('Das wollte ich noch einmal sehen.');
-  if (!has(A,'f5_plaetze') && A.G.malaOn){ await A.wait(500); await A.narrate('Mala steht vor dem Kühlschrank und sieht die Zeichnung an.'); await A.g('In der Drei saß er am Fenster. Ich daneben. Immer. Und an der Endstation stand Baka mit zwei Taschen.'); A.note('f5_plaetze'); }
-  await A.wait(400); await A.narrate('Mama sitzt nah an der Tür.');
-  A.setFlag('k5.meal.done'); A.save(); };
-M.k5JasnaMeal=async function(A){ var J=A.npc('jasna');
-  await A.menuLoop(function(){ return [
-    {t:'Mama?',once:'k5jm1',go:async function(A){ await J.say('Ich gehe gleich. Ich bin müde. Das ist keine Ausrede. Es ist die Wahrheit, und trotzdem eine Ausrede.'); await A.wait(400);
-      await J.say('Sie hat mich nicht gefragt, warum ich achtzehn Jahre nicht geschrieben habe. Ich hätte keine Antwort gehabt.'); A.setFlag('k5.e.mealJ'); mealCheck(A); A.save(); await dayCheck(A); }},
-    {t:'Morgen um elf …',once:'k5jm2',if:has(A,'j5_samstag'),go:async function(A){ await J.say('Šehić sperrt auf. Ich gehe hin. Ich will die Tür von innen sehen. Einmal.'); }},
-    {t:'Die zwei Taschen …',once:'k5jm3',go:async function(A){ await J.say('Ruža stand jeden Samstag an der Endstation, mit zwei Taschen. Eine für das Brot, eine für euch. Ich will das noch einmal sehen.'); await J.say('Ich setze mich ans Fenster und fahre hin. Ich habe es mir in München vorgenommen.'); }},
-    {t:'Gute Nacht, Mama.',bye:true,go:async function(A){ await J.say('Noch nicht. Gleich.'); }}
-  ]; }); };
-M.k5StanTalkMeal=async function(A,id){ var P=A.npc(id);
-  if (id==='nada') return A.menuLoop(function(){ return [
-    {t:'Danke, Nada.',once:'k5nm1',go:async function(A){ await P.say('Wofür? Für Pita, die Hajra gebacken hat?'); await A.wait(400); await P.say('Heute steht ihr Name auf einem Pfosten. Zweimal. Ich habe gedacht, ich halte das nicht aus. Ich halte es aus.'); A.setFlag('k5.e.mealN'); mealCheck(A); A.save(); await dayCheck(A); }},
-    {t:'Die Fahrscheine. Die Samstage …',once:'k5nm2',if:!has(A,'f5_eursamstag'),go:async function(A){ await P.say('Die hat sie bei Alija gekauft. Samstags war sie bei euch. Ich war nie dabei. Das war euer Samstag.'); A.note('f5_eursamstag'); A.save(); }},
-    {t:'Die Zeichnung …',once:'k5nm3',if:has(A,'f5_bild'),go:async function(A){ await P.say('Sie hat nie Räder gemalt. Sie hat gesagt, Räder sind langweilig. Die Leute sind wichtig.'); if (A.G.malaOn){ await A.wait(300); await A.g('Die Räder hat er gemacht. Eiförmig.'); } }},
-    {t:'Bis gleich.',bye:true,go:async function(A){ await P.say('Iss etwas. Du isst nie.'); }} ]; });
-  var t={ zlata:['Sie hat den Ableger gerade gerückt bekommen. Ich weiß nicht, wer es war. Ich glaube, ich.','Nada hat mir ihre Schürze geliehen. Zum Abspülen. Morgen spülen wir wieder ab.'],vlado:['Pfosten hält.','Gut gegessen. Sarma wie in Skela, nur mit weniger Paprika.'],
-    ana:['Mama hat zum ersten Mal seit Papas Brief etwas gegessen.','Niko redet die ganze Zeit von dem Mädchen. Mit dem Schal. Ich weiß nicht, was ich ihm sagen soll.'],mia:['Ich habe den Kuchen angeschnitten. Schief. Nada hat gesagt, schief ist richtig.','Warum flüstern hier alle?'],
-    niko:['Das Mädchen sitzt am Fenster.','Sie hat gewinkt. Zweimal.'],hajra:['Iss, sine. Morgen ist auch ein Tag.','Ich habe die Taschen schon gepackt. Leer. Zwei.'],jasna:null }[id];
-  if (id==='jasna') return M.k5JasnaMeal(A);
-  return P.say(t?A.cycle('k5me'+id,t):'…'); };
-M.k5MealSense=async function(A,id){
-  if (id==='jasna'){ if (has(A,'f5_schuld')) return A.g('Sie hat Angst, dass ich wütend bin. Ich bin nicht wütend.');
-    await A.memory({title:'Nachhall – Mama an der Tür',tint:'ghost',draw:M.mem&&M.mem.k4_home,lines:['Achtzehn Jahre, jeden Tag ein Gedanke. Immer derselbe.','„Wenn ich ihn mitgenommen hätte, wäre sie nicht losgefahren.“']});
-    A.note('f5_schuld'); await A.g('Sie glaubt, sie ist schuld. An mir.'); await A.wait(300); await A.g('Sag es ihr nicht. Sie soll es selbst merken, dass es nicht stimmt.'); return; }
-  if (id==='nada') return A.g('Sie wartet nicht mehr so laut. Es ist leiser geworden in ihr. Seit heute Mittag.');
-  if (id==='niko') return A.g('Er sieht mich. Er denkt, ich bin ein Mädchen aus dem Haus. Ich bin ein Mädchen aus dem Haus.');
-  return A.g('Sie sind traurig und essen. So macht man das.'); };
-M.k5MealCookies=async function(A,id){ if (id!=='nada' && id!=='jasna') return A.m('Die Dose ist für Nada.'); if (!inv(A,'dose_voll')) return A.m('Die Dose ist schon zurück.');
-  A.take('dose_voll'); var N=A.npc('nada'); await A.narrate('Ich stelle Nadas Dose vor sie hin.'); await N.say('Hvala.'); };
-
-// ================================================================ Die Nacht auf der Žuta tabija: „Bis es hell wird“ (Konzept 9.2)
+// ================================================================ Die Nacht auf der Žuta tabija: Schlag 4 „Der Bruch“
 M.k5TabijaArrive=async function(A,from){ return; };
 M.k5TabijaUse=async function(A){ if (ph(A)==='k5_d2_n'){ if (!F(A,'k5.n2.done')) return M.k5Tabija(A); return A.m('Hinter dem Trebević wird es hell. Morgen ist heute.'); } return A.m('Die gelbe Bastei. Leute mit Kaffee, die sich über die Stadt beugen.'); };
-M.k5TabijaBench=async function(A){ var G=A.G;
+M.k5TabijaBench=async function(A){
   if (ph(A)==='k5_d2_n' && F(A,'k5.n2.done') && !F(A,'k5.sat.started')){
     await A.narrate('Mit dem Samstag beginnt der letzte Teil der Geschichte. Danach führt kein Weg zurück in die Tage davor. Das Spiel legt einen eigenen Spielstand an: „Vor dem Samstag“.');
     if (M.E.saveSpecial) M.E.saveSpecial('sat');
@@ -385,42 +405,45 @@ M.k5Tabija=async function(A){ var G=A.G, c=C();
   if (F(A,'k5.n2.done')) return;
   if (!G.malaOn){ G.malaOn=true; A.malaJoin({fadeIn:false}); }
   var mp=M.k5StandOf('vratnik5','tabija'); A.placeG(mp[0]+18,mp[1]-2,'L');
-  await A.narrate('Die Žuta tabija. Unter uns die Stadt, Lichter bis Ilidža. Mala sitzt auf der Mauer, die Beine über dem Hang, als wäre sie zwölf. Heute Mittag haben sie sie begraben.');
-  await A.wait(600); await A.g('Ich habe mich gefragt.'); await A.m('Und?'); await A.g('Erst du. So war es abgemacht.');
-  var a=await A.choose([{t:'Ich will, dass du bleibst.',id:'a'},{t:'Ich will schlafen. Und ich will, dass du da bist. Das geht nicht zusammen.',id:'b'},{t:'Ich weiß nicht, was ich will. Ich weiß, was ich nicht will: dich festhalten.',id:'c'}],{title:'Was willst du?'});
-  A.setFlag('k5.n2.answer',a);
-  if (a==='a'){ await A.g('Warum?'); await A.m('Weil ich achtzehn Jahre ohne dich war und es nicht gemerkt habe. Jetzt merke ich alles.'); await A.g('Danke. Das wollte ich hören. Nicht, damit ich bleibe. Damit ich es weiß.'); }
-  else if (a==='b'){ await A.g('Doch. Eine Weile. Gerda hat es fünfunddreißig Jahre versucht.'); await A.m('Und?'); await A.g('Alois hat gefroren.'); }
-  else { await A.g('Das ist nicht, was du willst. Das ist, was du nicht willst.'); await A.m('…'); await A.m('Ich will, dass du da bist. Und ich will, dass du nicht meinetwegen da bist.'); await A.g('Siehst du. Geht doch.'); }
-  await A.wait(500);
-  if (c.consent==='a') await A.g('Am Grab hast du „Ja“ gesagt. Einfach so. Heute war es nicht einfach. Das ist besser.');
-  else if (c.consent==='b') await A.g('„Wenn es zu schwer wird, sagen wir es.“ Heute hast du es gesagt, bevor es zu schwer war.');
-  else { var c2=c.consent2||'c'; await A.g(c2==='a'?'In München hast du gesagt: den richtigen Satz. Das war er.':(c2==='b'?'In München hast du gesagt, diesmal weißt du, wozu. Jetzt weiß ich es auch.':'In München hast du gesagt: Ich weiß es nicht. Heute weißt du mehr.')); }
-  await A.wait(800); await A.g('Jetzt ich.'); await A.wait(600); await A.g('Ich gehe.');
-  await A.wait(1200); await A.narrate('Lange nichts. Unten bellt ein Hund, dann ein zweiter, weiter weg.');
-  await A.m('Wegen meines Kopfes?'); await A.g('Nein.'); await A.wait(500); await A.g('Ein bisschen. Aber nicht deswegen.');
-  await A.m('Wenn es wegen meines Kopfes ist, dann bleib. Den halte ich aus.'); await A.g('Den Grund suche ich mir selbst aus.'); await A.m('Dann sag ihn.');
-  await A.g('Heute Mittag stand mein Name zweimal auf einem Pfosten. Mama und Zlata haben nebeneinander gestanden. Hamdija ist gegangen, weil die anderen gefunden sind.');
-  await A.g('Auf mich wartet keiner mehr. Und ich warte auf keinen. Das ist neu.'); await A.g('Ich war achtzehn Jahre unterwegs. Auf Treppen. Auf Bänken. Ich will ankommen.');
-  await A.wait(500);
-  if (c.promise==='b') await A.g('Du hast gesagt, manchmal muss es schnell gehen. Heute muss es nicht schnell gehen. Morgen reicht.');
-  else if (c.promise==='c') await A.g('Du hast gefragt, was ist, wenn ich falsch entscheide. Dann ist es meins. Das Falsche auch. Es ist nicht falsch.');
-  else await A.g('Du hast versprochen, mich zu fragen. Bei allem. Heute frage ich mich selbst. Das gilt auch.');
-  await A.m('Und Gerda? „Gehen, weil ich bleibe.“'); await A.g('Bei Gerda wusste ich nicht, was das heißt. Jetzt weiß ich es. Ich bleibe auf einem Pfosten. In Mamas Mappe. In Zlatas Garten. Dafür muss ich nicht hier sein.');
-  await A.m('Und bei mir?'); await A.g('Bei dir in den Rädern. Die kannst du immer noch nicht.');
-  await A.m('Und Hansi? Ohne Schwelle wäre es leichter.'); await A.g('Leichter, ja. Die Stufe will ich selbst gehen.');
-  await A.m('Wann?'); await A.g('Morgen ist Samstag.'); await A.g('Noch einmal zehn nach elf. Die Drei. Bis zur Endstation. Und dann hinauf zu Ruža.');
-  await A.m('Zu Ruža.'); await A.g('Da hat jeder Samstag aufgehört. Da höre ich auch auf.');
-  await A.g('Jakov hat in Split gefragt, wo ich hin soll. Ich habe es nicht gewusst.'); await A.m('Und jetzt?'); await A.g('Hinauf. Ist nicht weit.');
-  await A.wait(600); await A.narrate('Sie macht die Dose auf. Zwei Fahrscheine, nebeneinander, so wie sie sie auf der Bank hineingelegt hat.');
-  await A.g('Wer losgelassen hat, kann etwas hergeben.');
-  // Analyse K5-B10 (P24): nach dem Schluss des Spielers wiederholt Mala ihn nicht mehr, sie nickt ihn nur ab
-  if (has(A,'f5_jasna')) await A.g('Du weißt, für wen.'); else await A.g('Für Mama. Für die, die sie braucht.');
+  await A.narrate('Die Žuta tabija. Unter uns die Stadt, Lichter bis Ilidža. Mala steht auf der Mauer, die Arme verschränkt. Ich komme spät.');
+  if (inv(A,'seite_1993')) await A.narrate('Ich habe die Seite in der Hand. Ich habe sie den ganzen Abend nicht losgelassen.'); else await A.narrate('Ich habe die Hände in den Taschen. Die Seite liegt bei ihr, unter der Erde.');
+  await A.wait(800); await A.m('Achtzehn Jahre.'); await A.wait(600); await A.g('Ja.');
+  await A.wait(600); await A.m('Du warst bei mir, weil er es dir gesagt hat.');
+  await A.wait(900); await A.g('Am Anfang.'); await A.wait(400); await A.g('Ich war leer. Ich wusste nicht, warum ich bei dir bin. Ich wusste nur, dass ich nicht weg darf.');
+  var R=[ 'Seit Split weiß ich, dass ich bei dir sein will. Seit Mostar weiß ich, dass ich gehen könnte, und bleibe. Das war nicht er. Das war ich.',
+          'Den Faden haben wir gemacht. Den hat er nicht gemacht. Er hat nur einen Satz gesagt.',
+          'Ich habe es erst heute gewusst. Und heute hätte ich lieber nicht.' ];
+  var a=await A.choose([{t:'Dann war das alles seins. Nicht unseres.',id:'a'},{t:'Warum hast du es mir nicht gesagt, als du es wusstest?',id:'b'},{t:'Hast du mich je gewollt? Oder nur ihm gehorcht?',id:'c'}],{title:'Achtzehn Jahre'});
+  A.setFlag('k5.n2.ask',a); var ord=a==='a'?[1,0,2]:(a==='b'?[2,1,0]:[0,1,2]);
+  for (var i=0;i<3;i++){ await A.wait(700); await A.g(R[ord[i]]); }
+  A.note('f5_faden');
+  await A.wait(900); await A.m('Er ist an deiner Stelle gestorben.'); await A.wait(700); await A.g('Und ich an seiner Sorge.');
+  await A.wait(1600); await A.narrate('Unten bellt ein Hund, dann ein zweiter, weiter weg.');
+  await A.g('Bist du wütend?');
+  var w=await A.choose([{t:'Ja.',id:'a'},{t:'Nicht auf dich.',id:'b'},{t:'(Schweigen.)',id:'c',silent:true}],{title:'Bist du wütend?'});
+  A.setFlag('k5.n2.answer',w);
+  if (w==='a'){ await A.wait(400); await A.g('Gut. Dann sagst du es wenigstens.'); }
+  else if (w==='b'){ await A.g('Auf wen dann?'); await A.wait(600); await A.m('Auf einen Mann, der „für Dragica“ gesagt hat.'); await A.wait(500); await A.g('Er hat gelogen, damit du gehst. Du lügst auch schlecht. Das hast du von ihm.'); }
+  else { await A.wait(1200); await A.narrate('Mala steigt von der Mauer und setzt sich neben mich auf die Bank. Sie sagt auch nichts. Eine lange Zeit.'); }
+  await A.wait(800);
+  if (c.consent==='a') await A.g('Am Grab in Skela hast du „Ja“ gesagt. Einfach so. Heute war nichts einfach. Das ist besser.');
+  else if (c.consent==='b') await A.g('„Wenn es zu schwer wird, sagen wir es.“ Heute war es zu schwer. Wir haben es gesagt.');
+  else { var c2=c.consent2||'c'; await A.g(c2==='a'?'In München hast du gesagt: den richtigen Satz. Heute war keiner richtig. Alle waren wahr.':(c2==='b'?'In München hast du gesagt, diesmal weißt du, wozu. Jetzt weiß ich es auch.':'In München hast du gesagt: Ich weiß es nicht. Heute wissen wir beide zu viel.')); }
+  await A.wait(800); await A.narrate('Sie macht die Dose auf. Zwei Fahrscheine, nebeneinander.');
+  await A.g('Nimm sie.');
   for (var k=0;k<3;k++){ var t=await A.choose([{t:'(Die Dose nehmen.)',id:'take',silent:true},{t:'Bist du sicher?',id:'sure'}],{title:'Die Dose'}); if (t==='take') break; await A.g('Nein. Nimm sie trotzdem.'); }
   A.give('dose_lana'); A.sfx('pickup');
-  await A.narrate('Sie liegt in meiner Hand. Blech, kalt, mit einer Delle im Deckel.'); await A.m('Sie ist leicht.'); await A.g('Sie war nie schwer. Nur festgehalten.');
+  await A.narrate('Sie liegt in meiner Hand. Blech, kalt, mit einer Delle im Deckel. Achtzehn Jahre hat sie sie gehalten, und jetzt hat sie Gewicht.');
+  await A.narrate('Zwei Fahrscheine der Linie 3. Auf der Rückseite, Bleistift: „Za prvu trojku poslije rata. 12. 11. 93.“');
+  await A.wait(500); await A.g('Einer für mich. Einer für dich.');
+  await A.wait(700); await A.g('Ich habe dir noch etwas versprochen, an dem Tag. Nicht er. Ich.'); await A.wait(500); await A.g('Ich weiß nicht mehr, was.');
+  if (c.promise==='b') await A.g('Du hast gesagt, manchmal muss es schnell gehen. Diesmal nicht. Morgen reicht.');
+  else if (c.promise==='c') await A.g('Du hast gefragt, was ist, wenn ich falsch entscheide. Dann ist es meins. Das Falsche auch.');
+  else await A.g('Du hast versprochen, mich zu fragen. Heute frage ich mich selbst. Das gilt auch.');
+  await A.wait(600); await A.g('Morgen will ich es halten. Danach gehe ich.');
+  await A.wait(500); await A.g('Nicht, weil ich fertig mit ihm bin. Weil ich fertig mit dir sein will. Richtig.');
   await A.wait(800); A.setFlag('k5.n2.dawn'); A.rebuild(); A.music('k2_sjecanje'); await A.narrate('Hinter dem Trebević wird es grau. Dann hell.');
   await A.m('Sretan rođendan.'); await A.g('Sechsunddreißig.'); await A.m('Siebzehn.'); await A.g('Beides.');
   A.setFlag('k5.n2.done'); A.save();
-  await A.wait(500); await A.g('Ich gehe zu Mama. Den Morgen will ich bei ihr sein. Du frühstückst bei Hajra. Und um elf …'); await A.m('Um elf.'); };
+  await A.wait(500); await A.g('Frühstück bei Hajra. Und um zehn nach elf an Mamas Tür. Ich kann nicht klopfen. Du kannst.'); await A.m('Um zehn nach elf.'); };
 })(M);
