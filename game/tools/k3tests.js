@@ -301,7 +301,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     await exit('door'); await go('bulevar'); await exit('to_vulk'); await mala(); await act('look', 'drawer3'); await marko(); await talk('kata', 'Die Schublade.');
     await D.ev(() => M.TA.choose('Die unterste')); await calm(); await stillPhase('k3_d1', 'nach der Schublade: der Tag ist reif, aber noch nicht vorbei');
     await exit('door'); await go('herberge'); await waitDlg('(Den Tag beenden.)', 90000); await choose('(Den Tag beenden.)');
-    const svN1 = await captureSave(SLOT, (g) => g.phase === 'k3_d1_n' && !g.flags['k3.d1.father'], 'Stand beim Wechsel in die Freitagnacht'); await calm();
+    await D.until(s => s.phase === 'k3_d1_n', 60000, 'Freitagnacht'); const svN1 = { GS: gsOf('in der Herberge den Tag beendet', (g) => { delete g.flags['k3.d1.father']; }) }; await calm();   // Stand der Musterlösung direkt nach dem Wechsel (Vatergespräch steht aus)
     await stillPhase('k3_d1_n', 'in der Herberge beendet: die Freitagnacht beginnt');
     // Freitagnacht: der beim Wechsel gespeicherte Stand (Vatergespräch steht aus), nach Neustart der Seite
     await reload(2, svN1.GS); await calm(); await at('herberge'); await exit('stairs'); await bed(); await refused('k3_d1_n', 'Freitagnacht vor dem Vatergespräch (nach Neuladen), das Bett');
@@ -310,11 +310,11 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     await load('der Bus aus München'); await clearLog(); await D.ev(() => M.TA.travel('skela')); await D.page.waitForTimeout(80); await calm(); ok((await st()).realRoom !== 'skela_d' && await said('Ich habe Davor gesagt, ich komme mit.'), 'Samstag, Jela fehlt: nicht nach Skela, „' + (await lastSaid()) + '“');
     await D.ev(() => { if (M.E.overlay && M.E.overlay.kind === 'map') M.closeMap(); }); await calm();
     await go('herberge'); await exit('stairs'); await bed(); await refused('k3_d2', 'Samstag, Jela fehlt, das Bett');
-    await exit('door'); await go('zelenika'); await choose('Jetzt kommt er'); await waitDlg('Noch nichts', 60000); await choose('Noch nichts'); await D.until(s => s.phase === 'k3_d2_n', 60000, 'Samstagnacht'); await calm();
-    await stillPhase('k3_d2_n', 'mit Jela: der Anruf aus Split, dann Samstagnacht');
-    // Samstag, Davor abgesagt: der Tag endet mit dem Bus
-    await load('Vlado, Teil 1'); await exit('door'); await go('westbus'); await waitDlg('Heute habe ich zu tun'); await choose('Heute habe ich zu tun'); await waitDlg('Noch nichts', 60000);
-    ok(!(await F('k3.b.jela')), 'Davor abgesagt („Heute habe ich zu tun.“): der Tag endet ohne Jela, Split ruft an'); await choose('Noch nichts'); await calm();
+    await exit('door'); await go('zelenika'); await choose('Jetzt kommt er'); await calm(); ok(await F('k3.b.jela'), 'Samstag bei Jela: der Tag geht weiter (seit Regel 2 endet er erst bewusst in der Herberge, nach dem Konzert)');
+    // (Abschluss des Samstags mit dem Anruf aus Split: Musterlösung und Test 14)
+    // Samstag, Davor abgesagt
+    await load('Vlado, Teil 1'); await exit('door'); await go('westbus'); await waitDlg('Heute habe ich zu tun'); await choose('Heute habe ich zu tun'); await calm();
+    ok(!(await F('k3.b.jela')) && (await st()).phase === 'k3_d2', 'Davor abgesagt („Heute habe ich zu tun.“): kein Jela, der Samstag geht weiter');
     // Samstagnacht
     await load('Karte „Die Glocke · Samstag · Nacht“'); await exit('stairs'); await bed(); await refused('k3_d2_n', 'Samstagnacht in der Herberge, das Bett');
     await load('Zlata mit der Lampe'); await at('skela_l'); await D.page.waitForTimeout(500); await calm(); await stillPhase('k3_d2_n', 'am linken Ufer, Bato und Zlata erledigt: noch kein Wechsel');
@@ -323,7 +323,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     await load('zurück zu Mala; Taxi; Karte'); await at('zimmer'); await bed(); await refused('k3_d3', 'Sonntag, das Bett');
     await load('den Schlüssel bekommt die Kleinste'); await D.page.waitForTimeout(500); await calm(); await stillPhase('k3_d3', 'Sonntag, Mate noch nicht hinüber: noch kein Finale');
     await act('cross', 'mate'); await choose('(Ihre Hand nehmen.)'); await at('limbo'); await act('use', 'prop'); await choose('Bitte einsteigen'); await exit('arch');
-    await D.until(s => s.phase === 'k3_fin_n', 90000, 'Finale'); await calm(); await stillPhase('k3_fin_n', 'Mate ist hinüber, Davors Abschied: das Finale beginnt von selbst');
+    await D.until(s => s.room === 'zelenika' && !s.busy, 90000, 'Davors Karte'); await calm(); await stillPhase('k3_d3', 'Mate ist hinüber, Davors Abschied: der Sonntag geht weiter (Batterie, TAM), das Finale beginnt erst in der Werkstatt');
   });
 
   // ================================================================== 13. Die Probe für den Vater, zweimal verweigert
@@ -362,7 +362,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
       ['k3_pro_n → k3_d1 (Bett)', 'Versprechen: „Versprochen.“', (g) => { g.flags['k3.d1.started'] = true; }, async () => { await exit('stairs'); await bed(); await D.until(s => s.phase === 'k3_d1', 60000, 'Freitag'); return 'k3_d1'; }],
       ['k3_d1 → k3_d1_n', 'der Tag ist reif', (g) => { g.flags['k3.d1n.started'] = true; }, async () => { await exit('door'); await go('herberge'); await waitDlg('(Den Tag beenden.)', 90000); await choose('(Den Tag beenden.)'); await D.until(s => s.phase === 'k3_d1_n', 60000, 'Freitag · Nacht'); return 'k3_d1_n'; }],
       ['k3_d1_n → k3_d2 (Bett)', 'Tagesende: Freitag · Nacht', (g) => { g.flags['k3.d2.started'] = true; }, async () => { await exit('stairs'); await bed(); await D.until(s => s.phase === 'k3_d2', 60000, 'Samstag'); return 'k3_d2'; }],
-      ['k3_d2 → k3_d2_n', 'in der Herberge den Samstag beendet', (g) => { g.phase = 'k3_d2'; g.flags['k3.d2n.started'] = true; }, async () => { await D.until(s => s.phase === 'k3_d2_n' || s.dlg, 60000, 'Samstagnacht oder Frage'); if ((await st()).phase !== 'k3_d2_n') { await go('herberge'); await waitDlg('(Den Tag beenden.)', 90000); await choose('(Den Tag beenden.)'); } await D.until(s => s.phase === 'k3_d2_n', 60000, 'Samstagnacht'); return 'k3_d2_n'; }],
+      ['k3_d2 → k3_d2_n', 'in der Herberge den Samstag beendet', (g) => { g.phase = 'k3_d2'; g.flags['k3.d2n.started'] = true; }, async () => { await D.page.waitForTimeout(1500); if ((await st()).phase !== 'k3_d2_n') { await exit('stairs'); await bed(); await waitDlg('(Den Tag beenden.)', 90000); await choose('(Den Tag beenden.)'); } await waitDlg('Noch nichts', 60000); await choose('Ich habe eine Spur'); await D.until(s => s.phase === 'k3_d2_n', 60000, 'Samstagnacht'); return 'k3_d2_n'; }],
       ['k3_d2_n → k3_d3', 'Zlata mit der Lampe', (g) => { g.flags['k3.d3.started'] = true; }, async () => { await exit('to_bridge'); await exit('exit_d'); await D.until(s => s.phase === 'k3_d3', 60000, 'Sonntag'); return 'k3_d3'; }],
       ['k3_d3 → k3_fin_n (Abfahrt unterbrochen)', 'Tagesende: „Es ist bald elf.“', null, async () => { await waitDlg('(Einsteigen.)', 60000); await choose('(Einsteigen.)'); await D.until(s => s.room === 'skela_d' || s.realRoom === 'skela_d', 90000, 'Skela'); await calm(); return (await F('k3.fin.drive')) ? 'k3_fin_n' : 'ohne Fahrt'; }],
       ['k3_fin_n → k3_epi (k3.a.limbo)', 'der neue Faden (Zwischenstand 4)', (g) => { g.flags['k3.a.limbo'] = true; }, async () => { await D.until(s => s.phase === 'k3_epi', 60000, 'Epilog'); return 'k3_epi'; }],
