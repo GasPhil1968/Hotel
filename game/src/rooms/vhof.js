@@ -1,5 +1,5 @@
 /* ===== rooms/vhof.js — Hof des Vulkanizers mit dem TAM 4500: Malas Nachhall im Führerhaus („Halt still.“ – „Ich fahre.“ – „Dann fahr still.“),
-   Gespräch 2 „Wie Großmutter“ (M.k3Talk2, Konzept 8.2), die Abfahrt in der Finalnacht (M.k3FinDeparture). ===== */
+   Gespräch 2 „Keine Nacht mehr“ (M.k3Talk2, Konzept 8.2, Kanon geändert 11/2026), die Abfahrt in der Finalnacht (M.k3FinDeparture). ===== */
 (function(M){
 'use strict';
 var P=M.P;
@@ -15,7 +15,9 @@ async function cabSense(A){ if (A.flag('k3.v.cab')) return A.g('„Dann fahr sti
   A.note('v3_cab'); A.setFlag('k3.v.cab'); await A.wait(800);
   await A.g('Er war es.'); await A.wait(600); await A.g('Er hat die Zigarette immer noch zwischen den Zähnen.'); A.note('v3_hewas');
   await A.wait(800); await A.g('Ich habe ihn gezeichnet. Hier drin. Er hat sich beschwert.'); }
-// ---------------------------------------------------------------- Gespräch 2 „Wie Großmutter“ (Konzept 8.2). Das Mala-Menü (S1) ruft es auf, sobald v3_who bekannt ist und Marko im Hof ist.
+// ---------------------------------------------------------------- Gespräch 2 „Keine Nacht mehr“ (Konzept 8.2). Das Mala-Menü (S1) ruft es auf, sobald v3_who bekannt ist und Marko im Hof ist.
+// Kanon geändert 11/2026: Mala hat das Seil verschwiegen, weil sie sich schämt: Sie hat keine Nacht mehr gewartet, obwohl jemand auf sie wartete.
+// Marko antwortet mit dem, was er selbst nicht weiß („Woher?“). Die Wahl k3.d3.talk2v (a/b/c) bleibt.
 M.k3Talk2=async function(A){ var G=A.G;
   if (A.flag('k3.d3.talk2')) return A.g('Ich habe es dir gesagt. Jetzt weißt du es. Jetzt musst du nicht mehr rechnen.');
   if (!A.hasNote('v3_who')) return A.g('Was ist?');
@@ -37,20 +39,24 @@ M.k3Talk2=async function(A){ var G=A.G;
     await A.m('Und trotzdem bist du noch einmal aufgewacht. In der Decke.'); await A.g('Ja. Das habe ich nicht gewusst. Bis heute.');
     await A.m('Seit wann weißt du das mit dem Seil?'); await A.g('Seit gestern Nacht. Am Anker.');
     await A.m('Und du hast es mir nicht gesagt.'); await A.g('Nein.'); await A.m('Warum?');
-    await A.wait(700); await A.g('Weil du rechnen kannst. Du bist Übersetzer, du zählst immer mit.'); await A.g('Du hättest gerechnet: vier Wochen auf der Treppe, und dann nicht eine Nacht mehr. Und am Ende der Rechnung stehst du.');
-    await A.m('Da stehe ich sowieso.'); await A.g('Nein. Da stand ich. Ich habe mich an das Seil gehängt. Nicht du. Nicht Vlado. Nicht der mit dem Licht.');
-    await A.wait(1300); await A.m('Du hast es versteckt, damit ich es nicht tragen muss.'); await A.g('Ja.'); await A.wait(500); await A.m('Wie Großmutter.');
-    await A.wait(1900); await A.narrate('Mala sieht mich an. Lange.'); await A.g('Wie Großmutter.');
-    await A.m('Sie hat einen Zettel in einen Ofen gelegt, damit ich nicht losrenne. Ich bin trotzdem nicht gerannt. Ich bin nur stehen geblieben. Siebzehn Jahre.');
-    await A.g('Ich weiß.'); await A.m('Dann mach es nicht auch.'); await A.wait(900);
-    await A.g('Und was machst du jetzt damit? Mit dem Seil und den vier Wochen?');
+    await A.wait(1100); await A.g('Weil ich mich schäme.'); await A.wait(900);
+    await A.g('Ich habe zu Vlado gesagt: Ich habe genug gewartet. Für ein ganzes Leben.'); await A.wait(600); await A.g('Und dann habe ich nicht eine Nacht mehr gewartet. Bis zum Morgen. Bis zur Fähre.');
+    await A.wait(1300); await A.g('Irgendwo hat einer auf mich gewartet, Marko. Ich habe es versprochen. Und ich habe mich an ein Seil gehängt, weil ich keine Nacht mehr warten wollte.');
+    await A.wait(1600); await A.m('Du weißt nicht, wer.'); await A.g('Nein.'); await A.wait(700); await A.g('Das ist das Schlimmste. Ich habe jemanden warten lassen, und ich weiß nicht einmal, wen.');
+    await A.wait(1300); await A.m('Darum hast du es versteckt.'); await A.g('Ja.'); await A.wait(900);
+    await A.m('Ich verstecke auch etwas.'); await A.wait(900); await A.g('Ich weiß.'); await A.wait(700); await A.g('„Woher?“ Du hast nicht geantwortet.');
+    await A.wait(1900); await A.narrate('Der TAM knackt in der Kälte. Hinter der Glaswand sieht Kata nicht her, so deutlich, dass man es sieht.');
+    await A.m('Ich weiß es nicht, Mala.'); await A.wait(1100); await A.m('Ich weiß nur, dass ich an dem Abend aufgehört habe zu warten. An dem Abend, an dem er nicht kam. Nicht später, als es alle sagten. Am selben Abend.');
+    await A.wait(1500); await A.m('Ich war vierzehn. Und ich weiß nicht, woher ich es wusste.');
+    await A.wait(1700); await A.g('Das ist das erste Mal, dass du etwas nicht weißt und es trotzdem sagst.'); await A.wait(800); await A.m('Ich übe.');
+    await A.wait(1100); await A.g('Und was machst du jetzt damit? Mit dem Seil und mit dem, der wartet?');
     var c=await A.choose([{t:'Ich frage dich, was ich damit machen soll.',id:'a'},{t:'Ich trage mein Stück. Du trägst deins.',id:'b'},{t:'Ich schreibe es auf. In meinen Worten. Und du sagst mir, wo es falsch ist.',id:'c'}],{title:'Mala'});
     if (c!=='a'&&c!=='b'&&c!=='c') c='a'; A.setFlag('k3.d3.talk2v',c);
     if (c==='a'){ await A.g('Du fragst.'); await A.m('Ich habe es versprochen.'); }
     else if (c==='b'){ await A.g('Und Vlado seins. Und der mit dem Licht.'); await A.m('Und keiner trägt alles.'); }
     else { await A.g('In deinen Worten. Das hast du noch nie gemacht.'); await A.m('Nein.'); }
     await A.wait(1000);
-    await A.g('Dann sag Mama alles. Auch das mit dem Seil. Ich will nicht, dass sie siebzehn Jahre die falsche Geschichte hatte und jetzt noch eine falsche bekommt.'); await A.m('Gut.');
+    await A.g('Wenn mich eines Tages einer sucht, dann soll er alles wissen. Auch das mit dem Seil. Auch, dass ich keine Nacht mehr gewartet habe.'); await A.wait(500); await A.g('Ich will nicht, dass er nach siebzehn Jahren eine falsche Geschichte bekommt.'); await A.m('Gut.');
     await A.g('Und sag Vlado, dass er nicht schuld ist. Er glaubt es nicht, wenn du es sagst. Sag es so, dass er weiß, von wem es kommt.');
     await A.m('Wie?'); await A.g('Nicht mit einem Zettel. Zettel hebt er auf und glaubt ihnen nicht.');
     await A.wait(1000); await A.narrate('Sie sieht zum Lastwagen.'); await A.g('Mit etwas, das nur wir zwei hatten. Im Führerhaus.'); A.note('v3_message');

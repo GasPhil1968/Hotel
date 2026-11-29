@@ -16,7 +16,7 @@ module.exports = { id: 'BUG-027', title: 'K3 Regel 2: Fotostandort unter der Br�
     if (after !== null) await P.tapHit('go'); await P.calm(); return { before, after }; };
   await FX.load(D, 'k3x_samstag.json', { setFlags: { 'k3.z.mala': true, 'k3.v.part1': true, 'k3.b.arrived': true, 'k3.b.jela': true, 'k3.s.trip': true, 'k3.s.photoTrip': true }, addNotes: ['b3_photo65'], pos: 'starimost' });
   await D.page.waitForTimeout(300); await P.calm();
-  ck(await D.flag('k3.rules') === 2, 'Samstagsstand läuft nach Regel 2');
+  ck(await D.flag('k3.rules') === 3, 'Samstagsstand läuft nach Regel 3 (Regel 2 im neuen Kanon)');
   ck(!(await D.ev(() => M.k3DayReady(M.GS))), 'ohne Lenas Foto ist der Samstag nicht reif');
   await P.talk('davor_b', 'Zeigen Sie mir das Foto'); await P.calm(); ck((await D.st()).inv.includes('foto_1965') && await D.flag('k3.s.down'), 'Foto bekommen, die beiden gehen hinunter');
   await P.exit('down'); ck((await D.st()).room === 'podmost', 'unter der Brücke');

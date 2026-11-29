@@ -34,9 +34,10 @@ const DUMP = process.env.MALA_DUMPALL || null, SNAP = process.env.MALA_SNAP || n
   // ----------------------------------------------------------------------- Prolog: Ankunft, Herberge, Alte Brücke
   part('prolog', async () => {
     await D.ev(() => { M.__gt0 = M.E.gt(); M.__speechLog = []; M.E.setSlot(1); M.E.newGame(3); });
-    await calm(); await waitDlg('(Antworten.)'); await at('ostbus'); await inPhase('k3_pro'); await note('p3_sms'); await note('k3_c_promise'); await shot('ankunft');
-    await log('Kapitelstart: Karte „Mostar“, Bild „Im Bus“, Ankunft am Ostbusbahnhof, Nadas SMS');
-    await choose('(Antworten.)'); await flag('k3.p.sms', 'yes'); await log('Nada geantwortet: „Stigao sam. Javim se.“');
+    await calm(); await waitDlg('(Antworten.)'); await at('ostbus'); await inPhase('k3_pro'); await note('p3_sms'); await note('k3_c_mala'); await note('k3_c_tickets'); await note('k3_c_bus'); await shot('ankunft');
+    await expect(!(await D.hasNote('k3_c_name')) && !(await D.hasNote('k3_c_promise')), 'keine Übernahme aus dem alten Kanon (Lana, Nada)');
+    await log('Kapitelstart: Karte „Mostar“, Bild „Im Bus“, Ankunft am Ostbusbahnhof, Hajras SMS; mitgebracht: „Mala reicht“, zwei Fahrscheine, die Busnacht');
+    await choose('(Antworten.)'); await flag('k3.p.sms', 'yes'); await log('Hajra geantwortet: „Stigao sam. Jeo sam.“');
     await act('read', 'board'); await note('p3_munich'); await log('Tafel: MÜNCHEN · subota');
     await talk('kioskm', 'Einen Stadtplan'); await bye('Danke'); await inv('plan'); await flag('k3.p.plan');
     await expect(await D.ev(() => !!(M.GS.map.herberge && !M.GS.map.kujundziluk && !M.GS.map.starimost)), 'nur die Herberge auf dem Plan (erst die Herberge, dann die Brücke)'); await log('Stadtplan vom Kiosk');
@@ -106,9 +107,9 @@ const DUMP = process.env.MALA_DUMPALL || null, SNAP = process.env.MALA_SNAP || n
   part('samstag', async () => {
     await comb('l3_skela', 'l3_city', 'l3_person'); await log('Schluss: ein Mensch, kein Ort');
     await exit('door'); await at('herberge'); await note('l3_tepa'); await expect(await D.ev(() => !!M.GS.map.tepa), 'Tepa auf dem Plan'); await log('Maja: Samstags kommen die Leute aus den Dörfern auf die Tepa');
-    await comb('l3_ljerka_pic', 'k3_c_name', 'l3_onetrail'); await comb('l3_onetrail', 'k3_c_missing', 'l3_twosearches'); await log('Schlüsse: Mala und Lana sind eine Spur; zwei Suchen, die sich nie trafen');
+    await comb('l3_ljerka_pic', 'k3_c_mala', 'l3_onetrail'); await comb('l3_onetrail', 'l3_abreise', 'l3_twosearches'); await log('Schlüsse: Mala heißt Kleine; ein Grab ohne Namen (den Namen muss die Vermisstenstelle finden)');
     await go('tepa'); await shot('tepa');
-    await talk('zlata', 'Kennen Sie Lana Delić'); await choose('Ich suche ein Mädchen'); await bye('Doviđenja'); await flag('k3.z.asked'); await log('die Eierfrau: „Ne.“ – „Jede Mutter sucht ein Kind.“');
+    await talk('zlata', 'Im Register stand nur ein L.'); await choose('Siebzehn. Januar'); await bye('Doviđenja'); await flag('k3.z.asked'); await log('die Eierfrau: das L. – „Ne.“; das Mädchen – „Jede Mutter sucht ein Kind.“');
     await mala(); await act('listen', 'susjeda'); await note('l3_dreams'); await marko(); await log('Mala lauscht: „Sanjam je opet. Treću noć.“');
     await talk('zlata', 'Kannten Sie eine Mala'); await waitDlg('Ein Freund'); await choose('Ein Freund'); await flag('k3.z.mala'); await note('l3_eggwoman'); await log('„Mala“: das Ei fällt, „Ko ste vi?“, sie packt zusammen');
     await go('bulevar'); await exit('to_vulk'); await at('vulkanizer');
@@ -138,8 +139,8 @@ const DUMP = process.env.MALA_DUMPALL || null, SNAP = process.env.MALA_SNAP || n
     await log('Aufführung: Lena erkennt das Summen, lernt „Dođi, dragi, doveče“; Dino springt von der Brücke, umsonst');
     if ((await D.st()).dlg) await bye('See you');
     await flag('k3.ready.k3_d2'); await go('herberge'); await endDay('(Den Tag beenden.)'); await log('in der Herberge den Samstag beendet');
-    await D.until(s => s.dlg && s.dlg.some(t => /Mala fragen/.test(t)), 60000, 'Nadas Anruf'); await log('Tagesende: Nada ruft an: „Weißt du etwas?“');
-    await choose('(Mala fragen.)'); await flag('k3.asked.nada2'); await choose('Ich habe eine Spur'); await flag('k3.d2.nada', 'truth'); await log('Mala gefragt: „Aber sag ihr nicht nichts.“ – „Ich habe eine Spur.“');
+    await D.until(s => s.dlg && s.dlg.some(t => /Mala fragen/.test(t)), 60000, 'Ljerkas Anruf'); await log('Tagesende: Ljerka ruft aus Split an: „Wissen Sie etwas?“');
+    await choose('(Mala fragen.)'); await flag('k3.asked.nada2'); await choose('Ich habe eine Spur'); await flag('k3.d2.call', 'truth'); await log('Mala gefragt: „Aber sag ihr nicht nichts.“ – „Ich habe eine Spur.“');
   });
   // ----------------------------------------------------------------------- Samstagnacht in Skela
   part('samstag_nacht', async () => {
@@ -178,7 +179,7 @@ const DUMP = process.env.MALA_DUMPALL || null, SNAP = process.env.MALA_SNAP || n
     await talk('vlado', 'Ich war in Skela', 'NOTE:a3_girl', 'NOTE:a3_lightroom', 'NOTE:l3_survived'); await calm(); await flag('k3.v.part2'); await note('v3_sent'); await note('v3_two'); await log('Vlado, Teil 2: „Sie hat mich weggeschickt.“ – „Um zwei war ich wieder da.“');
     await comb('v3_sent', 'v3_mala_left', 'v3_who'); await log('Widerspruch: Wer hat wen stehen lassen?');
     await exit('yard_door'); await at('vhof'); await talk('_mala', 'Er sagt, du hast ihn weggeschickt'); await waitDlg('Ich frage dich'); await choose('Ich frage dich'); await calm();
-    await flag('k3.d3.talk2'); await flag('k3.d3.talk2v', 'a'); await note('l3_rope'); await note('v3_message'); await log('Gespräch 2 „Wie Großmutter“: das Seil; „Ich frage dich, was ich damit machen soll.“');
+    await flag('k3.d3.talk2'); await flag('k3.d3.talk2v', 'a'); await note('l3_rope'); await note('v3_message'); await log('Gespräch 2 „Keine Nacht mehr“: das Seil, „Woher?“; „Ich frage dich, was ich damit machen soll.“');
     await exit('door'); await at('vulkanizer'); await talk('vlado', 'Ich soll Ihnen etwas sagen', '(Mala fragen.)', '(Ihm sagen', 'NOTE:v3_cab'); await calm();
     await flag('k3.v.free'); await note('v3_tonight'); await log('die Botschaft: „Dann fahr still.“ – „Woher …?“ – „Ich bin Übersetzer.“ Vlado fährt heute Nacht');
     await talk('kata', 'Fährt er wirklich'); await bye('(Gehen.)'); await note('v3_battery'); await expectSaid('tot wie ein Stein'); await log('Kata: Die zweite Batterie ist tot; ohne sie dreht der Anlasser nicht');
@@ -219,25 +220,26 @@ const DUMP = process.env.MALA_DUMPALL || null, SNAP = process.env.MALA_SNAP || n
     await choose('Ja. Und wenn es zu schwer wird'); await waitDlg('(Ihre Hand nehmen.)', 120000); await flag('k3.fin.consent', 'b'); await flag('k3.fin.bond'); await flag('k3.fin.cp', 4); await log('Zustimmung b: „Beide.“; der neue Faden (Zwischenstand 4)');
     await choose('(Ihre Hand nehmen.)'); await at('limbo'); await shot('limbo_bato');
     await act('use', 'prop'); await flag('k3.a.limbo'); await expectSaid('Oprosti, mala.'); await log('Zwischenwelt: zusammen am Seil; „Oprosti, mala.“ – „Du bist gekommen. Nur später.“');
-    await exit('arch'); await D.until(s => s.phase === 'k3_epi', 90000, 'Epilog'); await calm(); await at('herberge'); await flag('k3.e.call'); await log('Karte „Epilog – Hin und zurück“; Morgengrauen: „Teta Nada. Ich habe sie gefunden.“');
+    await exit('arch'); await D.until(s => s.phase === 'k3_epi', 90000, 'Epilog'); await calm(); await at('herberge'); await flag('k3.e.call'); await expectSaid('Ich habe ein Grab gefunden.'); await log('Karte „Epilog – Hin und zurück“; Morgengrauen: kein Name, keine Nummer – Marko ruft Frau Kolar an: „Ich habe ein Grab gefunden.“');
   });
-  // ----------------------------------------------------------------------- Epilog: Brücke, Nada, zwei Mütter, Vermisstenstelle, Mutter, Bus
+  // ----------------------------------------------------------------------- Epilog: Brücke, Frau Kolar, Skela, Vermisstenstelle, Mutter, Bus
   part('epilog', async () => {
     await go('starimost'); await act('use', 'crest'); await D.until(s => s.phase === 'k3_epi_d' && (s.room === 'ostbus' || s.realRoom === 'ostbus'), 120000, 'Gegen Mittag');
-    await calm(); await note('e3_since'); await flag('k3.e.bridge'); await flag('k3.e.nada'); await log('Mala auf dem Scheitel der Brücke: „Aber es ist meine.“; gegen Mittag kommt Nada');
-    await go('skela', 'skela_d'); await exit('to_bridge'); await exit('exit_l'); await at('skela_l'); await log('mit Vlado und Nada nach Skela; „Sedamnaest godina. Svakog petnaestog.“');
-    await exit('house_door'); await at('zlata_k'); await act('open', 'drawer'); await inv('brief1996'); await act('give', 'nada', 'brief1996'); await expectSaid('Sie haben geschrieben.'); await inv('skizzenbuch'); await log('Zlatas Brief von 1996 für Nada, das Skizzenbuch');
-    await act('give', 'nada', 'skizzenbuch'); await waitDlg('(Mala fragen.)'); await choose('(Mala fragen.)'); await choose('Alles. Von Anfang an.'); await calm(); await flag('k3.e.mothers'); await log('die zwei Mütter: Marko erzählt alles; „Mama.“');
+    await calm(); await note('e3_since'); await flag('k3.e.bridge'); await expectSaid('Warum ich?'); await flag('k3.e.kolar'); await log('Mala auf dem Scheitel der Brücke: „Aber es ist meine.“ – „Warum ich?“ – „Ich weiß es nicht.“; gegen Mittag kommt Frau Kolar');
+    await go('skela', 'skela_d'); await exit('to_bridge'); await exit('exit_l'); await at('skela_l'); await expectSaid('Obećala sam joj.'); await log('mit Vlado und Frau Kolar nach Skela; Zlata: „Ich habe es ihr versprochen.“ – „Sedamnaest godina. Svakog petnaestog.“');
+    await exit('house_door'); await at('zlata_k'); await act('open', 'drawer'); await inv('brief1996'); await act('give', 'kolar', 'brief1996'); await expectSaid('Sie haben geschrieben.'); await inv('skizzenbuch'); await log('Zlatas Brief von 1996 an den Suchdienst: „Ohne Familiennamen keine Suche“; das Skizzenbuch für Marko');
+    await act('give', 'kolar', 'skizzenbuch'); await waitDlg('(Mala fragen.)'); await choose('(Mala fragen.)'); await choose('Alles. Von Anfang an.'); await calm(); await flag('k3.e.mothers'); await note('e3_nn'); await expectSaid('Ali dunju zadržavam.');
+    await log('das Skizzenbuch (Straßenbahnen, eine Fähre, eine Brücke); Marko erzählt fürs Protokoll; „NN, nannte sich Mala“');
     if ((await room()) === 'zlata_k') await exit('door');
     await at('skela_l'); await exit('to_bridge'); await exit('exit_d'); await at('skela_d');
-    await go('vermisst'); await talk('kolar', 'Ich möchte ein Grab anzeigen'); await flag('k3.e.report'); await log('Vermisstenstelle: Frau Kolar nimmt die Anzeige auf');
-    await choose('Das Formular'); await inv('formular'); await choose('(Mala fragen.)'); await choose('eigenen Satz'); await flag('k3.e.form'); await note('e3_kolar'); await log('das Formular: „Dann brauche ich ein größeres Feld.“');
+    await go('vermisst'); await talk('kolar', 'Der Antrag'); await flag('k3.e.report'); await log('Vermisstenstelle: Antrag auf Exhumierung; Abgleich mit allen, die suchen');
+    await choose('Das Protokoll'); await inv('formular'); await choose('(Mala fragen.)'); await choose('eigenen Satz'); await flag('k3.e.form'); await note('e3_kolar'); await expectSaid('Ich kenne ihren Namen nicht. Ich kenne sie.'); await log('das Protokoll: „Ich kenne ihren Namen nicht. Ich kenne sie.“ – „Dann brauche ich ein größeres Feld.“');
     await choose('(Eine Probe abgeben.)'); await flag('k3.e.sample'); await note('e3_mothersample'); await log('Probe für den Vater abgegeben; „Lebt Ihre Mutter?“');
     if (!(await dlgHas('telefonieren'))) { await bye('(Warten.)'); await act('talk', 'kolar'); }
     await choose('Ich muss telefonieren'); await calm(); await flag('k3.e.mother'); await log('der Anruf bei der Mutter: „Komm. Wir reden, wenn du hier bist.“');
     await bye('(Warten.)');
     await go('ostbus'); await D.ev(() => M.TA.act('use', 'bus')); await D.page.waitForTimeout(200);   // die Abfahrt endet im Abspann: hier nicht auf das Spiel warten
-    for (let i = 0; i < 200; i++) { const s = await st(); if (s.screen === 'credits' || s.screen === 'title') break; if (s.dlg) await fail('unerwartete Auswahl bei der Abfahrt'); if (s.overlay === 'memory') { await D.ev(() => M.TA.closeOverlay()); await log('Erinnerungsbild „Im Bus nach Sarajevo“: Nada am Fenster, Mala neben ihr, Marko dahinter'); } await D.page.waitForTimeout(150); }
+    for (let i = 0; i < 200; i++) { const s = await st(); if (s.screen === 'credits' || s.screen === 'title') break; if (s.dlg) await fail('unerwartete Auswahl bei der Abfahrt'); if (s.overlay === 'memory') { await D.ev(() => M.TA.closeOverlay()); await log('Erinnerungsbild „Im Bus nach Sarajevo“: Mala am Fenster, Marko dahinter; „Mali čeka“'); } await D.page.waitForTimeout(150); }
     await D.until(s => s.screen === 'credits' || s.screen === 'title', 90000, 'Abspann'); await flag('k3.e.bus'); await flag('k3.e.mother');
     await expect(await D.ev(() => M.GS.ended === true && !!localStorage.getItem('mala.c3end')), 'M.endChapter3: Kapitel beendet und gemerkt');
     await log('Ende des dritten Kapitels · Fortsetzung: München; Abspann');

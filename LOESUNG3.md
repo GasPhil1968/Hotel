@@ -1,5 +1,7 @@
 # MALA – Kapitel 3: Mostar · Komplettlösung
 
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md** (Umbau: design/K3_UMBAU.md). Kapitel 3 zeigt, wie Mala starb, nicht, wer sie war. Lana, Nada und „Mali = Marko“ kommen nicht mehr vor.
+
 Diese Lösung verrät alles. Wer erst einmal nur einen Schubs braucht, findet im Spiel unter **Menü → Hinweis …** vier Stufen für jedes offene Problem.
 
 **Bedienung in Kürze**
@@ -12,15 +14,15 @@ Diese Lösung verrät alles. Wer erst einmal nur einen Schubs braucht, findet im
 - Es gibt keine Sackgassen. Falsche Antworten und falsche Reihenfolgen bekommen eine eigene Antwort und setzen nur zurück.
 - **Tagesende:** Freitag, Samstag und Sonntag enden erst, wenn man es will. Sind die Pflichtschritte erledigt, sagt Marko es einmal. Der Tag endet in der **Herberge** (Freitag, Samstag) oder in **Vlados Werkstatt** (Sonntag), auch über das Bett. Vorher nennt Marko, was noch offen ist (eine Zusage, ein Brief). Wer trotzdem beendet, lässt es bewusst liegen.
 - **Gespräche „wie bei Baphomet“** (Einstellung „Gespräche in Kapitel 3“, Vorgabe): Im Gespräch liegt unter den Sätzen eine Leiste mit Bildern. Ein Thema antippen heißt „danach fragen“, ein Gegenstand heißt „zeigen“. Statt im Notizbuch zu verbinden, zeigt man der richtigen Person das Richtige; die Tabelle steht am Ende („Schlüsse durch Zeigen“). Das Notizbuch heißt „Tagebuch“ und wird nur gelesen. Oben rechts im Bild hilft Mala, wenn man festhängt. Wo diese Lösung „Verbinden“ sagt, gilt im Modus die Tabelle; wo sie „nach … fragen“ sagt, tippt man das Bild an.
-- **Fassung:** Diese Lösung beschreibt den Hauptweg neuer Spiele (Regel 2, seit der Revision nach dem Prüfbericht). Alte Spielstände ab Samstagnacht spielen nach dem bisherigen Weg weiter (Regel 1, siehe „Varianten“). Neu im Hauptweg sind: der Stein unter der Brücke (Samstag), Batos Plane, Mates Garage und die Batterie (Sonntag).
+- **Fassung:** Diese Lösung beschreibt den Hauptweg neuer Spiele (Regel 3 = Regel 2 im neuen Kanon; Regel 2 seit der Revision nach dem Prüfbericht). Alte Spielstände ab Samstagnacht spielen nach dem bisherigen Weg weiter (Regel 1, siehe „Varianten“). Neu im Hauptweg sind: der Stein unter der Brücke (Samstag), Batos Plane, Mates Garage und die Batterie (Sonntag).
 
 ---
 
 ## Prolog – Ankunft (Donnerstag, Ostbusbahnhof)
 
 **1. Ankommen**
-- Der Bus aus Sarajevo kommt an; das Bild „Im Bus“ zeigt die Fahrt. Nada schreibt: „Jesi li stigao? N.“
-- **[M]** „(Antworten.)“ wählen. Marko schreibt: „Stigao sam. Javim se.“
+- Der Bus aus Sarajevo kommt an; das Bild „Im Bus“ zeigt die Fahrt. Aus Sarajevo mitgebracht: *„Mala reicht“* (und das L. im Register), *Zwei Fahrscheine*, *Die Busnacht*, *Malas Splitter*. Hajra schreibt: „Jesi li stigao??? H.“
+- **[M]** „(Antworten.)“ wählen. Marko schreibt: „Stigao sam. Jeo sam.“ (Das zweite stimmt nicht.)
 - **[M]** Die **Tafel** lesen: MÜNCHEN · subota.
 - **[M]** Am Kiosk „Einen Stadtplan …“ kaufen. Auf dem Plan steht zuerst nur die Herberge: erst ein Zimmer, dann die Brücke. (Es regnet; wo Marko im Regen steht, ist sein Schirm aufgespannt.)
 
@@ -92,10 +94,10 @@ Mala zeigt auf zwei Landmarken, Marko zeichnet ihre Linie in den Plan.
 **9. Ein Mensch, kein Ort**
 - **Verbinden:** *Skela* + *in die Stadt* → **Ein Mensch, kein Ort**.
 - **[M]** Maja in der Herberge: Samstags kommen die Leute aus den Dörfern auf die Tepa. Die Tepa erscheint auf dem Plan.
-- **Verbinden** (empfohlen): *Ljerkas Bild* + *Name* → **Mala und Lana sind eine Spur**. Dann dazu *vermisst* → **Zwei Suchen, die sich nie trafen**.
+- **Verbinden** (empfohlen): *Ljerkas Bild* (oder *„Sie hat gesagt, sie heißt Mala“*) + *„Mala reicht“* → **Mala heißt Kleine**. Dann dazu *„Was hätte ich schreiben sollen?“* (oder am Sonntag *Unter dem Quittenbaum*) → **Ein Grab ohne Namen**: Wer sie unter ihrem richtigen Namen sucht, findet keine Mala; den Namen muss die Vermisstenstelle finden.
 
 **10. Die Tepa**
-- **[M]** Die Eierfrau: „Kennen Sie Lana Delić?“, dann „Ich suche ein Mädchen.“ → „Ne.“ – „Jede Mutter sucht ein Kind.“ Nach der zweiten Frage warnt Mala (ohne Mala Marko selbst), dass sie gleich einpackt; verlässt Marko jetzt den Markt, geht sie.
+- **[M]** Die Eierfrau: „Ich suche ein Mädchen aus Sarajevo. Im Register stand nur ein L.“, dann „Ich suche ein Mädchen. Siebzehn …“ → „Ne.“ – „Jede Mutter sucht ein Kind.“ Nach der zweiten Frage warnt Mala (ohne Mala Marko selbst), dass sie gleich einpackt; verlässt Marko jetzt den Markt, geht sie.
 - **[G]** Die Nachbarin belauschen: „Sanjam je opet. Treću noć.“
 - **[M]** Die Eierfrau: „Kannten Sie eine Mala?“ → „Ein Freund.“ Das Ei fällt: „Ko ste vi?“ Sie packt zusammen und geht.
 
@@ -131,7 +133,7 @@ Mala zeigt auf zwei Landmarken, Marko zeichnet ihre Linie in den Plan.
 - Danach springt **Dino** von der Brücke, umsonst, „für die Kleine“: oben auf der Brüstung über dem Scheitel, Kopfsprung, Platschen, ein winkender Kopf im Wasser. Zehn Minuten später kommt er blau die Uferstufen herauf.
 - Ohne Text bricht Liam an der Fensterzeile ab; dann die Worte aufschreiben und „Play it again. With the end.“
 
-- **[M]** Zurück in der **Herberge** → „(Den Tag beenden.)“. Nada ruft an: „Weißt du etwas?“ „(Mala fragen.)“ wählen; Mala sagt: „Aber sag ihr nicht nichts.“ Dann „Ich habe eine Spur.“
+- **[M]** Zurück in der **Herberge** → „(Den Tag beenden.)“. Ljerka ruft aus Split an (hat sie am Freitag nicht zurückgerufen: Sanja, für sie): „Wissen Sie etwas?“ „(Mala fragen.)“ wählen; Mala sagt: „Aber sag ihr nicht nichts.“ Dann „Ich habe eine Spur.“
 
 ---
 
@@ -196,7 +198,7 @@ Mala zeigt auf zwei Landmarken, Marko zeichnet ihre Linie in den Plan.
 **17. Vlado, Teil 2, und die Botschaft**
 - **[M]** Im Vulkanizer Vlado: „Ich war in Skela …“, dann nacheinander *Es war das Mädchen*, *Licht in Batos Kammer*, *überlebt* zeigen. Vlado: „Sie hat mich weggeschickt.“ – „Um zwei war ich wieder da.“
 - **Verbinden:** *weggeschickt* + *„Er ist gefahren“* → **Wer hat wen stehen lassen?**
-- **[M]** Im Hof mit Mala reden: „Er sagt, du hast ihn weggeschickt …“ Gespräch 2 „Wie Großmutter“: Mala erzählt vom Seil. „Ich frage dich …“ wählen. Marko fragt sie, was er mit Vlados Fassung machen soll. Mala: „Sag Vlado, dass er nicht schuld ist. … Mit etwas, das nur wir zwei hatten. Im Führerhaus.“
+- **[M]** Im Hof mit Mala reden: „Er sagt, du hast ihn weggeschickt …“ Gespräch 2 „Keine Nacht mehr“: Mala erzählt vom Seil und warum sie es verschwiegen hat (sie hat keine Nacht mehr gewartet, obwohl einer auf sie wartete, sie weiß nicht, wer). Marko gibt zu, dass er nicht weiß, woher er wusste, dass sein Vater tot ist. „Ich frage dich …“ wählen. Mala: „Sag Vlado, dass er nicht schuld ist. … Mit etwas, das nur wir zwei hatten. Im Führerhaus.“
 - **[M]** Vlado: „Ich soll Ihnen etwas sagen …“ → „(Mala fragen.)“ (freiwillig; Mala hat den Auftrag im Hof selbst gegeben) → „(Ihm sagen …)“ → Notiz **„Dann fahr still.“** (das Echo im Führerhaus). Dasselbe geht nach dem Gespräch im Hof auch über „Nach etwas aus dem Notizbuch“. Hat Marko ihm den Satz schon am Freitag gesagt, erinnert sich Vlado daran.
 - Vlado: „Woher …?“ – „Ich bin Übersetzer.“ Er fährt heute Nacht.
 
@@ -247,7 +249,7 @@ Danach sagt Marko: „Bis elf ist noch Zeit.“ **[M]** In den **Vulkanizer** ge
 - **[M]** Über die Brücke ans linke Ufer: „Darum die Glocken.“ – „Heute ist einer gekommen.“ → **Zwischenstand 2**. Zlata erzählt.
 - **[M]** „(Mala ansehen.)“ → „(Schweigen.)“ → „Zlata. Bato war wach.“ Die Erinnerung „Der Ofen“ folgt. Malas Leine löst sich: „Es zieht nichts mehr.“ → **Zwischenstand 3**.
 - **[M]** Am Grab mit Mala reden. „Ich bringe dich nach Hause. Wie versprochen.“ geht, aber Mala sagt nur „Schon wieder.“ Darum fragen: **„Was willst du?“**
-  - Mala ist frei, sie könnte gehen. Sie will noch bleiben, bei Mama, bis sie begraben ist, und mit Marko mitkommen. Sie fragt ihn, ob er das will.
+  - Mala ist frei, sie könnte gehen. Sie will wissen, wer sie war, bevor einer über ihr Grab entscheidet, ihren Namen hören, wissen, wer wartet („Mali čeka“ bleibt unerklärt), und mit Marko mitkommen. Sie fragt ihn, ob er das will.
   - Drei Antworten, alle gültig:
     - „Ja.“
     - „Ja. Und wenn es zu schwer wird, sagen wir es.“
@@ -259,16 +261,17 @@ Danach sagt Marko: „Bis elf ist noch Zeit.“ **[M]** In den **Vulkanizer** ge
 
 ## Epilog – Hin und zurück
 
-- Morgengrauen in der Herberge. Marko ruft Nada an: „Teta Nada. Ich habe sie gefunden.“
-- **[M]** Zur Alten Brücke, den **Scheitel** benutzen. Mala auf der Brücke: „Aber es ist meine.“ Gegen Mittag kommt Nada.
-- Mit Vlado und Nada nach Skela, ans linke Ufer, in Zlatas Küche:
-  - **[M]** die **Schublade** öffnen: Zlatas Brief von 1996. Er kam zurück: „Adresse unzureichend.“ **Nada geben.**
-  - **[M]** Das **Skizzenbuch** Nada geben → „(Mala fragen.)“ → „Alles. Von Anfang an.“ Die zwei Mütter.
+- Morgengrauen in der Herberge. Für sie gibt es keine Nummer. Marko ruft die Nummer auf Majas Bierdeckel an, Frau Kolar von der Vermisstenstelle: „Ich habe ein Grab gefunden.“ – „Name?“ – „Sie hat sich Mala genannt.“ (Kommt der Anruf nicht von selbst: das Handy benutzen, „Die Nummer auf dem Bierdeckel“.)
+- **[M]** Zur Alten Brücke, den **Scheitel** benutzen. Mala auf der Brücke: „Aber es ist meine.“ – „Warum ich?“ – „Ich weiß es nicht.“ Gegen Mittag kommt Frau Kolar mit dem Bus aus Sarajevo.
+- Mit Vlado und Frau Kolar nach Skela, ans linke Ufer. Am Grab: Zlata hat es versprochen („Sagt es keinem“); Marko: „Wenn keiner herausfindet, wie sie heißt, kommt sie nie an.“ In Zlatas Küche:
+  - **[M]** die **Schublade** öffnen: Zlatas Brief von 1996 an den Suchdienst. Gestempelt: „Ohne Familiennamen keine Suche.“ **Frau Kolar geben.** Zlata gibt Marko das **Skizzenbuch**, auf dem Herd getrocknet.
+  - **[M]** Das **Skizzenbuch** aufschlagen oder Frau Kolar zeigen (Straßenbahnen, eine Fähre, eine Brücke auf drei Beinen, Dubrovnik 1991; kein Name) → „(Mala fragen.)“ → „Alles. Von Anfang an.“ Marko erzählt fürs Protokoll. Zlata: „Aber den Quittenbaum behalte ich.“
+  - Am Grab schreibt Frau Kolar: **„NN, nannte sich Mala“**. Die Probe geht in den Abgleich mit allen Familien, die suchen.
 - **Vermisstenstelle:**
-  - **[M]** Frau Kolar: „Ich möchte ein Grab anzeigen.“ → „Das Formular“ → „(Mala fragen.)“ (freiwillig) → „(Einen eigenen Satz schreiben.)“ Kolar: „Dann brauche ich ein größeres Feld.“
+  - **[M]** Frau Kolar: „Der Antrag. Für Skela.“ (Exhumierung, Abgleich) → „Das Protokoll“ → „(Mala fragen.)“ (freiwillig) → „(Einen eigenen Satz schreiben.)“: „Ich kenne ihren Namen nicht. Ich kenne sie.“ Kolar: „Das passt nicht ins Feld.“ – „Dann brauche ich ein größeres Feld.“
   - „(Eine Probe abgeben.)“ für den Vater, oder zweimal „Heute nicht“; beides geht. „(Mala fragen.)“ ist hier freiwillig, Mala rügt nicht (es ist Markos Vater). Kolar fragt: „Lebt Ihre Mutter?“ Mit Markos Probe macht die der Mutter den Abgleich sicherer; ohne sie braucht es die Probe eines Kindes, also Anas.
   - „Ich muss telefonieren.“ Die Mutter in München: „Komm. Wir reden, wenn du hier bist.“
-- **Ostbusbahnhof:** den **Bus** benutzen. Das Bild „Im Bus nach Sarajevo“ folgt, dann der Abspann. „Ende des dritten Kapitels · Fortsetzung: München“.
+- **Ostbusbahnhof:** den **Bus** benutzen. Das Bild „Im Bus nach Sarajevo“ folgt (Mala am Fenster, Marko eine Reihe dahinter), dann der Abspann. „Ende des dritten Kapitels · Fortsetzung: München“.
 
 ---
 
@@ -300,9 +303,9 @@ Pflicht sind die Schritte oben, einschließlich der neuen Abschnitte 13a und 20�
 - Zdravko und der Taxifahrer am Ostbahnhof kennen einander: eine Firma, zwei Bahnhöfe.
 
 **Der Bleistift (Sonntag, Epilog)**
-- **[M]** Zlata, nach „Was lag morgens an der Glocke?“ und sobald „Zwei Suchen, die sich nie trafen“ bekannt ist: „Der Bleistift. Darf ich ihn mitnehmen?“ Zlata fragt: „Sucht sie jemand?“ „(Mala fragen.)“ oder gleich „Ihre Mutter. Seit siebzehn Jahren.“ → sie gibt ihn: „Za majku.“ Mit „Ich weiß es nicht“ behält sie ihn; die Frage kommt wieder.
+- **[M]** Zlata, nach „Was lag morgens an der Glocke?“ und sobald „Ein Grab ohne Namen“ bekannt ist: „Der Bleistift. Darf ich ihn mitnehmen?“ Zlata fragt: „Sucht sie jemand?“ „(Mala fragen.)“ oder gleich „Ich weiß es nicht. Aber wenn sie einer sucht, sucht er einen anderen Namen.“ → sie gibt ihn: „Za onoga ko je traži.“ Für den, der sie sucht. Mit „Ich weiß es nicht“ oder „Ich suche sie“ behält sie ihn; die Frage kommt wieder.
 - **[M]** Am rechten Ufer den Bleistift Mala zeigen: „Meiner. Den hast du jetzt. Mehr von mir hat keiner.“
-- Epilog, in der Küche: den Bleistift Nada geben. „Sie hat daran gekaut. Immer.“
+- Epilog, in der Küche: den Bleistift Frau Kolar zeigen. „Dann behalten Sie ihn. Bis der kommt.“
 
 **Das Handschuhfach und das Fahrtenbuch (Samstag, Sonntag)**
 - **[G]** Im Hof des Vulkanizers das **Führerhaus** ansehen: Mala sieht durch das Blech ein Heft im Handschuhfach und eine Kassette im Radio.
@@ -339,7 +342,7 @@ Pflicht sind die Schritte oben, einschließlich der neuen Abschnitte 13a und 20�
 - **Westufer vor der Straßenbrücke:**
   - Mala geht über keine Brücke. „(Allein gehen.)“ → die Leine zieht, Marko kehrt um.
   - „(Bei ihr bleiben.)“ → ebenfalls keine Reise.
-- **Vlado zu früh mit der Mutter bedrängt** („Ihre Mutter sucht sie“): Er geht nach hinten, der Laden ist zu. Nach einem Ortswechsel am selben Tag ist er wieder vorn.
+- **Vlado zu früh bedrängt** („Sie ist nie angekommen“): Er geht nach hinten, der Laden ist zu. Nach einem Ortswechsel am selben Tag ist er wieder vorn.
 - **Kata und die Schublade:**
   - Ohne Malas Blick gibt es kein „Die unterste.“
   - Raten lehnt Marko ab: „Wenn ich ihn frage, muss es die richtige sein.“
@@ -366,7 +369,8 @@ Pflicht sind die Schritte oben, einschließlich der neuen Abschnitte 13a und 20�
 
 ## Was es nicht gibt
 
-- Keine Uhrzeit für Lanas Tod. Die Notiz sagt nur „Am Samstag“.
+- Keine Uhrzeit für Malas Tod. Die Notiz sagt nur „Am Samstag“.
+- Kein Name außer „Mala“ und dem L. aus dem Register. Wer sie war und wer „Mali“ ist, bleibt offen (Kapitel 5).
 - Keine Volkszugehörigkeiten, keine religiösen oder nationalen Zeichen.
 - Kein Raten an Stellen, an denen Marko etwas wissen muss.
 - Ob Davor das Haus verkauft, bleibt offen.
@@ -380,8 +384,8 @@ Im Modus gibt es kein Verbinden. Man redet mit der Person und tippt in der Theme
 | Nicht die Alte Brücke | Dino (oder Mala) | *Malas Brücke stand im Wasser* (Mala: *Ein einziger Bogen*) |
 | Eine Brücke, die keiner gezählt hat | Mala (oder Dino) | *Nicht die Alte Brücke* |
 | Ein Mensch, kein Ort | Mala | *Skela heißt Fähre* oder *Die Leine zeigt in die Stadt* |
-| Mala und Lana sind eine Spur | Mala | *„Sie hat gesagt, sie heißt Mala“* oder *„Unterschrieben mit Mala“* |
-| Zwei Suchen, die sich nie trafen | Mala | *Mala und Lana sind eine Spur* |
+| Mala heißt Kleine | Mala (oder Vlado) | *„Sie hat gesagt, sie heißt Mala“* oder *„Unterschrieben mit Mala“* |
+| Ein Grab ohne Namen | Mala (oder Zlata) | *Mala heißt Kleine* (dazu muss *„Was hätte ich schreiben sollen?“* oder *Unter dem Quittenbaum* da sein) |
 | Wer hat wen stehen lassen? | Mala (im Hof beim Lastwagen; Vlado ist nach Teil 2 hinten) | *„Sie hat mich weggeschickt“* |
 | Bato war wach | Zlata (oder Bato) | *„Dreimal hat er geläutet“* (Bato: *„Er hat geschlafen“*) |
 | Es war das Mädchen | Zlata (oder Mala) | *Eine Mädchenstimme* |

@@ -1,6 +1,7 @@
-/* ===== 97_k3_mala.js — Kapitel 3: Marko und Mala. Gespräche (Leine, Brücke, Fluss, Glocken, Nada, Marko), Malas Grenzen,
+/* ===== 97_k3_mala.js — Kapitel 3: Marko und Mala. Gespräche (Leine, Brücke, Fluss, Glocken, ihre Mutter, Marko), Malas Grenzen,
    „Er sagt, du hast ihn weggeschickt“ (Gespräch 2 im Hof, S2), Zlata nach Gespräch 2, die ruhigen Zeilen nach dem Grab;
-   dazu das Telefon (Sanja, Ljerkas Rückruf, Nadas Anrufe, Vesna, Hajra) und „Mala fragen“ für Nadas Anruf ===== */
+   dazu das Telefon (Sanja, Ljerkas Rückruf, der Anruf am Samstagabend, Frau Kolar im Morgengrauen, Vesna, Hajra) und „Mala fragen“.
+   Kanon geändert 11/2026 (design/KANON_MALA.md): Mala weiß ihren Namen nicht und das Gesicht ihrer Mutter nicht; Nada kommt nicht vor. ===== */
 (function(M){
 'use strict';
 var P=M.P;
@@ -54,14 +55,12 @@ async function riverTalk(A){ var G=A.G;
 async function bellTalk(A){ if (N(A,'l3_bells')){ await A.g('Ich habe geläutet, und keiner kam.'); await A.wait(600); await A.g('Jetzt ist einer gekommen. Ich höre sie noch. Aber sie sind nicht mehr für mich.'); return; }
   if (F(A,'k3.bells1')){ await A.wait(700); await A.g('Wenn ich es weiß.'); return; }
   await A.g('Ich weiß es nicht. Noch nicht.'); await A.wait(400); await A.g('In Sarajevo habe ich mir die Ohren zugehalten, bevor sie geläutet haben. Hier läuten sie leiser. Das ist schlimmer.'); }
-async function nadaTalk(A){ var G=A.G, p=G.phase, sms=F(A,'k3.p.sms'), n2=F(A,'k3.d2.nada');
-  if (inP(A,EPI)){ if (!F(A,'k3.e.nada')){ await A.g('Sie kommt mit dem ersten Bus. Sie hasst Busse. Ihr wird schlecht.'); await A.wait(400); await A.g('Sie kommt trotzdem.'); return; }
-    await A.g('Sie hat den Mantel an. Den zu großen. Sie hat ihn in Sarajevo angehabt, im Winter, und jetzt.'); await A.wait(400); await A.g('Ich glaube, sie zieht ihn an, wenn sie Mut braucht.'); return; }
-  if (F(A,'k3.d3.talk2')){ await A.g('Mama soll alles wissen. Das habe ich gesagt. Dabei bleibt es.'); return; }
-  if (n2==='truth'){ await A.g('Du hast ihr gesagt, du hast eine Spur. Das war wahr.'); await A.wait(400); await A.g('Sie hat es gehört. Ich habe es an ihrer Stimme gehört.'); return; }
-  if (n2==='evade'){ await A.g('Du hast gesagt: noch nichts. Sie hat es dir geglaubt.'); await A.wait(400); await A.g('Das ist das Schlimme. Sie glaubt dir alles.'); return; }
-  if (inP(A,PRO)){ if (sms==='yes'){ await A.g('Du hast ihr geschrieben. Zwei Wörter.'); await A.g('Sie liest sie jetzt immer wieder. Ich weiß es. So ist sie.'); } else { await A.g('Du hast ihr nicht geschrieben.'); await A.m('Ich weiß.'); await A.g('Sie sitzt jetzt am Küchentisch und sieht auf das Telefon. Ich habe sie so sitzen sehen. Im Winter, bevor ich weg bin.'); } return; }
-  await A.g('Jeden Tag.'); await A.wait(400); await A.g('Sie lüftet mein Zimmer. Ich frage mich, was sie mit den Bildern an der Wand macht. Mit den Bleistiftsachen.'); }
+// Kanon 11/2026: Mala hat eine Mutter und weiß, dass es sie gibt. Ihr Gesicht weiß sie nicht (wie in Kapitel 4).
+async function motherTalk(A){ var G=A.G, p=G.phase;
+  if (inP(A,EPI)){ await A.g('Ich weiß nicht, wie sie aussieht.'); await A.wait(700); await A.g('Wenn sie heute an der Brücke stünde, ich würde an ihr vorbeigehen.'); await A.wait(900); await A.g('Das ist schlimmer als der Fluss. Der Fluss war nur kalt.'); return; }
+  if (F(A,'k3.d3.talk2')){ await A.g('Wenn sie mich sucht, soll sie alles wissen. Das habe ich gesagt. Dabei bleibt es.'); return; }
+  if (inP(A,PRO)){ await A.g('Ich habe eine. Ich weiß, dass ich eine habe.'); await A.wait(800); await A.g('Sie hat mich in den Bus gesetzt. In Sarajevo, im Winter. Ihre Hand an meinem Rücken.'); await A.wait(700); await A.g('Die Hand weiß ich. Das Gesicht nicht.'); return; }
+  await A.g('Jeden Tag.'); await A.wait(500); await A.g('Ich weiß, dass ihre Hände nach Zwiebeln gerochen haben. Und nach Seife, darüber.'); await A.wait(600); await A.g('Mehr ist nicht übrig. Das ist wenig für eine ganze Mutter.'); }
 async function markoTalk(A){ await A.g('Manchmal zieht es. Meistens nicht.'); await A.wait(400); await A.g('In Mostar darf ich weiter weg von dir als in Split. Bis zu den Stufen am Fluss. Ich weiß nicht, warum.'); await A.m('Weil die Leine woanders hängt.'); await A.g('Vielleicht. Ein paar Straßen bleiben ein paar Straßen.'); }
 async function promiseTalk(A){ var c=A.flag('k3.p.promise');
   if (c==='a'){ await A.g('Du übst.'); await A.m('Ich übe.'); await A.g('Man merkt es. Ein bisschen.'); }
@@ -86,7 +85,7 @@ M.k3TalkToMala=async function(A){ var G=A.G, p=G.phase, r=room(A);
   if (p==='k3_pro_n' && !F(A,'k3.p.talk1') && r==='herberge') return M.k3Talk1(A);
   if (p==='k3_d1_n' && !F(A,'k3.d1.father') && r==='herberge') return M.k3Father(A);
   if (p==='k3_epi' && r==='starimost' && F(A,'k3.e.bridgeOn') && !F(A,'k3.e.bridge') && M.k3EpiBridge) return M.k3EpiBridge(A);
-  if (p==='k3_epi' && !F(A,'k3.e.call')) await A.g('Ruf sie an. Jetzt. Bevor du es dir anders überlegst.');
+  if (p==='k3_epi' && !F(A,'k3.e.call')) await A.g('Ruf jemanden an. Nicht wegen mir. Wegen meinem Namen.');
   await A.menuLoop(function(){ var crossedB=F(A,'k3.mala.crossed'); return [
     M.hintTalkOpt(A),
     // die Brücke, die alle kennen (Prolog)
@@ -106,12 +105,13 @@ M.k3TalkToMala=async function(A){ var G=A.G, p=G.phase, r=room(A);
     {t:'Wohin zieht die Leine jetzt?',go:leashTalk},
     o('mgR'+(F(A,'k3.d3.talk2')?'3':(crossedB?'2':(inP(A,PRO)?'0':'1'))),'Hast du Angst vor dem Fluss?',!F(A,'k3.fin.free'),riverTalk),
     o('mgB'+(N(A,'l3_bells')?'2':(F(A,'k3.bells1')?'1':'0')),N(A,'l3_bells')?'Die Glocken. Jetzt weißt du es.':(F(A,'k3.bells1')?'Wann sagst du mir, was die Glocken sind?':'Warum zuckst du bei Glocken?'),true,bellTalk),
-    // Nada
-    o('mgN'+(inP(A,EPI)?(F(A,'k3.e.nada')?'E2':'E1'):(F(A,'k3.d3.talk2')?'T':(F(A,'k3.d2.nada')?'2':(inP(A,PRO)?'P':'1')))),'Denkst du an deine Mutter?',true,nadaTalk),
+    // ihre Mutter (ohne Namen, ohne Gesicht)
+    o('mgN'+(inP(A,EPI)?'E':(F(A,'k3.d3.talk2')?'T':(inP(A,PRO)?'P':'1'))),'Denkst du an deine Mutter?',true,motherTalk),
     // Marko
     o('mgM1','Tut es dir weh, wenn ich weggehe?',!F(A,'k3.fin.bond'),markoTalk),
     o('mgM2','Was willst du in Mostar?',inP(A,PRO),async function(A){ await A.g('Wissen.'); await A.wait(500); await A.g('Dann entscheiden. In dieser Reihenfolge.'); }),
-    o('mgM3','Bist du mir noch böse? Wegen der Nacht mit dem Bus?',inP(A,PRO.concat(['k3_d1'])),async function(A){ await A.g('Nein.'); await A.wait(400); await A.g('Das war Sarajevo. Das haben wir hinter uns. Was ich jetzt will, ist etwas anderes.'); }),
+    o('mgM3','Die Nacht mit dem Bus. Denkst du noch daran?',inP(A,PRO.concat(['k3_d1'])),async function(A){ await A.g('Jeden Tag.'); await A.wait(600); await A.g('Ich wollte nicht fahren. Ich habe es einem versprochen, der nicht mehr fragen kann.'); await A.wait(900);
+      await A.g('Und jetzt weiß ich nicht mehr, wem.'); await A.wait(700); await A.g('Das ist schlimmer als das Fahren.'); }),
     o('mgM4','Wegen gestern Nacht. Mein Vater.',F(A,'k3.d1.father')&&inP(A,['k3_d2','k3_d3']),async function(A){ await A.m('Ich weiß nicht, woher ich es wusste. Dass er tot ist.'); await A.wait(800); await A.g('Das ist eine Antwort.'); await A.wait(400); await A.g('Eine ehrliche. Mehr wollte ich nicht.'); }),
     o('mgS1','Der Springer. Hast du ihm zugesehen?',F(A,'k3.p.springerSeen'),async function(A){ if (F(A,'k3.p.springer')){ await A.g('Ich habe geklatscht.'); await A.m('Ich habe nichts gehört.'); await A.g('Er schon.'); } else { await A.g('Er springt jedes Mal, wenn die Laternen angehen. Er will nichts.'); await A.wait(400); await A.g('Ich wusste nicht, dass man das kann. Tot sein und nichts wollen.'); } }),
     // nach Gespräch 1
@@ -123,36 +123,34 @@ M.k3TalkToMala=async function(A){ var G=A.G, p=G.phase, r=room(A);
     o('mgE4','Was machst du, wenn du gehst? Irgendwann.',F(A,'k3.fin.bond')&&inP(A,EPI),async function(A){ await A.g('Ich weiß es nicht.'); await A.wait(500); await A.g('Das ist das Schöne. Zum ersten Mal weiß ich es nicht, und es zieht nicht.'); }),
     {t:'Komm.',bye:true,go:async function(A){ await A.g(A.cycle('k3gBye',F(A,'k3.fin.bond')?['Ich komme. Weil ich will.','Geh vor.','Ja.']:['Ich komme.','Geh vor.','Ja.'])); }}
   ]; }); };
-// ---------------------------------------------------------------- „Mala fragen“: Nadas Anruf am Samstag, Vesna
+// ---------------------------------------------------------------- „Mala fragen“: der Anruf am Samstagabend (Schlüssel nada2 aus der alten Fassung), Vesna
 M.K3ASK=M.K3ASK||{};
-M.K3ASK.nada2=async function(A){ await A.narrate('Ich halte das Handy an die Brust.'); await A.m('Was soll ich ihr sagen?'); await A.wait(800); await A.g('Sag ihr nichts, was du nicht weißt.'); await A.wait(600); await A.g('Aber sag ihr nicht nichts.'); };
+M.K3ASK.nada2=async function(A){ await A.narrate('Ich halte das Handy an die Brust.'); await A.m('Was soll ich ihr sagen?'); await A.wait(800); await A.g('Sag ihr nichts, was du nicht weißt.'); await A.wait(600); await A.g('Aber sag ihr nicht nichts. Sie hat das Bild nicht abgenommen.'); };
 M.K3ASK.vesna=async function(A){ await A.m('Vesna will, dass ich schreibe. Über das hier. Über dich.'); await A.wait(700); await A.g('Über mich?'); await A.m('Über die, die warten.');
   await A.wait(600); await A.g('Dann schreib.'); await A.g('Aber schreib nicht, dass ich traurig war. Ich war wütend. Das ist besser.'); };
 // ---------------------------------------------------------------- Das Telefon (Handy benutzen)
 function phonePick(A){ var G=A.G, p=G.phase, L=[];
-  if (inP(A,PRO) && F(A,'k3.p.sms')==='no') L.push({t:'Nada doch noch antworten.',id:'smsLate',silent:true});
+  if (inP(A,PRO) && F(A,'k3.p.sms')==='no') L.push({t:'Hajra doch noch antworten.',id:'smsLate',silent:true});
   if (p==='k3_d1' && !F(A,'k3.d1.sanja')) L.push({t:'Sanja in Split',id:'sanja',silent:true});
   if (p==='k3_d1' && F(A,'k3.d1.sanja') && !F(A,'k3.d1.ljerka')) L.push({t:'Sanja noch einmal',id:'sanja2',silent:true});
   if (inP(A,DAYS) && !F(A,'k3.x.vesna')) L.push({t:'Vesna in Split',id:'vesna',silent:true});
-  if (p==='k3_epi' && !F(A,'k3.e.call')) L.push({t:'Nada in Sarajevo',id:'nadaEpi',silent:true});
-  else if (!inP(A,EPI)) L.push({t:'Nada in Sarajevo',id:'nadaNo',silent:true});
+  if (p==='k3_epi' && !F(A,'k3.e.call')) L.push({t:'Die Nummer auf dem Bierdeckel',id:'kolarEpi',silent:true});
   if (p==='k3_epi_d' && !F(A,'k3.e.mother')) L.push({t:'Mama in München',id:'mother',silent:true});
   return L; }
 async function k3Phone(A){ var L=phonePick(A);
   if (!L.length) return A.m(A.cycle('k3phNo',['Ich wüsste nicht, wen ich jetzt anrufen sollte.','Ein Balken Empfang. Niemand, den ich jetzt stören will.']));
   L.push({t:'Doch nicht.',id:'no',silent:true,bye:true}); var c=await A.choose(L,{title:'Anrufen'});
-  if (c==='smsLate') return smsLate(A); if (c==='sanja') return M.k3SanjaCall(A); if (c==='vesna') return callVesna(A); if (c==='nadaEpi') return M.k3NadaCallEpi(A);
+  if (c==='smsLate') return smsLate(A); if (c==='sanja') return M.k3SanjaCall(A); if (c==='vesna') return callVesna(A); if (c==='kolarEpi') return M.k3CallEpi(A);
   if (c==='sanja2'){ await A.m('Sanja hat gesagt: Ljerka ruft zurück. Nicht gleich. Ljerka macht nichts gleich.'); return; }
-  if (c==='nadaNo'){ await A.m(F(A,'k3.d2.nada')?'Sie hat am Samstag angerufen. Ich rufe sie wieder an, wenn ich mehr weiß als eine Spur.':'Noch nicht. Nicht, bevor ich etwas weiß. Wenn ich sie jetzt anrufe, höre ich sie warten.'); return; }
   if (c==='mother'){ if (!F(A,'k3.e.sample') && !F(A,'k3.e.sampleDone')){ await A.m('Mama.'); await A.wait(600); await A.m('Nicht jetzt. Erst das Amt. Erst muss ich wissen, was ich sie fragen will.'); return; }
     if (M.k3MotherCall) return M.k3MotherCall(A); A.sfx('dial'); await A.wait(1800); await A.m('Es klingelt in München. Lange. Niemand geht ran.'); return; } }
 async function smsLate(A){ A.setFlag('k3.p.sms','yes'); A.setFlag('k3.p.smsLate'); A.sfx('click');
-  await A.narrate('Ich schreibe doch noch: „Stigao sam. Javim se.“ Angekommen. Ich melde mich. Ein paar Stunden zu spät.'); if (A.G.malaOn) await A.g('Besser spät. Das sagt man so.'); }
+  await A.narrate('Ich schreibe doch noch: „Stigao sam. Jeo sam.“ Angekommen. Ich habe gegessen. Das zweite ist gelogen. Ein paar Stunden zu spät.'); if (A.G.malaOn) await A.g('Besser spät. Das sagt man so.'); }
 (function(){ var it=M.ITEMS.mobitel; if (!it) return; var look0=it.look;
   it.look=function(A){ if (M.chapterOf(A.G)!==3) return typeof look0==='function'?look0(A):A.m(look0);
-    var p=A.G.phase; if (p==='k3_epi'||p==='k3_epi_d') return A.m(F(A,'k3.e.call')?'Mein Handy. Ganz oben Nadas Nummer. Darunter Ljerka, Sanja, Hajra. Sarajevo, Split, Sarajevo.':'Mein Handy. Ein Balken Empfang. Nadas Nummer ist die erste in der Liste.');
+    var p=A.G.phase; if (p==='k3_epi'||p==='k3_epi_d') return A.m(F(A,'k3.e.call')?'Mein Handy. Ganz oben eine Nummer, die ich am Sonntag noch nicht hatte: Kolar, Vermisstenstelle. Darunter Ljerka, Sanja, Hajra.':'Mein Handy. Ein Balken Empfang. Und in der Jackentasche ein Bierdeckel mit einer Nummer.');
     if (F(A,'k3.d1.ljerka')) return A.m('Mein Handy. Ljerka hat meine Nummer jetzt. Sanja hat sie ihr gegeben, ohne zu fragen. So ist Sanja.');
-    return A.m(F(A,'k3.p.sms')==='yes'?'Mein Handy. Nadas SMS, „Jesi li stigao? N.“, und darunter meine Antwort. Zwei Zeilen, die nach mehr aussehen.':(F(A,'k3.p.sms')==='no'?'Mein Handy. Nadas SMS: „Jesi li stigao? N.“ Darunter nichts.':'Mein Handy. Ein Balken Empfang. „Dobrodošli u BiH“, schreibt die Telekom.')); };
+    return A.m(F(A,'k3.p.sms')==='yes'?'Mein Handy. Hajras SMS, „Jesi li stigao??? H.“, und darunter meine Antwort. Ihre Zeile hat mehr Fragezeichen als meine Wörter.':(F(A,'k3.p.sms')==='no'?'Mein Handy. Hajras SMS: „Jesi li stigao??? H.“ Darunter nichts.':'Mein Handy. Ein Balken Empfang. „Dobrodošli u BiH“, schreibt die Telekom.')); };
   var d0=Object.getOwnPropertyDescriptor(it,'use2'), prev=function(){ return d0?(d0.get?d0.get.call(it):d0.value):undefined; };   // andere Kapitel (München) behalten ihr Anrufen
   Object.defineProperty(it,'use2',{configurable:true,enumerable:true,get:function(){ return M.chapterOf(M.GS)===3?k3Phone:prev(); }});
   it.use2Label='Anrufen'; })();
@@ -160,7 +158,7 @@ async function smsLate(A){ A.setFlag('k3.p.sms','yes'); A.setFlag('k3.p.smsLate'
 M.k3SanjaCall=async function(A){ if (F(A,'k3.d1.sanja')) return; var G=A.G; A.sfx('dial'); await A.wait(1500);
   await A.phoneVoice('„Marko! Bist du in Mostar? Hajra hat mir geschrieben, dass du gefahren bist. Hajra schreibt jetzt SMS. Mit sehr vielen Ausrufezeichen.“','sanja');
   await A.m('Sanja. Ich brauche Ljerka. Ljerka Lalić, vom Palma.'); await A.phoneVoice('„Ljerka? Wozu?“','sanja');
-  await A.m('Im Januar vierundneunzig ist Lana aus dem Palma weg. Mit einem Lastwagen. Jemand muss gewusst haben, mit wem.');
+  await A.m('Im Januar vierundneunzig ist ein Mädchen aus dem Palma weg. Die Kleine aus 31. Mit einem Lastwagen. Jemand muss gewusst haben, mit wem.');
   await A.wait(700); await A.phoneVoice('„Siebzehn Jahre, Marko.“','sanja'); await A.wait(500); await A.phoneVoice('„Ljerka vergisst nichts. Sie tut nur so, damit man sie in Ruhe lässt.“','sanja');
   await A.phoneVoice('„Ich rufe sie an. Fremde Nummern nimmt sie nicht ab, meine schon. Sie ruft dich zurück. Nicht gleich. Ljerka macht nichts gleich.“','sanja');
   await A.m('Danke, Sanja.'); await A.phoneVoice('„Und grüß sie.“','sanja'); await A.m('Wen?'); await A.phoneVoice('„Die, mit der du redest, wenn keiner da ist. Grüß sie.“','sanja');
@@ -188,36 +186,51 @@ M.k3LjerkaCall=async function(A){ if (F(A,'k3.d1.ljerka')) return; var G=A.G; A.
     await A.m('Ich sage es Ihnen.'); A.sfx('hangup'); await A.wait(500);
     await A.m('Vlado. Der Raucher. Mehl für die Dörfer an der Neretva.'); if (!N(A,'v3_where') && !N(A,'v3_mate')) await A.m('Ein Fahrer. Fahrer kennen Fahrer.');
   } finally { G.flags['mala.lock']=lk; } };
-// ---------------------------------------------------------------- Nadas Anruf am Samstagabend (96_k3_story.js: M.k3StartD2Night)
-M.k3NadaCall2=async function(A){ if (F(A,'k3.d2.nada')) return; var G=A.G, lk=G.flags['mala.lock']; G.flags['mala.lock']=true;
-  try{ await A.m('Nada.'); await A.phoneVoice('„Mali? Ich bin es.“','nada'); await A.wait(500); await A.phoneVoice('„Ich wollte nicht anrufen. Ich habe es mir den ganzen Tag verboten.“','nada');
-    await A.wait(700); await A.phoneVoice('„Weißt du etwas?“','nada'); var choice=null;
+// ---------------------------------------------------------------- Der Anruf am Samstagabend (96_k3_story.js: M.k3StartD2Night)
+// Kanon 11/2026: Statt Nada fragt Split nach. Hat Ljerka am Freitag zurückgerufen, ruft sie selbst an; sonst Sanja, für sie. Schalter k3.d2.call.
+M.k3CallD2=async function(A){ if (F(A,'k3.d2.call')) return; var G=A.G, lk=G.flags['mala.lock']; G.flags['mala.lock']=true; var lj=!!F(A,'k3.d1.ljerka'), who=lj?'ljerka':'sanja';
+  function V(t){ return A.phoneVoice(t,who); }
+  try{ if (lj){ await A.m('Split. Festnetz.'); await V('„Gospodine Vuković. Lalić.“'); await A.wait(500); await V('„Ich wollte nicht anrufen. Ich habe es mir den ganzen Tag verboten.“');
+      await A.wait(700); await V('„Das Bild hängt in der Loge. Heute habe ich es zweimal geradegerückt. Es war nicht schief.“'); await A.wait(800); await V('„Wissen Sie etwas?“'); }
+    else { await A.m('Sanja.'); await V('„Marko. Ljerka hat mich angerufen. Sie ruft dich nicht selbst an. Sie lässt mich anrufen. Für Ljerka ist das viel.“');
+      await A.wait(700); await V('„Sie will wissen, ob du etwas weißt. Über die Kleine aus 31. Ich will es auch wissen.“'); }
+    var choice=null;
     await A.menuLoop(function(){ if (choice) return []; var ask=M.k3AskOpt?M.k3AskOpt(A,'nada2'):null; if (ask) ask.silent=true; return [ ask,
       {t:'Ich habe eine Spur.',go:async function(A){ choice='truth'; return 'bye'; }},
       {t:'Noch nichts.',go:async function(A){ choice='evade'; return 'bye'; }} ].filter(Boolean); });
-    choice=choice||'evade'; A.setFlag('k3.d2.nada',choice); var asked=M.k3Asked&&M.k3Asked(A,'nada2');
+    choice=choice||'evade'; A.setFlag('k3.d2.call',choice); var asked=M.k3Asked&&M.k3Asked(A,'nada2');
     if (choice==='truth'){ await A.m('Einen Ort. Ein Dorf flussab, an einer Fähre. Und den Fahrer, der sie im Januar mitgenommen hat. Er lebt.');
-      await A.wait(1400); await A.phoneVoice('„Er lebt.“','nada'); await A.wait(800); await A.phoneVoice('„Und sie?“','nada'); await A.m('Das weiß ich noch nicht.');
-      await A.wait(700); await A.phoneVoice('„Dann sag es mir, wenn du es weißt. Nicht vorher.“','nada'); await A.wait(400); await A.phoneVoice('„Und Mali … danke, dass du nicht gelogen hast.“','nada'); }
-    else { await A.wait(1100); await A.phoneVoice('„Noch nichts.“','nada'); await A.wait(800); await A.phoneVoice('„Das schreibt der Suchdienst auch. Jedes Jahr.“','nada'); await A.wait(500); await A.phoneVoice('„Ruf mich an, wenn du etwas weißt.“','nada'); }
+      await A.wait(1400); await V('„Er lebt.“'); await A.wait(800); await V('„Und sie?“'); await A.m('Das weiß ich noch nicht.');
+      if (lj){ await A.wait(700); await V('„Dann sagen Sie es mir, wenn Sie es wissen. Nicht vorher.“'); await A.wait(500); await V('„Und danke, dass Sie nicht gelogen haben. Das tun alle. Aus Höflichkeit.“'); }
+      else { await A.wait(700); await V('„Dann ruf an, wenn du es weißt. Ljerka sitzt neben dem Telefon. Sie tut nur so, als ob nicht.“'); } }
+    else { await A.wait(1100);
+      if (lj){ await V('„Noch nichts.“'); await A.wait(800); await V('„Das habe ich mir siebzehn Jahre selbst gesagt. Es wird nicht wahrer.“'); await A.wait(500); await V('„Rufen Sie an, wenn Sie etwas wissen.“'); }
+      else { await V('„Noch nichts. Gut. Das sage ich ihr.“'); await A.wait(600); await V('„Sie wird sagen: Das dachte ich mir. Und dann wird sie das Bild geraderücken.“'); } }
     A.sfx('hangup');
     if (!asked && M.k3Skipped) await M.k3Skipped(A,'nada2');
     if (G.malaOn){ await A.wait(500); if (choice==='truth') await A.g(asked?'Gut.':'Aber es war richtig.'); else await A.g(asked?'Das war nichts, Marko.':'Und es war nichts.'); }
   } finally { G.flags['mala.lock']=lk; } };
 // ---------------------------------------------------------------- Der Anruf im Morgengrauen (96_k3_story.js: M.k3StartEpilogue)
-M.k3NadaCallEpi=async function(A){ if (F(A,'k3.e.call')) return; var G=A.G, lk=G.flags['mala.lock']; G.flags['mala.lock']=true;
+// Kanon 11/2026: Für sie gibt es niemanden anzurufen. Marko ruft die Vermisstenstelle an; Frau Kolar kommt mittags und will das Grab sehen.
+M.k3CallEpi=async function(A){ if (F(A,'k3.e.call')) return; var G=A.G, lk=G.flags['mala.lock']; G.flags['mala.lock']=true;
+  function K(t){ return A.phoneVoice(t,'kolar'); }
   try{ if (room(A)==='herberge' && A.first('!k3.epi.dawn')) await A.narrate('Montag, Morgengrauen. Die Terrasse ist nass vom Tau, der Fluss ist grau, und in der Herberge schlafen alle. Ich habe das Handy in der Hand, seit es hell wird.');
-    if (G.malaOn){ await A.g('Ruf sie an.'); await A.wait(500); await A.g('Ich bin da.'); }
-    A.sfx('dial'); await A.wait(1700); await A.phoneVoice('„Da?“','nada'); await A.wait(600);
-    await A.m('Teta Nada. Ich habe sie gefunden.'); await A.wait(2800);
-    await A.narrate('Lange Stille. Ich höre ihren Atem, und dahinter ein Radio, und dahinter Sarajevo.');
-    await A.phoneVoice('„Ich komme.“','nada'); await A.wait(600); await A.phoneVoice('„Mit dem ersten Bus.“','nada');
-    if (F(A,'k3.p.sms')==='yes'){ await A.wait(800); await A.phoneVoice('„Du hast geschrieben, dass du angekommen bist. Das habe ich mir aufgehoben.“','nada'); }
-    else if (F(A,'k3.d2.nada')==='evade'){ await A.wait(800); await A.phoneVoice('„Am Samstag hast du gesagt: noch nichts.“','nada'); await A.m('Am Samstag wusste ich es noch nicht.'); await A.phoneVoice('„Ich weiß.“','nada'); }
-    await A.wait(600); await A.phoneVoice('„Mali. Ist sie …“','nada'); await A.wait(1300); await A.phoneVoice('„Nein. Sag es mir, wenn ich da bin. Ins Gesicht.“','nada'); await A.m('Ja.');
+    await A.m('Ich weiß nicht, wen ich anrufen soll.'); await A.wait(900); await A.m('Für sie gibt es keine Nummer. Keiner hat eine Mala als vermisst gemeldet. Nicht unter diesem Namen.');
+    if (G.malaOn){ await A.wait(800); await A.g('Dann ruf die an, die Leute ohne Namen suchen.'); await A.wait(400); await A.g('Ich bin da.'); }
+    await A.wait(600); await A.m('In meiner Jackentasche ein Bierdeckel. Maja hat gestern Abend eine Nummer daraufgeschrieben: „Für Vermisste. Frau Kolar. Sie geht um sieben ran. Immer.“');
+    await A.narrate('Es ist sieben. Ich wähle.'); A.sfx('dial'); await A.wait(1700); await K('„Kolar.“'); await A.wait(600);
+    await A.m('Gospođo Kolar. Marko Vuković, ich bin Übersetzer. Ich habe ein Grab gefunden.'); await A.wait(1600); await K('„Wo?“');
+    await A.m('In Skela, flussab. Im Garten einer alten Frau, unter einem Quittenbaum. Ein Mädchen, siebzehn. Januar vierundneunzig.');
+    await A.wait(1100); await K('„Name?“'); await A.wait(900); await A.m('Sie hat sich Mala genannt. Einen anderen Namen weiß keiner.');
+    await A.wait(1500); await K('„Mala.“'); await A.wait(900); await K('„Das ist kein Name, Herr Vuković. So sagt man zu kleinen Mädchen.“');
+    await A.wait(700); await A.m('Ich weiß. Das habe ich in Split auch gesagt.'); if (G.malaOn){ await A.wait(600); await A.g('Und ich habe gesagt: Es reicht.'); }
+    await A.wait(900); await K('„Ich bin in Sarajevo. Um zwölf bin ich mit dem Bus in Mostar, am Ostbusbahnhof. Dann fahren wir hin.“'); await A.wait(500);
+    await K('„Ich schreibe nichts auf, was ich nicht gesehen habe.“'); await A.m('Ich hole Sie ab.');
     A.sfx('hangup'); A.setFlag('k3.e.call');
     if (G.malaOn){ await A.wait(1300); await A.g('Sie kommt.'); await A.wait(600); await A.g('Bevor sie kommt …'); await A.wait(500); await A.g('Ich will auf die Brücke.'); await A.m('Auf die Alte Brücke?'); await A.g('Ganz hinauf. Komm.'); }
   } finally { G.flags['mala.lock']=lk; } };
+// alte Namen (andere Dateien, ältere Tests)
+M.k3NadaCall2=M.k3CallD2; M.k3NadaCallEpi=M.k3CallEpi;
 // ---------------------------------------------------------------- Vesna (freiwillig, Freitag bis Sonntag): „Die Stillen, Teil zwei“
 async function callVesna(A){ var G=A.G; A.setFlag('k3.x.vesna'); A.sfx('dial'); await A.wait(1500);
   await A.phoneVoice('„Glas Rive, Kralj. – Marko! Sanja sagt, du bist in Mostar. Erst Sarajevo, jetzt Mostar. Du wirst noch Reiseschriftsteller.“','vesna');
@@ -238,6 +251,7 @@ async function callVesna(A){ var G=A.G; A.setFlag('k3.x.vesna'); A.sfx('dial'); 
 M.k3HajraCall=async function(A){ if (F(A,'k3.x.hajra')) return; A.setFlag('k3.x.hajra'); var G=A.G, c2=M.k3Carry||{};
   await A.wait(600); A.sfx('phone'); await A.wait(900); await A.m('Sarajevo. Eine Festnetznummer, die ich kenne.');
   await A.phoneVoice('„Marko? Hajra. Hast du gegessen?“','hajra'); await A.m('Ja, teta Hajra.'); await A.phoneVoice('„Lüg nicht. Ich höre es.“','hajra');
+  if (F(A,'k3.p.sms')==='yes'){ await A.phoneVoice('„Du hast geschrieben. Vier Wörter, zwei davon gelogen. Ich habe sie trotzdem dem Kater vorgelesen.“','hajra'); await A.wait(400); }
   if (c2.hajra){ await A.phoneVoice('„Die Pita. Hast du sie geteilt?“','hajra'); await A.m('Eine Hälfte habe ich auf den Sitz neben mir gelegt.'); await A.wait(600); await A.phoneVoice('„Gut.“','hajra'); await A.wait(500); await A.phoneVoice('„Und? Hat sie gegessen?“','hajra');
     var c=await A.choose([{t:'Sie hat daran gerochen.',id:'smell'},{t:'(Schweigen.)',id:'quiet',silent:true}],{title:'Hajra'});
     if (c==='smell') await A.phoneVoice('„Das reicht. Ruža hat auch nur gerochen, wenn sie traurig war. Dann hat sie gesagt, sie hat schon gegessen.“','hajra');

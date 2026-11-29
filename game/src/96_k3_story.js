@@ -21,14 +21,34 @@ function f(G,k){ return !!G.flags[k]; }
 function has(G,id){ return G.notes.indexOf(id)>=0; }
 // ---------------------------------------------------------------- Regelversion (Revision nach dem Prüfbericht K3, design/K3_AUSBAU.md Teil R)
 // 2 = erweiterter Hauptweg: Fotostandort unter der Brücke (Samstag), Fährplane → Feigen → Mates Garage → Batterie (Sonntag) sind Pflicht.
-// 1 = bisheriger Pflichtweg. Neue Spiele beginnen mit 2. Alte Spielstände bis einschließlich Samstag (k3_d2) wechseln auf 2, weil alle neuen
+// 1 = bisheriger Pflichtweg. Alte Spielstände bis einschließlich Samstag (k3_d2) wechseln auf 2, weil alle neuen
 // Pflichtknoten danach noch erreichbar sind; ab Samstagnacht bleibt es bei 1 (Lenas Foto entsteht am Samstag an der Brücke).
+// 3 = Pflichtweg wie 2, im neuen Kanon (11/2026, design/KANON_MALA.md, design/K3_UMBAU.md): kein Name außer „Mala“, keine Nada, Epilog mit Frau Kolar.
+// Neue Spiele beginnen mit 3. Ein Stand mit 2 wird beim Laden 3; ein Stand mit 1 behält seinen Pflichtweg. Die Kanon-Migration (M.k3Kanon)
+// gilt für alle Stände aus Kapitel 3, unabhängig von der Regelversion, und ist wiederholbar.
 M.k3Rules=function(G){ G=G||M.GS; return (G&&G.flags&&G.flags['k3.rules'])||1; };
 function R2(G){ return M.k3Rules(G)>=2; }
 M.k3R2=R2;
 var R2PHASES=['k3_pro','k3_pro_n','k3_d1','k3_d1_n','k3_d2'];
 M.MIGRATE=M.MIGRATE||[];
 M.MIGRATE.push(function(G){ if (!CH3(G) || G.flags['k3.rules']!==undefined) return; G.flags['k3.rules']=R2PHASES.indexOf(G.phase)>=0?2:1; });
+// ---------------------------------------------------------------- Kanon 11/2026: alte Notizen und Schalter eines Stands mitten in Kapitel 3
+// Alte Übernahme (Lana, Nada, Versprechen) → neue (Mala, Fahrscheine, Busnacht); die beiden Namens-Schlüsse behalten ihre IDs (neuer Text).
+// Nadas Anrufe und Nadas Ankunft heißen jetzt k3.d2.call / k3.e.kolar. Eine angefangene Küchenszene mit Nada beginnt neu am Grab (skela_l).
+M.k3Kanon=function(G){ if (!G || !G.flags || !Array.isArray(G.notes)) return; var F=G.flags, N=G.notes, i;
+  var old=['k3_c_name','k3_c_missing','k3_c_promise'], had=old.some(function(id){ return N.indexOf(id)>=0; });
+  G.notes=N=N.filter(function(id){ return old.indexOf(id)<0; });
+  if (had){ ['k3_c_mala','k3_c_tickets','k3_c_bus'].forEach(function(id){ if (N.indexOf(id)<0) N.push(id); }); }
+  if (F['k3.d2.nada']!==undefined){ if (F['k3.d2.call']===undefined) F['k3.d2.call']=F['k3.d2.nada']; delete F['k3.d2.nada']; }
+  if (F['k3.e.nada']!==undefined){ if (F['k3.e.nada']){ F['k3.e.kolar']=true; F['met.kolar']=true; } delete F['k3.e.nada']; }
+  // Epilog in Skela: die alte Szene in der Küche (Brief an Nada, Skizzenbuch an Nada) beginnt am Grab neu; Brief und Heft bleiben, wer sie hat
+  if (G.phase==='k3_epi_d' && F['k3.e.skela'] && !F['k3.e.mothers'] && !F['k3.e.kanon']){
+    ['k3.e.grave1','k3.e.inKitchen','k3.e.letter','k3.e.sketch','k3.e.told','k3.e.pencil','k3.e.drawer'].forEach(function(k){ delete F[k]; });
+    if (G.pos && G.pos.marko && G.pos.marko.room==='zlata_k'){ var gs=(M.ART&&M.ART.skela_l&&M.ART.skela_l.start)||[300,124,'L']; G.pos.marko={room:'skela_l',x:gs[0],y:gs[1],f:gs[2]||'L'}; if (G.pos.mala && G.pos.mala.room==='zlata_k') G.pos.mala={room:'skela_l',x:gs[0]+16,y:gs[1]-2,f:'L'}; } }
+  if (F['k3.e.form'] && N.indexOf('e3_nn')<0) N.push('e3_nn');
+  if (F['k3.rules']===2) F['k3.rules']=3;
+  F['k3.e.kanon']=true; };
+M.MIGRATE.push(function(G){ if (CH3(G)) M.k3Kanon(G); });
 async function card(A,k,t,time,ms,sub){ M.E.screen='card'; await A.card({kicker:k,title:t,sub:sub,time:time,ms:ms||4600}); }
 function clean(A,list){ list.forEach(function(i){ if (A.has(i)) A.take(i); }); }
 // eine Szene außerhalb eines laufenden Ablaufs (aus dem Leerlauf): sperrt Eingaben, speichert nicht mittendrin
@@ -36,27 +56,28 @@ async function run(A,fn){ var E=M.E, wb=E.busy; E.busy=true; try{ await fn(A); }
 
 // ---------------------------------------------------------------- Übernahme aus Sarajevo
 var C2KEY='mala.c2end';
-M.storeC2End=function(G){ try{ var d={ at:Date.now(), confess:G.flags['k2.f2.confess'], whyMostar:G.flags['k2.epi.whyMostar'], hajra:!!(G.seen&&G.seen['pansion:hjEpi']),
-    ana:!!G.flags['k2.f2.ana'], father:!!G.flags['k2.i.father'], playMs:G.playMs||0 }; localStorage.setItem(C2KEY,JSON.stringify(d)); }catch(e){} };
+// Vertrag (design/UMBAU_VERTRAG.md §3): K2 schreibt hajra, father, bekir; confess und ana entfallen. Bekirs Schalter benennt K2 (Vorschlag k2.bekir.done).
+M.storeC2End=function(G){ try{ var F=G.flags||{}, d={ at:Date.now(), hajra:!!(G.seen&&G.seen['pansion:hjEpi']), father:!!F['k2.i.father'],
+    bekir:!!(F['k2.bekir.done']||F['k2.b.done']), playMs:G.playMs||0 }; localStorage.setItem(C2KEY,JSON.stringify(d)); }catch(e){} };
 var end2=M.endChapter2;
 if (end2) M.endChapter2=async function(A){ var G=A.G; await end2(A); M.storeC2End(G); M.E.afterCredits='ch3'; };
+// gelesen werden nur hajra, father, bekir (Vorgaben false); ein Eintrag gilt, sobald er ein Objekt ist (alte Einträge mit confess/ana ebenso)
 M.k3CarryRead=function(){ var d=null; try{ d=JSON.parse(localStorage.getItem(C2KEY)||'null'); }catch(e){ d=null; }
-  var c={ confess:'came', whyMostar:'bridge', hajra:false, ana:false, father:false, fromSave:false };
-  if (d && d.confess){ c.confess=['came','ruza','forgot'].indexOf(d.confess)>=0?d.confess:'came'; c.whyMostar=['bridge','feel','truck'].indexOf(d.whyMostar)>=0?d.whyMostar:'bridge';
-    c.hajra=!!d.hajra; c.ana=!!d.ana; c.father=!!d.father; c.fromSave=true; }
+  var c={ hajra:false, father:false, bekir:false, fromSave:false };
+  if (d && typeof d==='object'){ c.hajra=!!d.hajra; c.father=!!d.father; c.bekir=!!d.bekir; c.fromSave=true; }
   return c; };
 Object.defineProperty(M,'k3Carry',{configurable:true,get:function(){ var G=M.GS||{flags:{}}, F=G.flags||{};
-  return { confess:F['k3.c2.confess']||'came', whyMostar:F['k3.c2.whyMostar']||'bridge', hajra:!!F['k3.c2.hajra'], ana:!!F['k3.c2.ana'], father:!!F['k3.c2.father'], fromSave:!!F['k3.c2.fromSave'] }; }});
+  return { hajra:!!F['k3.c2.hajra'], father:!!F['k3.c2.father'], bekir:!!F['k3.c2.bekir'], fromSave:!!F['k3.c2.fromSave'] }; }});
 
 // ---------------------------------------------------------------- Kapitelstart
 M.startChapter3=async function(A){ var E=M.E; E.busy=true;
-  try{ var c=M.k3CarryRead(), G=A.G; M.setPhase('k3_pro'); G.flags['k3.rules']=2;
-    G.flags['k3.c2.confess']=c.confess; G.flags['k3.c2.whyMostar']=c.whyMostar; G.flags['k3.c2.hajra']=c.hajra; G.flags['k3.c2.ana']=c.ana; G.flags['k3.c2.father']=c.father; G.flags['k3.c2.fromSave']=c.fromSave;
+  try{ var c=M.k3CarryRead(), G=A.G; M.setPhase('k3_pro'); G.flags['k3.rules']=3; G.flags['k3.e.kanon']=true;
+    G.flags['k3.c2.hajra']=c.hajra; G.flags['k3.c2.father']=c.father; G.flags['k3.c2.bekir']=c.bekir; G.flags['k3.c2.fromSave']=c.fromSave;
     G.malaOn=false; G.active='marko'; var st=(M.ART.ostbus&&M.ART.ostbus.start)||[90,124,'R']; G.pos.marko={room:'ostbus',x:st[0],y:st[1],f:st[2]||'R'};
     ['dzezva','mobitel','olovka','km','photo_full','rueckfahrt'].forEach(function(i){ if (M.ITEMS[i] && !A.has(i)) A.give(i); });
-    ['k3_c_bridge','k3_c_name','k3_c_missing','k3_c_promise'].forEach(function(id){ A.note(id,true); });
+    ['k3_c_bridge','k3_c_mala','k3_c_tickets','k3_c_bus'].forEach(function(id){ A.note(id,true); });
     A.unlock('ostbus'); G.flags['k3.moves']=0;
-    ['nada','ljerka','sanja','vesna','hajra','rade','ana','mala'].forEach(function(id){ G.flags['met.'+id]=true; });   // Bekannte aus Split und Sarajevo
+    ['ljerka','sanja','vesna','hajra','rade','ana','mala'].forEach(function(id){ G.flags['met.'+id]=true; });   // Bekannte aus Split und Sarajevo
     await M.kinoIntro(A,3,{kicker:'Kapitel 3',title:'Mostar',sub:'Prolog – Die Brücke, die alle kennen',time:'Donnerstag, 24. November 2011 · Mittag',ms:5200});
     A.music('k3_bus');
     var lines=['In Jablanica hält der Bus zwanzig Minuten. Der Fahrer isst Lamm am Fenster, mit den Fingern, und sieht dabei in den Regen.',
@@ -64,6 +85,7 @@ M.startChapter3=async function(A){ var E=M.E; E.busy=true;
       'Mala zieht die Knie auf den Sitz, als könnte das Wasser bis in den Bus kommen.'];
     if (c.hajra) lines.push('Ich breche Hajras Pita in zwei Hälften und lege eine auf den leeren Sitz neben mir. Die Frau gegenüber reicht mir wortlos eine Serviette.');
     lines.push('Mala, ganz leise: „Ich habe hier auf den Fluss gesehen. Vor einer Woche. Ich wusste nicht, warum.“');
+    lines.push('Auf meinem Knie das Notizbuch. Oben auf der Seite steht nur ein Wort, zweimal unterstrichen: Mala. Darunter nichts.');
     await A.memory({title:'Im Bus',tint:'memory',blank:true,draw:M.mem&&M.mem.k3_bus,lines:lines});
     await A.goto('ostbus',{x:st[0],y:st[1],f:st[2]||'R',noEnter:true}); A.malaJoin({fadeIn:false}); A.music('k3_mostar'); await A.wait(400);
     if (M.k3Arrive) await M.k3Arrive(A); else await A.m('Mostar. Regen. Und der Fluss ist so laut, dass man ihn bis hierher hört.');
@@ -113,7 +135,7 @@ function d2Missing(G){ if (!(f(G,'k3.z.mala')||f(G,'k3.z.lost'))) return has(G,'
   return null; }
 // Sonntag (Analyse K3-B07, P18): Was fehlt noch, bevor die Nacht kommt? Spuren nach Person oder Frage, ohne Ort.
 function d3Missing(G){
-  if (!has(G,'l3_survived')) return (has(G,'a3_blanket')&&has(G,'a3_fromzlata'))?'Die Decke und Zlatas Haus. Das gehört zusammen. Ich habe es nur noch nicht zu Ende gedacht.':'Lanas Nacht ist noch offen. Was ist nach dem Fluss mit ihr geschehen?';
+  if (!has(G,'l3_survived')) return (has(G,'a3_blanket')&&has(G,'a3_fromzlata'))?'Die Decke und Zlatas Haus. Das gehört zusammen. Ich habe es nur noch nicht zu Ende gedacht.':'Malas Nacht ist noch offen. Was ist nach dem Fluss mit ihr geschehen?';
   if (!has(G,'a3_awake')||!has(G,'a3_girl')) return 'Bato. Er weiß mehr über die Glocke, als er sagt. Ich weiß nur noch nicht, womit ich ihn frage.';
   if (!f(G,'k3.bato.uneasy')) return 'Bato muss beides hören: dass er wach war. Und wer geläutet hat.';
   if (!f(G,'k3.v.free')) return 'Vlado. Ohne ihn und seinen Lastwagen komme ich heute Nacht nirgendwohin.';
@@ -129,10 +151,11 @@ M.k3D3Missing=d3Missing;
 // Grund, warum eine Reise nicht geht: {t, who:'m'|'g', alone:bool} oder null
 function travelWhy(G,L){ var p=G.phase, id=L.id;
   if (p==='k3_fin_n') return {t:'Heute Nacht fährt Vlado. Nicht der Plan.',who:'m'};
-  if (p==='k3_epi'){ if (id==='starimost'||id==='herberge') return null; return f(G,'k3.e.call')?{t:'Erst zur Brücke. Mala will etwas sehen, bevor Nada kommt.',who:'m'}:{t:'Erst muss ich Nada anrufen.',who:'m'}; }
-  if (p==='k3_epi_d'){ if (!f(G,'k3.e.nada')) return id==='ostbus'?null:{t:'Nada kommt mit dem ersten Bus. Ich hole sie am Ostbusbahnhof ab.',who:'m'};
-    if (!f(G,'k3.e.mothers')) return id==='skela'?null:{t:'Nada will zuerst zu ihr. Nach Skela. Vlado wartet mit dem Lastwagen.',who:'m'};
-    if (!f(G,'k3.e.mother')) return (id==='vermisst'||id==='herberge'||id==='starimost')?null:{t:'Erst zur Vermisstenstelle. Frau Kolar wartet, und Nada hat ihre Probe dabei.',who:'m'};
+  if (p==='k3_epi'){ if (id==='starimost'||id==='herberge') return null; return f(G,'k3.e.call')?{t:'Erst zur Brücke. Mala will etwas sehen, bevor Frau Kolar kommt.',who:'m'}:{t:'Erst muss ich jemanden anrufen. Ich weiß nur noch nicht, wen.',who:'m'}; }
+  // k3.e.mothers heißt aus der alten Fassung so: Skela ist erledigt (Grab, Küche, Zlatas Einwilligung)
+  if (p==='k3_epi_d'){ if (!f(G,'k3.e.kolar')) return id==='ostbus'?null:{t:'Frau Kolar kommt mit dem Bus aus Sarajevo. Ich hole sie am Ostbusbahnhof ab.',who:'m'};
+    if (!f(G,'k3.e.mothers')) return id==='skela'?null:{t:'Frau Kolar will zuerst das Grab sehen. Nach Skela. Vlado wartet mit dem Lastwagen.',who:'m'};
+    if (!f(G,'k3.e.mother')) return (id==='vermisst'||id==='herberge'||id==='starimost')?null:{t:'Erst zur Vermisstenstelle. Frau Kolar schreibt den Antrag, und sie braucht mich dazu.',who:'m'};
     return (id==='ostbus'||id==='herberge'||id==='starimost')?null:{t:'Der Bus nach Sarajevo fährt bald. Am Ostbusbahnhof.',who:'m'}; }
   if ((p==='k3_pro_n'||p==='k3_d1_n') && NIGHT_OK.indexOf(id)<0) return {t:'Mitten in der Nacht? Die Stadt schläft. Morgen.',who:'m'};
   if (p==='k3_pro_n' && id==='ostbus') return {t:'Mitten in der Nacht fährt kein Bus.',who:'m'};
@@ -157,7 +180,7 @@ M.canTravel=async function(A,L){ var G=A.G; if (!CH3(G)) return travel0?travel0(
   if (L.id==='skela' && !/^skela_|^zlata_k$/.test(from)){ var ride='taxi';
     if (G.flags['k3.dino.ride'] && G.phase!=='k3_epi_d'){ ride=await A.choose([{t:'(Mit dem Taxi.)',id:'taxi',silent:true},{t:'(Mit Dino auf dem Roller.)',id:'dino',silent:true}],{title:'Nach Skela'})||'taxi'; }
     A.setFlag('k3.ride',ride);
-    if (G.phase==='k3_epi_d'){ await A.narrate('Vlado fährt. Nada sitzt neben ihm im Führerhaus und sieht geradeaus. Ich sitze außen, Mala zwischen uns, und keiner sagt etwas.'); return true; }
+    if (G.phase==='k3_epi_d'){ await A.narrate('Vlado fährt. Frau Kolar sitzt in der Mitte, die Mappe auf den Knien, und schreibt, obwohl der TAM springt. Ich sitze außen. Mala sitzt zwischen ihr und mir, und keiner merkt es.'); return true; }
     // die Fahrt selbst wird gezeigt (rooms/k3_fahrt.js): der Roller mit Dinos Gespräch, sonst das Taxi; die Sätze bleiben dieselben
     if (ride==='dino' && M.k3DinoRide){ var dFirst=!G.seen['k3.dino.ride1']; await (M.k3Drive?M.k3Drive(A,'dino',function(){ return M.k3DinoRide(A); },{waitStart:dFirst,lead:dFirst?500:900}):M.k3DinoRide(A)); }
     else if (A.first('!k3.taxi1')){ await (M.k3Drive?M.k3Drive(A,'taxi',async function(){ A.sfx('taxi'); await A.narrate('Am Ostbusbahnhof lehnt der Taxifahrer an seinem Mercedes. „Skela? Da ist nichts. Eine Brücke und Hunde.“ Er fährt trotzdem, das Radio laut.'); }):(async function(){ A.sfx('taxi'); await A.narrate('Am Ostbusbahnhof lehnt der Taxifahrer an seinem Mercedes. „Skela? Da ist nichts. Eine Brücke und Hunde.“ Er fährt trotzdem, das Radio laut.'); })()); }
@@ -318,7 +341,7 @@ M.k3StartD1Night=async function(A){ if (A.flag('k3.d1n.started')) return; A.setF
 M.k3StartD2=async function(A){ if (A.flag('k3.d2.started')) return; A.setFlag('k3.d2.started'); await A.fade(8,900); await card(A,'Zweiter Tag','Markttag','Samstag, 26. November · klar');
   A.phase('k3_d2'); var st=wakeAt(A); asMarko(A); await A.goto('zimmer',{x:st[0],y:st[1],f:st[2]||'L',noEnter:false}); A.save(); if (M.k3Wake) await M.k3Wake(A,'k3_d2'); };
 M.k3StartD2Night=async function(A){ if (A.flag('k3.d2n.started')) return; A.setFlag('k3.d2n.started');
-  if (!A.flag('k3.d2.nada')){ A.sfx('phone'); await A.wait(700); if (M.k3NadaCall2) await M.k3NadaCall2(A); else { await A.phoneVoice('„Weißt du etwas?“','nada'); await A.m('Ich habe eine Spur.'); A.setFlag('k3.d2.nada','truth'); } }
+  if (A.flag('k3.d2.call')===undefined){ A.sfx('phone'); await A.wait(700); if (M.k3CallD2) await M.k3CallD2(A); else A.setFlag('k3.d2.call','truth'); }
   await A.fade(8,900); await card(A,'','Die Glocke','Samstag · Nacht',3600);
   A.phase('k3_d2_n'); asMarko(A); await A.goto('herberge',{noEnter:false}); A.save();
   await A.g(A.G.flags['k3.z.lost']?'Sie zieht. Nach Süden, aus der Stadt hinaus. Dahin, wo die Eierfrau hingegangen ist.':'Sie zieht. Nach Süden. Ihr nach.'); await A.m('Skela.'); };
@@ -338,9 +361,9 @@ M.k3Checkpoint=async function(A,n){ A.setFlag('k3.fin.cp',n); A.save(); };
 M.k3StartEpilogue=async function(A){ if (A.flag('k3.epi.started')) return; A.setFlag('k3.epi.started'); await A.fade(8,1300);
   await card(A,'Epilog','Hin und zurück','Montag, 28. November · Morgen');
   A.phase('k3_epi'); A.G.malaOn=true; A.G.active='marko'; var h=M.ART.herberge, t=(h&&h.stands&&h.stands.railing)||null; asMarko(A); await A.goto('herberge',t?{x:t[0],y:t[1],f:t[2]||'R',noEnter:true}:{noEnter:true}); A.malaJoin({fadeIn:false}); A.music('k3_epi'); A.save();
-  if (M.k3NadaCallEpi) await M.k3NadaCallEpi(A); };
+  if (M.k3CallEpi) await M.k3CallEpi(A); };
 M.k3StartEpiDay=async function(A){ if (A.flag('k3.epid.started')) return; A.setFlag('k3.epid.started'); await A.fade(8,1000); await card(A,'','Gegen Mittag','Montag · Ostbusbahnhof',3200);
-  A.phase('k3_epi_d'); A.unlock('vermisst'); await A.goto('ostbus',{noEnter:true}); A.save(); if (M.k3NadaArrives) await M.k3NadaArrives(A); };
+  A.phase('k3_epi_d'); A.unlock('vermisst'); await A.goto('ostbus',{noEnter:true}); A.save(); if (M.k3KolarArrives) await M.k3KolarArrives(A); };
 
 // ---------------------------------------------------------------- Laden mitten im Kapitel: unterbrochene Wechsel nachholen
 M.PENDING_X=M.PENDING_X||[];
@@ -348,7 +371,7 @@ M.PENDING_X=M.PENDING_X||[];
   {from:'k3_d2', guard:'k3.d2n.started'}, {from:'k3_d2_n', guard:'k3.d3.started'}, {from:'k3_d3', guard:'k3.fin.started'},
   {from:'k3_fin_n', guard:'k3.epi.started', when:function(){ return true; }, run:function(A){ return M.k3FinLoad(A); }},
   {from:'k3_epi', guard:'k3.epid.started'},
-  {from:'k3_epi_d', when:function(G){ return !G.flags['k3.e.nada'] && G.pos && G.pos.marko && G.pos.marko.room==='ostbus'; }, run:function(A){ return M.k3NadaArrives(A); }} ].forEach(function(r){ M.PENDING_X.push(r); });   // Kann-Liste: Nadas Ankunft nach dem Laden fortsetzen
+  {from:'k3_epi_d', when:function(G){ return !G.flags['k3.e.kolar'] && G.pos && G.pos.marko && G.pos.marko.room==='ostbus'; }, run:function(A){ return M.k3KolarArrives(A); }} ].forEach(function(r){ M.PENDING_X.push(r); });   // Kann-Liste: Kolars Ankunft nach dem Laden fortsetzen
 // nach dem Laden in der Finalnacht: Abfahrt neu, oder die Szene am letzten Zwischenstand fortsetzen (S3: M.k3FinResume)
 M.k3FinLoad=async function(A){ if (A.flag('k3.a.limbo')) return M.k3StartEpilogue(A); if (!A.flag('k3.fin.drive')) return M.k3FinBegin(A); if (M.k3FinResume) return M.k3FinResume(A); };
 
@@ -378,8 +401,8 @@ var REACT={
   'ded:l3_skela':async function(A){ var G=A.G; if (!G.malaOn) return; await A.wait(400); await A.g('Eine Fähre.'); await A.wait(900);
     await A.g('In Split habe ich auf Boote gewartet. Jedes Mal, wenn eins getutet hat, wollte ich mit.'); await A.m('Am Terminal. Das hast du mir gesagt.'); await A.g('Ich wusste nicht, warum. Ich wollte nicht nach Ancona. Ich wollte nur auf ein Boot.'); await A.wait(600); await A.m('Morgen.'); await A.g('Ja. Nicht heute.'); },
   'ded:l3_person':async function(A){ if (!A.G.malaOn) return; await A.g('Ein Mensch.'); await A.wait(500); await A.g('Ich hänge an einem Menschen. Das war bei dir auch so.'); await A.m('Und jetzt hängst du an jemandem, der heute in die Stadt gekommen ist.'); },
-  'ded:l3_onetrail':async function(A){ await A.m('Alle, die sie zuletzt gesehen haben, kannten Mala. Und ich bin der Einzige, der weiß, wer Mala ist.'); if (A.G.malaOn){ await A.wait(400); await A.g('Du hast mich so genannt. Damals, im Bus. Weil ich größer war.'); } },
-  'ded:l3_twosearches':async function(A){ await A.m('Wenn ich frage, frage ich nach Mala.'); },
+  'ded:l3_onetrail':async function(A){ await A.m('Wer sie zuletzt gesehen hat, kannte Mala. Wenn ich frage, frage ich nach Mala.'); if (A.G.malaOn){ await A.wait(400); await A.g('Mala reicht.'); await A.wait(700); await A.g('Das habe ich in Split gesagt. Es hat gereicht. Für alle.'); await A.wait(500); await A.m('Für mich nicht.'); } },
+  'ded:l3_twosearches':async function(A){ await A.m('Ihren Namen finde ich nicht mit Fragen. Den findet ein Amt. Oder keiner.'); if (A.G.malaOn){ await A.wait(500); await A.g('Ein Amt.'); await A.wait(600); await A.g('Ich hätte gern, dass ihn einer findet, der mich kennt.'); } },
   'ded:l3_survived':async function(A){ await A.m('Sie hat noch gelebt. Nach dem Fluss.'); await A.wait(500); await A.m('Ich suche nicht mehr einen Ort im Wasser. Ich suche den Menschen, der bei ihr war.'); if (A.G.malaOn){ await A.g('Zlata.'); await A.wait(500); await A.g('Deshalb hängt die Leine an ihr.'); } },
   'ded:v3_who':async function(A){ await A.m('Mala hat gesagt: „Er ist gefahren.“ Das stimmt. Aber es ist nicht alles.'); await A.m(A.room&&A.room.id==='vulkanizer'?'Ich muss mit ihr reden. Nicht hier, vor ihm.':'Ich muss mit ihr reden.'); },
   'ded:a3_awake':async function(A){ await A.m('Er war wach. Er hat am Fenster gestanden und mitgezählt.'); },
@@ -401,7 +424,7 @@ M.idleHook=function(A){ if (idle0) idle0(A); var G=A.G; if (!CH3(G)) return; if 
 
 // ---------------------------------------------------------------- Ende des Kapitels
 M.CREDITS3=['DIE STILLEN','Kapitel 3: Mostar','','','Marko Vuković','Mala','','Bato Brkić, der beim dritten Läuten wach war','Mate Zelenika, der auf den Bus aus München wartete','und ein Springer, der jeden Abend springt','',
-  'Zlata · Vlado · Kata','Davor · Lena · Jela','Zdravko · Dino · Maja','Frau Kolar · Ljerka · Nada','','',
+  'Zlata · Vlado · Kata','Davor · Lena · Jela','Zdravko · Dino · Maja','Frau Kolar · Ljerka · Vera','','',
   'Alle Bilder, Töne und Lieder','entstehen im Spiel selbst.','Die Orte sind Mostar nachempfunden.','Skela gibt es nicht.','Alle Figuren sind erfunden.','','',
   'Für alle, die noch gesucht werden,','und für alle, die nicht aufhören zu suchen.','','','FORTSETZUNG','Kapitel 4: München','','',''];
 M.endChapter3=async function(A){ var G=A.G; G.ended=true;

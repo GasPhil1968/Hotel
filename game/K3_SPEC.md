@@ -1,5 +1,7 @@
 # Kapitel 3 (Mostar) – Vorgabe für die Skripte
 
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md** und design/K3_UMBAU.md. Neue IDs: `k3_c_mala`, `k3_c_tickets`, `k3_c_bus` (statt `k3_c_name`, `k3_c_missing`, `k3_c_promise`), `e3_nn`; Schalter `k3.d2.call` (statt `k3.d2.nada`), `k3.e.kolar` (statt `k3.e.nada`); `k3.rules` = 3.
+
 Verbindlich für alle, die an Kapitel 3 schreiben. Grundlage ist `KAPITEL3_KONZEPT.md` (Fassung 2). Die Handlung, alle Zitate und die Rätsellogik stehen dort. Dieses Papier legt fest:
 - wer welche Datei schreibt;
 - die IDs von Schaltern, Notizen, Gegenständen, Musik und Geräuschen;
@@ -322,9 +324,9 @@ Fälle:
 | Notiz | Wer gibt sie, wo | Inhalt (Kurzform) |
 |---|---|---|
 | `k3_c_bridge` | Kapitelstart | Malas Splitter aus K2: Lastwagen, Brücke, die nicht mehr da war, Wasser |
-| `k3_c_name` | Kapitelstart | „Ich habe ihr den Namen gegeben“ |
-| `k3_c_missing` | Kapitelstart | Nada: vermisst, seit siebzehn Jahren |
-| `k3_c_promise` | Kapitelstart | „Bring sie nach Hause“, Markos Versprechen an Nada |
+| `k3_c_mala` | Kapitelstart | „Mala reicht“ (Split), im Register nur „…ić, L., 17“ |
+| `k3_c_tickets` | Kapitelstart | Zwei Fahrscheine für die erste Drei nach dem Krieg, einer für jemanden |
+| `k3_c_bus` | Kapitelstart | Die Busnacht: sie wollte nicht fahren, „einem, der nicht mehr fragen kann“ versprochen |
 | `p3_sms` | S1, ostbus | Nadas SMS |
 | `p3_munich` | S1, ostbus Tafel | „MÜNCHEN · subota“ |
 | `p3_history` | S1, Dino | Die Brücke fiel 1993, Seilbrücke, 2004 wieder aufgebaut |
@@ -352,8 +354,8 @@ Fälle:
 | `l3_ljerka_pic` | S1, Ljerkas Rückruf | Brunos Bild, unterschrieben mit Mala |
 | `l3_key31` | S1, Ljerka | Der Schlüssel von 31 fehlt seitdem |
 | `l3_abreise` | S1, Ljerka | Bei „Abreise“ hat sie nichts eingetragen |
-| `l3_onetrail` | Schluss | (`v3_mala` oder `l3_ljerka_pic`) + `k3_c_name`: Mala und Lana sind eine Spur |
-| `l3_twosearches` | Schluss | `l3_onetrail` + `k3_c_missing`: zwei Suchen, die sich nie trafen. Danach hat Marko auf dem Markt die Frage nach „Mala“ |
+| `l3_onetrail` | Schluss | (`v3_mala` oder `l3_ljerka_pic`) + `k3_c_mala`: Mala heißt Kleine. Danach hat Marko auf dem Markt die Frage nach „Mala“ |
+| `l3_twosearches` | Schluss | `l3_onetrail` + (`a3_grave` oder `l3_abreise`): Ein Grab ohne Namen (den Namen muss die Vermisstenstelle finden). Öffnet am Sonntag den Bleistift |
 | `l3_survived` | Schluss | `a3_blanket` + `a3_fromzlata`: Sie hat den Fluss überlebt |
 | `l3_rope` | S2, Gespräch 2 | das Seil, in Markos Worten |
 | `l3_oven` | S3, Finale | Ofen, Samstag |

@@ -72,10 +72,10 @@ async function build(html) {
   await vary('K3-Zlata', [async () => { await FX.load(D, 'k3_064_sonntag.json', { pos: 'skela_l' }); await drain(); await tryAct('talk', 'zlata'); await choose(/Und Ihr Mann/); await drain(); await bye(); return 'K3 Sonntag: Bato hat geschlafen, nach dem Bleistift nicht gefragt'; }]);
   // K3 Finale: nach der Landung am linken Ufer noch nicht mit Zlata gesprochen (f3c)
   await vary('K3-Ufer', [async () => { await FX.load(D, 'k3_097_eingestiegen.json', {}); await drain(); try { await D.exit('to_bridge'); } catch (e) {} await drain(); try { await D.exit('exit_l'); } catch (e) {} await drain(); return 'K3 Finale: am linken Ufer angekommen'; }]);
-  // K3 Epilog: der Anruf bei Nada steht aus; Nadas Ankunft beim Laden unterbrochen (e3a, e3c)
+  // K3 Epilog (Kanon 11/2026): der Anruf bei Frau Kolar steht aus; Kolars Ankunft beim Laden unterbrochen (e3a, e3c)
   await vary('K3-Epilog', [
-    async () => { await FX.load(D, 'k3_103_epilog.json', { delFlags: ['k3.e.call'] }); await drain(); return 'K3 Epilog: Nada noch nicht angerufen'; },
-    async () => { await FX.load(D, 'k3_104_epilogtag.json', { delFlags: ['k3.e.nada'], pos: 'herberge' }); await drain(); return 'K3 Epilogtag: Nadas Ankunft unterbrochen'; }]);
+    async () => { await FX.load(D, 'k3_103_epilog.json', { delFlags: ['k3.e.call'] }); await drain(); return 'K3 Epilog: Frau Kolar noch nicht angerufen'; },
+    async () => { await FX.load(D, 'k3_104_epilogtag.json', { delFlags: ['k3.e.nada', 'k3.e.kolar'], pos: 'herberge' }); await drain(); return 'K3 Epilogtag: Kolars Ankunft unterbrochen'; }]);
   // K4: Prolog ohne Lana (h4e2); Christtag nach der Stiefel-Erinnerung auf der Wiesn (d4f), dann auf dem Heimweg (x4day)
   await vary('K4-Tage', [
     async () => { await FX.load(D, 'k4_012_kaffee.json', { setFlags: { 'k4.p.jasna': true, 'k4.p.hansi': true }, delFlags: ['k4.p.lana'] }); await drain(); return 'K4 Prolog: Mama weiß es, Lana noch nicht erzählt'; },

@@ -11,8 +11,9 @@ module.exports = { id: 'BUG-029', title: 'K3: Regelversion/Migration, Regel 1 sp
   const settle = async () => { await D.page.waitForTimeout(300); await P.calm(); };
   const saveLoad = async () => { const r = await D.ev(() => { const ok1 = M.API.save(); const key = 'mala.save.' + M.E.slot(); return { ok1, ok2: M.E.loadKey(key) }; }); await settle(); return r; };
   // (1)
-  for (const [fx, want] of [['k3x_freitag_nacht.json', 2], ['k3x_samstag.json', 2], ['k3x_samstag_nacht.json', 1], ['k3x_sonntag.json', 1]]) { await FX.load(D, fx, {}); await settle(); ck(await D.flag('k3.rules') === want, fx + ' → Regel ' + want + ' (ist ' + (await D.flag('k3.rules')) + ')'); }
-  const fresh = await D.ev(() => { const G = M.freshGame(); G.phase = 'k3_pro'; M.migrateAll(G); return G.flags['k3.rules']; }); ck(fresh === 2, 'frischer Stand im Prolog → Regel 2');
+  // Kanon 11/2026: Regel 3 = Regel 2 im neuen Kanon (96_k3_story.js); Stände mit Regel 2 werden beim Laden 3, Regel 1 bleibt
+  for (const [fx, want] of [['k3x_freitag_nacht.json', 3], ['k3x_samstag.json', 3], ['k3x_samstag_nacht.json', 1], ['k3x_sonntag.json', 1]]) { await FX.load(D, fx, {}); await settle(); ck(await D.flag('k3.rules') === want, fx + ' → Regel ' + want + ' (ist ' + (await D.flag('k3.rules')) + ')'); }
+  const fresh = await D.ev(() => { const G = M.freshGame(); G.phase = 'k3_pro'; M.migrateAll(G); return G.flags['k3.rules']; }); ck(fresh === 3, 'frischer Stand im Prolog → Regel 3 (Regel 2 im neuen Kanon)');
   // (2) Regel 1
   await FX.load(D, 'k3x_sonntag.json', { setFlags: { 'k3.b.invite': true, 'k3.b.son': true, 'k3.b.dead': true }, addNotes: ['b3_invite', 'b3_dida'], pos: 'zelenika' }); await settle();
   await P.talk('jela', 'Zeigen Sie ihm, wie man die Feigen', 'Von unten nach oben'); await P.calm(); if ((await D.st()).dlg) await P.bye('(Gehen.)', 'Doviđenja', 'Hvala');

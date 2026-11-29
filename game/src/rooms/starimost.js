@@ -101,7 +101,7 @@ M.k3DinoRide=async function(A){ var D=A.npc('dino'), G=A.G; A.sfx('scooter');
   // Die Fährmann-Geschichte setzt voraus, was Marko weiß: vor Malas Nachhall an der Glocke nur das, was Vlado erzählt hat (Prüfbericht K3)
   var knowsNight=A.hasNote('a3_lightseq')||A.hasNote('l3_rope');
   var c=await A.choose([{t:'(Von der Drei in Sarajevo erzählen.)',id:'tram',silent:true},{t:knowsNight?'(Von einem Fährmann erzählen, der nicht kam.)':'(Von einer Fähre erzählen, die nachts nicht fuhr.)',id:'ferry',silent:true},{t:'(Nichts erzählen.)',id:'none',silent:true}],{title:'Dino'});
-  if (c==='tram'){ await A.narrate('Ich erzähle von einer Straßenbahn in Sarajevo, samstags um zehn nach elf, und von einem Mädchen, das mir bis oben die Jacke zugemacht hat.'); await D.say('Und dann?'); await A.m('Dann kam der Krieg.'); await D.say('Das ist keine Geschichte. Das ist ein Anfang.'); await A.m('Ich weiß.'); }
+  if (c==='tram'){ await A.narrate('Ich erzähle von der Drei in Sarajevo und von meiner Großmutter, die mit mir bis zur Endstation gefahren ist, nur damit wir zurückfahren konnten.'); await D.say('Und dann?'); await A.m('Dann kam der Krieg.'); await D.say('Das ist keine Geschichte. Das ist ein Anfang.'); await A.m('Ich weiß.'); }
   else if (c==='ferry' && knowsNight){ await A.narrate('Ich erzähle von einer Glocke an einem Fluss und von einem Licht in einem Fenster, das wieder ausging.'); await D.say('Das ist traurig, Mann. Für zehn Mark?'); await A.m('Für fünf.'); await D.say('Für fünf ist es in Ordnung.'); }
   else if (c==='ferry'){ await A.narrate('Ich erzähle von einer Fähre, die nur bei Tag fuhr, und von einem Mädchen, das in der Nacht an den Fluss kam.'); await D.say('Und dann?'); await A.m('Das weiß ich noch nicht.'); await D.say('Dann ist sie noch nicht fertig. Erzähl sie mir, wenn sie fertig ist. Für fünf.'); A.setFlag('k3.dino.owed'); }
   else { await D.say('Dann schuldest du sie mir. Ich merk mir das. Ich merk mir alles, außer Telefonnummern.'); A.setFlag('k3.dino.owed'); }
@@ -254,8 +254,11 @@ M.k3EpiBridge=async function(A){ var G=A.G; if (A.flag('k3.e.bridge')) return A.
     await A.g('Wie ich hingekommen bin, weiß ich nicht.'); await A.wait(500); await A.g('Dann Split. Dann hast du den Karton zugeklebt.'); await A.wait(900); await A.g('Dann war ich leer.');
     A.note('e3_since'); A.setFlag('k3.e.bridge'); await A.wait(900);
     await A.m('Seit dem Winter.'); await A.g('Seit dem Winter. In Split habe ich gesagt: seit gestern. Seit der Kirchentreppe.'); await A.m('Seit gestern.');
-    await A.g('Seit du mich siehst. Vorher war ich auch da. Nur leer.'); await A.wait(800);
-    await A.m('Nada kommt gegen Mittag.'); await A.g('Dann gehen wir sie abholen.'); await A.wait(400); await A.g('Zusammen. Über die Brücke zurück. Ich zuerst.');
+    await A.g('Seit du mich siehst. Vorher war ich auch da. Nur leer.'); await A.wait(1200);
+    // Kanon 11/2026: die Frage, die bis Kapitel 5 trägt
+    await A.m('Warum ich?'); await A.wait(1600); await A.g('Ich weiß es nicht.'); await A.wait(900); await A.g('Ich weiß es nicht, Marko. Ich war da. Bei einem Jungen, der Holz hackt. Als hätte mich einer dorthin gestellt.');
+    await A.wait(1100); await A.m('Vielleicht findet es Frau Kolar heraus. Mit dem Namen.'); await A.g('Vielleicht.'); await A.wait(800);
+    await A.m('Sie kommt gegen Mittag.'); await A.g('Dann gehen wir sie abholen.'); await A.wait(400); await A.g('Zusammen. Über die Brücke zurück. Ich zuerst.');
   } finally { G.flags['mala.lock']=false; }
   await M.k3DayCheck(A); };
 // ---------------------------------------------------------------- Hotspots
@@ -311,7 +314,7 @@ var HS=[
  {id:'dino',npc:'dino',name:'Dino',hgt:46,vis:function(S,G){ return dinoHere(G); },talk:talkDino,
    look:function(A){ var p=A.G.phase; return A.m(p==='k3_epi'?'Dino, in Badehose und Trainingsjacke, blau vor Kälte. Er hüpft auf der Stelle und grinst.':(p==='k3_d1'?'Dino, die Kapuze gegen die Bura. Er raucht und sieht der Brücke zu, wie man einem Pferd zusieht, das man nicht reiten darf.':'Dino. Rote Trainingsjacke, Badeschlappen mit Socken, Dreitagebart. Er dehnt sich, als müsste er gleich auf eine Bühne.')); },
    give:{ km:async function(A){ var D=A.npc('dino'); if (A.G.phase==='k3_d1') return D.say('Bei Bura? Behalt dein Geld. Ich springe nicht gegen den Wind.'); await D.say('Zwanzig Euro. Das sind vierzig Mark. Du hast zehn. Das reicht für einen Kopfsprung in eine Pfütze.'); },
-     photo_full:async function(A){ var D=A.npc('dino'); await D.say('Eine Straßenbahn! In Mostar gab es nie eine. Nur Busse und den Fluss.'); await D.say('Die Kleine sieht aus, als würde sie dich gleich irgendwo hinziehen.'); if (A.G.malaOn) await A.g('Hat sie auch.'); },
+     photo_full:async function(A){ var D=A.npc('dino'); await D.say('Eine Straßenbahn! In Mostar gab es nie eine. Nur Busse und den Fluss.'); await D.say('Die Oma sieht aus, als würde sie dich gleich irgendwo hinziehen.'); if (A.G.malaOn) await A.g('Mit den Ohren voran.'); },
      plan:'Dino: „Ein Stadtplan? In Mostar? Man geht zum Fluss und dann rechts. Oder links.“', ulaznica:'Dino: „Minarett? Fünf Mark für die Aussicht. Ich habe sie umsonst, von der Brüstung.“' },
    g:{look:'Er hat Angst, jedes Mal. Und springt trotzdem. Das ist das Mutigste, was ich kenne.',listen:async function(A){ await A.g('Er zählt leise, bevor er etwas sagt. Bis drei. Wie vor dem Sprung.'); }}},
  {id:'davor_b',npc:'davor',name:'Davor',hgt:46,vis:function(S,G){ return tripHere(G); },talk:talkDavorBridge,
@@ -320,7 +323,7 @@ var HS=[
    g:{look:'Er steht vor einer Brücke und sieht sie nicht an. Das kann man lernen.',listen:'Er zählt. Die Jahre, seit er hier war. Er kommt auf neunzehn.'}},
  {id:'lena_b',npc:'lena',name:'Lena',hgt:44,vis:function(S,G){ return tripHere(G); },talk:talkLenaBridge,
    look:'Lena am Geländer, das Handy in der Hand. Sie fotografiert die Brücke, dann die Australier, dann ihren Vater, der nicht hinsieht.',
-   give:{ photo_full:'Lena: „Ist das deine Schwester? Nein? Wer dann?“' },
+   give:{ photo_full:'Lena: „Ist das deine Oma? Und du? Mit den Ohren? Sorry.“' },
    g:{look:'Sie sieht alles an. Das Wasser, die Steine, die Leute. Wie ich, am Anfang.',listen:'Sie summt mit. Falsch. Aber mit.'}},
  {id:'aussie1_b',npc:'aussie1',name:'Josh',hgt:34,vis:function(S,G){ return aussiesAtBridge(G); },talk:talkAussiesBridge,look:'Josh, die Mütze in der Hand, als Hut für Münzen.',g:{look:'Er wartet, dass einer anfängt. Er fängt nie an.'}},
  {id:'aussie2_b',npc:'aussie2',name:'Bec',hgt:34,vis:function(S,G){ return aussiesAtBridge(G); },talk:talkAussiesBridge,look:function(A){ return A.m(A.flag('k3.s.words')?'Bec mit dem Zettel, auf dem meine Übersetzung steht und darunter ihre Lautschrift.':'Bec mit einem leeren Zettel und einem Stift. Sie wartet auf Text.'); },g:{look:'Sie schreibt alles auf. Sogar das, was sie nicht versteht. Besonders das.'}},

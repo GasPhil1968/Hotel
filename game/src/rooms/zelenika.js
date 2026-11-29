@@ -312,7 +312,7 @@ async function talkLena(A){ var Ln=A.npc('lena'), G=A.G;
       b3_dida:'Dida. Klingt wie ein Kosename. Ist das einer?',
       b3_invite:'Er hat sich nicht getraut, „kommt“ zu schreiben? Echt? Papa traut sich das auch nie.',
       b3_coming:'Er wollte kommen. Zu uns. Papa hat die Mappe im Mantel und fasst da alle fünf Minuten hin.', s3_verse:'Dođi, dragi, doveče. Hab ich mir gemerkt. Ich sag es ihm, wenn er nicht hinguckt.', b3_hum:'Opa hat gesummt, ja. Am Telefon. Ich hab immer gedacht, das Telefon ist kaputt.',
-      photo_full:'Ist das deine Schwester? Nein? Wer dann?' },
+      photo_full:'Ist das deine Oma? Und du? Mit den Ohren? Sorry.' },
       'Keine Ahnung. Frag Papa. Oder lieber nicht.'),
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
@@ -375,7 +375,7 @@ var HS=[
    g:{look:'Er hat die Haare von damals verloren. Das Lachen auch.',listen:'Er rechnet. Wie viel das Haus wert ist. Und was es kostet, wenn man es behält.'}},
  {id:'lena',npc:'lena',name:'Lena',hgt:44,vis:function(S,G){ return lenaHere(G); },talk:talkLena,
    look:'Lena im pinken Anorak, die Kopfhörer um den Hals. Sie hält das Handy, ohne draufzusehen.',
-   give:{ kljuc_mate:function(A){ return keyToLena(A); }, photo_full:'Lena: „Ist das deine Schwester? Nein? Wer dann?“' },
+   give:{ kljuc_mate:function(A){ return keyToLena(A); }, photo_full:'Lena: „Ist das deine Oma? Und du? Mit den Ohren? Sorry.“' },
    g:{look:'Sie hat die Augen von ihm. Von Mate.',listen:'Sie übt ein Wort. Leise. Sie spricht es falsch aus und versucht es noch einmal.'}},
  {id:'mate',npc:'mate',name:'Mate',hgt:46,vis:function(S,G){ return mateHere(G); },talk:talkMate,
    look:function(A){ if (!A.isFound('mate')) return A.m('Am Pfosten ist es kälter als anderswo.'); if (A.flag('k3.b.keyFree')) return A.m('Mate, ohne Schlüssel, die Hände leer. Er steht nicht mehr, als würde er warten.'); return A.m('Mate am Pfosten, den Hut auf, die Thermoskanne unter dem Arm. Er sieht die Straße hinunter, bis zur Kurve. Er sieht durch seinen Sohn hindurch.'); },

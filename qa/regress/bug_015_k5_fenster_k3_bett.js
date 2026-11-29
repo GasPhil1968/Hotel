@@ -25,7 +25,7 @@ module.exports = { id: 'BUG-015', title: 'K5: Zeichnen am Fenster ohne Zeitdruck
   // (3) Sonntag früh in Kapitel 3: das Bett
   await FX.load(D, 'k3_064_sonntag.json', { pos: 'zimmer' }); await D.settle(); await D.ev(() => { M.__speechLog = []; });
   await D.act('use', 'bed'); await D.drain(); const t3 = await FX.said(D);
-  const ok3 = /Heute nicht\. Lanas Nacht ist noch offen/.test(t3); out.push('Sonntagsbett nennt die offene Spur=' + ok3 + (ok3 ? '' : ' („' + t3 + '“)'));
+  const ok3 = /Heute nicht\. Malas Nacht ist noch offen/.test(t3); out.push('Sonntagsbett nennt die offene Spur=' + ok3 + (ok3 ? '' : ' („' + t3 + '“)'));
   // (4) Freitag an der Brauerei, Mala dabei: „Ich bin der Junge.“
   await FX.load(D, 'k5_030_freitag.json', { pos: 'pivara' }); await D.settle(); await D.ev(() => { M.__speechLog = []; });
   await D.act('talk', 'hamdija'); await D.choose('Ich bin der Junge'); await D.drain(); await FX.closeMenu(D); await D.drain(); const t4 = await FX.said(D);

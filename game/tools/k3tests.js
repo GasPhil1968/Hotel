@@ -69,9 +69,9 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     await tapTitle('Kapitel 3 · Mostar'); if (await D.ev(() => M.shell.current() === 'slots')) { await tapTitle('Platz 2'); if (await D.ev(() => M.shell.current() === 'confirm')) await tapTitle('Überschreiben'); }
     let mem = await busMemory(); await calm(); await waitDlg('(Antworten.)');
     let s = await st(); ok(s.phase === 'k3_pro' && s.room === 'ostbus', 'Kapitel 3 startet aus dem Titelmenü am Ostbusbahnhof (' + s.phase + ', ' + s.room + ')');
-    ok(await D.ev(() => { const c = M.k3Carry; return c.confess === 'came' && c.whyMostar === 'bridge' && !c.hajra && !c.ana && !c.father && !c.fromSave; }), 'ohne Übernahme gelten die Vorgaben (M.k3Carry: came, bridge, keine Pita, kein Vater)');
+    ok(await D.ev(() => { const c = M.k3Carry; return !c.hajra && !c.father && !c.bekir && !c.fromSave; }), 'ohne Übernahme gelten die Vorgaben (M.k3Carry: keine Pita, kein Vater, kein Bekir)');
     ok(!mem.some(l => /Pita/.test(l)), 'ohne Übernahme keine Pita im Bus');
-    ok(await D.ev(() => ['k3_c_bridge', 'k3_c_name', 'k3_c_missing', 'k3_c_promise'].every(n => M.GS.notes.indexOf(n) >= 0) && ['dzezva', 'mobitel', 'photo_full', 'rueckfahrt'].every(i => M.GS.inv.indexOf(i) >= 0)), 'Notizen und Gegenstände aus Kapitel 2 sind da');
+    ok(await D.ev(() => ['k3_c_bridge', 'k3_c_mala', 'k3_c_tickets', 'k3_c_bus'].every(n => M.GS.notes.indexOf(n) >= 0) && !['k3_c_name', 'k3_c_missing', 'k3_c_promise'].some(n => M.GS.notes.indexOf(n) >= 0) && ['dzezva', 'mobitel', 'photo_full', 'rueckfahrt'].every(i => M.GS.inv.indexOf(i) >= 0)), 'Notizen (neuer Kanon) und Gegenstände aus Kapitel 2 sind da');
     await choose('(Nicht antworten.)');
     // Ende von Kapitel 2 wie im Spiel: Epilog am Busbahnhof Sarajevo, Fahrkarte in der Hand, „Bus nach Mostar“ benutzen (Stand nachgebaut)
     await D.ev(() => { const G = M.freshGame(); G.phase = 'k2_epi'; G.tod = M.PHASES.k2_epi.tod; G.active = 'marko'; G.malaOn = true; const st0 = (M.ART.stanica && M.ART.stanica.start) || [160, 124, 'R'];
@@ -85,11 +85,11 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     const lb2 = await D.ev(() => ({ mode: M.E.titleMode, labels: M.titleLabels() }));
     ok(lb2.mode === 'next' && lb2.labels[0] === 'Weiter mit Kapitel 3: Mostar', 'nach dem Abspann von Kapitel 2: „Weiter mit Kapitel 3: Mostar“ (' + lb2.labels.join(' · ') + ')');
     const c2 = await D.ev(() => JSON.parse(localStorage.getItem('mala.c2end') || 'null'));
-    ok(c2 && c2.hajra === true && c2.confess === 'ruza' && c2.whyMostar === 'truck' && c2.ana === true && c2.father === true, 'M.endChapter2 merkt die Übernahme in mala.c2end (' + JSON.stringify(c2) + ')');
+    ok(c2 && c2.hajra === true && c2.father === true && c2.bekir === false && c2.confess === undefined && c2.ana === undefined, 'M.endChapter2 merkt die Übernahme in mala.c2end (' + JSON.stringify(c2) + ')');
     await tapTitle('Weiter mit Kapitel 3'); mem = await busMemory(); await calm(); await waitDlg('(Antworten.)');
     s = await st(); ok(s.phase === 'k3_pro' && s.room === 'ostbus', '„Weiter“ startet Kapitel 3 (' + s.phase + ', ' + s.room + ')');
     ok(mem.some(l => /Hajras Pita/.test(l)), 'Übernahme wirkt: Hajras Pita auf dem leeren Sitz im Bus');
-    ok(await D.ev(() => { const c = M.k3Carry; return c.confess === 'ruza' && c.whyMostar === 'truck' && c.hajra && c.ana && c.father && c.fromSave; }), 'M.k3Carry aus Kapitel 2 übernommen (ruza, truck, Pita, Ana, Vater)');
+    ok(await D.ev(() => { const c = M.k3Carry; return c.hajra && c.father && !c.bekir && c.fromSave; }), 'M.k3Carry aus Kapitel 2 übernommen (Pita, Vater)');
     await choose('(Antworten.)'); await D.ev(() => localStorage.removeItem('mala.c2end'));
   });
 
@@ -111,8 +111,8 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
   // ================================================================== 3. Vlado vergrault
   await T(3, 'Vlado vergrault: Laden zu, nach einem Ortswechsel am selben Tag wieder offen', async () => {
     await load('Vulkanizer Rajić: Kata und Vlado'); await at('vulkanizer');
-    await talk('vlado', 'Im Januar vierundneunzig', 'Ihre Mutter sucht sie'); await calm();
-    const r1 = await RS('vulkanizer'); ok(await F('k3.v.angry') && r1.closed === true, 'zu früh „Ihre Mutter sucht sie“: Vlado geht nach hinten, Laden zu');
+    await talk('vlado', 'Im Januar vierundneunzig', 'Sie ist nie angekommen'); await calm();
+    const r1 = await RS('vulkanizer'); ok(await F('k3.v.angry') && r1.closed === true, 'zu früh „Sie ist nie angekommen“: Vlado geht nach hinten, Laden zu');
     await clearLog(); await act('talk', 'kata'); ok(await said('Eine Stunde.') || await said('Kommen Sie wieder, wenn er drei Reifen geflickt hat.'), 'Kata: „' + (await lastSaid()) + '“');
     ok(!(await D.ev(() => !!(M.E.ACT.vlado && M.E.actorShown(M.E.ACT.vlado)))), 'Vlado ist nicht zu sehen');
     await exit('door'); await at('bulevar'); await exit('to_vulk'); await at('vulkanizer');
@@ -209,7 +209,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
 
   // ================================================================== 8. Botschaft an Vlado
   await T(8, 'Botschaft an Vlado: falsche Botschaften mit eigener Antwort, dann die richtige', async () => {
-    await load('Gespräch 2 „Wie Großmutter“'); await exit('door'); await at('vulkanizer');
+    await load('Gespräch 2 „Keine Nacht mehr“'); await exit('door'); await at('vulkanizer');
     await talk('vlado', 'Ich soll Ihnen etwas sagen');
     const answers = [];
     for (const [n, a] of [['v3_forlater', 'Das haben Sie gelesen.'], ['v3_sent', 'Das habe ich Ihnen selbst erzählt.'], ['v3_two', 'Das habe ich Ihnen auch erzählt.'], ['l3_rope', 'Das kann jeder sagen, der nicht dabei war.']]) {
@@ -310,10 +310,10 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     await D.ev(() => { if (M.E.overlay && M.E.overlay.kind === 'map') M.closeMap(); }); await calm();
     await go('herberge'); await exit('stairs'); await bed(); await refused('k3_d2', 'Samstag, Jela fehlt, das Bett');
     await exit('door'); await go('zelenika'); await choose('Jetzt kommt er'); await waitDlg('Noch nichts', 60000); await choose('Noch nichts'); await D.until(s => s.phase === 'k3_d2_n', 60000, 'Samstagnacht'); await calm();
-    await stillPhase('k3_d2_n', 'mit Jela: Nadas Anruf, dann Samstagnacht');
+    await stillPhase('k3_d2_n', 'mit Jela: der Anruf aus Split, dann Samstagnacht');
     // Samstag, Davor abgesagt: der Tag endet mit dem Bus
     await load('Vlado, Teil 1'); await exit('door'); await go('westbus'); await waitDlg('Heute habe ich zu tun'); await choose('Heute habe ich zu tun'); await waitDlg('Noch nichts', 60000);
-    ok(!(await F('k3.b.jela')), 'Davor abgesagt („Heute habe ich zu tun.“): der Tag endet ohne Jela, Nada ruft an'); await choose('Noch nichts'); await calm();
+    ok(!(await F('k3.b.jela')), 'Davor abgesagt („Heute habe ich zu tun.“): der Tag endet ohne Jela, Split ruft an'); await choose('Noch nichts'); await calm();
     // Samstagnacht
     await load('Karte „Die Glocke · Samstag · Nacht“'); await exit('stairs'); await bed(); await refused('k3_d2_n', 'Samstagnacht in der Herberge, das Bett');
     await load('Zlata mit der Lampe'); await at('skela_l'); await D.page.waitForTimeout(500); await calm(); await stillPhase('k3_d2_n', 'am linken Ufer, Bato und Zlata erledigt: noch kein Wechsel');
@@ -327,8 +327,8 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
 
   // ================================================================== 13. Die Probe für den Vater, zweimal verweigert
   await T(13, 'Die Probe für den Vater zweimal verweigert: der Anruf bei der Mutter geht trotzdem, das Kapitel endet', async () => {
-    await load('Vermisstenstelle: Frau Kolar nimmt die Anzeige auf'); await at('vermisst');
-    await talk('kolar', 'Das Formular'); await choose('(Einen eigenen Satz schreiben.)'); await waitDlg('Heute nicht', 60000);
+    await load('Vermisstenstelle: Antrag auf Exhumierung'); await at('vermisst');
+    await talk('kolar', 'Das Protokoll'); await choose('(Einen eigenen Satz schreiben.)'); await waitDlg('Heute nicht', 60000);
     await clearLog(); await choose('Heute nicht'); ok(await said('Du suchst mich, damit du ihn nicht suchen musst.') && await said('Ich frage immer zweimal.'), 'erste Weigerung: Mala: „Du suchst mich, damit du ihn nicht suchen musst.“ – Kolar fragt noch einmal');
     await waitDlg('Heute nicht'); await choose('Heute nicht'); await calm();
     ok(!(await F('k3.e.sample')) && await F('k3.e.sampleDone') && await N('e3_mothersample'), 'zweite Weigerung: keine Probe; „Lebt Ihre Mutter?“ (e3_mothersample)');
@@ -361,7 +361,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
       ['k3_pro_n → k3_d1 (Bett)', 'Versprechen: „Versprochen.“', (g) => { g.flags['k3.d1.started'] = true; }, async () => { await exit('stairs'); await bed(); await D.until(s => s.phase === 'k3_d1', 60000, 'Freitag'); return 'k3_d1'; }],
       ['k3_d1 → k3_d1_n', 'Katas E-Mail übersetzt', (g) => { g.flags['k3.v.drawer'] = true; g.notes.push('v3_drawer', 'v3_tomorrow'); g.flags['k3.d1n.started'] = true; }, async () => { await D.until(s => s.phase === 'k3_d1_n', 60000, 'Freitag · Nacht'); return 'k3_d1_n'; }],
       ['k3_d1_n → k3_d2 (Bett)', 'Tagesende: Freitag · Nacht', (g) => { g.flags['k3.d2.started'] = true; }, async () => { await exit('stairs'); await bed(); await D.until(s => s.phase === 'k3_d2', 60000, 'Samstag'); return 'k3_d2'; }],
-      ['k3_d2 → k3_d2_n (Nadas Anruf unterbrochen)', 'Haus Zelenika: Jela mit dem Schlüssel', null, async () => { await waitDlg('Noch nichts', 60000); await choose('Ich habe eine Spur'); await D.until(s => s.phase === 'k3_d2_n', 60000, 'Samstagnacht'); return 'k3_d2_n'; }],
+      ['k3_d2 → k3_d2_n (Anruf aus Split unterbrochen)', 'Haus Zelenika: Jela mit dem Schlüssel', null, async () => { await waitDlg('Noch nichts', 60000); await choose('Ich habe eine Spur'); await D.until(s => s.phase === 'k3_d2_n', 60000, 'Samstagnacht'); return 'k3_d2_n'; }],
       ['k3_d2_n → k3_d3', 'Zlata mit der Lampe', (g) => { g.flags['k3.d3.started'] = true; }, async () => { await exit('to_bridge'); await exit('exit_d'); await D.until(s => s.phase === 'k3_d3', 60000, 'Sonntag'); return 'k3_d3'; }],
       ['k3_d3 → k3_fin_n (Abfahrt unterbrochen)', 'Davor: „Falls Sie mal in München sind.“', null, async () => { await waitDlg('(Einsteigen.)', 60000); await choose('(Einsteigen.)'); await D.until(s => s.room === 'skela_d' || s.realRoom === 'skela_d', 90000, 'Skela'); await calm(); return (await F('k3.fin.drive')) ? 'k3_fin_n' : 'ohne Fahrt'; }],
       ['k3_fin_n → k3_epi (k3.a.limbo)', 'der neue Faden (Zwischenstand 4)', (g) => { g.flags['k3.a.limbo'] = true; }, async () => { await D.until(s => s.phase === 'k3_epi', 60000, 'Epilog'); return 'k3_epi'; }],
@@ -433,10 +433,10 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     ok(r1 === true && r2 === false, 'Sonntag endet nur, wenn Bato beides gehört hat (mit: ' + r1 + ', ohne: ' + r2 + ')');
   });
   await T(18, 'Prüfbericht K3 (2): Vlados Botschaft ohne Rüge, die Führerhaus-Phrase über das Notizbuch, Dino und Malas Rat', async () => {
-    await load('Gespräch 2 „Wie Großmutter“'); await exit('door'); await at('vulkanizer'); await clearLog();
+    await load('Gespräch 2 „Keine Nacht mehr“'); await exit('door'); await at('vulkanizer'); await clearLog();
     await talk('vlado', 'Ich soll Ihnen etwas sagen', '(Ihm sagen', 'NOTE:v3_cab'); await calm();
     ok(await F('k3.v.free') && !(await said('nicht gefragt')), 'Botschaft ohne „(Mala fragen.)“: Vlado fährt, keine Rüge (Mala hat den Auftrag gegeben)');
-    await load('Gespräch 2 „Wie Großmutter“'); await exit('door'); await at('vulkanizer'); await clearLog();
+    await load('Gespräch 2 „Keine Nacht mehr“'); await exit('door'); await at('vulkanizer'); await clearLog();
     await talk('vlado', 'Nach etwas aus dem Notizbuch', 'NOTE:v3_cab'); await calm();
     ok(await F('k3.v.free'), 'nach Gespräch 2 wirkt der Satz aus dem Führerhaus auch über das Notizbuch als Botschaft');
     await load('Gespräch 2 „Wie Großmutter“', (g) => { g.flags['k3.v.cabHeard'] = true; }); await exit('door'); await at('vulkanizer'); await clearLog();
@@ -454,10 +454,10 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
   });
   await T(19, 'Prüfbericht K3 (2): Vermisstenstelle – am selben Tag, eigener Satz ohne Rüge, Probe: Kind und Mutter', async () => {
     const toOffice = async () => { if ((await st()).room === 'zlata_k') await exit('door'); await at('skela_l'); await exit('to_bridge'); await exit('exit_d'); await at('skela_d'); await go('vermisst'); };
-    await load('die zwei Mütter: Marko erzählt alles'); await toOffice(); await clearLog();
-    await talk('kolar', 'Ich möchte ein Grab anzeigen');
-    ok(await said('noch am selben Tag gestorben') && !(await said('am Tag danach')), 'Anzeige: „Sie ist noch am selben Tag gestorben.“');
-    await choose('Das Formular'); await clearLog(); await choose('eigenen Satz');
+    await load('das Skizzenbuch (Straßenbahnen'); await toOffice(); await clearLog();
+    await talk('kolar', 'Der Antrag');
+    ok(await said('Gestorben am selben Tag') && !(await said('am Tag danach')), 'Antrag: „Gestorben am selben Tag, in der Küche.“');
+    await choose('Das Protokoll'); await clearLog(); await choose('eigenen Satz');
     ok(await F('k3.e.form') && !(await said('nicht gefragt')), 'eigener Satz ohne „(Mala fragen.)“: keine Rüge');
     await clearLog(); await choose('„Heute nicht.“'); await choose('„Heute nicht.“');
     ok(await said('Ihre Probe allein hilft uns wenig') && await said('Meine Schwester. Ana.') && !(await said('Auch ohne Ihre')), 'zweimal abgelehnt: die Probe der Mutter allein reicht nicht, ein Kind wird gebraucht');
@@ -465,8 +465,8 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     if (!(await dlgHas('telefonieren'))) { await bye('(Warten.)'); await act('talk', 'kolar'); }
     await clearLog(); await choose('Ich muss telefonieren'); await calm();
     ok(await said('Probe von Ana'), 'Anruf bei der Mutter nach der Ablehnung: „eine Probe von Ana“');
-    await load('die zwei Mütter: Marko erzählt alles'); await toOffice();
-    await talk('kolar', 'Ich möchte ein Grab anzeigen'); await choose('Das Formular'); await choose('eigenen Satz'); await clearLog();
+    await load('das Skizzenbuch (Straßenbahnen'); await toOffice();
+    await talk('kolar', 'Der Antrag'); await choose('Das Protokoll'); await choose('eigenen Satz'); await clearLog();
     await choose('(Eine Probe abgeben.)');
     ok(await said('Das ist dein Vater.') && !(await said('nicht gefragt')), 'Probe sofort, ohne zu fragen: „Das ist dein Vater.“, keine Rüge');
     ok(await said('Ihre Probe zusammen mit Ihrer'), 'mit Markos Probe: die Probe der Mutter macht den Abgleich sicherer');

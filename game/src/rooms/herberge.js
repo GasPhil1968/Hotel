@@ -81,6 +81,8 @@ async function talkAussies(A){ var J=A.npc('aussie1'), B=A.npc('aussie2'), L=A.n
     {t:'Good night.',bye:true,go:async function(A){ await J.say(A.cycle('auBye',['Night, mate!','See ya. Bring a drink next time.','Cheers.'])); }}
   ]; }); }
 // ---------------------------------------------------------------- Gespräch 1: „Mich hast du nicht gefragt“ (Konzept 8.1; 96_k3_story.js ruft das auf der Terrasse auf)
+// Kanon geändert 11/2026: Kern ist nicht mehr Markos Kindheitsschuld, sondern sein selbst geschriebener Auftrag und Malas Angst, dass sie selbst
+// jemanden hat warten lassen. Die Wahl k3.p.promise (a/b/c) bleibt und wird am Grab und in mala.c3end gelesen.
 M.k3Talk1=async function(A){ if (A.flag('k3.p.talk1')) return; var G=A.G; G.flags['mala.lock']=true;
   try{
     var t=M.stand('herberge','table')||[300,124,'R']; A.placeM(t[0],t[1],t[2]||'R'); A.faceM('R'); if (G.malaOn) A.placeG(t[0]-14,t[1]-3,'R');
@@ -89,26 +91,29 @@ M.k3Talk1=async function(A){ if (A.flag('k3.p.talk1')) return; var G=A.G; G.flag
     await A.narrate('Donnerstagabend, die Terrasse der Herberge. Unten ist die Neretva zu hören, nicht zu sehen. Am anderen Tisch drei Australier mit einer Gitarre und Bier aus Dosen.');
     await J.say('Did you see that bridge today? Awesome.'); await A.wait(300); await B.say('So awesome.'); A.sfx('strum'); await A.wait(600);
     await A.narrate('Ich schreibe in mein Notizbuch. Mala steht hinter mir und liest mit.'); A.idleM('writeS'); await A.wait(1100);
-    await A.g('Du hast es aufgeschrieben.'); await A.m('Was?'); await A.g('„Bring sie nach Hause.“ Mit Datum. Wie einen Auftrag.'); await A.m('Es ist ein Auftrag.');
-    await A.g('Von wem?'); await A.m('Von deiner Mutter.'); await A.g('Und ich? Bin ich der Auftrag oder die, die man fragt?'); A.idleM(null);
+    await A.g('Du hast es aufgeschrieben.'); await A.m('Was?'); await A.g('„Herausfinden, wer sie war. Sie nach Hause bringen.“ Mit Datum. Wie einen Auftrag.'); await A.m('Es ist ein Auftrag.');
+    await A.g('Von wem?'); await A.m('Von mir.'); await A.g('Und ich? Bin ich der Auftrag oder die, die man fragt?'); A.idleM(null);
     await A.wait(1400); await L.say('Awesome.'); await A.wait(700);
     await A.g('Das war das dritte Mal. Ich zähle mit.'); await A.wait(500);
-    await A.m('Ich dachte, du willst nach Hause.'); await A.g('Du dachtest. Du hast „Ja“ gesagt, bevor sie fertig geweint hatte. Ich stand daneben.');
-    await A.m('Du hast nichts gesagt.'); await A.g('Sie hat geweint, Marko. Da sagt man nichts. Jetzt sage ich es.'); await A.m('Dann sag es.'); await A.wait(500);
-    await A.g('Ich weiß nicht, was „nach Hause“ ist. Mein Zimmer? Das lüftet sie jetzt. Ein Kasten auf einem Friedhof, zu dem sie jeden Sonntag mit dem Bus fährt? Ich weiß nicht mal, ob ich da liegen will.');
-    await A.m('Wo dann?'); await A.g('Das ist es ja. Ich weiß nicht, wo ich liege. Ich weiß nicht, wie ich gestorben bin. Und du weißt schon, wo ich hinkomme.');
+    await A.m('Ich dachte, du willst nach Hause.'); await A.g('Du dachtest.'); await A.wait(700);
+    await A.g('Ich weiß nicht, was „nach Hause“ ist, Marko. Ich weiß nicht einmal, wie ich heiße.'); await A.m('Mala.');
+    await A.g('Das habe ich in Split gesagt, weil mir nichts anderes eingefallen ist. Und du hast gesagt: Das ist kein Name.'); await A.m('Es ist keiner.'); await A.g('Siehst du.');
+    await A.wait(900); await A.g('Ich weiß nicht, wo ich liege. Ich weiß nicht, wie ich gestorben bin. Und du schreibst schon auf, wo ich hinkomme.');
     await A.wait(2200);
-    await A.m('Ich habe es ihr versprochen. Ich halte es.'); await A.g('Ich weiß, dass du es hältst. Das ist das Problem. Du hältst es so fest, dass ich nicht mehr drin vorkomme.');
-    await A.m('Das ist nicht fair.'); await A.g('Nein. Aber es stimmt.'); await A.wait(500);
-    await A.m('Ich bin damals nicht gekommen. Jetzt komme ich. Für dich, für sie, für alle. Was soll ich sonst machen?'); await A.wait(700);
+    await A.m('Ich finde es heraus. Für dich.'); await A.g('Ich weiß, dass du es herausfindest. Das ist das Problem. Du hältst es so fest, dass ich nicht mehr drin vorkomme.');
+    await A.m('Das ist nicht fair.'); await A.g('Nein. Aber es stimmt.'); await A.wait(900);
+    await A.m('Willst du es denn nicht wissen?'); await A.wait(1500); await A.g('Doch.'); await A.wait(800);
+    await A.g('Ich habe Angst davor. Ich habe jemandem etwas versprochen. Das weiß ich noch. Wem, weiß ich nicht mehr.'); await A.wait(1000);
+    await A.g('Wenn ich herausfinde, wer ich war, finde ich vielleicht auch heraus, wen ich habe warten lassen.'); await A.wait(1300); await A.m('Siebzehn Jahre.'); await A.g('Ja.');
+    await A.wait(1100); await A.m('Was soll ich sonst machen?'); await A.wait(700);
     await A.g('Fragen.'); await A.m('Fragen.');
-    await A.g('Ich will wissen, wie ich gestorben bin. Das zuerst. Und dann entscheide ich, was davon nach Hause geht. Ich.'); await A.g('Du hast siebzehn Jahre für mich vergessen. Du musst jetzt nicht auch noch für mich entscheiden.');
+    await A.g('Ich will wissen, wie ich gestorben bin. Das zuerst. Und dann entscheide ich, was davon nach Hause geht. Ich.'); await A.g('Du hast mich gefunden. Du musst jetzt nicht auch noch für mich entscheiden.');
     await A.wait(1200); await A.g('Versprich es mir. Dass du mich fragst. Bei allem.');
     var c=await A.choose([{t:'Versprochen.',id:'a'},{t:'Bei allem kann ich nicht. Manchmal muss es schnell gehen.',id:'b'},{t:'Und wenn du falsch entscheidest?',id:'c'}],{title:'Mala'});
     A.setFlag('k3.p.promise',c);
     if (c==='a'){ await A.g('Du sagst das so schnell.'); await A.m('Ich übe.'); await A.g('Das hast du in Sarajevo auch gesagt.'); await A.m('Ich übe immer noch.'); }
     else if (c==='b'){ await A.g('Dann frag schnell.'); await A.m('Und wenn keine Zeit ist?'); await A.g('Für mich ist immer Zeit. Ich bin tot.'); }
-    else { await A.g('Dann ist es meins. Das Falsche auch.'); await A.m('Das klingt wie Großmutter.'); await A.g('Nein. Großmutter hat für dich entschieden. Ich entscheide für mich. Das ist der Unterschied.'); }
+    else { await A.g('Dann ist es meins. Das Falsche auch.'); await A.m('Das klingt wie meine Großmutter.'); await A.g('Deine Großmutter kenne ich nicht. Aber ich wette, sie hat für dich entschieden. Ich entscheide für mich. Das ist der Unterschied.'); }
     A.setFlag('k3.p.talk1'); A.setFlag('k3.ask',true); await A.wait(800);
     await A.g('Morgen suchen wir die Brücke. Die richtige.'); await A.m('Die mit den Beinen im Wasser.'); await A.g('Die mit den Beinen im Wasser.'); await A.wait(700);
     A.music('k3_aussie'); A.sfx('guitar');
@@ -179,7 +184,7 @@ var HS=[
  {id:'maja',npc:'maja',name:'Maja',hgt:40,vis:function(S,G){ return majaHere(G); },talk:talkMaja,
    look:function(A){ return A.m(A.G.tod==='night'?'Maja, am Laptop, die Brille auf der Stirn. Sie schreibt E-Mails an Leute, die im Sommer kommen sollen.':'Maja, achtundzwanzig. Grüner Pullover, Bleistift im Haarknoten. Sie tippt, telefoniert und sieht dabei jeden an, der hereinkommt.'); },
    give:{ km:'Maja: „Bezahlt wird am Ende. Wie im Leben, sagt meine Tante. Meine Tante bezahlt nie.“', plan:async function(A){ var J=A.npc('maja'); await J.say('Den Plan? Der ist gut. Nur der Süden fehlt. Der Süden fehlt auf allen Plänen.'); },
-     photo_full:async function(A){ var J=A.npc('maja'); await J.say('Eine Straßenbahn. Das ist Sarajevo.'); await A.wait(300); await J.say('Das Mädchen sieht aus, als hätte es gleich etwas vor. Wer ist das?'); await A.m('Eine Nachbarin.'); await J.say('So sehen Nachbarinnen nicht aus. So sehen große Schwestern aus.'); if (A.G.malaOn) await A.g('…'); },
+     photo_full:async function(A){ var J=A.npc('maja'); await J.say('Eine Straßenbahn. Das ist Sarajevo.'); await A.wait(300); await J.say('Und der Kleine mit den Ohren sind Sie. Und die Frau?'); await A.m('Meine Großmutter. Ruža.'); await J.say('Sie hält Sie am Kragen, als würden Sie gleich in die Straßenbahn springen. Ohne sie.'); if (A.G.malaOn) await A.g('Hast du?'); },
      dzezva:'Maja: „Eine Džezva aus Sarajevo. Kochen Sie oben nicht damit, der Feuermelder ist empfindlich. Er ist das Teuerste im Haus.“' },
    g:{look:'Sie ist müde und lacht trotzdem über ihre eigenen Witze. Das hat mir immer gefallen an Leuten.',listen:async function(A){ await A.g('Sie telefoniert mit ihrer Mutter. „Ne, mama. Da, jela sam. Ne, nema snijega.“'); await A.wait(300); await A.g('Sie sagt, sie hat gegessen. Sie hat nicht gegessen.'); }}},
  {id:'aussie1',npc:'aussie1',name:'Josh',hgt:34,vis:function(S,G){ return aussiesHere(G); },talk:talkAussies,

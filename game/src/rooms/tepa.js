@@ -1,5 +1,5 @@
 /* ===== rooms/tepa.js — Markt auf der Tepa: der wandernde Anker. Die Eierfrau (Zlata, hier noch „???“), die Namensfrage
-   („Lana Delić“ – „Ne“, das Mädchen von siebzehn – „Jede Mutter sucht ein Kind“, „Mala“ – das Ei fällt), die Nachbarin am Stand,
+   (das L. aus dem Register – „Ne“, das Mädchen von siebzehn – „Jede Mutter sucht ein Kind“, „Mala“ – das Ei fällt), die Nachbarin am Stand,
    bei der Mala lauscht („Sanjam je opet. Treću noć.“). Ohne „Mala“ geht die Eierfrau nach zwei Fragen, wenn Marko den Markt verlässt. ===== */
 (function(M){
 'use strict';
@@ -50,7 +50,8 @@ async function talkZlata(A){ var Z=A.npc('zlata'), G=A.G;
   if (A.first('zlFirst')){ await Z.say('Hladno je danas.'); await A.m('„Kalt heute“, sagt sie. In der Sonne. Sie zieht die Strickjacke enger.');
     if (G.malaOn){ await A.wait(500); await A.g('Marko.'); await A.wait(300); await A.g('Die Leine. Sie endet hier. An ihr.'); } }
   await A.menuLoop(function(){ return [
-    {t:'Kennen Sie Lana Delić?',once:'zl1',go:async function(A){ asked(A); await A.wait(700); await Z.say('Ne.'); await A.wait(500); await A.m('Nein. Einfach nein. Sie sieht mich dabei an, als wäre die Frage zu leicht.'); if (G.malaOn) await A.g('Sie lügt nicht. Den Namen kennt sie nicht.'); await warnLeaving(A); }},
+    // Kanon 11/2026: Marko kennt keinen Namen außer „Mala“ und dem L. aus dem Register in Split
+    {t:'Ich suche ein Mädchen aus Sarajevo. Im Register stand nur ein L.',once:'zl1',go:async function(A){ asked(A); await A.wait(700); await Z.say('Ne.'); await A.wait(500); await A.m('Nein. Einfach nein. Sie sieht mich dabei an, als wäre die Frage zu leicht.'); if (G.malaOn) await A.g('Sie lügt nicht. Ein L. kennt sie nicht.'); await warnLeaving(A); }},
     {t:'Ich suche ein Mädchen. Siebzehn. Januar vierundneunzig.',once:'zl2',go:async function(A){ asked(A); await A.wait(900); await Z.say('Svaka majka traži dijete.'); await A.m('„Jede Mutter sucht ein Kind.“'); await A.wait(500); await Z.say('Jaja? Orasi?'); await A.m('Eier oder Walnüsse. Für sie ist das Gespräch zu Ende.');
         await warnLeaving(A); }},
     {t:'Kannten Sie eine Mala?',silent:true,if:N(A,'l3_onetrail'),go:function(A){ return zlataMala(A,Z); }},
@@ -60,9 +61,9 @@ async function talkZlata(A){ var Z=A.npc('zlata'), G=A.G;
     A.askOpt({ l3_onetrail:function(A){ return zlataMala(A,Z); },
       v3_mala:async function(A){ if (N(A,'l3_onetrail')) return zlataMala(A,Z); await Z.say('Ne razumijem.'); await A.m('„Ich verstehe nicht.“ Ich verstehe es selbst noch nicht ganz. Mala. Wer hat sie so genannt?'); },
       l3_ljerka_pic:async function(A){ if (N(A,'l3_onetrail')) return zlataMala(A,Z); await Z.say('Ne razumijem.'); await A.m('„Ich verstehe nicht.“ Ein Bild, unterschrieben mit einem Namen. Ich muss erst selbst verstehen, was der Name heißt.'); },
-      // Analyse K3-B06 (P24): „Malas Name“ ist die naheliegende Notiz; vor dem Schluss zeigt die Antwort auf die Frage dahinter
-      k3_c_name:async function(A){ if (N(A,'l3_onetrail')) return zlataMala(A,Z); await Z.say('Jaja? Orasi?'); await A.m('Den Namen Lana Delić kennt sie nicht. Aber unter welchem Namen hat man sie hier gekannt? Erst das, dann frage ich richtig.'); },
-      k3_c_missing:async function(A){ await Z.say('Svaka majka traži dijete.'); await A.m('„Jede Mutter sucht ein Kind.“ Zum zweiten Mal. Wie eine Tür, die sie zumacht.'); },
+      // Analyse K3-B06 (P24): „Mala reicht“ ist die naheliegende Notiz; vor dem Schluss zeigt die Antwort auf die Frage dahinter
+      k3_c_mala:async function(A){ if (N(A,'l3_onetrail')) return zlataMala(A,Z); await Z.say('Jaja? Orasi?'); await A.m('Ein L. sagt ihr nichts. Aber unter welchem Namen hat man sie hier gekannt? Erst das, dann frage ich richtig.'); },
+      k3_c_bus:async function(A){ await Z.say('Svaka majka traži dijete.'); await A.m('„Jede Mutter sucht ein Kind.“ Wie eine Tür, die sie zumacht.'); },
       l3_dreams:async function(A){ await A.wait(700); await Z.say('Jaja? Orasi?'); await A.m('Sie tut, als hätte sie nichts gehört. Ihre Hände zählen die Eier noch einmal.'); } },'Jaja? Orasi?'),
     {t:'Doviđenja.',bye:true,go:async function(A){ await Z.say('Doviđenja.'); }}
   ]; }); }
@@ -141,7 +142,7 @@ var HS=[
    g:{look:function(A){ return A.g(zlataHere(A.G)?'Ich gehe nicht weg. Nicht von ihr.':'Da lang ist die Stadt. Die Leine ist schon weg.'); }}},
  {id:'zlata',name:zName,vis:function(S,G){ return zlataHere(G); },r:zRect,st:zStand,talk:talkZlata,
    look:'Eine alte Frau hinter Eierkartons und einem Sack Walnüsse, ein dunkelblaues Kopftuch, nach hinten gebunden. Sie sitzt auf einem Hocker und fröstelt in der Sonne.',
-   give:{ photo_full:async function(A){ var Z=A.npc('zlata'); await A.m('Das Mädchen hier. Kennen Sie sie?'); await A.wait(900); await Z.say('To je dijete.'); await A.wait(500); await Z.say('Ja više ne poznajem djecu.'); await A.m('„Das ist ein Kind. Ich kenne keine Kinder mehr.“'); if (A.G.malaOn) await A.g('Da war ich zwölf. Sie kennt mich nicht mit zwölf.'); },
+   give:{ photo_full:async function(A){ var Z=A.npc('zlata'); await A.m('Ein altes Foto. Kennen Sie jemanden darauf?'); await A.wait(900); await Z.say('To je dijete.'); await A.wait(500); await Z.say('Ja više ne poznajem djecu.'); await A.m('„Das ist ein Kind. Ich kenne keine Kinder mehr.“'); if (A.G.malaOn) await A.g('Sie hat nicht hingesehen. Sie sieht nur auf ihre Eier.'); },
      km:async function(A){ var Z=A.npc('zlata'); await Z.say('Jaja?'); await A.wait(300); await A.narrate('Sie nimmt drei Mark und gibt mir eine Tüte Walnüsse. Eier gibt sie mir nicht. Eier, sagt ihr Blick, sind für Leute mit einer Küche.'); },
      plan:'Sie sieht auf den Plan, nicht auf mich. „Ne trebam.“ Brauche ich nicht.', dzezva:async function(A){ var Z=A.npc('zlata'); await Z.say('Lijepa džezva.'); await A.m('„Eine schöne Džezva.“ Mehr nicht.'); } },
    g:{look:'Sie ist warm. So warm, dass es zieht. Die Leine endet an ihr, Marko. Genau an ihr.',
@@ -154,7 +155,7 @@ var HS=[
    g:{look:function(A){ return A.g(zlataHere(A.G)?'An ihrem Hocker ist es warm. Eine Spur, die flackert. Da endet die Leine.':'Kalt. Sie ist weg, und mit ihr die Wärme.'); },sense:function(A){ return A.g(zlataHere(A.G)?'Hühner. Ein Herd. Ein Fluss, der vor dem Haus vorbeigeht. Mehr kann ich nicht lesen, sie sitzt darauf.':'Hier war sie. Seit Jahren, jeden Samstag. Ich spüre den Hocker noch.'); }}},
  {id:'eggs',name:'Eier',look:function(A){ return A.m(zlataHere(A.G)?'Braune Eier in grauen Kartons, manche noch mit einer Feder daran. Zehn Stück für drei Mark.':'Hier lagen Eier. Jetzt nur noch ein zerbrochenes, auf dem Pflaster.'); },
    take:function(A){ return A.m(zlataHere(A.G)?'Ich nehme keine Eier, ohne zu fragen. Und für Eier habe ich keine Küche.':'Das eine auf dem Pflaster nimmt niemand mehr.'); },
-   g:{look:'Eier mit Federn. Wie bei Großmutter Ruža, im Hof, bevor es keine Hühner mehr gab.'}},
+   g:{look:'Eier mit Federn. Im Winter dreiundneunzig hätte man für eins einen Mantel bekommen. Einen guten.'}},
  {id:'walnuts',name:'Walnüsse',look:'Ein Jutesack voller Walnüsse, die Schalen dunkel vom Herbst. Obenauf eine Blechschaufel.',
    take:function(A){ return A.m(zlataHere(A.G)?'Ich nehme eine in die Hand. Sie ist schwer und kalt. Ich lege sie zurück, bevor die Frau es sieht. Sie hat es gesehen.':'Der Sack ist fort.'); },
    g:{look:'Walnüsse. Davon haben wir im Winter dreiundneunzig gelebt, bis keine mehr da waren.'}},
@@ -162,7 +163,7 @@ var HS=[
    use:function(A){ return susjedaHere(A.G)?talkSusjeda(A):A.m('Leer.'); },
    g:{look:'Kohl. Er riecht nach Winter und nach den Kellern, in denen man ihn gelagert hat.'}},
  {id:'honey',name:'Honig',look:'Gläser mit Honig in einer Reihe, hell und dunkel, mit handgeschriebenen Etiketten: „Bagrem“, „Kesten“, „Livada“. Akazie, Kastanie, Wiese.',
-   take:'Ein Glas Honig für Nada? Ich weiß nicht, ob sie Honig mag. Ich weiß fast nichts über sie.',
+   take:'Ein Glas Honig für Hajra? Sie hat zwölf im Keller. Sie würde es trotzdem nehmen und sagen, ich soll mein Geld sparen.',
    g:{look:'Mama hat Honig nur aufs Brot getan, wenn jemand krank war. Ich war oft krank. Ich glaube, mit Absicht.'}},
  {id:'fruit',name:'Obst',look:'Granatäpfel, aufgeschnitten, damit man sieht, wie rot sie sind. Mandarinen aus dem Süden, mit Blättern dran. Quitten, gelb und hart.',
    take:'Ich kaufe nichts. Ich bin wegen jemandem hier, nicht wegen etwas.',
@@ -172,7 +173,7 @@ var HS=[
    g:{look:'So viele Lebende auf einmal. Ich mag es. Keiner sieht mich, und alle stoßen fast an mich.'}},
  {id:'susjeda',npc:'susjeda',name:vName,hgt:44,vis:function(S,G){ return susjedaHere(G); },talk:talkSusjeda,
    look:function(A){ return A.m(veraKnown(A)?'Vera Rajić am Gemüsestand. Grünes Kopftuch, dicker Mantel, Handschuhe ohne Fingerspitzen. Sie hat die Hände ihres Bruders und wiegt Kohl damit.':'Die Marktfrau vom Gemüsestand. Grünes Kopftuch, dicker Mantel, Handschuhe ohne Fingerspitzen. Sie wiegt Kohl, als ginge es um Gold.'); },
-   give:{ pismo:'Vera: „Das ist für ihn. Nicht für mich. Ich weiß, was drinsteht.“', vaga:'Vera: „Nicht mir. Ihr. Bei der Biegung.“', photo_full:async function(A){ var S=A.npc('susjeda'); await S.say('Ein hübsches Mädchen. Nein, die kenne ich nicht.'); await S.say('Fragen Sie die mit den Eiern. Die kennt alle von unten. Aber sie sagt nichts.'); }, km:'Marktfrau: „Für einen Kohl? Zwei Mark. Ich hab ja gesagt, Sie sind nicht von hier.“' },
+   give:{ pismo:'Vera: „Das ist für ihn. Nicht für mich. Ich weiß, was drinsteht.“', vaga:'Vera: „Nicht mir. Ihr. Bei der Biegung.“', photo_full:async function(A){ var S=A.npc('susjeda'); await S.say('Ein Junge mit Ohren und eine Oma, die ihn festhält. Nein, die kenne ich nicht.'); await S.say('Fragen Sie die mit den Eiern. Die kennt alle von unten. Aber sie sagt nichts.'); }, km:'Marktfrau: „Für einen Kohl? Zwei Mark. Ich hab ja gesagt, Sie sind nicht von hier.“' },
    g:{look:'Sie redet mit allen. Sie sagt nichts über sich. Das macht man hier so.',listen:async function(A){ if (!N(A,'l3_dreams') && A.G.phase==='k3_d2') return dreamsLine(A,gone(A.G)); return A.g('Sie redet mit dem Honigmann über den Preis von Diesel. Das ist jeden Samstag dasselbe Gespräch.'); }}}
 ];
 M.room('tepa',{ name:'Tepa', scape:'k3_tepa',
