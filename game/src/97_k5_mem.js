@@ -136,4 +136,31 @@ M.mem.k5_seite=function(b){ var w=b.w,h=b.h, x, y, i, k;
   // darunter, klein: die Zeile
   scrawl(b,'Pivara, 19. 4. 93.',58,81,GR[3]); scrawl(b,'Mali. Pazi na njega.',58,90,GR[2]);
   edgeDark(b,1.4); };
+
+// ================================================================ 4. „Der Aufbruch“ (Kapitel 3, ghost): Hotel Palma, Nacht auf den 14. Januar 1994
+// Das Treppenhaus, links die Treppe, in der Loge das Radio (warmes Licht), rechts die Glastür, draußen zwei Scheinwerfer und Abgas:
+// Vlados Lastwagen mit laufendem Motor. Das Mädchen steht unten an der Treppe, die Dose unter dem Arm, und sieht zur Tür.
+M.mem.k3_aufbruch=function(b){ var w=b.w,h=b.h, x, y, i, FL=86;
+  fill(b,0,0,w,FL,function(x,y){ return ra(R('k1 w0 w1 w2'),0.18+y/220+(fbm(x,y,14,5)-0.5)*0.16,x,y); });
+  fill(b,0,FL,w,h-FL,function(x,y){ var c=(((x>>3)+(y>>2))&1)?P.w1:P.w0; return bayer(x,y)<0.2?P.k1:c; }); b.hl(0,w-1,FL,P.k1);
+  // die Treppe links, nach oben ins Dunkel
+  for (i=0;i<9;i++){ var sx=8+i*11, sy=FL-6-i*7; b.rect(sx,sy,w>0?120-i*11:0,7,i%2?P.w2:P.w1); b.hl(sx,sx+120-i*11-1,sy,P.w3); }
+  for (i=0;i<9;i++){ var px=10+i*11, py=FL-14-i*7; b.vl(px,py,py+8,P.w3); } b.line(10,FL-14,98,FL-70,P.w3); b.line(10,FL-15,98,FL-71,P.w4);
+  // die Loge: ein Fenster mit warmem Licht, auf dem Brett das Radio
+  for (y=26;y<58;y++) for (x=128;x<170;x++) b.px(x,y,ra(R('y1 y2 y3 y4'),0.5-(y-26)/90+(fbm(x,y,6,2)-0.5)*0.2,x,y));
+  b.rect(126,24,46,2,P.w3); b.rect(126,58,46,3,P.w3); b.vl(126,24,60,P.w2); b.vl(171,24,60,P.w2);
+  b.rect(140,49,14,9,P.w1); b.rect(141,50,8,7,P.w0); b.px(151,52,P.y5); b.px(151,54,P.y4); b.hl(142,147,52,P.s3); b.vl(152,44,49,P.m2);   // das Radio
+  // die Glastür rechts, draußen Nacht, zwei Scheinwerfer und Abgas
+  var DX0=186, DX1=226, DY0=18;
+  for (y=DY0;y<FL;y++) for (x=DX0;x<DX1;x++){ var g=ra(R('n0 n1 n2'),0.3+(fbm(x,y,8,7)-0.5)*0.3,x,y);
+    [[198,60],[214,60]].forEach(function(q){ var d=Math.hypot(x-q[0],(y-q[1])*1.3); if (d<3) g=P.y5; else if (d<7 && bayer(x,y)<1-(d-3)/4) g=P.y4; else if (d<13 && bayer(x,y)<0.35*(1-(d-7)/6)) g=P.y3; });
+    var sm=fbm(x+3,y*1.6,7,11); if (y<56 && y>30 && sm>0.62 && bayer(x,y)<(sm-0.62)*3) g=P.m2; b.px(x,y,g); }
+  b.rect(DX0-3,DY0-3,DX1-DX0+6,3,P.w3); b.vl(DX0-3,DY0,FL,P.w3); b.vl(DX1+2,DY0,FL,P.w3); b.vl(DX0+19,DY0,FL,P.w2); b.hl(DX0,DX1-1,48,P.w2);
+  // ein Lichtstreifen der Scheinwerfer auf dem Boden
+  for (y=FL+1;y<h;y++) for (x=150;x<232;x++){ var k2=(x-150)/82-(y-FL)/40; if (k2>0.35 && k2<0.75 && bayer(x,y)<0.28) b.px(x,y,P.y2); }
+  // das Mädchen unten an der Treppe, die Dose unter dem Arm, der Blick zur Tür
+  var MX=158; if (!fig(b,MX,FL+10,S({nh:[3,-20],fh:[2,-21],ho:[1,0]}),'R','mala')) person(b,MX,FL+10,44,{dir:1,coat:[P.c1,P.c2,P.c0]});
+  b.rect(MX+1,FL-12,6,5,P.m3); b.hl(MX+1,MX+6,FL-12,P.m4); b.px(MX+5,FL-10,P.m1);                                                   // die Dose
+  M.light(b,M.lf.sum(M.lf.k(-0.08),M.lf.xband(120,232,0.16,-0.1)));
+  edgeDark(b,2.2); };
 })(M);

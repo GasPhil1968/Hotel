@@ -39,12 +39,18 @@ Nur der Autor kennt sie vollständig. Der Spieler erfährt sie Stück für Stüc
 
 **28. November 1993, Split.** Im Hotelregister steht „…ić, L., 17, Sarajevo, 28.11.1993, Abreise: –“ (Kapitel 1). Sie wartet auf den Bus, mit dem die Mutter nachkommen soll. Er kommt nicht.
 
+**13. Januar 1994, der Auslöser (Nachtrag 29.11.2026).** Am Abend kommt im Radio der Loge: kein Bus mehr aus Sarajevo, bis auf Weiteres. Der Bus, mit dem Nada nachkommen sollte, ist abgesagt. Lana sitzt die ganze Nacht auf der Treppe, mit der Dose. Ab jetzt wartet sie auf niemanden mehr; es bleibt nur das Versprechen an den Jungen. Am Freitag, 14. Januar, fährt sie mit Vlado (Kapitel 3: Ljerkas Anruf, Erinnerungsbild „Der Aufbruch“; Kapitel 5: Nada „Am dreizehnten Januar haben sie ihn abgesagt. Sie hatte niemanden mehr, auf den sie warten konnte. Nur noch Sie.“).
+
 **Januar 1994.** Lana bricht auf, zurück nach Sarajevo, über Mostar. Die Brücke ist nicht mehr da. In Skela läutet sie die Fährglocke, und keiner kommt (Bato). Sie hängt sich ans Seil und lässt los. Zlata findet sie im Schilf.
 - Sie lebt noch bis Samstag, am Herd. Sie sagt keinen Namen.
 - Sie sagt zwei Sätze: **„Sagt es keinem. Ich will selbst nach Hause kommen.“** und **„Mali čeka.“** Der Kleine wartet.
 - Zlata hält „Mali“ für ein Kind, einen Bruder. Gemeint ist der Junge mit den Kanistern und die erste Drei.
 
 **Warum sie an Marko hängt.** Nach der Geisterregel aus Kapitel 2 ist ein Toter an seine **Verabredung** gebunden, nicht an einen Ort (so bleibt auch Gerda in Kapitel 4 an ihrem „um drei“). Lana trägt zwei: **Zorans letzten Satz** („Pazi na njega“) und ihr eigenes Versprechen, die erste Drei. „Ich war nicht deine Leine. Ich war seine.“ Deshalb hängt sie seit dem Winter 1994 an Marko, „leer“, und wird sichtbar, als er sie im November 2011 in Split zum ersten Mal sieht.
+
+**Warum gerade November 2011 (Nachtrag 29.11.2026).** Am **11. November 2011** gleicht das Institut den Toten aus dem Grab an der Brauerei (exhumiert 2003, bei ihm die Flaschen DELIĆ) mit der Probe einer Familie Delić ab, Nadas Probe aus ihrer Suche nach Lana: nicht verwandt. Seitdem sucht jemand, wer an Lanas Platz liegt; da wacht sie auf. Zwei Tage später, am Sonntag, klopft sie: zweimal kurz, einmal lang. Marko hat seitdem Kopfweh und hört es als Klopfen in der Heizung (Kapitel 1). Kolar nennt das Datum harmlos in Kapitel 4, Mala sagt den Zusammenhang erst auf der Žuta tabija (Kapitel 5, Notiz `f5_wach`).
+
+**Warum Marko gerade sie vergessen hat (Nachtrag 29.11.2026).** Er verschüttet nicht den Vater, sondern die Botin: Sie hat ihm die Augen zugehalten, wusste, wer vorn lag, und hat es ihm nicht gesagt. „Ich war die, die es dir hätte sagen müssen. So eine vergisst man zuerst.“ Behalten hat er nur die Hand und die Stimme. Vor Kapitel 5 stockt er an Reizen, die er nicht einordnen kann: das Klopfen in der Heizung (K1), der blaue Kanister bei Hajra (K2: „Ich weiß, wie schwer der ist, wenn er voll ist. Woher weiß ich das?“), „Woher?“ (K3), die Hand vor den Augen beim Klopfen um 11:10 (K4).
 
 **Warum Zoran nie ein Geist war.** Er hatte nichts offen. Seine letzte Sorge hat er weitergegeben, an ein fremdes Mädchen.
 

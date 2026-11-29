@@ -229,7 +229,11 @@ async function translatePage(A){ await A.walk(188,106); await A.face('B'); A.sfx
 async function standUpDizzy(A){ if (A.flag('split.intro.desk')) return; A.setFlag('split.intro.desk'); await A.wait(400); await A.anim('steady'); A.sfx('creak');
   await A.m('…'); await A.m('Aufstehen, und der Boden gibt einen halben Schritt nach. Ich halte mich an der Tischkante fest.');
   await A.m('Das habe ich seit Sonntag. Der Jugo, sagt Vesna. In Split ist der Jugo an allem schuld.'); await A.wait(400);
-  await A.m('Wenn es bis Freitag nicht weg ist, gehe ich zum Arzt. Das sage ich auch seit Sonntag.'); }
+  await A.m('Wenn es bis Freitag nicht weg ist, gehe ich zum Arzt. Das sage ich auch seit Sonntag.');
+  // Kanon 11/2026: das Klopfen (zweimal kurz, einmal lang) – Marko stockt, ohne zu wissen warum (aufgelöst in Kapitel 5)
+  await A.wait(700); A.sfx('knock'); await A.wait(260); A.sfx('knock'); await A.wait(620); A.sfx('knock'); await A.wait(600);
+  await A.m('In der Heizung klopft es. Zweimal kurz, einmal lang.'); await A.wait(900);
+  await A.m('Ich halte die Luft an. Ich weiß nicht, warum.'); await A.wait(500); await A.m('Die Rohre. Im November klopfen sie immer.'); }
 async function lookTram(A){ await A.m('Auf der beschlagenen Scheibe hat jemand eine Straßenbahn gemalt. Mit dem Finger. Vorne eine Drei.'); A.note('m_tram');
   if (A.malaHere()) await A.g('Die Drei fährt bis ganz nach hinten.'); await A.wait(500); await A.m('Ich war es. Im Halbschlaf. Wer sonst.'); }
 async function boilWater(A){ await A.reach(); A.take('dzezvaW'); A.set('steam',A.gt+45000); A.sfx('boil'); await A.m('Wasser aufsetzen. Kein Kaffee diesmal. Nur Dampf.'); }

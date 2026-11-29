@@ -27,7 +27,9 @@ async function knock(A){ var G=A.G; if (F(A,'k4.p.knock')) return; A.setFlag('k4
     A.sfx('knock'); await A.wait(260); A.sfx('knock'); await A.wait(700); A.sfx('knock'); await A.wait(900);
     await A.narrate('Es klopft an der Wohnungstür. Von innen. Zweimal kurz, einmal lang.');
     await A.m('Mala?'); await A.wait(700); await A.g('Entschuldigung.'); await A.wait(500); await A.g('Das war meine Hand. Sie macht das manchmal.');
-    await A.m('Zweimal kurz, einmal lang.'); await A.wait(400); await A.g('So klopfe ich. Ich weiß nicht, seit wann.'); await A.wait(700); await A.g('Ich weiß auch nicht, für wen.');
+    await A.m('Zweimal kurz, einmal lang.'); await A.wait(500);
+    await A.narrate('Für einen Augenblick wird es dunkel vor meinen Augen. Als hielte mir einer die Hand davor. Dann ist es vorbei.'); await A.wait(500); await A.m('…Der Kopf. Nichts.'); await A.wait(400);
+    await A.g('So klopfe ich. Ich weiß nicht, seit wann.'); await A.wait(700); await A.g('Ich weiß auch nicht, für wen.');
     var c=await A.choose([{t:'(Die Tür aufmachen.)',id:'open',silent:true},{t:'Für jemanden, der aufmacht. Vielleicht.',id:'late'}],{title:'Mala'});
     if (c==='open'){ A.sfx('door'); await A.narrate('Ich mache die Wohnungstür auf. Draußen das leere Treppenhaus, unten das Radio von Frau Huber.'); await A.wait(400); await A.g('Ich bin doch schon drin.'); await A.m('Ich weiß.'); await A.g('Du hast trotzdem aufgemacht. Das ist schön.'); A.sfx('door'); }
     else { await A.wait(600); await A.g('Dann hat lange keiner aufgemacht.'); await A.wait(500); await A.g('Oder ich habe an der falschen Tür geklopft.'); await A.m('Heute bist du an der richtigen.'); await A.g('Heute.'); }

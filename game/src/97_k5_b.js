@@ -410,6 +410,12 @@ M.k5Tabija=async function(A){ var G=A.G, c=C();
   await A.wait(800); await A.m('Achtzehn Jahre.'); await A.wait(600); await A.g('Ja.');
   await A.wait(600); await A.m('Du warst bei mir, weil er es dir gesagt hat.');
   await A.wait(900); await A.g('Am Anfang.'); await A.wait(400); await A.g('Ich war leer. Ich wusste nicht, warum ich bei dir bin. Ich wusste nur, dass ich nicht weg darf.');
+  // Kanon 11/2026: warum jetzt, nach achtzehn Jahren (Kolar in Kapitel 4: „am elften November … kein Treffer“; Kapitel 1: das Klopfen in der Heizung)
+  await A.wait(800); await A.m('Und warum jetzt? Achtzehn Jahre warst du leer. Und dann, im November …');
+  await A.wait(900); await A.g('Im November haben sie ihn mit meiner Mutter verglichen. Ihr Blut neben seinen Knochen. Nicht verwandt.');
+  await A.wait(600); await A.g('Seitdem sucht einer, wer an meinem Platz liegt. Da bin ich aufgewacht.');
+  await A.wait(700); await A.g('Zwei Tage später hat dir der Kopf wehgetan. Das war ich. Ich habe geklopft. Zweimal kurz, einmal lang.');
+  await A.wait(800); await A.m('Die Heizung.'); await A.wait(500); await A.g('Die Heizung.'); A.note('f5_wach');
   var R=[ 'Seit Split weiß ich, dass ich bei dir sein will. Seit Mostar weiß ich, dass ich gehen könnte, und bleibe. Das war nicht er. Das war ich.',
           'Den Faden haben wir gemacht. Den hat er nicht gemacht. Er hat nur einen Satz gesagt.',
           'Ich habe es erst heute gewusst. Und heute hätte ich lieber nicht.' ];
@@ -418,6 +424,11 @@ M.k5Tabija=async function(A){ var G=A.G, c=C();
   for (var i=0;i<3;i++){ await A.wait(700); await A.g(R[ord[i]]); }
   A.note('f5_faden');
   await A.wait(900); await A.m('Er ist an deiner Stelle gestorben.'); await A.wait(700); await A.g('Und ich an seiner Sorge.');
+  // Kanon 11/2026: warum Marko gerade sie vergessen hat
+  await A.wait(1000); await A.m('Warum habe ich dich vergessen? Den Tag. Und dich ganz.');
+  await A.wait(900); await A.g('Ich habe dir die Augen zugehalten. Ich wusste, wer da vorn lag. Und ich habe es dir nicht gesagt.');
+  await A.wait(700); await A.g('Ich war die, die es dir hätte sagen müssen. So eine vergisst man zuerst.');
+  await A.wait(800); await A.m('Die Hand habe ich behalten.'); await A.wait(500); await A.g('Die Hand war nicht schuld.');
   await A.wait(1600); await A.narrate('Unten bellt ein Hund, dann ein zweiter, weiter weg.');
   await A.g('Bist du wütend?');
   var w=await A.choose([{t:'Ja.',id:'a'},{t:'Nicht auf dich.',id:'b'},{t:'(Schweigen.)',id:'c',silent:true}],{title:'Bist du wütend?'});

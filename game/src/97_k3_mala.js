@@ -172,6 +172,16 @@ M.k3LjerkaCall=async function(A){ if (F(A,'k3.d1.ljerka')) return; var G=A.G; A.
     await A.phoneVoice('„Die Kleine aus 31. Sie ist an einem Freitag im Januar weg, ohne Abschied. Mit Vlado, dem Raucher.“','ljerka');
     await A.phoneVoice('„Der hat für die Mostarer Mehl in die Dörfer an der Neretva gefahren. Ich habe es ihr verboten.“','ljerka'); A.note('v3_ljerka');
     if (G.malaOn){ await A.wait(500); await A.g('Sie hat es mir verboten.'); await A.wait(400); await A.g('Ich weiß es wieder. Sie hat unten an der Treppe gestanden, mit verschränkten Armen.'); }
+    // Kanon 11/2026: der Auslöser des Aufbruchs – der letzte Bus aus Sarajevo fällt aus
+    await A.wait(400); await A.phoneVoice('„Am Abend davor kam es im Radio. Kein Bus mehr aus Sarajevo. Keiner kommt mehr durch, bis auf Weiteres.“','ljerka');
+    await A.phoneVoice('„Sie hat die ganze Nacht unten auf der Treppe gesessen. Mit ihrer Blechdose. Am Morgen war sie weg.“','ljerka'); A.note('v3_radio');
+    if (G.malaOn){ await A.wait(600);
+      await A.memory({title:'Der Aufbruch',tint:'ghost',draw:M.mem&&M.mem.k3_aufbruch,lines:[
+        'Das Radio in der Loge. „Autobusi iz Sarajeva ne voze. Do daljnjeg.“ Keine Busse aus Sarajevo. Bis auf Weiteres.',
+        'Ich sitze auf der Treppe und zähle die Busse, die nicht kommen. Jeden Abend einen. Heute keinen mehr.',
+        'Wenn keiner kommt, muss ich fahren. Ich habe es versprochen.',
+        'Draußen läuft ein Motor. Einer, der nie ausgeht.']});
+      await A.wait(500); await A.g('Ich habe auf einen Bus gewartet. In Split. Er ist nicht gekommen.'); await A.wait(400); await A.g('Da bin ich selbst gefahren.'); }
     var c=await A.choose([{t:'Wie hieß er weiter? Vlado wie?',id:'name'},{t:'Woher kannte sie ihn?',id:'how'}],{title:'Ljerka'});
     if (c==='name') await A.phoneVoice('„Das weiß ich nicht. Vlado. Alle haben ihn Vlado genannt, oder den Raucher. Er hat im Hof gewartet, mit laufendem Motor, damit der nicht ausgeht.“','ljerka');
     else await A.phoneVoice('„Er hat bei uns geschlafen, wenn er in Split Mehl geholt hat. Im Keller, umsonst. Die Kleine hat ihm Tee gebracht. Den Tee von meinem Vater.“','ljerka');

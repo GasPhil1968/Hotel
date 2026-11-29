@@ -111,7 +111,12 @@ var HS=[
  {id:'cat',name:'Mačak',look:function(A){ return A.m(A.S.catAt==='window'?'Mačak, Hajras Kater, auf dem Fensterbrett. Er beobachtet die Stadt, als gehörte sie ihm.':'Mačak, Hajras Kater, schläft auf meinem Bett. Er war zuerst da.'); },
    talk:function(A){ return A.malaHere()?A.m('„Mic, mic.“ Mačak sieht an mir vorbei, genau dorthin, wo Mala steht, und schnurrt.'):A.m('„Mic, mic.“ Er öffnet ein Auge und schließt es wieder. Gespräch beendet.'); },take:'Er hat Krallen und Rechte.',
    g:{look:'Er sieht mich. Er schnurrt. Katzen sind die Einzigen, die keine Angst vor mir haben.'}},
- {id:'wardrobe',name:'Schrank',look:'Ein Kleiderschrank mit einem Spiegel innen. Darin meine zwei Hemden und Hajras Wintermäntel, die nach Mottenkugeln riechen.',open:'Meine zwei Hemden. Sie sehen einsam aus zwischen den Mänteln.',
+ {id:'wardrobe',name:'Schrank',look:async function(A){ await A.m('Ein Kleiderschrank mit einem Spiegel innen. Darin meine zwei Hemden und Hajras Wintermäntel, die nach Mottenkugeln riechen.');
+     if (!A.first('k2.kanister')) return;   // Kanon 11/2026: Marko stockt, ohne zu wissen warum (aufgelöst in Kapitel 5)
+     await A.wait(500); await A.m('Unten im Schrank ein blauer Plastikkanister. Zwanzig Liter, leer, der Deckel sauber zugeschraubt.'); await A.wait(800);
+     await A.m('Ich weiß, wie schwer der ist, wenn er voll ist. Wie der Griff in die Finger schneidet, nach dem dritten Absatz.'); await A.wait(700);
+     await A.m('Woher weiß ich das?'); if (A.malaHere()){ await A.wait(500); await A.g('Den hebt sie auf. Für den Fall.'); } },
+   open:'Meine zwei Hemden. Sie sehen einsam aus zwischen den Mänteln. Und unten der blaue Kanister.',
    g:{look:'Im Spiegel bin ich nicht. Das ist in Ordnung.'}},
  {id:'shelf',name:'Wandbord',look:'Ein Wandbord mit Hajras Kaffeegeschirr: Kupfertabletts, Fildžani, eine Zuckerdose, die aussieht wie eine kleine Moschee.',g:{look:'Sie hat alles behalten. Auch die Tassen von ihrem Mann.'}},
  {id:'rug',name:'Teppich',look:'Ein Kelim, rot und blau, mit einem Muster, das sich wiederholt, bis man denkt, es hört nie auf.',g:{look:'Das Muster geht weiter, wenn man nicht hinsieht. Wie hier alles.'}}

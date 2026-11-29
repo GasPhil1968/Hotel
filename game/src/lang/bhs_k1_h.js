@@ -71,6 +71,9 @@ M.trAdd('bhs', {
   'Aufstehen, und der Boden gibt einen halben Schritt nach. Ich halte mich an der Tischkante fest.': 'Ustanem, a pod popusti za pola koraka. Uhvatim se za rub stola.',   // Marko
   'Das habe ich seit Sonntag. Der Jugo, sagt Vesna. In Split ist der Jugo an allem schuld.': 'To imam od nedjelje. Jugo, kaže Vesna. U Splitu je jugo kriv za sve.',   // Marko
   'Wenn es bis Freitag nicht weg ist, gehe ich zum Arzt. Das sage ich auch seit Sonntag.': 'Ako ne prođe do petka, idem doktoru. I to govorim od nedjelje.',   // Marko (wie in der Bar: „Ako ne prođe do petka.“)
+  'In der Heizung klopft es. Zweimal kurz, einmal lang.': 'U radijatoru kucka. Dvaput kratko, jednom dugo.',   // Marko (Kanon 11/2026)
+  'Ich halte die Luft an. Ich weiß nicht, warum.': 'Zadržim dah. Ne znam zašto.',   // Marko
+  'Die Rohre. Im November klopfen sie immer.': 'Cijevi. U novembru uvijek kuckaju.',   // Marko
   // ---------------------------------------------------------------- Nachruf: sachlicher Satz oder genaues Detail (wie Zeitung und Auftragsnotiz)
   'Und die Menschen um sie herum? Die Stadt schreibt: keine Kontakte.': 'A ljudi oko nje? Grad piše: bez kontakata.',   // Marko
   '„Angehörige sind nicht bekannt.“ So steht es in der Notiz.': '„Nema poznate rodbine.“ Tako piše u bilješci.',   // Option (Beschriftung)

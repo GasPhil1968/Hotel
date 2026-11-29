@@ -182,6 +182,9 @@ M.k4KolarCall=async function(A){ var G=A.G; if (F(A,'k4.d2.kolar')) return; var 
       await A.phoneVoice('„Wir haben trotzdem einen Kandidaten. Ein Grab ohne Namen an der Brauerei in Sarajevo, April dreiundneunzig. Exhumiert zweitausenddrei.“','kolar'); }
     // Saat für Kapitel 5 (design/K5_ENTHUELLUNG.md §2): der Satz muss hier harmlos klingen; niemand im Spiel kennt Malas Namen
     await A.wait(600); await A.phoneVoice('„Zuerst dachten wir, er heißt Delić. Bei ihm lagen zwei Flaschen mit diesem Namen. Dann der Rechenschieber. Eingeritzt: Z. V.“','kolar'); A.note('z4_kolar');
+    // Kanon 11/2026: der Auslöser für 2011 (aufgelöst in Kapitel 5, Žuta tabija)
+    await A.wait(500); await A.phoneVoice('„Im November haben wir ihn mit einer Familie Delić abgeglichen. Am elften. Kein Treffer. Seitdem suchen wir, wer er wirklich ist.“','kolar');
+    if (gHere(A)){ await A.wait(700); await A.g('Am elften November.'); await A.wait(500); await A.g('Ich weiß nicht, warum ich mir das merke.'); }
     if (!y){ await A.wait(700); await A.phoneVoice('„Und es gibt eine Probe aus München. Von zweitausendvier. Von wem, darf ich Ihnen nicht sagen. Sie gehört nicht Ihnen.“','kolar'); }
     await A.wait(1000); await A.narrate('Ein Rechenschieber. Er hat damit sogar die Einkaufsliste ausgerechnet.');
     var b=await A.choose([{t:'Das ist er.',id:'is'},{t:'Ein Rechenschieber.',id:'slide'},{t:'(Schweigen.)',id:'quiet',silent:true}],{title:'Frau Kolar'});

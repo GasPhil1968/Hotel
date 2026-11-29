@@ -54,6 +54,7 @@ n('l3_oven','l3','Malas Nacht','Samstag','Am Vormittag hat sie einmal die Augen 
 // ---------------------------------------------------------------- Der Fahrer
 n('v3_mate','v3','Der Fahrer','„Rajić? Der Raucher?“','Mate im Café: „Rajić? Der Raucher? Ist früher Mehl gefahren. Seit dem Krieg fährt er nachts nicht mehr. Vulkanizer hinter dem Bulevar.“',{p:'p:mate'});
 n('v3_ljerka','v3','Der Fahrer','„Mit Vlado, dem Raucher“','Ljerka: „Die Kleine aus 31 ist an einem Freitag im Januar weg, ohne Abschied. Mit Vlado, dem Raucher. Der hat für die Mostarer Mehl in die Dörfer an der Neretva gefahren. Ich habe es ihr verboten.“',{p:'p:ljerka'});
+n('v3_radio','v3','Der Fahrer','Kein Bus mehr','Ljerka: Am Abend davor kam im Radio, dass kein Bus mehr aus Sarajevo durchkommt. Die Kleine saß die ganze Nacht auf der Treppe, mit ihrer Blechdose. Mala: „Ich habe auf einen Bus gewartet. Er ist nicht gekommen. Da bin ich selbst gefahren.“',{p:'p:ljerka'});
 n('v3_where','v3','Der Fahrer','Vlado Rajić','Vlado, der Raucher, heißt Rajić. Er hat einen Vulkanizer hinter dem Bulevar, auf dem Westufer.',{p:'p:taxist'});
 n('v3_denial','v3','Der Fahrer','„Nie.“','Vlado Rajić, Vulkaniseur: „Ich habe nie jemanden mitgenommen. Nie.“',{p:'p:vlado'});
 n('v3_cab','v3','Das Führerhaus','Sie hat ihn gezeichnet','Nachhall im Führerhaus des TAM: Sie zeichnet ihn im Licht des Armaturenbretts. „Halt still.“ – „Ich fahre.“ – „Dann fahr still.“',{p:'p:mala'});

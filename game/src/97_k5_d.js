@@ -275,6 +275,9 @@ async function pageScene(A){ var N=A.npc('nada'), G=A.G;
   await A.wait(1200); await A.narrate('Nada setzt sich. Ich erzähle ihr die Brauerei. Den Mann in der blauen Jacke, die Flaschen, „Sad jeste“. Sie hört bis zum Ende zu und sagt nichts.');
   await A.wait(900); await N.say('Znači, vaš otac je …'); await A.m('„Dann hat Ihr Vater …“'); await A.wait(1200); await A.narrate('Sie spricht den Satz nicht zu Ende.');
   await A.wait(700); await N.say('I ona je onda išla nazad. U januaru. Zbog vas.'); await A.m('„Und dann ist sie zurückgefahren. Im Januar. Wegen Ihnen.“');
+  // Kanon 11/2026: der Auslöser des Aufbruchs aus Split
+  await A.wait(800); await N.say('Ja sam trebala doći za njom. Sljedećim autobusom. Trinaestog januara su ga otkazali.'); await A.m('„Ich sollte ihr nachkommen. Mit dem nächsten Bus. Am dreizehnten Januar haben sie ihn abgesagt.“');
+  await A.wait(700); await N.say('Nije imala više na koga čekati. Samo na vas.'); await A.m('„Sie hatte niemanden mehr, auf den sie warten konnte. Nur noch Sie.“');
   await A.wait(700); await A.m('Ja.'); await A.wait(900); await A.narrate('Mehr kann ich nicht sagen.');
   var c=await A.choose([{t:'(Die Seite nehmen.)',id:'take',silent:true},{t:'Sie gehört Ihnen.',id:'give'}],{title:'Nada hält mir die Seite hin'});
   if (c==='give'){ await N.say('Ne. Uzmite je. Ona ju je za vas crtala.'); await A.m('„Nein. Nehmen Sie sie. Sie hat sie für Sie gezeichnet.“'); }
