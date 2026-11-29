@@ -1,6 +1,8 @@
 /* ===== 13_k3_notes.js — Kapitel 3: Notizen, Schlussfolgerungen (A+B=C, C+D=E), Widersprüche, Antworten bei falschen Verbindungen =====
-   Fälle: p3 Ankunft · l3 Lanas Nacht (das ganze Kapitel) · v3 Der Fahrer · a3 Die Glocke (Skela, Bato) · b3 Der Bus aus München (Mate) · e3 Epilog.
-   Aus Kapitel 2 übernommen: k3_c_* (Fall l3). IDs fest, siehe game/K3_SPEC.md §8. */
+   Fälle: p3 Ankunft · l3 Malas Nacht (das ganze Kapitel) · v3 Der Fahrer · a3 Die Glocke (Skela, Bato) · b3 Der Bus aus München (Mate) · e3 Epilog.
+   Aus Kapitel 2 übernommen: k3_c_* (Fall l3). IDs fest, siehe game/K3_SPEC.md §8.
+   Kanon geändert 11/2026 (design/KANON_MALA.md, design/K3_UMBAU.md): Kapitel 3 kennt keinen Namen außer „Mala“. k3_c_name, k3_c_missing und
+   k3_c_promise gibt es nicht mehr (Spielstände: Migration in 96_k3_story.js); l3_onetrail und l3_twosearches behalten ihre IDs mit neuem Inhalt. */
 (function(M){
 'use strict';
 var N={};
@@ -9,19 +11,19 @@ function flag(k){ return function(G){ return !!G.flags[k]; }; }
 function has(G,id){ return G.notes.indexOf(id)>=0; }
 // ---------------------------------------------------------------- Aus Sarajevo (Kapitel 2)
 n('k3_c_bridge','l3','Aus Sarajevo','Malas Splitter','Aus Sarajevo: Malas letzter Splitter. Ein Lastwagen, Mehlsäcke, Decken, Diesel. „Der Fahrer hat geraucht und nichts gesagt.“ Ein Fluss, grün und laut, tief unten. Eine Brücke, die nicht mehr da war. Wasser.',{p:'p:mala'});
-n('k3_c_name','l3','Aus Sarajevo','Ich habe ihr den Namen gegeben','Aus Sarajevo: Lana Delić vom neunten Stock. Sie nannte mich Mali, ich sie Mala. Den Namen habe ich ihr gegeben.',{p:'p:mala'});
-n('k3_c_missing','l3','Aus Sarajevo','Vermisst','Aus Sarajevo: Nada: „Sie ist nie angekommen. Für das Rote Kreuz ist sie vermisst. Seit siebzehn Jahren.“',{p:'p:nada'});
-n('k3_c_promise','l3','Aus Sarajevo','„Bring sie nach Hause“','Aus Sarajevo: Ich habe Nada versprochen, Lana nach Hause zu bringen. Ich habe „Ja“ gesagt, bevor sie fertig geweint hatte.',{p:'p:nada'});
+n('k3_c_mala','l3','Aus Sarajevo','„Mala reicht“','Seit Split: Sie hat gesagt, sie heißt Mala. „Mala reicht.“ Ich habe gesagt: Das ist kein Name, so sagt man zu kleinen Mädchen. Einen anderen hat sie nicht. Im Register vom Palma steht nur: „…ić, L., 17“.',{p:'p:mala'});
+n('k3_c_tickets','l3','Aus Sarajevo','Zwei Fahrscheine','Aus Sarajevo: In Malas Dose liegen zwei Fahrscheine für die Drei. Auf der Rückseite: „Za prvu trojku poslije rata. 12.11.93.“ Für die erste Drei nach dem Krieg. Einer ist für sie. Einer ist für jemanden.',{p:'p:mala'});
+n('k3_c_bus','l3','Aus Sarajevo','Die Busnacht','Aus Sarajevo: Im November dreiundneunzig hat man sie in einen Bus aus der Stadt gesetzt. Sie wollte nicht. „Ich habe jemandem etwas versprochen, der nicht mehr fragen kann.“ Wem, weiß sie nicht mehr.',{p:'p:mala'});
 // ---------------------------------------------------------------- Ankunft
-n('p3_sms','p3','Ankunft','Nadas SMS','SMS von Nada: „Jesi li stigao? N.“ Bist du angekommen?',{p:'i:mobitel'});
+n('p3_sms','p3','Ankunft','Hajras SMS','SMS von Hajra: „Jesi li stigao??? H.“ Bist du angekommen? Mit drei Fragezeichen.',{p:'i:mobitel'});
 n('p3_munich','p3','Ankunft','München, samstags','Auf der Abfahrtstafel: „MÜNCHEN · subota“. Jeden Samstag einer nach München. Und jeden Samstag einer zurück.',{p:'p:mala'});
 n('p3_history','p3','Ankunft','Die Brücke fiel 1993','Dino: Die Alte Brücke fiel im November 1993. Danach hing eine Seilbrücke da, von spanischen Pionieren. 2004 haben sie sie wieder aufgebaut, Stein für Stein.',{p:'p:dino'});
-// ---------------------------------------------------------------- Lanas Nacht: die Brücke
+// ---------------------------------------------------------------- Malas Nacht: die Brücke
 n('l3_mybridge','l3','Die Brücke','Malas Brücke stand im Wasser','Mala am Brückenkopf: „Meine stand im Wasser. Auf Stümpfen, im Licht vom Lastwagen. Wie abgebrochene Zähne.“',{p:'p:mala'});
 n('l3_onearch','l3','Die Brücke','Ein einziger Bogen','Die Alte Brücke ist ein einziger Steinbogen, von Fels zu Fels. Kein Pfeiler im Fluss. So war sie vor dem Krieg, und so ist sie wieder. Sie stand nie im Wasser.',{p:'p:dino'});
 n('l3_notbridge','l3','Die Brücke','Nicht die Alte Brücke','Malas Brücke stand auf Pfeilern im Wasser. Die Alte Brücke hatte nie einen. Zerstört oder nicht: Es war nicht die Alte Brücke.',{p:'p:mala'});
 n('l3_uncounted','l3','Die Brücke','Eine Brücke, die keiner gezählt hat','Eine Brücke auf Pfeilern, die nicht mehr da war, an einem Fluss, grün und laut, tief unten. Eine Brücke, die keiner gezählt hat. Irgendwo flussab.',{p:'p:mala'});
-// ---------------------------------------------------------------- Lanas Nacht: die Leine und die Peilung
+// ---------------------------------------------------------------- Malas Nacht: die Leine und die Peilung
 n('l3_down','l3','Die Leine','Spur: Die Leine zeigt flussab','Mala: „Sie zeigt nicht auf die Brücke. Flussab. Aus der Stadt hinaus.“ Eine Richtung. Woran die Leine hängt, ist offen.',{p:'p:mala'});
 n('l3_onedir','l3','Die Leine','Eine Richtung reicht nicht','Am Ufer nach Süden kommen wir nicht weit. Mala: „Weiter nicht. Nicht ohne dich.“ Eine Richtung reicht nicht. Ich brauche einen zweiten Blick.',{p:'p:mala'});
 n('l3_m1','l3','Die Peilung','Erste Messung: Brückenkopf','Vom Brückenkopf am Ostufer: Malas Leine zeigt zwischen zwei Landmarken hindurch, nach Süden. Auf dem Plan ein schmaler Fächer.',{p:'i:plan'});
@@ -35,20 +37,20 @@ n('l3_current','l3','Die Peilung','Die Strömung','Dino: „Was in Mostar in den
 n('l3_city','l3','Die Leine','Die Leine zeigt in die Stadt','Samstagmorgen, Mala: „Sie zeigt heute woandershin. In die Stadt.“ Gestern zeigte sie nach Skela, heute in die Altstadt.',{p:'p:mala'});
 n('l3_person','l3','Die Leine','Ein Mensch, kein Ort','Ein Ort wandert nicht. Die Leine hängt an einem Menschen, der heute in der Stadt ist und sonst in Skela.',{p:'p:mala'});
 n('l3_tepa','l3','Die Leine','Markttag','Maja: „Samstags kommen die Leute aus den Dörfern auf die Tepa.“',{p:'p:maja'});
-n('l3_eggwoman','l3','Die Leine','Die Eierfrau kennt eine Mala','Auf der Tepa, eine alte Frau mit Eiern und Walnüssen. Auf „Lana Delić“ sagt sie „Ne“. Auf „Mala“ fällt ihr ein Ei herunter. „Ko ste vi?“ Dann packt sie zusammen und geht.',{p:'p:zlata'});
+n('l3_eggwoman','l3','Die Leine','Die Eierfrau kennt eine Mala','Auf der Tepa, eine alte Frau mit Eiern und Walnüssen. Auf das L. aus dem Register sagt sie „Ne“. Auf „Mala“ fällt ihr ein Ei herunter. „Ko ste vi?“ Dann packt sie zusammen und geht.',{p:'p:zlata'});
 n('l3_dreams','l3','Die Leine','„Treću noć“','Mala, an der Nachbarin: Die Eierfrau sagt leise: „Sanjam je opet. Treću noć.“ Ich träume wieder von ihr. Die dritte Nacht.',{p:'p:mala'});
 n('l3_zlata_gone','l3','Die Leine','Die Eierfrau ist fort','Der Stand der Eierfrau ist leer. Mala: „Die Leine geht ihr nach. Aus der Stadt hinaus, nach Süden.“',{p:'p:mala'});
-// ---------------------------------------------------------------- Lanas Nacht: zwei Namen
+// ---------------------------------------------------------------- Malas Nacht: zwei Namen (Kanon 11/2026: Mala und ein L., sonst kein Name)
 n('l3_ljerka_pic','l3','Zwei Namen','„Unterschrieben mit Mala“','Ljerka am Telefon: „Unter meiner Tür lag morgens ein Bild von meinem Vater. Mit seinem Teeglas. Unterschrieben mit Mala.“',{p:'p:ljerka'});
 n('l3_key31','l3','Zwei Namen','Der Schlüssel von 31','Ljerka: „Der Schlüssel von 31 fehlt seitdem.“',{p:'p:ljerka'});
 n('l3_abreise','l3','Zwei Namen','„Was hätte ich schreiben sollen?“','Ljerka: „Bei Abreise habe ich nichts eingetragen. Was hätte ich schreiben sollen? Weggelaufen?“',{p:'p:ljerka'});
-n('l3_onetrail','l3','Zwei Namen','Mala und Lana sind eine Spur','Sie hat sich Mala genannt. Den Namen habe ich ihr gegeben. Wer sie in ihren letzten Tagen kannte, kannte Mala, nicht Lana Delić. Ich bin der Einzige, der weiß, dass das eine ist.',{p:'p:mala'});
-n('l3_twosearches','l3','Zwei Namen','Zwei Suchen, die sich nie trafen','Nada sucht seit siebzehn Jahren Lana Delić. Die Spuren liegen unter „Mala“. Das ist ein Grund, warum man sie nicht fand. Vielleicht nicht der einzige.',{p:'p:nada'});
-// ---------------------------------------------------------------- Lanas Nacht: was geschah
-n('l3_survived','l3','Lanas Nacht','Sie hat den Fluss überlebt','Die Decke kommt aus Zlatas Haus, und Mala hat in ihr gelegen, an einem Herd, zitternd. Lana ist nicht im Fluss gestorben. Zlata hat sie lebend gefunden.',{p:'p:mala'});
-n('l3_rope','l3','Lanas Nacht','Das Seil','Lana hat Vlado weggeschickt. Sie hat dreimal geläutet, drüben ging ein Licht an und wieder aus. Dann hat sie sich an das Fährseil gehängt, Hand über Hand. In der Mitte hat sie losgelassen.',{p:'p:mala'});
-n('l3_bells','l3','Lanas Nacht','Darum die Glocken','Mala am linken Ufer: „Darum die Glocken. Ich habe geläutet, und keiner kam.“ Heute ist einer gekommen.',{p:'p:mala'});
-n('l3_oven','l3','Lanas Nacht','Samstag','Am Vormittag hat sie einmal die Augen aufgemacht. „Kako se zoveš, dušo?“ – „Mala.“ Sie hat gebeten: „Sagt es keinem. Ich will selbst nach Hause kommen.“ Am Samstag ist sie am Herd gestorben, in die Decken gewickelt.',{p:'p:zlata'});
+n('l3_onetrail','l3','Zwei Namen','Mala heißt Kleine','Unterwegs hat sie sich nur Mala genannt. Bei Ljerka, bei Vlado, bei mir. Mala heißt Kleine. Jede kann so heißen. Wer sie zuletzt gesehen hat, kannte Mala, nicht das Mädchen mit dem L.',{p:'p:mala'});
+n('l3_twosearches','l3','Zwei Namen','Ein Grab ohne Namen','Wer sie unter ihrem richtigen Namen sucht, findet keine Mala. Und wer Mala findet, findet keinen Namen. Den muss jemand anders herausfinden. Die Vermisstenstelle in Mostar, am Montag.',{p:'p:mala'});
+// ---------------------------------------------------------------- Malas Nacht: was geschah
+n('l3_survived','l3','Malas Nacht','Sie hat den Fluss überlebt','Die Decke kommt aus Zlatas Haus, und Mala hat in ihr gelegen, an einem Herd, zitternd. Sie ist nicht im Fluss gestorben. Zlata hat sie lebend gefunden.',{p:'p:mala'});
+n('l3_rope','l3','Malas Nacht','Das Seil','Mala hat Vlado weggeschickt. Sie hat dreimal geläutet, drüben ging ein Licht an und wieder aus. Dann hat sie sich an das Fährseil gehängt, Hand über Hand. In der Mitte hat sie losgelassen.',{p:'p:mala'});
+n('l3_bells','l3','Malas Nacht','Darum die Glocken','Mala am linken Ufer: „Darum die Glocken. Ich habe geläutet, und keiner kam.“ Heute ist einer gekommen.',{p:'p:mala'});
+n('l3_oven','l3','Malas Nacht','Samstag','Am Vormittag hat sie einmal die Augen aufgemacht. „Kako se zoveš, dušo?“ – „Mala.“ Dann: „Mali čeka.“ Der Kleine wartet. Und sie hat gebeten: „Sagt es keinem. Ich will selbst nach Hause kommen.“ Am Samstag ist sie am Herd gestorben, in die Decken gewickelt.',{p:'p:zlata'});
 // ---------------------------------------------------------------- Der Fahrer
 n('v3_mate','v3','Der Fahrer','„Rajić? Der Raucher?“','Mate im Café: „Rajić? Der Raucher? Ist früher Mehl gefahren. Seit dem Krieg fährt er nachts nicht mehr. Vulkanizer hinter dem Bulevar.“',{p:'p:mate'});
 n('v3_ljerka','v3','Der Fahrer','„Mit Vlado, dem Raucher“','Ljerka: „Die Kleine aus 31 ist an einem Freitag im Januar weg, ohne Abschied. Mit Vlado, dem Raucher. Der hat für die Mostarer Mehl in die Dörfer an der Neretva gefahren. Ich habe es ihr verboten.“',{p:'p:ljerka'});
@@ -110,9 +112,10 @@ n('b3_dida','b3','Die Briefe','So wollte er heißen','„Opa“ hat Lena geschri
 // ---------------------------------------------------------------- Epilog
 n('e3_father','e3','Der Vater','Ich habe ihn nie gesucht','Mala: „Hast du deinen Vater gesucht? Damals?“ – „Nein.“ – „Warum nicht?“ – „Weil ich wusste, dass er tot ist.“ – „Woher?“ Darauf habe ich nichts gesagt.',{p:'p:mala'});
 n('e3_kolar','e3','Der Vater','„Und Sie?“','Frau Kolar: „Und Sie? Haben Sie jemanden?“',{p:'p:kolar'});
-n('e3_avoid','e3','Der Vater','Damit ich ihn nicht suchen muss','Ich suche eine Vermisste für eine Mutter, und den eigenen Vater habe ich nie gesucht. Mala: „Du suchst mich, damit du ihn nicht suchen musst.“',{p:'p:mala'});
+n('e3_avoid','e3','Der Vater','Damit ich ihn nicht suchen muss','Ich suche den Namen einer Fremden, und den eigenen Vater habe ich nie gesucht. Mala: „Du suchst mich, damit du ihn nicht suchen musst.“',{p:'p:mala'});
 n('e3_mothersample','e3','Der Vater','Die Probe der Mutter','Frau Kolar: „Lebt Ihre Mutter?“ Ihre Probe hilft nur zusammen mit der eines Kindes, meiner oder Anas. „Wir suchen. Wenn er gefunden wurde, können wir ihn zuordnen.“',{p:'p:kolar'});
-n('e3_since','e3','Der Vater','Seit dem Winter','Mala, auf der Brücke: „Danach war ich bei dir. In Vratnik, im Winter. Dann Split. Dann hast du den Karton zugeklebt. Dann war ich leer.“',{p:'p:mala'});
+n('e3_since','e3','Der Vater','Seit dem Winter','Mala, auf der Brücke: „Danach war ich bei dir. In Vratnik, im Winter. Wie ich hingekommen bin, weiß ich nicht. Dann Split. Dann hast du den Karton zugeklebt. Dann war ich leer.“ Warum bei mir? Das weiß sie auch nicht.',{p:'p:mala'});
+n('e3_nn','e3','Die Unbekannte','„NN, nannte sich Mala“','Frau Kolar beantragt die Exhumierung einer Unbekannten: „NN, nannte sich Mala. Gestorben am 15. 1. 1994 in Skela.“ Ihre Probe geht in den Abgleich, mit den Proben aller Familien, die suchen.',{p:'p:kolar'});
 // ---------------------------------------------------------------- Ausbau (design/K3_AUSBAU.md): Vera, das Lied, Mates Mappe, der Bleistift
 n('v3_blatt','v3','Die Schublade','Das Blatt hat die Tante','Kata: In der Mappe „TAM 4500“ ist alles außer dem Werkspapier. Der Lastwagen war von ihrem Onkel; das Blatt hat die Tante. Vera, drüben, am Markt. Vater und Tante reden seit vierundneunzig nicht.',{p:'p:kata'});
 n('v3_bed','v3','Zwei Fassungen','Das Bett war gemacht','Vera Rajić, Vlados Schwester: Im Januar vierundneunzig sagte Vlado, er bringe ein Mädchen aus Split. Sie machte ein Bett. Niemand kam. Am Morgen saß er im Führerhaus und sagte: „Ich habe nie jemanden mitgenommen.“',{p:'p:susjeda'});
@@ -135,23 +138,23 @@ n('b3_folder','b3','Die Briefe','Zdravkos Schublade','Mala sieht durch das Holz 
 n('b3_coming','b3','Die Briefe','Er wollte kommen','In Mates Mappe: eine Fahrkarte Mostar–München für den 14. März 2010, gekauft am Zwölften. Und ein Brief: „Dragi Davore, dolazim.“ Er ist am Zwölften gestorben.',{p:'p:mate'});
 n('v3_glove','v3','Das Führerhaus','Das Handschuhfach','Mala sieht durch das Blech: Im Handschuhfach des TAM ein Heft voller Zahlen. Und im Radio steckt eine Kassette. Seit siebzehn Jahren.',{p:'p:mala'});
 n('v3_log','v3','Das Führerhaus','Plus eins','Vlados Fahrtenbuch: 14. Januar 1994, Split–Skela, vierzig Sack Mehl, zweihundert Decken, „+1“. 15. Januar, 02:00 Skela: „nitko“. Er ist um zwei zurückgefahren und hat es aufgeschrieben wie eine Lieferung.',{p:'i:putni_nalog'});
-n('v3_tape','v3','Das Führerhaus','„za put · Mala“','Lanas Kassette aus dem Autoradio des TAM, im Taxi abgespielt: das Lied vom Fenster, vom Radio aufgenommen. Für die Fahrt.',{p:'p:mala'});
+n('v3_tape','v3','Das Führerhaus','„za put · Mala“','Malas Kassette aus dem Autoradio des TAM, im Taxi abgespielt: das Lied vom Fenster, vom Radio aufgenommen. Für die Fahrt.',{p:'p:mala'});
 n('v3_battery','v3','Die Schublade','Zwei Batterien','Kata: Der TAM braucht zwei Batterien, vierundzwanzig Volt. Eine ist neu, die zweite tot. Sonntag. Niemand verkauft eine.',{p:'p:kata'});
 n('v3_sack','v3','Das Führerhaus','Mehl aus Split','Ein Stück Jute aus der Hütte in Skela: „BRAŠNO · 50 kg · SPLIT · XII 1993“. Das Mehl aus Vlados Ladung ist noch da. Zu Stein geworden.',{p:'i:vreca'});
 n('a3_box','a3','Der Fährmann','Batos Blechkiste','Mala sieht durch das Blech der Kiste unter der Ruderbank: ein Heft in Batos Schrift, siebzehn Jahre, eine Zeile pro Tag. Verschlossen mit einem kleinen Schloss.',{p:'p:mala'});
 n('a3_book','a3','Der Fährmann','„Nisam išao“','Batos Fährbuch, 15. Januar 1994, Nacht: „zvono 3× · nisam išao · ‚vojnik‘“. Er hat die Schläge gezählt und aufgeschrieben, dass er nicht gefahren ist. Er war wach.',{p:'i:knjiga_skele'});
 n('a3_asked','a3','Der Fährmann','„Rajić pita za curu“','Batos Fährbuch, 16. Januar 1994: Rajić fragt nach dem Mädchen. Er hat gesagt: niemand.',{p:'i:knjiga_skele'});
 n('a3_donor','a3','Skela','V. Rajić, Mostar','Auf der Spendertafel der neuen Brücke von 1998, zwischen den Namen aus Skela und aus der Welt: „V. Rajić, Mostar“.',{p:'p:mala'});
-n('a3_mypencil','a3','Zlata','Mein Bleistift','Zlata hat mir den Bleistift gegeben, für die Mutter. Mala: „Meiner. Ich habe immer daran gekaut. Den hast du jetzt. Mehr von mir hat keiner.“',{p:'p:mala'});
+n('a3_mypencil','a3','Zlata','Mein Bleistift','Zlata hat mir den Bleistift gegeben, für den, der sie sucht. Nicht für mich. Mala: „Meiner. Ich habe immer daran gekaut. Den hast du jetzt. Mehr von mir hat keiner.“',{p:'p:mala'});
 M.defineNotes(N);
 // ---------------------------------------------------------------- Gruppen und Erledigung
 /* Prüfbericht K3-05: Regel 2 – die zweite Batterie ist tot (ohne Ersatz kein Start); Regel 1 (alte Spielstände) – schwach (drei Versuche) */
 Object.defineProperty(M.NOTES.v3_battery,'t',{configurable:true,enumerable:true,get:function(){ var G=M.GS, r2=!!(M.k3R2&&G&&M.k3R2(G));
   return r2?'Kata: Der TAM braucht zwei Batterien hintereinander, vierundzwanzig Volt. Eine ist neu, die zweite ist tot. Ohne Ersatz dreht der Anlasser nicht. Eine Autobatterie würde für einmal Anlassen reichen. Sonntag, kein Laden hat offen.'
     :'Kata: Der TAM braucht zwei Batterien hintereinander, vierundzwanzig Volt. Eine ist neu, die zweite ist schwach. Mit Glück springt er beim dritten Mal an, mit einer zweiten beim ersten. Sonntag. Niemand verkauft eine.'; }});
-M.NOTE_GROUPS.p3=['Ankunft']; M.NOTE_GROUPS.l3=['Die Brücke','Die Peilung','Die Leine','Zwei Namen','Lanas Nacht','Aus Sarajevo'];
+M.NOTE_GROUPS.p3=['Ankunft']; M.NOTE_GROUPS.l3=['Die Brücke','Die Peilung','Die Leine','Zwei Namen','Malas Nacht','Aus Sarajevo'];
 M.NOTE_GROUPS.v3=['Der Fahrer','Das Führerhaus','Die Schublade','Zwei Fassungen']; M.NOTE_GROUPS.a3=['Skela','Der Fährmann','Die Lichtprobe','Zlata'];
-M.NOTE_GROUPS.b3=['Mate','Die Zelenikas','Die Briefe','Das Lied','Der Stein','Die Garage']; M.NOTE_GROUPS.e3=['Der Vater'];
+M.NOTE_GROUPS.b3=['Mate','Die Zelenikas','Die Briefe','Das Lied','Der Stein','Die Garage']; M.NOTE_GROUPS.e3=['Der Vater','Die Unbekannte'];
 function by(id,list){ var x=M.NOTES[id]; x.doneBy=(x.doneBy||[]).concat(list); }
 function done(id,fn){ M.NOTES[id].doneIf=fn; }
 function after(f){ return function(G){ return !!G.flags[f]; }; }
@@ -159,7 +162,7 @@ function after(f){ return function(G){ return !!G.flags[f]; }; }
 by('l3_mybridge',['l3_notbridge']); by('l3_onearch',['l3_notbridge']); by('l3_notbridge',['l3_uncounted']);
 by('l3_m1',['l3_flat']); by('l3_m2',['l3_flat']); by('l3_flat',['l3_area']); by('l3_m3',['l3_area']); by('l3_area',['l3_skela']); by('l3_oldmap',['l3_skela']);
 by('l3_onedir',['l3_flat']); by('l3_down',['l3_city']); by('l3_city',['l3_person']); by('l3_skela',['l3_person']);
-by('v3_mala',['l3_onetrail']); by('l3_ljerka_pic',['l3_onetrail']); by('l3_onetrail',['l3_twosearches']);
+by('v3_mala',['l3_onetrail']); by('l3_ljerka_pic',['l3_onetrail']); by('l3_onetrail',['l3_twosearches']); by('k3_c_mala',['l3_onetrail']);
 by('v3_sent',['v3_who']); by('v3_mala_left',['v3_who']);
 by('a3_thrice',['a3_awake']); by('a3_slept',['a3_awake']); by('a3_voice',['a3_girl']); by('a3_pencil',['a3_girl']); by('a3_bell3',['a3_lightseq']);
 by('a3_blanket',['l3_survived']); by('a3_fromzlata',['l3_survived']); by('a3_lightseq',['a3_lightroom']); by('a3_roof',['a3_lightseq']);
@@ -186,7 +189,10 @@ done('v3_who',after('k3.d3.talk2')); done('v3_message',after('k3.v.free')); done
 done('b3_tarp',after('k3.b.figs')); done('a3_tarp',after('k3.a.tarp')); done('b3_donor',after('k3.fin.bato')); by('b3_garage',['b3_street']); done('b3_street',after('k3.b.garageOpen')); done('b3_car',after('k3.v.battery'));
 ['b3_mate','b3_notson'].forEach(function(id){ done(id,after('k3.b.son')); }); ['b3_gate','b3_lenakey','b3_figs','b3_sell','b3_invite','b3_dida'].forEach(function(id){ done(id,after('k3.b.done')); });
 ['l3_survived','l3_rope','l3_bells'].forEach(function(id){ done(id,after('k3.e.mothers')); });
-['e3_avoid','e3_mothersample','e3_kolar'].forEach(function(id){ done(id,after('k3.e.mother')); });
+['e3_avoid','e3_mothersample','e3_kolar','e3_nn'].forEach(function(id){ done(id,after('k3.e.mother')); });
+/* Übernahme (Kanon 11/2026): Fahrscheine und Busnacht sind Fragen für Kapitel 4 und 5. Im Notizbuch gelten sie als erledigt, sobald Mala am Grab
+   entschieden hat, bei Marko zu bleiben (sonst stünden sie im Epilog als offene Spur ohne Weg) */
+['k3_c_tickets','k3_c_bus'].forEach(function(id){ done(id,after('k3.fin.bond')); });
 // ---------------------------------------------------------------- Schlussfolgerungen und Widersprüche
 M.defineDeductions({
   'l3_mybridge+l3_onearch':{to:'l3_notbridge',say:'Ihre Brücke stand im Wasser. Diese nie. Zerstört oder heil, sie hatte nie einen Pfeiler im Fluss. Es war nicht die Alte Brücke.'},
@@ -200,9 +206,10 @@ M.defineDeductions({
   'l3_area+l3_current':{to:'l3_skela',if:function(G){ return has(G,'l3_oldmap'); },no:'Dino sagt: an der Biegung bei Skela. Aber wo ist das? Auf meinem Plan gibt es kein Skela. Ich brauche eine Karte, die weiter reicht.',say:'Dino hat recht. Die Biegung, das Stück Fluss, der Name auf der alten Karte. Skela.'},
   'l3_skela+l3_city':{to:'l3_person',say:'Gestern Skela, heute die Altstadt. Ein Ort wandert nicht. Die Leine hängt an jemandem, der heute in der Stadt ist.'},
   'l3_down+l3_city':{to:'l3_person',if:function(G){ return has(G,'l3_skela'); },no:'Gestern flussab, heute in die Stadt. Etwas hat sich bewegt. Aber was liegt flussab?',say:'Gestern flussab, heute in die Stadt. Die Leine hängt an einem Menschen.'},
-  'v3_mala+k3_c_name':{to:'l3_onetrail',say:'„Sie hat gesagt, sie heißt Mala.“ Den Namen habe ich ihr gegeben. Wer sie zuletzt kannte, kannte Mala. Nicht Lana Delić.'},
-  'l3_ljerka_pic+k3_c_name':{to:'l3_onetrail',say:'Unterschrieben mit Mala. Der Name, den ich ihr gegeben habe. Ljerka kannte eine Mala, keine Lana Delić.'},
-  'l3_onetrail+k3_c_missing':{to:'l3_twosearches',say:'Nada sucht Lana Delić. Die Spuren liegen unter Mala. Zwei Suchen, die sich nie getroffen haben. Ich frage nach Mala.'},
+  'v3_mala+k3_c_mala':{to:'l3_onetrail',say:'„Sie hat gesagt, sie heißt Mala. Wie jede.“ Zu mir hat sie dasselbe gesagt. Mala heißt Kleine. Unterwegs hat sie keinem einen anderen Namen gegeben. Wer sie zuletzt gesehen hat, kennt nur Mala.'},
+  'l3_ljerka_pic+k3_c_mala':{to:'l3_onetrail',say:'Unterschrieben mit Mala. Nicht mit dem L. aus dem Register. Unterwegs war sie nur Mala. Wer sie zuletzt gesehen hat, kennt nur Mala.'},
+  'l3_onetrail+a3_grave':{to:'l3_twosearches',say:'Auf dem Brett steht MALA. Mehr wusste hier keiner. Wer sie unter ihrem richtigen Namen sucht, findet dieses Grab nie. Den Namen muss jemand anders finden. Die Vermisstenstelle.'},
+  'l3_onetrail+l3_abreise':{to:'l3_twosearches',say:'Im Register ein L. und bei Abreise nichts. Unterwegs nur Mala. Wer das L. sucht, findet keine Mala. Wer Mala findet, findet keinen Namen. Den muss jemand anders finden. Die Vermisstenstelle.'},
   'v3_sent+v3_mala_left':{to:'v3_who',say:'„Sie hat mich weggeschickt.“ – „Er ist gefahren.“ Beides kann stimmen. Aber einer von beiden lässt etwas weg. Ich muss mit Mala reden.'},
   // Analyse K3-B01: Ordnen ist freiwillig; Dachfenster und Lichtfolge genügen als Beleg für das Licht
   'a3_thrice+a3_slept':{to:'a3_awake',if:function(G){ return has(G,'a3_lightroom')||(has(G,'a3_roof')&&has(G,'a3_lightseq')); },no:'Bato zählt die Schläge. Zlata sagt, er hat geschlafen. Aber wann soll er das gehört haben?',say:'„Er hat geschlafen“, sagt Zlata. „Dreimal hat er geläutet“, sagt Bato. Wer mitzählt, schläft nicht. Er war wach.'},
@@ -215,7 +222,7 @@ M.defineDeductions({
   'b3_letters+b3_kidsroom':{to:'b3_invite',say:'„Wann kommt ihr?“ Und oben ein Zimmer für ein Kind, das nie da war. Das ist keine Frage nach dem Datum. Das ist eine Einladung, die sich nicht traut.'},
   'b3_cards+b3_pencil':{to:'b3_dida',say:'„Lieber Opa“, schreibt Lena. „Dragi dida“, schreibt Mate darunter, mit Bleistift, ganz klein. So wollte er heißen.'},
   'b3_zdravko+b3_pencil':{to:'b3_dida',say:'„Dida Mate“, sagt Zdravko. „Dragi dida“, schreibt Mate. Er hat sich das Wort selbst gegeben.'},
-  'e3_father+e3_kolar':{to:'e3_avoid',say:'Ich suche eine Vermisste für eine Mutter. Meinen Vater habe ich nie gesucht. Ich weiß, was Mala sagen würde.'}
+  'e3_father+e3_kolar':{to:'e3_avoid',say:'Ich suche den Namen einer Fremden. Meinen Vater habe ich nie gesucht. Ich weiß, was Mala sagen würde.'}
 });
 // Reihenfolge der Nacht: kein fester Schluss, sondern das Ordnen (Overlay) nach dem Schließen des Notizbuchs (97_k3_peil.js, M.k3OrderNight)
 // Analyse K3-B05 (P16): Ljerkas Vlado und der rauchende Fahrer aus Malas Splitter – naheliegend, aber noch kein Schluss

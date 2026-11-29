@@ -54,11 +54,11 @@ M.K3ASK=M.K3ASK||{};
 M.K3ASK.vera=async function(A){ await A.m('Soll ich ihr sagen, was in der Nacht war? Dass du ihn weggeschickt hast?'); await A.wait(900);
   await A.g('Sag es ihr.'); await A.wait(700); await A.g('Sie hat das Bett gemacht.'); await A.wait(500); await A.g('Für mich. Ohne mich zu kennen.'); A.setFlag('k3.x.veraOk'); };
 // ---------------------------------------------------------------- N5: Malas Bleistift (Gegenstand olovka_mala, Mala gezeigt)
-X.pencilMala=async function(A){ var G=A.G; if (N(G,'a3_mypencil')) return A.g(A.cycle('pencG2',['Meiner. Kau nicht drauf.','Den hast du jetzt. Mehr von mir hat keiner.','Gib ihn der Mutter. Sie weiß, wie er schmeckt. Sie hat geschimpft.']));
+X.pencilMala=async function(A){ var G=A.G; if (N(G,'a3_mypencil')) return A.g(A.cycle('pencG2',['Meiner. Kau nicht drauf.','Den hast du jetzt. Mehr von mir hat keiner.','Gib ihn dem, der mich sucht. Wenn einer kommt.']));
   await A.g('…'); await A.wait(900); await A.g('Meiner.'); await A.wait(700); await A.g('Ich habe immer daran gekaut. Mama hat geschimpft.'); await A.wait(1100);
   await A.narrate('Mala sieht auf den Bleistift in meiner Hand, nicht auf mich.'); await A.wait(800);
   await A.g('Den hast du jetzt.'); await A.wait(600); await A.g('Mehr von mir hat keiner.'); A.note('a3_mypencil'); A.setFlag('k3.x.pencilMala');
-  if (A.marko){ await A.wait(900); await A.m('Nada bekommt ihn. Morgen.'); await A.g('Ja. Aber bis morgen hast du ihn.'); } };
+  if (A.marko){ await A.wait(900); await A.m('Zlata hat gesagt: für den, der dich sucht.'); await A.g('Ja. Aber bis der kommt, hast du ihn.'); } };
 // ---------------------------------------------------------------- P1: Vlados Fahrtenbuch (aus dem Handschuhfach des TAM)
 X.logDoc=async function(A){ var G=A.G;
   await A.doc({style:'faded',title:'PUTNI NALOG · Fahrtenbuch 1994',lines:['12. I.  Mostar – Split        prazno','14. I.  Split – Skela          brašno 40 vr. · deke 200 · +1','        dolazak 22:40 · istovar koliba','        odlazak 23:15','15. I.  02:00 Skela              nitko','        06:30 kuća','16. I.  Mostar – Skela         brašno 20 vr. · (pitao)']});

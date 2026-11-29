@@ -27,7 +27,7 @@ Object.assign(M.INTRO,{
     m:async function(A){ var J=A.npc('jela'); await J.say('Jela. Komšinica.'); await A.m('Jela. Die Nachbarin.'); await J.say('Jesi li jeo?'); await A.m('Ob ich gegessen habe.'); }},
   kolar:{auto:true, u:'Eine Frau mit kurzem grauem Haar und einer Lesebrille an einer Kette, am Schreibtisch. Sie schreibt.',
     m:async function(A){ var K=A.npc('kolar'); eat(A,'kvHello'); await K.say('Gospodine Vuković? Kolar. Institut für vermisste Personen, Büro Mostar.'); await A.m('Marko Vuković.');
-      await K.say('Frau Delić hat gesagt, Sie kommen. Setzen Sie sich, oder stehen Sie, wie Sie wollen. Hier stehen die meisten.'); }}
+      await K.say('Sie haben heute früh angerufen. Setzen Sie sich, oder stehen Sie, wie Sie wollen. Hier stehen die meisten.'); }}
 });
 // ---------------------------------------------------------------- Gespräch 2 erreichen, falls das Mala-Menü (S1, 97_k3_mala.js) fehlt
 // Vorgabe: Das Mala-Menü ruft M.k3Talk2(A) auf, sobald v3_who bekannt ist und Marko im Hof (vhof) ist. Fehlt das Menü ganz, springt hier

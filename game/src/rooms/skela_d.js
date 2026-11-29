@@ -3,7 +3,7 @@
    Glocke und Seilanker, die Glocke scheitert (Bato ruft, der Nachbar mit dem Hund), Mala geht nicht über die neue Brücke.
    Dritter Tag: Mala bleibt hier und vergleicht Markos Licht drüben mit ihrem Nachhall, ordnet das Läuten, liest die Decke.
    Finale ab M.k3FinArrive: die Glocke, die Geisterfähre, Batos Erkenntnis (Zwischenstand 1), Malas Entscheidung und Überfahrt.
-   Epilog: Ankunft mit Nada. Wer wo steht und was die Kunst zeigt, folgt aus den Schaltern (sync, actors), nicht aus dem Ablauf. ===== */
+   Epilog: Ankunft mit Frau Kolar (Kanon geändert 11/2026). Wer wo steht und was die Kunst zeigt, folgt aus den Schaltern (sync, actors), nicht aus dem Ablauf. ===== */
 (function(M){
 'use strict';
 var P=M.P, K3S=M.K3S=M.K3S||{};
@@ -234,18 +234,18 @@ async function board(A){ var G=A.G, B=bato(A); if (F(G,'k3.fin.boarded')) return
   await A.wait(500); await A.m('Sie ist auf dem Fluss. Auf einer Fähre, die es nicht gibt.'); await K.say('Wer? Wo?'); await A.wait(600); await V.say('Lass ihn, Kata.');
   await A.wait(500); await A.m('Über die Brücke. Schnell.'); await V.say('Ich komme mit. Kata, komm.'); }
 K3S.board=board;
-// ---------------------------------------------------------------- Epilog: mit Nada
+// ---------------------------------------------------------------- Epilog: mit Frau Kolar
 async function arriveEpi(A){ var G=A.G; if (F(G,'k3.e.mothers')) return A.narrate('Vlado wartet am Lastwagen. Er raucht nicht. Er sieht auf den Fluss.');
   if (F(G,'k3.e.skela')) return;
   A.setFlag('k3.e.skela'); var V=A.npc('vlado'), p=M.E.ACT.marko?[Math.round(A.marko.x)+22,Math.round(A.marko.y)+2]:[56,126];
-  var Nd=A.spawn({id:'nada',ch:'nada',x:p[0],y:p[1],f:'R',name:'Nada',speechY:44});
+  var K=A.spawn({id:'kolar',ch:'kolar',x:p[0],y:p[1],f:'R',name:'Frau Kolar',speechY:40});
   await A.narrate('Vlado hält an der Hütte. Er stellt den Motor ab und bleibt sitzen, die Hände am Lenkrad.');
-  await A.wait(500); await A.narrate('Nada ist ausgestiegen, bevor der Motor ganz still war. Sie steht an der Kante und sieht auf den Fluss.');
-  await A.wait(900); await Nd.say('Hier?'); await A.wait(500); await A.m('Hier hat sie geläutet.'); await A.wait(800); await A.m('Drüben liegt sie. Unter dem Quittenbaum.');
-  await A.wait(900); await Nd.say('Dann gehen wir dorthin.');
-  var br=sd('to_bridge',[466,122,'R']); Nd.walk(br[0],br[1]);
-  if (A.malaHere()){ await A.wait(600); await A.g('Mama geht schnell. Wie immer.'); }
-  await A.wait(900); if (Nd.actor) Nd.actor.fadeOut=A.gt; await A.wait(900); A.despawn('nada');
+  await A.wait(500); await A.narrate('Frau Kolar steigt aus und knöpft den Mantel zu. Sie steht an der Kante und sieht auf den Fluss, dann auf die Glocke, dann auf ihre Uhr.');
+  await A.wait(900); await K.say('Hier?'); await A.wait(500); await A.m('Hier hat sie geläutet.'); await A.wait(800); await A.m('Drüben liegt sie. Unter dem Quittenbaum.');
+  await A.wait(900); await K.say('Dann gehen wir hinüber. Ich schreibe nichts auf, was ich nicht gesehen habe.');
+  var br=sd('to_bridge',[466,122,'R']); K.walk(br[0],br[1]);
+  if (A.malaHere()){ await A.wait(600); await A.g('Sie geht schnell. Wie eine, die oft zu spät kommt.'); }
+  await A.wait(900); if (K.actor) K.actor.fadeOut=A.gt; await A.wait(900); A.despawn('kolar');
   await A.m('Sie geht voraus. Über die neue Brücke.'); await V.say('Ich bleibe beim Lastwagen. Gehen Sie.'); }
 // ---------------------------------------------------------------- Mala am rechten Ufer (Raum-Haken für das Gespräch mit ihr)
 function malaTalk(A){ var G=A.G;
@@ -262,10 +262,10 @@ function malaLook(A){ var G=A.G;
 // ---------------------------------------------------------------- Hotspots
 var HS=[
  {id:'road',name:function(S,G){ return fin(G)||epi(G)?'Straße':'Straße (Taxi)'; },exit:{to:'map'},
-   look:function(A){ var G=A.G; if (fin(G)) return A.m('Die Schotterstraße. Vlados TAM steht da, ohne Licht. Der Motor knackt in der Kälte.'); if (epi(G)) return A.m('Vlados Lastwagen an der Straße. Er hat den TAM gewaschen. Für Nada.');
+   look:function(A){ var G=A.G; if (fin(G)) return A.m('Die Schotterstraße. Vlados TAM steht da, ohne Licht. Der Motor knackt in der Kälte.'); if (epi(G)) return A.m('Vlados Lastwagen an der Straße. Er hat den TAM gewaschen. Für sie, glaube ich. Nicht für das Amt.');
      return A.m(n2(G)?'Die Schotterstraße endet hier. Das Taxi wartet mit laufendem Motor, die Scheinwerfer auf das Gras.':'Das Taxi wartet an der Straße. Der Fahrer liest Zeitung und hat das Radio an.'); },
    canExit:async function(A){ var G=A.G; if (fin(G)){ await A.m('Heute fahre ich nicht weg. Wir sind hier, bis es vorbei ist.'); return false; }
-     if (epi(G) && !F(G,'k3.e.mothers')){ await A.m('Erst zu ihr. Nada wartet nicht.'); return false; } return true; },
+     if (epi(G) && !F(G,'k3.e.mothers')){ await A.m('Erst zu ihr. Frau Kolar ist schon drüben.'); return false; } return true; },
    g:{look:'Die Straße nach Mostar. Zehn Kilometer, sagt er. Für mich ist nichts weit.',sense:'Reifenspuren. Ein Lastwagen, der hier gewendet hat, schwer beladen. Und später noch einmal, leer.',listen:'Der Motor. Ein Radio, das einer leiser gedreht hat. Und der Fluss, der alles andere zudeckt.'}},
  {id:'hut',name:'Hütte',look:function(A){ var G=A.G; return A.m(night(G)?'Die Hütte, eine Ruine. Bruchsteinmauern, das halbe Dach aus Steinplatten, die andere Hälfte nur noch Sparren gegen den Himmel.':'Die Hütte bei Tag: Brennnesseln in der Tür, ein verrosteter Haken an der Wand. Hier haben sie damals das Mehl gelagert, für die Dörfer.'); },
    open:'Keine Tür mehr. Nur ein Loch in der Mauer, durch das der Wind geht.', use:function(A){ return A.m(A.has('vreca')||A.G.flags['k3.x.sack']?'Drinnen Brennnesseln und der Sack, aus dem ich das Stück geschnitten habe.':'Drinnen nur Brennnesseln und ein Mehlsack, der zu Stein geworden ist. Auf der Jute ein Stempel, halb unter dem Mehl.'); },

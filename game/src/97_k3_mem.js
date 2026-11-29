@@ -2,10 +2,11 @@
    Wie 93_mem.js und 97_k2_mem_a/b.js: in natürlichen Farben gemalt, mit kräftigen Helligkeitsstufen; das Spiel färbt
    die Bilder danach selbst (A.memory({tint:'ghost'}) kalt-blau, {tint:'memory'} sepia). Der Rand (10 px) wird beim
    Einblenden ausgedithert, deshalb liegt nichts Wichtiges dort.
-   Lana mit siebzehn kommt aus dem Rig (M.drawPose, 'mala'). Die Menschen von 1994 und aus den
+   Mala mit siebzehn kommt aus dem Rig (M.drawPose, 'mala'). Die Menschen von 1994 und aus den
    Neunzigern (Vlado mit 47, Zlata mit 57, Mate am Tor, der Fährmann Bato, Marko mit fünfzehn in Vratnik) haben hier
    eigene kleine Figuren im Rig-Format ('k3m_…'), die nur in diesen Bildern vorkommen. Von Hand gebaut sind die
-   Nahaufnahmen (die Hände am Seil und am Herd, Nadas Hinterkopf) und der Springer.
+   Nahaufnahmen (die Hände am Seil und am Herd) und der Springer. Kanon geändert 11/2026: im Bus nach Sarajevo sitzt Mala allein am Fenster,
+   im Skizzenbuch steht statt des Jungen eine Brücke auf drei Beinen und die Fähre (design/K3_UMBAU.md).
    Feinfühlig: kein Körper im Wasser, keine Gewalt; das Seil zeigen nur zwei Hände über schwarzem Wasser. */
 (function(M){
 'use strict';
@@ -428,7 +429,7 @@ M.mem.k3_mybridge=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1994), WL=41;
 
 
 // ================================================================ 3. Im Führerhaus (ghost): Nacht, nur die Instrumente leuchten. Vom Armaturenbrett aus gesehen: Vlado mit 47 am Steuer,
-//    die Zigarette im Mund; neben ihm Lana mit siebzehn, das Skizzenbuch auf den Knien, sie zeichnet ihn. „Halt still.“ – „Ich fahre.“
+//    die Zigarette im Mund; neben ihm Mala mit siebzehn, das Skizzenbuch auf den Knien, sie zeichnet ihn. „Halt still.“ – „Ich fahre.“
 M.mem.k3_cab=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1401), DY=84;
   // Rückwand der Kabine (Kunstleder), Dachhimmel; hinten ein kleines Fenster zur Ladefläche
   fill(b,0,0,w,DY,function(x,y){ var c=ra(R('k1 k2 m0 m1'),0.42+(fbm(x,y,12,3)-0.5)*0.25-y/300,x,y); if ((x%23)===0 && y>12) c=M.DN[c]; return c; });
@@ -449,7 +450,7 @@ M.mem.k3_cab=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1401), DY=84;
     b.rect(k?q[0]-3:q[1],q[2]-2,3,q[3]-q[2]+4,P.k2); b.hl(q[0],q[1],q[3],P.m1); b.hl(q[0],q[1],q[2]-1,P.k2); });
   // Sitzbank: Lehne und Polster aus grauem Kunstleder
   b.poly([[40,48],[192,48],[196,78],[36,78]],function(x,y){ var c=ra(R('k2 m0 m1 m2'),0.5-(y-48)/70+(hash(x>>3,y>>3)-0.5)*0.08,x,y); if (((x-40)%19)===0) c=P.k2; return c; }); b.hl(40,192,48,P.m2);
-  // Lana, siebzehn: sitzt zu ihm gedreht, das Skizzenbuch auf den Knien, der Bleistift in der Hand
+  // Mala, siebzehn: sitzt zu ihm gedreht, das Skizzenbuch auf den Knien, der Bleistift in der Hand
   var LP=S({h:[0,-13],nf:[9,-1,'f'],ff:[7,-1,'f'],nh:[11,-21],fh:[9,-17],ln:2,sit:1,ho:[1,0]}), VP2=F({h:[0,-13],lf:[-3,0],rf:[3,0],lh:[-8,-21],rh:[8,-21],sit:1});
   var FG=figMask(w,h,70,93,LP,'R','mala'), FG2=figMask(w,h,154,93,VP2,'F','k3m_vlado');
   fig(b,70,93,LP,'R','mala');
@@ -511,7 +512,7 @@ M.mem.k3_hut=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1415), G=90, LX=80,
   // die Kerze auf einer umgedrehten Kiste
   b.rect(71,79,20,12,P.w1); b.hl(71,90,79,P.w3); b.hl(71,90,80,P.w2); b.hl(71,90,85,P.w0); b.vl(71,79,90,P.w2); b.vl(90,80,90,P.k1);
   b.rect(79,72,3,7,P.s6); b.vl(81,72,78,P.s4); b.rect(78,78,5,1,P.s5); b.px(78,77,P.s5);
-  // Lana auf dem Mehlsack, das Skizzenbuch auf den Knien, den Bleistift am Mund
+  // Mala auf dem Mehlsack, das Skizzenbuch auf den Knien, den Bleistift am Mund
   sack(127,83,11,6,0);
   fig(b,FX,FY,LANA,'L','mala');
   b.poly([[103,66],[116,63],[118,71],[105,74]],P.w1); b.poly([[104,66],[115,63.5],[117,70],[106,73]],P.s5); b.line(106,67,112,66,P.m2); b.line(106,69,111,68,P.m3); b.line(107,71,110,70,P.m3); b.px(113,67,P.m2);   // Skizzenbuch
@@ -562,7 +563,7 @@ M.mem.k3_bell=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1501), WL=52, BK=8
   for (x=0;x<w;x+=2) if (hash(x,9)<0.6) b.vl(x,BK-1-Math.floor(hash(x,4)*3),BK,P.k1);
   b.poly([[4,58],[22,52],[42,58],[42,BK+4],[4,BK+4]],function(x,y){ return ra(R('k0 k1 k2'),0.4+(hash(x>>2,y>>2)-0.5)*0.5,x,y); }); b.rect(26,70,8,15,P.k0);
   b.rect(36,86,10,6,P.m0); b.hl(36,45,86,P.m1); b.ellipse(41,88,1.6,1.6,P.k1);                                       // Seilanker
-  // Pfosten mit Glocke, Seil, und Lana, die zieht
+  // Pfosten mit Glocke, Seil, und Mala, die zieht
   var cl0=bellPost(b,58,96,26,1);
   fig(b,90,97,S({nh:[6,-40],fh:[4,-31],ln:-1,h:[0,-23],nf:[3,0,'f'],ff:[-4,0,'t']}),'L','mala');
   for (y=cl0[1];y<=57;y++) b.px(cl0[0]+Math.round((y-cl0[1])*0.25),y,P.e2);                                          // das Glockenseil bis in ihre Hand
@@ -863,7 +864,7 @@ M.mem.k3_vratnik=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(1994), G=84;
   edgeDark(b,1.8); };
 
 
-// ================================================================ 13. Im Bus nach Sarajevo (memory): eine Reihe dahinter gesehen. Nada am Fenster, daneben auf dem Sitz ein heller Fleck (Mala);
+// ================================================================ 13. Im Bus nach Sarajevo (memory): eine Reihe dahinter gesehen. Am Fenster ein heller Fleck (Mala), daneben ein leerer Sitz;
 //     weiter vorn zwei Hinterköpfe. Grauer, milder Morgen über der Neretva.
 M.mem.k3_home=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(2811);
   b.rect(0,0,w,h,P.k2);
@@ -895,18 +896,10 @@ M.mem.k3_home=function(b){ var w=b.w,h=b.h, x, y, i, rg=M.rng(2811);
   b.ellipse(170,31,2.4,2.8,P.k1); b.rect(167,33,7,5,P.k1);                                                                        // vorn der Fahrer
   fill(b,180,24,52,80,function(x,y){ return ra(R('k1 k2 m0'),0.4+(x-180)/200+(hash(x>>3,y>>3)-0.5)*0.06,x,y); });                  // Gangseite, Sitze rechts im Dunkeln
   seatBack(214,52,40,52,true);
-  // die Reihe direkt vor uns: Nada am Fenster, daneben der Sitz, auf dem nur ein heller Fleck ist
+  // die Reihe direkt vor uns (Kanon 11/2026): am Fenster ein heller Fleck (Mala), daneben ein leerer Sitz. Sonst niemand.
   seatBack(66,60,76,46,true); seatBack(148,60,74,46,true);
-  // Nada: Schultern im dunklen Mantel, graues Haar, zum Fenster geneigt; im Glas ein blasser Widerschein ihres Gesichts
-  var NB=new M.Buf(w,h,T);
-  NB.poly([[44,62],[50,52],[64,48],[78,50],[88,57],[90,62]],function(x,y){ return ra(R('k0 k1 k2'),0.4+(x-44)/90,x,y); }); NB.poly([[57,50],[71,49],[72,53],[56,54]],P.m1);   // Schultern, Kragen
-  headB(NB,64,38,8.5,9.5,-1,{skin:[P.p0,P.p1,P.p1,P.p2],hair:[P.k2,P.m0,P.m1,P.m2],lift:0});
-  NB.ellipse(70,30,3.4,2.8,function(x,y){ return (x+y)%2?P.m1:P.m0; });                                                               // Haarknoten
-  for (y=0;y<h;y++) for (x=1;x<w;x++){ var c=NB.get(x,y); if (c===T) continue; if (NB.get(x-1,y)===T || (NB.get(x,y-1)===T && x<64)) NB.px(x,y,(y<46)?P.s4:P.s3); }   // Gegenlicht: heller Saum zum Fenster
-  blitA(b,NB,0,0,false,1);
-  for (y=30;y<48;y++) for (x=24;x<38;x++){ var d=Math.hypot((x-31)/5,(y-39)/7); if (d<1 && wm.get(x,y) && bayer(x,y)<0.3*(1-d)+0.12) mixPx(b,x,y,P.p3,2); }
-  // Mala: nur ein heller Fleck über dem Sitz
-  for (y=20;y<76;y++) for (x=122;x<174;x++){ var d2=Math.hypot((x-148)/20,(y-48)/(y<48?20:25)); if (d2>1) continue; var k2=Math.round(Math.pow(1-d2,1.1)*7.5+bayer(x,y)*0.9-0.3); if (k2>0) mixPx(b,x,y,P.l1,Math.min(7,k2)); }
+  // Mala: nur ein heller Fleck über dem Fenstersitz; im Glas kein Widerschein
+  for (y=20;y<76;y++) for (x=40;x<92;x++){ var d2=Math.hypot((x-66)/20,(y-48)/(y<48?20:25)); if (d2>1) continue; var k2=Math.round(Math.pow(1-d2,1.1)*7.5+bayer(x,y)*0.9-0.3); if (k2>0) mixPx(b,x,y,P.l1,Math.min(7,k2)); }
   M.light(b,M.lf.sum(M.lf.xband(0,232,0.25,-0.55),M.lf.pool(50,34,70,40,0.5,1)));
   edgeDark(b,1.8); };
 
@@ -968,7 +961,7 @@ M.mem.k3_sketch1=function(b){ var i, k, x, y;
   for (i=0;i<3;i++) pp(b,[[147+i*2,72],[146+i*2,69],[148+i*2,66]],0);                                    // Dampf
   pl(b,128,58,136,60,0);
   edgeDark(b,1.4); };
-// ---- Seite 2: „Dubrovnik 1991“ mit Meer und Stadtmauer; ein Junge mit großen Ohren; ein Fahrer mit Zigarette; ein Fluss mit einem Licht
+// ---- Seite 2: „Dubrovnik 1991“ mit Meer und Stadtmauer; Skela (Pfeilerstümpfe, Fähre, Glocke); ein Fahrer mit Zigarette; ein Fluss mit einem Licht
 M.mem.k3_sketch2=function(b){ var i, k, x, y;
   sketchbook(b,7);
   scrawl(b,'Dubrovnik 1991',22,11,GR[3]);
@@ -979,12 +972,15 @@ M.mem.k3_sketch2=function(b){ var i, k, x, y;
   hatch(b,[[50,37],[104,35],[104,44],[50,45]],3,0.9,0);
   for (i=0;i<9;i++){ var wx=26+i*9, wy=49+(i%3); pp(b,[[wx,wy],[wx+2,wy-1],[wx+4,wy]],1); }
   pp(b,[[90,44],[98,44],[96,46],[91,46],[90,44]],2); pl(b,94,44,94,36,2); pp(b,[[95,37],[99,43],[95,43]],1);   // ein Segelboot
-  // der Junge mit den großen Ohren, wie ein Pokal; Mütze, Sommersprossen, ein Grinsen
-  b.ellipse(66,74,10,11,function(x,y){ var dx=(x+0.5-66)/10, dy=(y+0.5-74)/11, d=dx*dx+dy*dy; return d>0.82?GR[2]:undefined; });
-  pp(b,[[56,68],[58,62],[66,59],[74,62],[76,68]],2); pl(b,56,68,76,68,2); pl(b,57,66,75,66,1); b.px(66,58,GR[2]);   // Mütze
-  pp(b,[[56,71],[50,68],[48,74],[51,80],[56,79]],2); pp(b,[[76,71],[82,68],[84,74],[81,80],[76,79]],2);         // die Ohren
-  b.px(62,73,GR[3]); b.px(70,73,GR[3]); pp(b,[[61,80],[64,82],[68,82],[71,80]],2); [[60,76],[61,77],[71,76],[72,77],[63,76]].forEach(function(p){ b.px(p[0],p[1],GR[1]); });
-  pp(b,[[58,85],[50,90],[46,96]],2); pp(b,[[74,85],[82,90],[86,96]],2); for (y=88;y<96;y+=3) pl(b,52,y,80,y,1);   // gestreifter Pullover
+  // Kanon 11/2026: statt des Jungen Skela, aus der Hütte gezeichnet: drei Pfeilerstümpfe im Wasser wie abgebrochene Zähne, das Fährseil, die Fähre,
+  // am rechten Ufer der Pfosten mit der Glocke. Kein Mensch auf dieser Seite.
+  pl(b,20,78,110,77,2);                                                                                                    // Wasserlinie
+  hatch(b,[[20,78],[110,77],[110,90],[20,90]],3,0.5,0); for (i=0;i<9;i++){ var fx=24+i*10, fy=83+(i%2)*3; pp(b,[[fx,fy],[fx+2,fy-1],[fx+4,fy]],1); }
+  [[28,67],[42,64],[56,68]].forEach(function(s){ var x0=s[0], t=s[1]; pp(b,[[x0,78],[x0,t+2],[x0+2,t],[x0+3,t+2],[x0+5,t-1],[x0+7,t+1],[x0+7,78]],2); hatch(b,[[x0,t+2],[x0+7,t+1],[x0+7,78],[x0,78]],2,1.2,1); });
+  pp(b,[[20,74],[24,72],[27,72]],2); pp(b,[[98,77],[104,74],[110,73]],2);                                                  // die Ufer
+  pl(b,20,61,108,58,1);                                                                                                    // das Fährseil
+  pp(b,[[70,72],[94,72],[92,76],[72,76],[70,72]],2); pl(b,72,70,92,70,1); pl(b,72,70,72,72,1); pl(b,92,70,92,72,1); pl(b,82,59,82,70,1);   // die Fähre am Seil
+  pl(b,104,54,104,74,2); pl(b,101,54,107,54,2); pp(b,[[102,55],[101,59],[107,59],[106,55]],2); b.px(104,60,GR[3]);         // der Pfosten mit der Glocke
   // der Fahrer mit der Zigarette, im Profil (Vlado)
   pp(b,[[146,16],[142,18],[140,22],[139,26],[140,27],[137,30],[136,32],[138,33],[137,35],[138,37],[139,40],[143,43],[149,43],[153,39],[156,32]],2);
   hatch(b,[[146,16],[156,14],[160,22],[156,32],[152,28],[150,20]],2,0.9,2); pp(b,[[146,16],[156,14],[160,22],[156,32]],2);

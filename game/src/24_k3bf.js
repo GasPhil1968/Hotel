@@ -26,7 +26,7 @@ function N(G,id){ return G.notes.indexOf(id)>=0; }
 function seenK(npc,k){ return 'bf:'+npc+':'+k; }
 
 // ---------------------------------------------------------------- Bilder
-var GPIC={ 'Ankunft':'i:mobitel','Aus Sarajevo':'p:nada','Die Brücke':'p:dino','Die Peilung':'i:plan','Die Leine':'p:mala','Zwei Namen':'p:ljerka','Lanas Nacht':'i:olovka_mala',
+var GPIC={ 'Ankunft':'i:mobitel','Aus Sarajevo':'p:mala','Die Brücke':'p:dino','Die Peilung':'i:plan','Die Leine':'p:mala','Zwei Namen':'p:ljerka','Malas Nacht':'i:olovka_mala','Die Unbekannte':'p:kolar',
   'Der Fahrer':'p:vlado','Das Führerhaus':'i:kaseta','Die Schublade':'p:kata','Zwei Fassungen':'i:putni_nalog','Skela':'p:bato','Der Fährmann':'i:knjiga_skele','Die Lichtprobe':'i:mobitel',
   'Zlata':'p:zlata','Mate':'p:mate','Die Zelenikas':'p:jela','Die Briefe':'i:pismo','Das Lied':'p:aussie3','Der Stein':'i:foto_1965','Die Garage':'i:kljuc_garaza','Der Vater':'p:kolar' };
 var IB={};
@@ -54,10 +54,13 @@ var BFD=[
     dino:[['M','Gab es noch andere Brücken? Welche, die im Krieg gefallen sind?'],['N','Alle sind gefallen, brate. Alle. Über die anderen hat nur keiner einen Film gedreht.']]}},
   {to:'l3_person',pairs:[['l3_skela','l3_city'],['l3_down','l3_city']],who:{
     mala:[['M','Gestern hat die Leine flussab gezeigt. Nach Skela.'],['N','Und heute zieht sie in die Stadt. Ganz deutlich.'],['N','Ein Ort läuft nicht weg, Marko.']]}},
-  {to:'l3_onetrail',pairs:[['v3_mala','k3_c_name'],['l3_ljerka_pic','k3_c_name']],who:{
-    mala:[['M','Unterwegs hat sie sich Mala genannt. Nicht Lana.'],['N','Sag den Namen noch einmal.'],['M','Mala.'],['N','Den kennt nur einer.']]}},
-  {to:'l3_twosearches',pairs:[['l3_onetrail','k3_c_missing']],who:{
-    mala:[['M','Nada sucht seit siebzehn Jahren. Beim Roten Kreuz steht „vermisst“.'],['N','Unter welchem Namen?'],['M','Lana Delić.'],['N','So hat mich unterwegs keiner gerufen.']]}},
+  // Kanon 11/2026: die Kette „Zwei Namen“ ohne Lana und Nada (13_k3_notes.js)
+  {to:'l3_onetrail',pairs:[['v3_mala','k3_c_mala'],['l3_ljerka_pic','k3_c_mala']],who:{
+    mala:[['M','Unterwegs hast du dich nur Mala genannt. Bei Ljerka, bei Vlado. Wie bei mir in Split.'],['N','Mala reicht. Das habe ich gesagt.'],['M','Es ist kein Name.'],['N','Für alle anderen hat es gereicht.']],
+    vlado:[['M','In Split hat sie sich auch Mala genannt. Nur Mala.'],['N','Mala. Wie jede. Ich habe nicht weiter gefragt.'],['N','Man fragt nicht, wenn eine so heißen will.']]}},
+  {to:'l3_twosearches',pairs:[['l3_onetrail','a3_grave'],['l3_onetrail','l3_abreise']],who:{
+    mala:[['M','Hier kannte dich keiner anders als Mala.'],['N','Und wer mich anders kennt, sucht woanders.'],['N','Unter einem Namen, den ich nicht mehr weiß.']],
+    zlata:[['M','Sie hat sich nur Mala genannt. Wenn sie jemand unter ihrem richtigen Namen sucht …'],['N','… dann findet er dieses Brett nie.'],['N','Ich weiß. Ich habe einmal geschrieben.']]}},
   {to:'v3_who',pairs:[['v3_sent','v3_mala_left']],who:{   // Vlado ist nach Teil 2 hinten; erreichbar ist Mala (im Hof, beim Lastwagen)
     mala:[['M','„Sie hat mich weggeschickt“, sagt Vlado.'],['N','Er ist gefahren. Das habe ich gesagt.'],['N','Mehr sage ich jetzt nicht.']],
     vlado:[['M','Mala sagt, Sie sind gefahren. Einfach so.'],['N','Gefahren? Sie hat mich weggeschickt! „Fahr“, hat sie gesagt. Was hätte ich denn tun sollen?']]}},
@@ -78,7 +81,7 @@ var BFD=[
     davor:[['M','„Dragi dida“, mit Bleistift unter Lenas Karten.'],['N','Das ist seine Schrift. So klein schreibt nur er.']],
     jela:[['M','„Dragi dida“. Wer hat das unter Lenas Karten geschrieben?'],['N','Er. Dida, so wollte er heißen. Laut gesagt hat er es nie.']]}},
   {to:'e3_avoid',pairs:[['e3_father','e3_kolar']],who:{
-    mala:[['M','Frau Kolar hat gefragt: „Und Sie?“ Ob ich auch jemanden suche.'],['N','Und?'],['M','Meinen Vater. Nie gesucht.']],
+    mala:[['M','Frau Kolar hat gefragt: „Und Sie?“ Ob ich auch jemanden suche.'],['N','Und?'],['M','Meinen Vater. Nie gesucht. Ich suche lieber einen Namen für dich.']],
     kolar:[['M','Mein Vater ist auch nie zurückgekommen. Aus dem Krieg.'],['N','Und Sie haben nie eine Probe abgegeben?']]}}
 ];
 M.K3BFD=BFD;
@@ -269,9 +272,9 @@ M.bfFrame=function(fb,o){ var G=M.GS; if (!G || !M.k3bf(G)) return; tickStuck(G)
   alt('d1f',[null,null,'Das ergibt sich, sobald alle drei Linien im Plan sind.','Die dritte Peilung am Partisanenfriedhof machen; den Schluss zieht Marko dann selbst.']);
   alt('d1h',[null,null,'Die alte Karte noch einmal ansehen.','Im Café Zdravko die alte Karte ansehen; Marko liest den Namen dann selbst.']);
   alt('d2a',[null,null,'Mala sagt, wohin die Leine zieht. Erzähl ihr, wohin sie gestern gezogen hat.','Mit Mala reden und ihr „Skela heißt Fähre“ zeigen.']);
-  alt('d2c',[null,null,'Lana nannte sich unterwegs nicht Lana. Mala weiß, wer ihr den Namen gab.',function(G){ return N(G,'l3_onetrail')?'Die Eierfrau nach „Mala“ fragen.':'Mit Mala reden und ihr „Sie hat gesagt, sie heißt Mala“ oder Ljerkas Bild zeigen. Dann die Eierfrau nach „Mala“ fragen.'; }]);
-  alt('d2d',[null,null,'Mala darauf ansprechen. Sie weiß, wer ihr den Namen gegeben hat.','Mit Mala reden und ihr Vlados oder Ljerkas Satz zeigen („Sie hat gesagt, sie heißt Mala“ oder „Unterschrieben mit Mala“).']);
-  alt('d2e',[null,null,'Mit Mala darüber reden, wie Nada gesucht hat.','Mit Mala reden und ihr „Mala und Lana sind eine Spur“ zeigen.']);
+  alt('d2c',[null,null,'Unterwegs hat sie sich nur einen Namen gegeben. Mala weiß, welchen.',function(G){ return N(G,'l3_onetrail')?'Die Eierfrau nach „Mala“ fragen.':'Mit Mala reden und ihr „Sie hat gesagt, sie heißt Mala“ oder Ljerkas Bild zeigen. Dann die Eierfrau nach „Mala“ fragen.'; }]);
+  alt('d2d',[null,null,'Mala darauf ansprechen. Sie weiß, was sie in Split gesagt hat.','Mit Mala reden und ihr Vlados oder Ljerkas Satz zeigen („Sie hat gesagt, sie heißt Mala“ oder „Unterschrieben mit Mala“).']);
+  alt('d2e',[null,null,'Mit Mala darüber reden, wer sie unter ihrem richtigen Namen suchen würde.',function(G){ return N(G,'a3_grave')?'Mit Mala oder Zlata reden und „Mala heißt Kleine“ zeigen.':'Mit Mala reden und ihr „Mala heißt Kleine“ zeigen.'; }]);
   alt('d3g',[null,null,'Zlata glaubt, er hat geschlafen. Sag ihr, was er mitgezählt hat.','Zlata „Dreimal hat er geläutet“ zeigen – oder Bato „Er hat geschlafen“.']);
   alt('d3h',[null,null,'Zlata hat am Morgen etwas gefunden. Sie soll hören, wer in der Nacht gerufen hat.','Zlata „Eine Mädchenstimme“ zeigen – oder Mala.']);
   alt('d3j',[null,null,'Mala hat in der Decke gelegen. Sag ihr, woher die Decke kommt.','Mala „Zlatas Decke“ zeigen.']);

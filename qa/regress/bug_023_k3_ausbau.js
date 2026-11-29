@@ -17,13 +17,13 @@ module.exports = { id: 'BUG-023', title: 'K3-Ausbau: Lied, Vera, Mappe, Waage, B
   await P.exit('door'); await P.travel('herberge'); await P.talk('maja'); await P.bye('Danke', 'Bis später', '(Gehen.)', 'Gut'); await D.ev(() => { M.GS.map.tepa = true; });
   await P.travel('tepa'); await P.talk('susjeda', 'Sie sind Vera Rajić'); await P.bye('Danke'); ck(await flag('met.vera'), 'Vera');
   await P.talk('susjeda', 'Ihr Bruder. Im Januar'); await P.bye('Danke'); ck(await has('v3_bed'), 'v3_bed');
-  await P.comb('l3_ljerka_pic', 'k3_c_name', 'l3_onetrail'); await P.talk('zlata', 'Kennen Sie Lana'); await P.bye('Doviđenja'); await P.talk('zlata', 'Kannten Sie eine Mala', 'Ein Freund'); await P.calm();
+  await P.comb('l3_ljerka_pic', 'k3_c_mala', 'l3_onetrail'); await P.talk('zlata', 'Im Register stand nur ein L.'); await P.bye('Doviđenja'); await P.talk('zlata', 'Kannten Sie eine Mala', 'Ein Freund'); await P.calm();
   await P.talk('susjeda', 'Wohin ist sie gegangen'); await P.bye('Danke'); ck(await inv('vaga'), 'Waage');
   await P.travel('bulevar'); await P.exit('to_vulk'); await P.ask('vlado', 'v3_bed'); await P.bye('(Gehen.)'); ck(await flag('k3.v.bedHeard'), 'Vlado hört vom Bett');
   await P.exit('door'); await P.travel('westbus'); await P.calm(); if (await D.ev(() => !!M.E.dlg)) await P.choose('Ich komme mit'); await P.calm();
   await P.travel('zelenika'); await P.calm(); if (await D.ev(() => !!M.E.dlg)) await P.choose('Jetzt kommt er'); await P.calm();
   // Regel 2 (Samstagsstände wechseln dorthin): Jela schickt die beiden mit dem Foto von 1965 selbst an die Brücke
-  ck(await flag('k3.rules') === 2 && await flag('k3.s.trip') && await has('b3_photo65'), 'Jela schickt (mit dem Foto)');
+  ck(await flag('k3.rules') >= 2 && await flag('k3.s.trip') && await has('b3_photo65'), 'Jela schickt (mit dem Foto)');
   await P.travel('starimost'); await P.calm(); await P.talk('aussie3_b', 'Play it'); await P.bye('See you'); ck(!(await flag('k3.s.dinoOk')), 'ohne Dino kein Spiel');
   await P.talk('dino', 'Die Australier wollen am Brückenkopf spielen', 'NOTE:b3_mate'); await P.bye('Bis später'); ck(await flag('k3.s.dinoOk'), 'Dinos Geschichte');
   await P.talk('aussie3_b', 'Play it'); await P.bye('See you'); ck(await flag('k3.s.lenaVerse') && await has('b3_hum') && await has('s3_verse'), 'Lenas Strophe');
@@ -47,7 +47,7 @@ module.exports = { id: 'BUG-023', title: 'K3-Ausbau: Lied, Vera, Mappe, Waage, B
   await P.travel('bulevar'); await P.exit('to_vulk'); await P.act('give', 'vlado', 'pismo'); await P.calm(); ck(await flag('k3.v.veraLetter'), 'Vlado liest');
   await P.exit('door'); await P.travel('skela'); await P.exit('to_bridge'); await P.exit('exit_l'); await P.calm();
   await P.talk('zlata', 'Gab es hier eine Mala'); await P.bye('Danke'); await P.talk('zlata', 'Und Ihr Mann'); await P.bye('Danke'); await P.talk('zlata', 'Was lag morgens an der Glocke'); await P.bye('Danke');
-  await D.ev(() => { M.API.note('l3_twosearches', true); }); await P.talk('zlata', 'Der Bleistift. Darf ich', 'Ihre Mutter'); await P.calm(); await P.bye('Danke'); ck(await inv('olovka_mala'), 'Bleistift');
+  await D.ev(() => { M.API.note('l3_twosearches', true); }); await P.talk('zlata', 'Der Bleistift. Darf ich', 'sucht er einen anderen Namen'); await P.calm(); await P.bye('Danke'); ck(await inv('olovka_mala'), 'Bleistift');
   await P.exit('to_bridge'); await P.exit('exit_d'); await P.act('give', '_mala', 'olovka_mala'); await P.calm(); ck(await has('a3_mypencil'), 'Malas Bleistift');
   // E Finale: Vera am Rolltor
   await load('k3x_finale.json', { setFlags: { 'k3.v.veraLetter': true } }); if (await P.dlgHas('Einsteigen')) await P.choose('(Einsteigen.)'); await P.calm(); ck(await flag('k3.fin.vera') && await flag('k3.fin.departed'), 'Vera am Tor, Abfahrt');

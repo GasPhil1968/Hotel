@@ -1,5 +1,6 @@
-/* ===== rooms/ostbus.js — Ostbusbahnhof: Ankunft im Regen, der Stadtplan vom Kiosk, „MÜNCHEN · subota“, Nadas SMS,
-   der Taxistand (der Weg nach Skela, der an niemandem hängt), im Epilog Nadas Ankunft und die Abfahrt nach Sarajevo ===== */
+/* ===== rooms/ostbus.js — Ostbusbahnhof: Ankunft im Regen, der Stadtplan vom Kiosk, „MÜNCHEN · subota“, Hajras SMS,
+   der Taxistand (der Weg nach Skela, der an niemandem hängt), im Epilog Frau Kolars Ankunft und die Abfahrt nach Sarajevo.
+   Kanon geändert 11/2026 (design/KANON_MALA.md): keine Nada; die SMS kommt von Hajra, mittags kommt Frau Kolar aus Sarajevo. ===== */
 (function(M){
 'use strict';
 var P=M.P;
@@ -9,7 +10,7 @@ function N(A,id){ return A.hasNote(id); }
 var DAY=['k3_pro','k3_d1','k3_d2','k3_d3','k3_epi_d'], NIGHT=['k3_pro_n','k3_d1_n','k3_d2_n'];
 function kioskOpen(G){ return inP(G,['k3_pro','k3_d1','k3_d2','k3_d3','k3_epi_d']); }
 function taxiHere(G){ return G.phase!=='k3_pro_n' && G.phase!=='k3_fin_n' && G.phase!=='k3_epi'; }
-function nadaHere(G){ return G.phase==='k3_epi_d' && (!G.flags['k3.e.nada'] || (G.flags['k3.e.mother'] && !G.flags['k3.e.bus'])); }
+function kolarHere(G){ return G.phase==='k3_epi_d' && !G.flags['k3.e.kolar']; }
 function loc(id){ return (M.mapLoc&&M.mapLoc(id))||null; }
 
 // ---------------------------------------------------------------- Ankunft (aus 96_k3_story.js: M.startChapter3 ruft das nach dem Bild „Im Bus“)
@@ -21,18 +22,19 @@ M.k3Arrive=async function(A){ if (A.flag('k3.p.arrived')) return; A.setFlag('k3.
   await A.g('Dahin. Flussab. Weg von hier. Als hätte jemand am anderen Ende gezogen, gerade als wir ausgestiegen sind.');
   await A.m('Wie weit?'); await A.g('Das weiß ich nicht. Für mich ist nichts weit.'); await A.m('Für mich schon.'); await A.wait(400);
   await A.m('Ich brauche einen Plan. Und ein Bett. Am Kiosk drehen sich Stadtpläne im Wind.');
-  await M.k3NadaSms(A); };
-// Nadas SMS: antworten oder schweigen (k3.p.sms). Nada erinnert sich im Epilog daran.
-M.k3NadaSms=async function(A){ if (A.flag('k3.p.sms')!==undefined) return;
+  await M.k3HajraSms(A); };
+// Hajras SMS: antworten oder schweigen (k3.p.sms). Hajra kommt am Samstag darauf zurück (97_k3_mala.js, M.k3HajraCall).
+M.k3HajraSms=async function(A){ if (A.flag('k3.p.sms')!==undefined) return;
   A.sfx('sms'); await A.wait(700); await A.m('Mein Handy. Eine SMS.');
-  await A.doc({style:'letter',title:'SMS · Nada',lines:['Jesi li stigao? N.']}); A.note('p3_sms');
-  await A.m('„Bist du angekommen?“ Mit einem N. Als könnte es eine andere sein.');
-  var c=await A.choose([{t:'(Antworten.) „Stigao sam. Javim se. M.“',id:'yes',silent:true},{t:'(Nicht antworten.)',id:'no',silent:true}],{title:'Nada'});
+  await A.doc({style:'letter',title:'SMS · Hajra',lines:['Jesi li stigao??? H.']}); A.note('p3_sms');
+  await A.m('„Bist du angekommen?“ Mit drei Fragezeichen. Hajra schreibt seit zwei Wochen SMS. Mit einem Finger.');
+  var c=await A.choose([{t:'(Antworten.) „Stigao sam. Jeo sam. M.“',id:'yes',silent:true},{t:'(Nicht antworten.)',id:'no',silent:true}],{title:'Hajra'});
   A.setFlag('k3.p.sms',c);
-  if (c==='yes'){ A.sfx('click'); await A.narrate('Ich schreibe: „Stigao sam. Javim se.“ Angekommen. Ich melde mich. Ich lese es zweimal, bevor ich es abschicke.');
-    if (A.G.malaOn){ await A.wait(400); await A.g('Sie liest es auch zweimal.'); await A.m('Woher weißt du das?'); await A.g('Sie hat alles zweimal gelesen. Meine Zeugnisse. Meine Zettel am Kühlschrank.'); } }
+  if (c==='yes'){ A.sfx('click'); await A.narrate('Ich schreibe: „Stigao sam. Jeo sam.“ Angekommen. Ich habe gegessen. Das zweite stimmt nicht. Bei Hajra muss es trotzdem drinstehen.');
+    if (A.G.malaOn){ await A.wait(400); await A.g('Sie merkt es.'); await A.m('Woher weißt du das?'); await A.g('So eine merkt alles. Auch über das Telefon.'); } }
   else { await A.m('Später. Wenn ich etwas weiß.');
     if (A.G.malaOn){ await A.wait(500); await A.g('Sie wollte nicht wissen, was du weißt.'); await A.g('Sie wollte wissen, ob du da bist.'); } } };
+M.k3NadaSms=M.k3HajraSms;   // alter Name
 
 // ---------------------------------------------------------------- Kiosk: der Stadtplan
 async function buyPlan(A){ var K=A.npc('kioskm');
@@ -55,7 +57,7 @@ async function talkKiosk(A){ var K=A.npc('kioskm'), G=A.G, p=G.phase;
     {t:'Wo hängt eine alte Karte? Eine mit den Dörfern südlich der Stadt.',if:N(A,'l3_area')&&!N(A,'l3_oldmap'),go:async function(A){ await K.say('Mit Dörfern? Ich verkaufe Pläne von heute. Die hören auf, wo die Stadt aufhört.');
         await K.say('Die von früher hängen bei Zdravko an der Wand. Im Café am Westbusbahnhof. Der hat nie etwas abgehängt. Nicht einmal den Kalender von neunzig.'); A.setFlag('k3.oldmap.told'); }},
     {t:'Wann fährt ein Bus nach München?',once:'km3',if:N(A,'p3_munich'),go:async function(A){ await K.say('Samstags. Von hier und von drüben. Hin voll, zurück voll. Dazwischen leer, wie die Häuser.'); }},
-    A.askOpt({ p3_munich:'München, samstags, ja. Ich verkaufe denen Zigaretten für die Fahrt. Zwei Stangen, immer zwei.', p3_sms:'Antworten Sie ihr. Wer so schreibt, wartet.', l3_area:'Das ist hinter dem Rand. Meine Pläne haben keinen Süden. Bei Zdravko hängt eine alte Karte, die hat einen.' },'Das steht in keiner Zeitung, die ich habe.'),
+    A.askOpt({ p3_munich:'München, samstags, ja. Ich verkaufe denen Zigaretten für die Fahrt. Zwei Stangen, immer zwei.', p3_sms:'Drei Fragezeichen? Antworten Sie ihr. Wer so schreibt, wartet.', l3_area:'Das ist hinter dem Rand. Meine Pläne haben keinen Süden. Bei Zdravko hängt eine alte Karte, die hat einen.' },'Das steht in keiner Zeitung, die ich habe.'),
     {t:'Danke.',bye:true,go:async function(A){ await K.say(A.cycle('kmBye',['Bitte.',p==='k3_pro'?'Halten Sie den Schirm gut fest. Morgen kommt die Bura.':'Nehmen Sie eine Zeitung. Für die Wartezeit.','Gute Reise, oder gutes Bleiben.'])); }}
   ]; }); }
 async function kioskEpi(A,K){ if (A.first('kmEpi')){ await K.say('Fahren Sie?'); await A.m('Nach Sarajevo. Mit dem Bus.'); await K.say('Nehmen Sie eine Postkarte mit. Die Brücke. Damit Sie wiederkommen.'); await A.narrate('Sie schiebt mir eine Karte über die Theke. Die Brücke von heute, im Sommer, mit einem Springer in der Luft. Sie nimmt kein Geld dafür.'); return; }
@@ -99,47 +101,47 @@ async function talkTaxi(A){ var T=A.npc('taxist'), G=A.G, p=G.phase;
       v3_where:'Rajić, ja. Sagen Sie ihm nicht, dass ich Sie geschickt habe. Er flickt meine Reifen.', l3_area:'Südlich der Stadt? Da sind Dörfer, Pappeln und der Fluss. Auf meiner Karte ist da nichts. Auf der alten bei Zdravko schon.', l3_current:'Dino erzählt das. Der Fluss gibt alles wieder her, sagt er. Ich sage: nicht alles.' },'Davon weiß ich nichts. Ich fahre nur.'),
     {t:'Danke. Ein andermal.',bye:true,go:async function(A){ await T.say(A.cycle('txBye',['Ich bin hier.','Ich stehe hier. Das Taxi auch.','Bis später. Später fahre ich auch.'])); }}
   ]; }); }
-// ---------------------------------------------------------------- Epilog: Nada kommt (96_k3_story.js: M.k3StartEpiDay)
-M.k3NadaArrives=async function(A){ if (A.flag('k3.e.nada')) return; var G=A.G; G.flags['mala.lock']=true;
-  try{ var N0=A.npc('nada'); if (N0.actor) N0.hide();
+// ---------------------------------------------------------------- Epilog: Frau Kolar kommt (96_k3_story.js: M.k3StartEpiDay)
+M.k3KolarArrives=async function(A){ if (A.flag('k3.e.kolar')) return; var G=A.G; G.flags['mala.lock']=true;
+  try{ G.flags['met.kolar']=true; var K0=A.npc('kolar'); if (K0.actor) K0.hide();
     var st=M.stand('ostbus','bus')||[96,118,'B']; A.placeM(st[0]+30,st[1],'L'); if (G.malaOn) A.placeG(st[0]+50,st[1]-2,'L');
-    A.set('busIn',false); await A.wait(600); await A.m('Gegen Mittag. Der Himmel ist grau und tief, und es ist mild. Der erste Bus aus Sarajevo.'); await A.wait(500);
+    A.set('busIn',false); await A.wait(600); await A.m('Gegen Mittag. Der Himmel ist grau und tief, und es ist mild. Der Bus aus Sarajevo.'); await A.wait(500);
     A.sfx('busBrake'); A.set('busIn',true); A.set('busTo','sarajevo'); await A.wait(1400);
-    var N=A.npc('nada'); if (N.actor){ N.show(); N.actor.fadeIn=A.gt; }
-    await A.narrate('Sie steigt als Letzte aus. Der Mantel ist ihr zu groß, wie im Winter in Sarajevo. Sie hat eine Tasche dabei, sonst nichts.');
-    await A.wait(500); await N.say('Mali.'); await A.m('Teta Nada.'); await A.wait(700);
-    await N.say('Ich habe die ganze Fahrt aus dem Fenster gesehen. An der Neretva entlang. Ich habe gedacht: Hier ist sie gefahren. Oder hier. Oder hier.');
-    await A.wait(900); await N.say('Wo ist sie?'); await A.wait(500); await A.m('In Skela. Unter einem Quittenbaum.'); await A.wait(1400);
-    await N.say('Unter einem Quittenbaum.'); await A.wait(800); await N.say('Sie mochte keine Quitten. Zu hart. Sie hat gesagt, die sind nur zum Riechen.');
-    if (G.malaOn){ await A.wait(700); await A.g('Sie hat sie auf den Schrank gelegt. Jeden Herbst. Das ganze Zimmer hat danach gerochen.'); await A.wait(500); await A.narrate('Mala steht neben ihr, so nah, wie man neben jemandem steht, den man lange nicht gesehen hat. Nada zieht den Mantel enger.'); }
-    await A.wait(700); await A.m('Vlado fährt uns hin. Der Mann, der sie damals gefahren hat.'); await A.wait(500); await N.say('Der Fahrer.'); await A.wait(900); await N.say('Dann soll er fahren.');
+    var K=A.npc('kolar'); if (K.actor){ K.show(); K.actor.fadeIn=A.gt; }
+    await A.narrate('Sie steigt als Erste aus. Kurzes graues Haar, ein dunkelblauer Mantel, eine Aktentasche, die schon viele Busse gesehen hat. Die Lesebrille hängt an einer Kette.');
+    await A.wait(500); await K.say('Herr Vuković.'); await A.m('Frau Kolar.'); await A.wait(700);
+    await K.say('Ich habe die ganze Fahrt aus dem Fenster gesehen. An der Neretva entlang. Ich kenne die Strecke. Ich sehe trotzdem jedes Mal hinaus.');
+    await A.wait(800); await K.say('Erzählen Sie im Auto. Nicht hier. Hier stehen zu viele, die auch jemanden suchen.');
+    if (G.malaOn){ await A.wait(700); await A.g('Sie sieht durch mich durch. Wie alle.'); await A.wait(600); await A.g('Aber sie sieht hin. Das tun nicht alle.'); }
+    await A.wait(700); await A.m('Vlado fährt uns. Der Mann, der sie damals gefahren hat.'); await A.wait(700); await K.say('Der Fahrer.'); await A.wait(900); await K.say('Gut. Dann muss ich nicht zweimal fragen.');
     A.sfx('truckStart'); await A.wait(600);
     await A.narrate('Am Taxistand hält ein alter Lastwagen, ein TAM, frisch gewaschen. Vlado steigt aus und macht die Beifahrertür auf. Er sagt nichts. Die Zigarette hält er in der Hand, nicht im Mund.');
-    A.setFlag('k3.e.nada'); if (N.actor){ N.actor.fadeOut=A.gt; await A.wait(500); N.hide(); }
+    A.setFlag('k3.e.kolar'); if (K.actor){ K.actor.fadeOut=A.gt; await A.wait(500); K.hide(); }
     await A.m('Skela.');
   } finally { G.flags['mala.lock']=false; } };
+M.k3NadaArrives=M.k3KolarArrives;   // alter Name
 // ---------------------------------------------------------------- Epilog: der Bus nach Sarajevo (das „Zurück“ der Rückfahrkarte)
 M.k3BusHome=async function(A){ var G=A.G; if (A.flag('k3.e.bus')) return;
-  if (!A.flag('k3.e.mother')){ await A.m(!A.flag('k3.e.nada')?'Erst kommt Nada.':(!A.flag('k3.e.mothers')?'Erst Skela. Nada will zu ihr.':'Noch nicht. Es gibt noch etwas, das ich tun muss. Mit dem Handy.')); return; }
-  A.setFlag('k3.e.bus'); G.flags['mala.lock']=true; var N=A.npc('nada');
-  await N.say('Komm, Mali. Der Fahrer wartet nicht auf Übersetzer.');
+  if (!A.flag('k3.e.mother')){ await A.m(!A.flag('k3.e.kolar')?'Erst kommt Frau Kolar.':(!A.flag('k3.e.mothers')?'Erst Skela. Frau Kolar will das Grab sehen.':'Noch nicht. Es gibt noch etwas, das ich tun muss. Mit dem Handy.')); return; }
+  A.setFlag('k3.e.bus'); G.flags['mala.lock']=true;
+  await A.narrate('Der Fahrer tritt seine Zigarette aus und steigt ein. Er sieht nicht nach, wer noch kommt. Das ist hier die Höflichkeit.');
   if (A.has('rueckfahrt')){ await A.m('Die Rückfahrkarte. Das Zurück.'); A.take('rueckfahrt'); A.sfx('ticket'); await A.wait(400); }
   var Z=G.rooms&&G.rooms.zimmer; if (Z && Z.dzezva){ Z.dzezva=false; A.give('dzezva'); await A.m('Großmutters Džezva. Maja hat sie mir vom Fensterbrett geholt und in die Hand gedrückt. „Die vergessen Sie nicht.“'); }
   if (G.malaOn){ await A.g('Hin und zurück.'); await A.m('Hin und zurück.'); }
   await A.wait(500); A.sfx('bus'); await A.fade(8,1500); A.music('k3_epi'); M.E.fade=0;
   await A.memory({title:'Im Bus nach Sarajevo',tint:'memory',draw:M.mem&&M.mem.k3_home,lines:[
     'Der Bus fährt aus der Stadt, an der Neretva entlang nach Norden. Grün, tief unten. Diesmal sieht Mala hinunter, ohne die Knie anzuziehen.',
-    'Nada sitzt am Fenster. Mala sitzt neben ihr. Ich sitze eine Reihe dahinter.',
-    'Nada hat die Hand auf den Sitz neben sich gelegt, als hielte sie ihn frei. Einmal dreht sie sich zum Gang und sieht auf den leeren Platz, und dann wieder hinaus.',
-    'Eine von beiden weiß es. Vielleicht beide.']});
+    'Mala sitzt am Fenster, eine Reihe vor mir. Damit ich sehe, dass sie nicht herausfällt, hat sie gesagt.',
+    A.has('skizzenbuch')?'Auf meinen Knien liegt Zlatas Heft. Straßenbahnen, eine Fähre, eine Brücke auf drei Beinen. Auf keiner Seite ein Name.':'Auf meinen Knien das Notizbuch. Oben auf der Seite: Mala. Darunter jetzt eine ganze Nacht.',
+    'Mali čeka, hat sie gesagt. Der Kleine wartet. Irgendwo wartet einer. Sie weiß nicht, wer. Ich auch nicht.']});
   G.flags['mala.lock']=false; await M.endChapter3(A); };
 // ---------------------------------------------------------------- Hotspots
 function busLook(A){ var G=A.G, S=A.S, p=G.phase;
   if (p==='k3_pro') return A.m(A.cycle('busP',['Der Bus aus Sarajevo. Er steht zwanzig Minuten, dann fährt er weiter, bis Split. Der Fahrer raucht unter dem Vordach.','„SPLIT“ auf dem Leuchtschild. Dieselbe Strecke, die sie gefahren ist. Nur umgekehrt.']));
-  if (p==='k3_epi_d' && S.busIn) return A.m(G.flags['k3.e.mother']?'Der Bus nach Sarajevo. Die Gepäckklappe ist zu. Nada steht neben der Tür und wartet auf mich.':'Der Bus aus Sarajevo, „MOSTAR – SARAJEVO“. Der Motor tickt, als er abkühlt.');
+  if (p==='k3_epi_d' && S.busIn) return A.m(G.flags['k3.e.mother']?'Der Bus nach Sarajevo. Die Gepäckklappe ist zu. Der Fahrer raucht an der Tür und sieht auf die Uhr.':'Der Bus aus Sarajevo, „MOSTAR – SARAJEVO“. Der Motor tickt, als er abkühlt.');
   return A.m(A.cycle('busE',['Der Bussteig ist leer. Ein Ölfleck in der Form eines Busses, wo sonst einer steht.','Steig eins. Niemand wartet hier, außer einer Taube.'])); }
 async function busUse(A){ var G=A.G, p=G.phase;
-  if (p==='k3_epi_d'){ if (G.flags['k3.e.mother']) return M.k3BusHome(A); return A.m(!G.flags['k3.e.nada']?'Nada kommt mit diesem Bus. Ich warte.':'Noch nicht. Erst Skela, dann das Amt, dann das Zurück.'); }
+  if (p==='k3_epi_d'){ if (G.flags['k3.e.mother']) return M.k3BusHome(A); return A.m(!G.flags['k3.e.kolar']?'Frau Kolar kommt mit diesem Bus. Ich warte.':'Noch nicht. Erst Skela, dann das Amt, dann das Zurück.'); }
   if (p==='k3_pro') return A.m(A.cycle('busPU',['Der fährt weiter nach Split. Ohne mich. Ich bin angekommen.','Zurück nach Split? Nein. Ich habe eine Rückfahrkarte. Nach Sarajevo, und erst, wenn ich etwas weiß.']));
   return A.m('Hier fährt gerade nichts. Und ich will noch nicht weg.'); }
 var HS=[
@@ -147,7 +149,7 @@ var HS=[
    canExit:async function(A){ if (!A.has('plan')){ await A.m(A.cycle('exNo',['Ohne Plan finde ich hier nicht einmal den Fluss. Am Kiosk gibt es welche.','Erst der Plan. Am Kiosk.'])); return false; } return true; },
    g:{look:'Da lang ist die Stadt. Die Leine geht woandershin.'}},
  {id:'bus',name:function(S){ return S.busIn?'Bus':'Bussteig'; },look:busLook,use:busUse,open:busUse,
-   g:{look:function(A){ var G=A.G; if (G.phase==='k3_pro') return A.g('Ich bin da drin gesessen und habe die Knie angezogen. Bis Jablanica habe ich nicht hinausgesehen. Danach nur noch.'); if (G.phase==='k3_epi_d') return A.g('Nach Hause. Mit ihr. Das habe ich mir anders vorgestellt. Ich habe es mir gar nicht vorgestellt.'); return A.g('Ein leerer Steig. Hier kommen Leute an, die sich die Stadt kleiner vorgestellt haben.'); }}},
+   g:{look:function(A){ var G=A.G; if (G.phase==='k3_pro') return A.g('Ich bin da drin gesessen und habe die Knie angezogen. Bis Jablanica habe ich nicht hinausgesehen. Danach nur noch.'); if (G.phase==='k3_epi_d') return A.g('Zurück nach Sarajevo. Ich weiß nicht, ob das nach Hause ist. Ich fahre trotzdem mit.'); return A.g('Ein leerer Steig. Hier kommen Leute an, die sich die Stadt kleiner vorgestellt haben.'); }}},
  {id:'board',name:'Abfahrtstafel',look:'„POLASCI“. Sarajevo, Split, Dubrovnik, Zagreb, Beograd. Darunter auf einem Emailleschild, gut lesbar: „MÜNCHEN · subota“.',
    read:async function(A){ await A.doc({style:'register',title:'POLASCI · Abfahrten',lines:['Sarajevo · 7:00 · 10:30 · 15:00 · 18:15','Split · 9:15 · 14:30','Dubrovnik · 10:00','Zagreb · 21:00','Beograd · 22:00','','MÜNCHEN · subota']});
      if (!N(A,'p3_munich')){ A.note('p3_munich'); if (A.G.malaOn){ await A.wait(400); await A.g('Jeden Samstag nach München.'); await A.m('Und jeden Samstag einer zurück.'); await A.g('Für die, die zurückwollen.'); } else await A.m('Jeden Samstag einer nach München. Und jeden Samstag einer zurück.'); } },
@@ -184,40 +186,40 @@ var HS=[
    g:{look:'Uhren sind für Leute, die zu spät kommen können.'}},
  {id:'kioskm',npc:'kioskm',name:'Kioskfrau',hgt:30,vis:function(S,G){ return kioskOpen(G); },talk:talkKiosk,
    look:'Die Kioskfrau. Rotblondes Haar, toupiert, eine Brille an der Kette, eine Strickjacke. Sie liest eine Illustrierte und sieht trotzdem jeden, der aussteigt.',
-   give:{ km:function(A){ if (!A.has('plan')) return buyPlan(A); return A.npc('kioskm').say('Wofür? Sie haben doch alles.'); }, photo_full:async function(A){ var K=A.npc('kioskm'); await K.say('Ein schönes Foto. Alt.'); await A.wait(400); await K.say('Die Kleine kenne ich nicht. Ich kenne nur die, die hier aussteigen.'); },
+   give:{ km:function(A){ if (!A.has('plan')) return buyPlan(A); return A.npc('kioskm').say('Wofür? Sie haben doch alles.'); }, photo_full:async function(A){ var K=A.npc('kioskm'); await K.say('Ein schönes Foto. Alt.'); await A.wait(400); await K.say('Die Oma kenne ich nicht. Ich kenne nur die, die hier aussteigen.'); },
      plan:'Kioskfrau: „Der ist schon bezahlt. Den behalten Sie.“' },
    g:{look:'Sie hat hier im Krieg auch gestanden. Mit anderen Zeitungen. Sie sieht jeden an, der aussteigt, als könnte er es sein.',listen:async function(A){ await A.g('Sie liest ihr Horoskop halblaut. „Ein Wiedersehen bringt Klarheit.“'); await A.wait(300); await A.g('Sie glaubt es nicht. Sie liest es trotzdem jede Woche.'); }}},
  {id:'taxist',npc:'taxist',name:'Taxifahrer',hgt:46,vis:function(S,G){ return taxiHere(G); },talk:talkTaxi,
    look:function(A){ return A.m(A.G.tod==='night'?'Der Taxifahrer sitzt im Wagen, die Tür offen, das Radio leise. Die Zigarette glimmt.':'Der Taxifahrer. Glatze, grauer Schnauzbart, Lederjacke. Die Zeitung unter dem Arm hat er seit dem Morgen nicht aufgeschlagen.'); },
    give:{ photo_full:async function(A){ var T=A.npc('taxist'); await T.say('Ein Foto mit einer Straßenbahn. Das ist nicht Mostar. Mostar hatte keine Straßenbahn.'); await T.say('Wir hatten Busse und den Fluss.'); }, km:'Taxifahrer: „Bezahlt wird nach der Fahrt. Nicht vorher, nicht dafür.“' },
    g:{look:'Er hört Lieder, in denen jemand am Fenster wartet. Er wartet auch. Auf Fahrgäste. Das ist leichter.',listen:async function(A){ await A.g('Er summt das Lied im Radio mit. Er summt besser, als er redet.'); }}},
- {id:'nada',npc:'nada',name:'Nada',hgt:44,vis:function(S,G){ return nadaHere(G); },
-   talk:async function(A){ var N=A.npc('nada'); if (A.flag('k3.e.mother')) return M.k3BusHome(A); if (!A.flag('k3.e.nada')) return M.k3NadaArrives(A); return N.say('Fahren wir.'); },
-   look:'Nada. Der zu große Mantel, die Tasche mit beiden Händen. Sie sieht aus wie jemand, der siebzehn Jahre auf einen Bus gewartet hat und jetzt nicht weiß, wohin mit den Händen.',
-   g:{look:'Mama.',listen:async function(A){ await A.g('Sie zählt. Leise, unter dem Atem. Die Fenster des Busses. Das hat sie immer gemacht, wenn sie nervös war.'); }}}
+ {id:'kolar',npc:'kolar',name:'Frau Kolar',hgt:38,vis:function(S,G){ return kolarHere(G); },
+   talk:async function(A){ if (!A.flag('k3.e.kolar')) return M.k3KolarArrives(A); return A.npc('kolar').say('Fahren wir.'); },
+   look:'Frau Kolar. Der dunkelblaue Mantel, die Aktentasche mit beiden Händen. Sie sieht aus wie jemand, der jede Woche einen anderen Bus nimmt, für einen anderen Namen.',
+   g:{look:'Sie sucht Leute, die keiner mehr sucht. Vielleicht auch mich.',listen:async function(A){ await A.g('Sie zählt. Die Fenster des Busses, leise. Damit die Zahl stimmt, bevor sie aussteigt.'); }}}
 ];
 M.room('ostbus',{ name:'Ostbusbahnhof', scape:'k3_ostbus',
   music:function(G){ return G.phase==='k3_epi_d'?'k3_epi':(G.tod==='night'?'k3_noc':'k3_mostar'); },
   state:function(G){ return {busIn:false,busTo:null}; },
   actors:function(S,G){ var L=[], p=G.phase;
     if (p==='k3_pro'){ S.busIn=true; S.busTo='split'; }
-    else if (p==='k3_epi_d'){ S.busIn=!G.flags['k3.e.nada'] || !!G.flags['k3.e.mother']; S.busTo=S.busIn?'sarajevo':null; }   // Nadas Bus, dann die Abfahrt
+    else if (p==='k3_epi_d'){ S.busIn=!G.flags['k3.e.kolar'] || !!G.flags['k3.e.mother']; S.busTo=S.busIn?'sarajevo':null; }   // Kolars Bus, dann die Abfahrt
     else { S.busIn=false; S.busTo=null; }
     if (kioskOpen(G)){ var k=M.apos('ostbus','kioskm',[273,110,'F']); L.push({id:'kioskm',ch:'kioskm',x:k[0],y:k[1],f:k[2]||'F',name:'Kioskfrau',idle:'read',speechY:34}); }
     if (taxiHere(G)){ var t=M.apos('ostbus','taxist',[404,118,'L']); L.push({id:'taxist',ch:'taxist',x:t[0],y:t[1],f:t[2]||'L',name:'Taxifahrer',idle:G.tod==='night'?'smoke':'read',speechY:46,
       routine:[['idle','read',6,11],['idle','smoke',5,9],['face','R',2,4],['idle','smoke',4,7],['face','L',1,2]]}); }
-    if (nadaHere(G)){ var n=M.apos('ostbus','nada',[110,114,'R']); L.push({id:'nada',ch:'nada',x:n[0],y:n[1],f:n[2]||'R',name:'Nada',speechY:46}); }
+    if (kolarHere(G)){ var n=M.apos('ostbus','nada',[110,114,'R']); L.push({id:'kolar',ch:'kolar',x:n[0],y:n[1],f:n[2]||'R',name:'Frau Kolar',speechY:40}); }   // Kolar steht, wo in der alten Fassung Nada stand
     return L; },
   hotspots:HS,
   enter:async function(A,from){ var G=A.G, p=G.phase;
-    // Kann-Liste (Hinweisthema e3c): Wurde Nadas Ankunft beim Laden unterbrochen, kommt ihr Bus, sobald Marko wieder hier ist (vorher kam sie nie)
-    if (p==='k3_epi_d' && !G.flags['k3.e.nada'] && !A.isMala() && M.k3NadaArrives) return M.k3NadaArrives(A);
+    // Kann-Liste (Hinweisthema e3c): Wurde Kolars Ankunft beim Laden unterbrochen, kommt ihr Bus, sobald Marko wieder hier ist
+    if (p==='k3_epi_d' && !G.flags['k3.e.kolar'] && !A.isMala() && M.k3KolarArrives) return M.k3KolarArrives(A);
     if (!A.malaHere() || A.isMala() || G.flags['mala.lock']) return;
     if (p==='k3_d1' && A.first('obD1')){ await A.m('Bei Bura sieht der Busbahnhof aus wie frisch gewaschen. Man sieht bis zum Velež, jeden Stein.'); await A.g('Der Wind geht durch mich durch. Das kitzelt.'); }
     else if (p==='k3_d2' && A.first('obD2')){ await A.g('Hier zieht es nicht. Es zieht in die Altstadt. Heute.'); }
     else if (p==='k3_d2_n' && A.first('obN2')){ await A.m('Der Taxistand bei Nacht. Ein Wagen, ein Fahrer, ein Radio.'); await A.g('Skela. Sag es ihm.'); }
     else if (p==='k3_d3' && A.first('obD3')){ await A.m('Sonntag. Der Kiosk hat nur die Hälfte der Zeitungen, und die Hälfte davon von gestern.'); }
     else if (p==='k3_d1_n' && A.first('obN1')){ await A.m('Nachts ist hier nur das Taxi. Und ein Hund, der unter der Bank wohnt.'); }
-    else if (p==='k3_epi_d' && from!==undefined && G.flags['k3.e.mother'] && A.first('obEpiBus')){ await A.m('Der Bus nach Sarajevo steht schon da. Nada wartet an der Tür, die Tasche vor dem Bauch.'); await A.g('Ich setze mich neben sie.'); await A.m('Und ich?'); await A.g('Hinter uns. Damit du siehst, dass ich nicht herausfalle.'); } }
+    else if (p==='k3_epi_d' && from!==undefined && G.flags['k3.e.mother'] && A.first('obEpiBus')){ await A.m('Der Bus nach Sarajevo steht schon da. Der Fahrer raucht an der Tür.'); await A.g('Ich setze mich ans Fenster.'); await A.m('Und ich?'); await A.g('Hinter mich. Damit du siehst, dass ich nicht herausfalle.'); } }
 });
 })(M);

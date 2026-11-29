@@ -1,5 +1,7 @@
 # MALA – Kapitel 3: Mostar
 
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md.** Mala und Marko waren nie befreundet; Kapitel 3 zeigt, wie sie starb, nicht, wer sie war. Lana, Nada und „Mali = Marko“ in diesem Konzept gelten nicht mehr. Umsetzung: design/K3_UMBAU.md.
+
 ### Konzept für Geschichte, Figuren und Rätsel (Entwurf, Fassung 2, nicht umgesetzt)
 
 Dieses Dokument beschreibt Kapitel 3 einer fünfteiligen Reihe. Es ist ein Konzept. Keine Spieldatei wurde geändert, nichts wurde programmiert, es gibt keine neue Spiel-ZIP. Grundlage ist der Stand `ae3c21e` auf dem Branch `claude/split-adventure-game-concept-inxuzp`.

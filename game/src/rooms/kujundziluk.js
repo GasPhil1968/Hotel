@@ -59,7 +59,7 @@ var HS=[
  {id:'haendler',npc:'haendler',name:'Händler',hgt:34,vis:function(S,G){ return haendlerHere(G); },talk:talkHaendler,
    look:'Der Händler, auf seinem Hocker in der Tür. Schiebermütze, Strickweste, ein Kaffeetässchen, das er nie leer trinkt.',
    give:{ dzezva:async function(A){ var H=A.npc('haendler'); await H.say('Sarajevo-Arbeit. Kazandžiluk, sehe ich an der Rose.'); await H.say('Dünner als unsere. In Sarajevo machen sie alles dünner, sogar den Kaffee. Behalten Sie sie. Die ist mehr wert als mein Laden.'); },
-     photo_full:async function(A){ var H=A.npc('haendler'); await H.say('Ein schönes Foto. Eine Straßenbahn, die gab es bei uns nie.'); await A.wait(400); await H.say('Das Mädchen schaut, als wüsste es etwas, was der Fotograf nicht weiß.'); },
+     photo_full:async function(A){ var H=A.npc('haendler'); await H.say('Ein schönes Foto. Eine Straßenbahn, die gab es bei uns nie.'); await A.wait(400); await H.say('Der Junge schaut, als wüsste er etwas, was der Fotograf nicht weiß. Die Frau schaut, als wüsste sie, was er weiß.'); },
      km:'Händler: „Für die Postkarten? Nein, nein. Die nimmt keiner. Nehmen Sie sie umsonst, dann habe ich ein gutes Werk für heute.“', plan:'Händler: „Ein Plan. Den brauche ich nicht. Ich weiß, wo alles ist. Es ist alles hier.“' },
    g:{look:'Er sitzt in der Tür, damit er beides hat: drinnen und draußen. Das kenne ich.',listen:async function(A){ await A.g('Er summt. Ein Lied von einem Mädchen am Fenster. Hier singen alle dasselbe Lied.'); }}}
 ];

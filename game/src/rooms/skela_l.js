@@ -4,7 +4,7 @@
    Batos Unruhe, die Decke, „Sie hat noch gelebt“, die Frage über Zlata („Mala fragen“, zwei Finger über den Fluss).
    Finale ab der Überfahrt: „Darum die Glocken“ (Zwischenstand 2), „Zvono.“, Zlatas Erzählung, „Bato war wach?“, der Ofen, die Leine löst sich
    (Zwischenstand 3), am Grab (die Entscheidung, das neue Band, Zwischenstand 4), die Schwelle. M.k3FinResume setzt nach dem Laden fort.
-   Epilog: die zwei Mütter am Grab (Anfang und Schluss; die Mitte in zlata_k). Aufbau aus den Schaltern (sync, actors). ===== */
+   Epilog (Kanon geändert 11/2026): Frau Kolar am Grab (Anfang und Schluss, „NN, nannte sich Mala“; die Mitte in zlata_k). Aufbau aus den Schaltern (sync, actors). ===== */
 (function(M){
 'use strict';
 var P=M.P, K3S=M.K3S=M.K3S||{};
@@ -191,21 +191,24 @@ async function boxKey(A){ var Z=A.npc('zlata'), G=A.G; if (A.has('kljucic')||G.f
   await A.narrate('Sie kommt mit einem kleinen Schlüssel an einer Schnur zurück und legt ihn mir in die Hand.'); await Z.say('Nehmen Sie.'); await A.wait(700); await Z.say('Und sagen Sie mir nicht, was drinsteht.'); await A.wait(900); await Z.say('Oder doch. Später. Wenn ich frage.');
   A.give('kljucic'); A.setFlag('k3.z.boxKey'); A.sfx('keyDrop');
   if (G.malaOn && A.malaHere()){ await A.wait(700); await A.g('Sie hat ihn siebzehn Jahre nicht umgedreht.'); } }
-// Ausbau N5: Zlata entscheidet über den Bleistift, je nachdem, was Marko ihr über die Mutter sagt
+// Ausbau N5: Zlata entscheidet über den Bleistift, je nachdem, was Marko ihr über die sagt, die das Mädchen suchen.
+// Kanon 11/2026: Marko weiß von keiner Mutter. Die wahre Antwort ist „Ein Grab ohne Namen“ (l3_twosearches): Wer sie sucht, sucht einen anderen Namen.
 M.K3ASK=M.K3ASK||{};
-M.K3ASK.pencil=async function(A){ await A.m('Soll ich ihr sagen, dass deine Mutter dich sucht?'); await A.wait(800); await A.g('Sag es ihr.'); await A.wait(600); await A.g('Sie hat mich gewaschen. Sie darf es wissen.'); A.setFlag('k3.x.pencilOk'); };
-async function pencilAsk(A){ var Z=A.npc('zlata'), G=A.G;
+M.K3ASK.pencil=async function(A){ await A.m('Soll ich ihr sagen, dass dich vielleicht einer sucht? Ich weiß es ja nicht.'); await A.wait(800); await A.g('Sag ihr, was du denkst.'); await A.wait(600); await A.g('Sie hat mich gewaschen. Sie darf es wissen.'); A.setFlag('k3.x.pencilOk'); };
+var PENCIL_TRUE='Ich weiß es nicht. Aber wenn sie einer sucht, sucht er einen anderen Namen.';
+async function pencilAsk(A){ var Z=A.npc('zlata'), G=A.G, ts=N(G,'l3_twosearches');
   await A.m('Der Bleistift. Darf ich ihn mitnehmen?'); await A.wait(1200); await Z.say('Traži li je neko?'); await A.m('„Sucht sie jemand?“');
+  function opts(){ var L=[]; if (ts) L.push({t:PENCIL_TRUE,id:'true'}); L.push({t:'Ich suche sie.',id:'me'}); L.push({t:'Ich weiß es nicht.',id:'no'}); return L; }
   var o=[]; if (M.k3AskOpt){ var ak=M.k3AskOpt(A,'pencil'); if (ak){ ak.silent=true; o.push(ak); } }
-  o.push({t:'Ihre Mutter. Seit siebzehn Jahren.',id:'true'}); o.push({t:'Ich weiß es nicht.',id:'no'});
-  var c=await A.choose(o,{title:'Zlata'});
-  if (c!=='true' && c!=='no'){ if (M.K3ASK.pencil) await M.K3ASK.pencil(A); c=await A.choose([{t:'Ihre Mutter. Seit siebzehn Jahren.',id:'true'},{t:'Ich weiß es nicht.',id:'no'}],{title:'Zlata'}); }
+  var c=await A.choose(o.concat(opts()),{title:'Zlata'});
+  if (c!=='true' && c!=='no' && c!=='me'){ if (M.K3ASK.pencil) await M.K3ASK.pencil(A); c=await A.choose(opts(),{title:'Zlata'}); }
+  if (c==='me'){ await A.wait(1100); await Z.say('Vi niste njen.'); await A.m('„Sie gehören nicht zu ihr.“'); await A.wait(800); await Z.say('Onda ostaje ovdje.'); await A.m('„Dann bleibt er hier.“'); A.setFlag('k3.x.pencilNo'); return; }
   if (c==='no'){ await A.wait(1000); await Z.say('Onda ostaje ovdje.'); await A.m('„Dann bleibt er hier.“'); await A.wait(600); await Z.say('Dok ne pita neko ko zna.'); await A.m('„Bis einer fragt, der es weiß.“'); A.setFlag('k3.x.pencilNo'); return; }
   if (M.k3Skipped && !(M.k3Asked && M.k3Asked(A,'pencil'))) await M.k3Skipped(A,'pencil');
-  await A.m('Ihre Mutter. In Sarajevo. Seit siebzehn Jahren.'); await A.wait(1800); await Z.say('…'); await A.wait(1200); await Z.say('Majka.'); await A.wait(900);
+  await A.m('Hier kannte sie keiner anders als Mala. Wenn sie jemand sucht, dann unter ihrem richtigen Namen. Und so findet er dieses Grab nie.'); await A.wait(1800); await Z.say('…'); await A.wait(1200);
   await Z.say('Pisala sam. Jednom.'); await A.m('„Ich habe geschrieben. Einmal.“ Mehr sagt sie nicht dazu.'); await A.wait(900);
   await A.narrate('Zlata geht ins Haus.'); await zlataFetch(A,1400,'drawer'); await A.narrate('Sie kommt zurück und legt mir den Bleistift in die Hand. Kurz, angekaut, die Farbe abgeblättert.');
-  await Z.say('Za majku.'); await A.m('„Für die Mutter.“'); A.give('olovka_mala'); A.setFlag('k3.z.pencilGiven'); A.sfx('keyDrop'); await A.wait(600); await Z.say('Ne za vas.'); await A.m('„Nicht für Sie.“'); await A.m('Nicht für mich.');
+  await Z.say('Za onoga ko je traži.'); await A.m('„Für den, der sie sucht.“'); A.give('olovka_mala'); A.setFlag('k3.z.pencilGiven'); A.sfx('keyDrop'); await A.wait(600); await Z.say('Ne za vas.'); await A.m('„Nicht für Sie.“'); await A.m('Nicht für mich. Bis der kommt.');
   if (G.malaOn && A.malaHere()){ await A.wait(900); await A.g('Zeig ihn mir. Später. Nicht hier.'); } }
 async function alive(A){ var Z=A.npc('zlata'); if (F(A.G,'k3.z.alive')) return Z.say('Ich habe es gesagt. Mehr nicht.');
   await A.m('Sie hat noch gelebt, als Sie sie gefunden haben.'); await A.wait(2400); await A.narrate('Zlata sagt lange nichts. Die Hühner picken um ihre Gummistiefel.'); await A.wait(2000);
@@ -240,7 +243,7 @@ async function talkZlata(A){ var Z=A.npc('zlata'), G=A.G;
   if (A.isMala()) return A.g(atGrave(G)?'Sie hört mich nicht. Sie hat mich nie gehört. Sie hat mich gehalten.':'Sie hört mich nicht.');
   if (n2(G)) return Z.say('Sutra. Danju.');
   if (fin(G)) return Z.say(F(G,'k3.fin.free')?'Ich habe alles gesagt. Jetzt bin ich leer. Gehen Sie zum Baum, wenn Sie wollen. Ich bleibe an der Tür.':'…');
-  if (epi(G)) return Z.say(F(G,'k3.e.mothers')?'Kommen Sie wieder. Im Sommer, wenn die Quitten gelb sind.':'Gehen Sie zu ihr. Zu der Mutter.');
+  if (epi(G)) return Z.say(F(G,'k3.e.mothers')?'Kommen Sie wieder. Im Sommer, wenn die Quitten gelb sind.':'Gehen Sie zu ihr. Die Frau vom Amt wartet.');
   await A.menuLoop(function(){ return [
     {t:'Gab es hier eine Mala?',once:'zlS1',go:async function(A){ await A.wait(1000); await Z.say('…'); await A.wait(1200); await Z.say('Ja. Es gab eine Mala.'); A.setFlag('k3.z.yes'); }},
     {t:'Was ist mit ihr geschehen?',if:F(G,'k3.z.yes')&&!F(G,'k3.z.alive'),go:function(A){ return girlRefusal(A); }},
@@ -253,10 +256,10 @@ async function talkZlata(A){ var Z=A.npc('zlata'), G=A.G;
     {t:'(Ihr sagen, dass Bato wach war.)',if:N(G,'a3_awake'),silent:true,go:function(A){ return tellAwake(A); }},
     N(G,'a3_awake')&&M.k3AskOpt?M.k3AskOpt(A,'zlata_awake'):null,
     A.askOpt({ l3_survived:function(A){ return alive(A); }, a3_awake:function(A){ return tellAwake(A); }, a3_thrice:function(A){ return tellAwake(A); },
-      a3_blanket:'Eine Decke ist eine Decke. Wir hatten damals viele.', a3_fromzlata:'Sie gehört Ihnen nicht. Bringen Sie sie wieder.', a3_pencil:function(A){ return F(A.G,'k3.z.pencilGiven')?Z.say('Za majku. Ich habe es gesagt.'):Z.say('Er gehört in die Schublade. Nicht in Ihr Buch.'); }, a3_mypencil:'Za majku.', a3_box:function(A){ return boxKey(A); }, a3_book:async function(A){ await Z.say('Was steht drin?'); await A.wait(900); await A.m('Dass er dreimal gezählt hat. Und nicht gefahren ist.'); await A.wait(1500); await Z.say('…'); await A.wait(900); await Z.say('Ich habe nicht gefragt. Sie haben es gesagt.'); A.setFlag('k3.z.bookTold'); }, a3_asked:'Rajić hat gefragt? Am Sonntag? Bato hat gesagt: niemand. Zu mir hat er gesagt: Ein Fahrer wollte Mehl.', a3_donor:'Rajić auf der Tafel? Dann hat er mehr gezahlt als alle aus Skela zusammen.', v3_letter:'Ein Brief an einen Bruder. Ich habe auch einen geschrieben. Einmal.',
+      a3_blanket:'Eine Decke ist eine Decke. Wir hatten damals viele.', a3_fromzlata:'Sie gehört Ihnen nicht. Bringen Sie sie wieder.', a3_pencil:function(A){ return F(A.G,'k3.z.pencilGiven')?Z.say('Für den, der sie sucht. Ich habe es gesagt.'):Z.say('Er gehört in die Schublade. Nicht in Ihr Buch.'); }, a3_mypencil:'Für den, der sie sucht. Nicht für Sie.', a3_box:function(A){ return boxKey(A); }, a3_book:async function(A){ await Z.say('Was steht drin?'); await A.wait(900); await A.m('Dass er dreimal gezählt hat. Und nicht gefahren ist.'); await A.wait(1500); await Z.say('…'); await A.wait(900); await Z.say('Ich habe nicht gefragt. Sie haben es gesagt.'); A.setFlag('k3.z.bookTold'); }, a3_asked:'Rajić hat gefragt? Am Sonntag? Bato hat gesagt: niemand. Zu mir hat er gesagt: Ein Fahrer wollte Mehl.', a3_donor:'Rajić auf der Tafel? Dann hat er mehr gezahlt als alle aus Skela zusammen.', v3_letter:'Ein Brief an einen Bruder. Ich habe auch einen geschrieben. Einmal.',
       a3_lightroom:'Oben? Da hat er geschlafen. Petroleum hatten wir. Strom nicht.', a3_roof:'Seine Kammer. Ich gehe da nicht mehr hinein.', a3_grave:'Das ist ihr Beet. Mehr sage ich nicht.',
-      a3_morning:'Ich habe es gesagt. Am Morgen. Mehr nicht.', a3_alive:'Mehr nicht. Ich habe es versprochen.', photo_full:'Das ist ein Kind. Ich kenne keine Kinder mehr.', k3_c_missing:'Jede Mutter sucht ein Kind.',
-      l3_onetrail:'Lana? Ich kenne keine Lana. Ich kannte eine Mala.', l3_twosearches:'Lana? Ich kenne keine Lana.', v3_mala:'Mala. Wie jede.', a3_soldier:'Soldaten? Hier waren keine Soldaten. Nur Hochwasser.',
+      a3_morning:'Ich habe es gesagt. Am Morgen. Mehr nicht.', a3_alive:'Mehr nicht. Ich habe es versprochen.', photo_full:'Das ist ein Kind. Ich kenne keine Kinder mehr.', k3_c_bus:'Jede Mutter sucht ein Kind.', k3_c_mala:'Mala. Mehr hat sie nicht gesagt. Mehr habe ich nicht gefragt.',
+      l3_onetrail:'Mala. Wie jede. Ich habe nie nach einem anderen Namen gefragt. Sie war so müde.', l3_twosearches:'Ich habe einmal geschrieben. Einmal reicht, wenn keiner antwortet.', v3_mala:'Mala. Wie jede.', a3_soldier:'Soldaten? Hier waren keine Soldaten. Nur Hochwasser.',
       a3_bato:'Bato ist tot. Seit fünf Jahren liegt er oben auf dem Friedhof, bei seiner Mutter.', a3_voice:'Eine Stimme? Ich habe am Herd geschlafen. Ich habe nichts gehört.',
       a3_hut:'Die Hütte drüben. Da lag die Ware für die Dörfer. Mehl, Decken.', a3_stumps:'Die alte Brücke. Seit dem Sommer dreiundneunzig nur noch Steine.',
       v3_part1:'Ein Lastwagen? Die kamen damals oft, mit Mehl. Am Morgen hat Bato die Ware geholt.', a3_neighbor:'Seit achtundneunzig. Seitdem läutet keiner mehr.' },'Das weiß ich nicht. Oder ich will es nicht wissen.'),
@@ -302,8 +305,10 @@ async function zlataStory(A){ var Z=A.npc('zlata'), V=A.npc('vlado'), G=A.G;
   await A.wait(900); await Z.say('Ich habe ihr etwas versprochen.'); await A.wait(1300); await Z.say('Heute läutet die Glocke. Dann sage ich es.'); await A.wait(1500); A.music('k3_duh');
   await Z.say('Am Vormittag hat sie einmal die Augen aufgemacht.'); await A.wait(1100);
   await Z.say('Ich habe gefragt: Kako se zoveš, dušo?'); await A.m('„Wie heißt du, Liebes?“'); await A.wait(1300); await Z.say('Mala.'); await A.wait(1000); await Z.say('Sie hat gesagt: Mala.');
-  await A.wait(1500); await Z.say('Sie hat gefragt, wie spät es ist. Und gesagt: Mali čeka.'); await A.m('„Mali wartet.“'); await A.wait(2000);
-  await A.narrate('Ich sage nichts. Ich kann nichts sagen.'); await A.wait(1000); await Z.say('Ich habe gedacht, sie redet von sich. Mala, Mali. Sie war so müde.');
+  await A.wait(1500); await Z.say('Sie hat gefragt, wie spät es ist. Und gesagt: Mali čeka.'); await A.m('„Der Kleine wartet.“'); await A.wait(2000);
+  // Kanon 11/2026: „Mali čeka“ bleibt unerklärt. Zlata denkt an einen Bruder, ein Kind; Marko weiß es nicht, Mala auch nicht.
+  await A.narrate('Ich sehe zu Mala hinüber. Sie sieht auf den Boden.'); await A.wait(1000); await Z.say('Ich habe gedacht, sie hat einen kleinen Bruder. Oder ein Kind. Mit siebzehn, im Krieg, das gab es.');
+  await A.wait(1200); await Z.say('Ich habe nie erfahren, wer. Siebzehn Jahre habe ich an ihn gedacht. An einen, den ich nicht kenne.');
   await A.wait(1600); await Z.say('Dann hat sie gebeten: Sagt es keinem. Ich will selbst nach Hause kommen. Nicht als Nachricht.');
   await A.wait(1500); await Z.say('Ich habe es versprochen. Bato auch.');
   await A.wait(1800); await Z.say('Am Samstag ist sie gestorben. Am Herd, in die Decken gewickelt.');
@@ -322,8 +327,9 @@ async function tellZlata(A){ var Z=A.npc('zlata'), G=A.G;
   await A.wait(1600); await Z.say('Dann hat er es siebzehn Jahre allein getragen.'); await A.wait(1300); await Z.say('Der Dummkopf.'); A.setFlag('k3.fin.told');
   var B=A.npc('bato'); if (B.actor){ await A.wait(1000); B.mood('sad'); await A.narrate('Bato senkt den Kopf. Die Laterne am Haken schaukelt, ohne Wind.'); } }
 async function ovenMemory(A){ await A.wait(1700); await A.g('Marko.'); await A.wait(900); await A.g('Ich erinnere mich.'); await A.wait(700); A.sfx('stoveFire'); await A.wait(500); A.sfx('radioPips');
-  await A.memory({title:'Erinnerung – der Ofen',tint:'memory',draw:M.mem&&M.mem.k3_oven,lines:['Ein Herd. Jemand reibt meine Hände, fest, als wären sie Wäsche.','Decken, die nach Diesel riechen. Unsere Decken.','„Kako se zoveš, dušo?“ – „Mala.“ Ich sage es, weil ich zu ihm will. Er soll mich so finden.','„Sagt es keinem. Ich will selbst nach Hause kommen.“','Im Radio sagt einer die Uhrzeit. Ich höre nicht mehr, welche.']});
-  A.note('l3_oven'); A.setFlag('k3.fin.oven'); await A.wait(1700); await A.g('Samstag.'); await A.wait(1400); await A.m('Samstag.'); }
+  await A.memory({title:'Erinnerung – der Ofen',tint:'memory',draw:M.mem&&M.mem.k3_oven,lines:['Ein Herd. Jemand reibt meine Hände, fest, als wären sie Wäsche.','Decken, die nach Diesel riechen. Unsere Decken.','„Kako se zoveš, dušo?“ – „Mala.“ Mehr sage ich nicht. Ich weiß nicht mehr, warum.','„Mali čeka.“ Einer wartet auf mich. Ich sehe sein Gesicht nicht.','„Sagt es keinem. Ich will selbst nach Hause kommen.“','Im Radio sagt einer die Uhrzeit. Ich höre nicht mehr, welche.']});
+  A.note('l3_oven'); A.setFlag('k3.fin.oven'); await A.wait(1700); await A.g('Samstag.'); await A.wait(1400); await A.m('Samstag.');
+  await A.wait(1300); await A.m('Mali čeka. Wer ist der Kleine?'); await A.wait(1600); await A.g('Ich weiß es nicht.'); await A.wait(900); await A.g('Ich weiß nur, dass er wartet. Immer noch.'); }
 async function leashFree(A){ var G=A.G; await A.wait(1600); if (G.pos.mala.room==='skela_l') await A.switchTo('mala');
   await A.wait(1900); await A.narrate('Der Faden zwischen Mala und Zlata wird lose. Er hebt sich, wie ein Haar im Wasser, und treibt fort, flussab.');
   A.setFlag('k3.fin.free'); A.sfx('shimmer'); A.rebuild(); await A.wait(2100);
@@ -347,11 +353,12 @@ async function graveTalk(A){ var G=A.G;
 async function graveAsk(A){ var G=A.G; A.setFlag('k3.fin.ask'); G.flags['mala.lock']=true;
   try{ await A.wait(1600); await A.g('Du fragst.'); await A.wait(1000);
     var pr=G.flags['k3.p.promise']; if (pr==='a') await A.g('Du hast es versprochen. Schnell.'); else if (pr==='c') await A.g('Das hier ist meins. Auch wenn es falsch ist.'); else await A.g('Jetzt ist Zeit.');
-    await A.wait(1700); await A.g('Mama soll alles wissen. Auch das mit dem Seil. Und dass ich gesagt habe: Sag es keinem.'); await A.wait(1000); await A.m('Alles.');
-    await A.wait(1400); await A.g('Wo ich liegen soll, entscheiden Mama und Zlata. Zusammen. Ich will dabei sein.'); await A.wait(900); await A.m('Zusammen.');
+    // Kanon 11/2026: Sie will wissen, wer sie war, bevor jemand über ihr Grab entscheidet
+    await A.wait(1700); await A.g('Ich will wissen, wer ich war.'); await A.wait(1000); await A.g('Bevor einer über mein Grab entscheidet. Bevor einer ein anderes Brett hinstellt oder dieses wegnimmt.'); await A.wait(900); await A.m('Wer du warst.');
+    await A.wait(1400); await A.g('Und wenn mich einer sucht, soll er alles wissen. Auch das mit dem Seil. Auch, dass ich gesagt habe: Sag es keinem.'); await A.wait(900); await A.m('Alles.');
     await A.wait(1400); await A.narrate('Sie sieht zum Schuppen, wo Bato steht und wartet.'); await A.wait(800); await A.g('Und ihn bringe ich hinüber.');
     await A.wait(2600); await A.g('Mich hält nichts mehr. Ich könnte gehen. Heute Nacht noch.');
-    await A.wait(2400); await A.g('Ich will noch nicht. Ich will bei Mama sein, bis sie mich begräbt. Und mit dir mitkommen, wohin du jetzt fährst.');
+    await A.wait(2400); await A.g('Ich will noch nicht. Ich will meinen Namen hören. Und wissen, wer wartet. Und mit dir mitkommen, wohin du jetzt fährst.');
     await A.wait(1200); await A.g('Aber das ist nicht nur meins. Wenn ich bei dir bin, tut dir der Kopf weh. Manchmal mehr.');
     await A.wait(1400); await A.g('Willst du das?');
     var c=await A.choose([{t:'Ja.',id:'a'},{t:'Ja. Und wenn es zu schwer wird, sagen wir es.',id:'b'},{t:'Frag mich in München noch mal.',id:'c'}],{title:'Mala'});
@@ -387,38 +394,44 @@ M.k3FinResume=async function(A){ var G=A.G; G.flags['mala.lock']=false;
   if (F(G,'k3.fin.bato')) return;                                  // Zwischenstand 1: Mala entscheidet
   if (F(G,'k3.fin.rung')){ delete G.flags['k3.fin.rung']; delete G.flags['k3.fin.ferry']; if (A.room && A.room.id==='skela_d' && K3S.syncD) K3S.syncD(A.S,G); A.rebuild(); return; }
   if (!F(G,'k3.fin.arrived') && M.k3FinArrive) return M.k3FinArrive(A); };
-// ---------------------------------------------------------------- Epilog: die zwei Mütter am Grab (Anfang und Schluss)
-async function mothersStart(A){ var G=A.G; A.setFlag('k3.e.grave1'); var Nd=A.npc('nada'), Z=A.npc('zlata');
-  await A.narrate('Unter dem Quittenbaum steht Nada vor dem Beet und liest das Brett. Sie liest es lange.');
-  await A.wait(1500); await A.narrate('Zlata kommt aus dem Haus, die Hände in der Schürze. Sie bleibt neben Nada stehen. Nicht zu nah.');
-  if (Z.actor){ var np=ap('nada',[404,126,'R']); await Z.walk(np[0]-24,np[1]+1); await Z.face('R'); }
-  await A.wait(1300); await Z.say('Sedamnaest godina. Svakog petnaestog.'); await A.m('„Siebzehn Jahre. Jeden Fünfzehnten.“');
-  await A.wait(1700); await Nd.say('Siebzehn Jahre. Jeden Januar ein Brief.');
-  await A.wait(1900); if (A.malaHere()){ await A.g('…'); await A.wait(900); }
-  await Z.say('Uđite. Hladno je.'); await A.m('„Kommen Sie herein. Es ist kalt.“'); await A.wait(700); await Z.say('Imam nešto za vas.'); await A.m('„Ich habe etwas für Sie.“');
-  var door=sl('house_door',[200,120,'B']); Z.walk(door[0],door[1]); await A.wait(600); Nd.walk(door[0]+10,door[1]); await A.wait(1700);
-  if (Z.actor) Z.actor.fadeOut=A.gt; if (Nd.actor) Nd.actor.fadeOut=A.gt; A.sfx('door'); await A.wait(900);
-  A.setFlag('k3.e.inKitchen'); A.despawn('zlata'); A.despawn('nada'); await A.m('Sie gehen hinein. Beide.'); }
-async function mothersEnd(A){ var G=A.G, Nd=A.npc('nada');
-  await A.narrate('Draußen ist es grau und mild. Nada geht noch einmal zum Quittenbaum. Ich gehe mit. Zlata bleibt an der Tür.');
-  var np=ap('nada',[404,126,'R']); await A.walk(np[0]-30,np[1]+2); await A.face('R'); if (A.malaHere()){ await A.walkG(np[0]-16,np[1]+1); await A.faceG('R'); }
-  await A.wait(2000); await A.g('Mama.');
-  await A.wait(1600); if (Nd.actor) await Nd.face('L'); await A.wait(800); await A.narrate('Nada sieht nicht zum Grab.'); await A.wait(1200); await A.narrate('Sie sieht auf den leeren Platz neben mir.');
-  await A.wait(2400); await A.narrate('Sie sagt nichts.'); await A.wait(1800);
+// ---------------------------------------------------------------- Epilog: Frau Kolar am Grab (Anfang und Schluss). Kanon 11/2026; die Schalter heißen
+// aus der alten Fassung k3.e.grave1 (Anfang), k3.e.inKitchen (Mitte, zlata_k.js), k3.e.told, k3.e.mothers (Skela erledigt). Kolar steht an Nadas alter Stelle.
+async function graveStart(A){ var G=A.G; A.setFlag('k3.e.grave1'); var K=A.npc('kolar'), Z=A.npc('zlata');
+  await A.narrate('Unter dem Quittenbaum steht Frau Kolar vor dem Beet und liest das Brett. Sie liest es zweimal. Dann zählt sie die Schritte bis zum Zaun und schreibt die Zahl in ihr Heft.');
+  await A.wait(1300); await A.narrate('Zlata kommt aus dem Haus, die Hände in der Schürze. Sie bleibt neben Frau Kolar stehen. Nicht zu nah.');
+  if (Z.actor){ var kp=ap('nada',[404,126,'R']); await Z.walk(kp[0]-24,kp[1]+1); await Z.face('R'); }
+  await A.wait(1100); await Z.say('Vi ste iz ureda.'); await A.m('„Sie sind vom Amt.“'); await A.wait(600); await K.say('Kolar. Ich zähle die, die keiner gefunden hat. Manchmal finde ich einen.');
+  await A.wait(900); await K.say('Wir möchten sie herausholen, Frau Brkić. Nur für eine Weile. Damit man herausfindet, wer sie war.');
+  await A.wait(1700); await Z.say('Obećala sam joj.'); await A.m('„Ich habe es ihr versprochen.“'); await A.wait(800); await Z.say('Da nikome ne kažem.'); await A.m('„Dass ich es keinem sage.“');
+  await A.wait(1300); if (A.malaHere()){ await A.g('Sag es ihr. Mit meinen Worten.'); await A.wait(600); }
+  await A.m('Gospođo Zlata. Sie wollte selbst nach Hause kommen. Sie weiß nicht, wo das ist. Keiner weiß es.'); await A.wait(800); await A.m('Wenn keiner herausfindet, wie sie heißt, kommt sie nie an.');
+  await A.wait(2000); await Z.say('…'); await A.wait(900); await Z.say('Sedamnaest godina. Svakog petnaestog.'); await A.m('„Siebzehn Jahre. Jeden Fünfzehnten.“');
+  await A.wait(1400); await Z.say('Uđite. Hladno je.'); await A.m('„Kommen Sie herein. Es ist kalt.“'); await A.wait(700); await Z.say('Imam nešto.'); await A.m('„Ich habe etwas.“');
+  var door=sl('house_door',[200,120,'B']); Z.walk(door[0],door[1]); await A.wait(600); K.walk(door[0]+10,door[1]); await A.wait(1700);
+  if (Z.actor) Z.actor.fadeOut=A.gt; if (K.actor) K.actor.fadeOut=A.gt; A.sfx('door'); await A.wait(900);
+  A.setFlag('k3.e.inKitchen'); A.despawn('zlata'); A.despawn('kolar'); await A.m('Sie gehen hinein. Beide.'); }
+async function graveEnd(A){ var G=A.G, K=A.npc('kolar');
+  await A.narrate('Draußen ist es grau und mild. Frau Kolar geht noch einmal zum Quittenbaum, eine kleine Kamera in der Hand. Ich gehe mit. Zlata bleibt an der Tür.');
+  var kp=ap('nada',[404,126,'R']); await A.walk(kp[0]-30,kp[1]+2); await A.face('R'); if (A.malaHere()){ await A.walkG(kp[0]-16,kp[1]+1); await A.faceG('R'); }
+  A.sfx('click'); await A.wait(900); await A.narrate('Sie fotografiert das Brett. Einmal von vorn, einmal schräg, damit man die Kerben sieht.');
+  await A.wait(900); await K.say('Ich schreibe: NN.'); await A.wait(800); await K.say('Nannte sich Mala. Gestorben am fünfzehnten Januar vierundneunzig, Skela.'); A.note('e3_nn');
+  if (A.malaHere()){ await A.wait(1100); await A.g('NN.'); await A.m('Nomen nescio. Name unbekannt.'); await A.wait(900); await A.g('Das stimmt wenigstens.'); }
+  await A.wait(1300); await K.say('Ihre Probe geht in den Abgleich. Mit den Proben aller Familien, die suchen. Ein paar Tausend.'); await A.wait(800); await K.say('Wenn eine Familie sie sucht, passt eine der Karten.');
+  if (A.malaHere()){ await A.wait(1300); await A.g('Wenn einer mich sucht.'); await A.wait(900); }
   A.setFlag('k3.e.mothers'); A.music('k3_epi');
-  await A.wait(800); await A.m('In Mostar wartet die Vermisstenstelle.'); await A.wait(500); await Nd.say('Dann fahren wir. Vlado wartet.'); }
-K3S.mothersEnd=mothersEnd;
+  await A.wait(800); await K.say('Fahren wir. Im Büro gibt es noch Papier. Es gibt immer noch Papier.'); }
+K3S.mothersEnd=graveEnd; K3S.graveEnd=graveEnd;
 // ---------------------------------------------------------------- Mala am linken Ufer (Raum-Haken)
 function malaTalk(A){ var G=A.G;
   if (atGrave(G)) return graveTalk(A);
   if (fin(G) && F(G,'k3.fin.bond')) return A.g('Ich bin hier.');
-  if (epi(G) && F(G,'k3.e.mothers')) return (async function(){ await A.g('Sie hat hingesehen.'); await A.wait(800); await A.m('Ja.'); await A.wait(900); await A.g('…'); })();
+  if (epi(G) && F(G,'k3.e.mothers')) return (async function(){ await A.g('NN.'); await A.wait(800); await A.m('Bis sie es wissen.'); await A.wait(900); await A.g('Bis sie es wissen.'); })();
   return null; }
 function malaLook(A){ var G=A.G;
   if (atGrave(G)) return A.m(A.cycle('mlGr',['Mala unter dem Quittenbaum. Sie liest ihren Namen auf dem Brett, immer wieder, als müsste sie ihn lernen.','Sie steht so still, dass der Frost auf den Chrysanthemen nicht schmilzt. Er würde es ohnehin nicht.']));
   if (fin(G) && F(G,'k3.fin.bond')) return A.m('Mala. Zwischen uns ein Faden, den ich nicht sehe und der nicht zieht. Ich weiß trotzdem, dass er da ist.');
   if (fin(G)) return A.m('Mala am Steg. Sie hält ihre Dose, als hätte sie Angst, dass der Fluss sie ihr noch nimmt.');
-  if (epi(G)) return A.m(A.cycle('mlEpi',['Mala, bei Tag, unter dem Quittenbaum. Im grauen Licht sieht man fast nichts von ihr. Fast.','Sie steht neben mir. Da, wo Nada hinsieht.']));
+  if (epi(G)) return A.m(A.cycle('mlEpi',['Mala, bei Tag, unter dem Quittenbaum. Im grauen Licht sieht man fast nichts von ihr. Fast.','Sie steht neben dem Brett und sieht zu, wie Frau Kolar es abschreibt. Buchstabe für Buchstabe.']));
   return null; }
 // ---------------------------------------------------------------- Hotspots
 var HS=[
@@ -426,7 +439,7 @@ var HS=[
    canExit:async function(A){ var G=A.G;
      if (atGrave(G) || (fin(G) && F(G,'k3.fin.bond'))){ await A.m('Nicht jetzt. Mala steht am Grab. Ich gehe nicht weg.'); return false; }
      if (fin(G) && F(G,'k3.fin.crossed')){ await A.m('Nicht jetzt.'); return false; }
-     if (epi(G) && F(G,'k3.e.skela') && !F(G,'k3.e.mothers')){ await A.m('Nicht ohne Nada. Sie ist noch hier.'); return false; }
+     if (epi(G) && F(G,'k3.e.skela') && !F(G,'k3.e.mothers')){ await A.m('Nicht ohne Frau Kolar. Sie ist noch nicht fertig.'); return false; }
      if (d3(G) && !A.isMala()){ if (G.flags['k3.lit']) await lightDown(A,true); if (N(G,'a3_roof') && !F(G,'k3.z.deka')) await giveDeka(A); }
      return true; },
    g:{look:'Die Brücke. Für die Lebenden.',sense:'Viele Schritte, alle in den letzten dreizehn Jahren. Meine nicht.',listen:'Ein Auto oben auf der Brücke. Ganz langsam, wegen dem Frost.'}},
@@ -461,9 +474,9 @@ var HS=[
      if (atGrave(G)) return A.m('Das Grab. Chrysanthemen, ein flacher Stein, das Brett. Und Mala davor.');
      await A.m('Unter dem Quittenbaum ein Beet. Chrysanthemen, frisch, gelb und weiß. Ein flacher Stein. Und ein Brett mit eingeschnitzten Buchstaben.'); if (!N(G,'a3_grave')) return readBoard(A); },
    talk:function(A){ return atGrave(A.G)?graveTalk(A):A.m('Ich rede nicht mit einem Beet. Noch nicht.'); },
-   g:{look:function(A){ return A.g(atGrave(A.G)||epi(A.G)?'Hier liege ich. Unter Chrysanthemen. Sie hat jeden Monat neue gebracht.':'Ein Beet. Da zieht es hin.'); },sense:'Hände, die gegraben haben. Im Frost. Große Hände, die gezittert haben.',listen:'Nichts. Nur die Wurzeln. Und meine Mutter, die einmal herkommen wird.'}},
+   g:{look:function(A){ return A.g(atGrave(A.G)||epi(A.G)?'Hier liege ich. Unter Chrysanthemen. Sie hat jeden Monat neue gebracht.':'Ein Beet. Da zieht es hin.'); },sense:'Hände, die gegraben haben. Im Frost. Große Hände, die gezittert haben.',listen:'Nichts. Nur die Wurzeln. Und vielleicht einer, der einmal herkommt.'}},
  {id:'board',name:'Brett',look:function(A){ var G=A.G; if (night(G) && !atGrave(G)) return A.m('Ein Brett mit Buchstaben. Zu dunkel, um sie zu lesen.'); return readBoard(A); },read:function(A){ var G=A.G; if (night(G) && !atGrave(G)) return A.m('Zu dunkel.'); return readBoard(A); },
-   g:{look:'Mein Name. Der, den du mir gegeben hast. Er hat ihn mit einem Taschenmesser geschnitzt.',sense:'Er hat die ganze Nacht geschnitzt. Bei der Laterne.',listen:'Holz, das nachgibt, ganz langsam.'}},
+   g:{look:'Mein Name. Der einzige, den ich hier gesagt habe. Er hat ihn mit einem Taschenmesser geschnitzt.',sense:'Er hat die ganze Nacht geschnitzt. Bei der Laterne.',listen:'Holz, das nachgibt, ganz langsam.'}},
  {id:'landing',name:'Steg',look:function(A){ var G=A.G; if (fin(G) && G.flags['k3.fin.ferry']==='left' && !F(G,'k3.a.limbo')) return A.m('Am Steg liegt die Fähre, festgebunden an einem Seil, das es nicht gibt.'); return A.m('Ein Holzsteg ins Wasser, die Bretter grau und glatt. Ein eiserner Ring für das Tau.'); },
    g:{look:'Hier hat er angelegt. Mit mir. Endlich.',sense:'Vierzig Jahre Ankommen. Und eine Nacht, in der keiner ankam.',listen:'Das Wasser klopft an die Pfähle.'}},
  {id:'hens',name:'Hühner',look:'Sechs Hühner, braun und eins weiß, die um den Hof laufen, als gehörte er ihnen.',use:async function(A){ A.sfx('hens'); await A.m('Ich mache einen Schritt. Sie laufen weg und kommen sofort wieder.'); },
@@ -482,10 +495,10 @@ var HS=[
    look:function(A){ var G=A.G; if (fin(G)) return A.m('Bato am Schuppen, die Mütze in der Hand. Er wartet. Diesmal wartet er.'); return A.m(n2(G)?'Ein alter Mann in Wathose mit Hosenträgern über dem Pullover, eine Sturmlaterne in der Hand. Er hat einen weißen Bart und Hände wie Schaufeln.':'Bato im Schuppen, am hellen Tag, mit der brennenden Laterne. Er sieht zur Glocke hinüber.'); },
    give:{ photo_full:'Bato: „Ein Kind. Kinder läuten nicht. Kinder schlafen.“', deka:'Bato: „Die Decken holt man morgens. Nicht nachts.“', olovka:'Bato: „Ein Bleistift? Was soll ich mit einem Bleistift? Ich kann nicht zeichnen.“' },
    g:{look:'Er wartet auf mich. Seine Leine ist weg.',talk:function(A){ return batoMala(A); },sense:'Siebzehn Jahre Januar. Und jetzt ist es November.',listen:'Er sagt meinen Namen. Klein geschrieben.'}},
- {id:'nada',npc:'nada',name:'Nada',hgt:44,vis:function(S,G){ return epi(G) && F(G,'k3.e.skela') && (!F(G,'k3.e.inKitchen')||F(G,'k3.e.mothers')); },
-   talk:async function(A){ var Nd=A.npc('nada'); await Nd.say(F(A.G,'k3.e.mothers')?'Lass mich noch einen Moment. Dann fahren wir.':'Gleich. Lass mich lesen.'); },
-   look:'Nada am Grab. Sie hat den Mantel zugeknöpft bis oben und die Handtasche vor dem Bauch, mit beiden Händen.',
-   g:{look:'Mama.',sense:'Sie hat jeden Januar einen Brief geschrieben. Ich spüre jeden einzelnen.',listen:'Sie sagt meinen Namen. Den richtigen. Und dann, ganz leise, den anderen.'}},
+ {id:'kolar',npc:'kolar',name:'Frau Kolar',hgt:38,vis:function(S,G){ return epi(G) && F(G,'k3.e.skela') && (!F(G,'k3.e.inKitchen')||F(G,'k3.e.mothers')); },
+   talk:async function(A){ await A.npc('kolar').say(F(A.G,'k3.e.mothers')?'Ich habe, was ich brauche. Fahren wir.':'Gleich. Lassen Sie mich schauen. Wer schaut, schreibt weniger Unsinn.'); },
+   look:'Frau Kolar am Grab, den Mantel bis oben zugeknöpft, das Heft in der Hand. Sie sieht das Brett an, wie man ein Formular ansieht, das einer mit der Hand ausgefüllt hat.',
+   g:{look:'Sie zählt die Schritte zu meinem Grab. Das hat noch keiner gemacht.',sense:'Sie hat viele Gräber gesehen. Sie sieht jedes an wie das erste.',listen:'Sie sagt leise Zahlen vor sich hin. Schritte. Jahre. Tage.'}},
  {id:'vlado',npc:'vlado',name:'Vlado',hgt:48,vis:function(S,G){ return companions(G); },talk:async function(A){ await A.npc('vlado').say(F(A.G,'k3.fin.free')?'Gehen Sie zu ihr, wenn sie da ist. Ich sehe nichts. Aber ich weiß es.':'…'); },
    look:'Vlado am Holzstoß, ohne Mütze, ohne Zigarette. Er hat die Hände gefaltet, als wüsste er nicht, wohin sonst damit.',
    g:{look:'Er hat geweint. Er weiß es nicht.',sense:'Er steht da wie einer, der zu spät gekommen ist und trotzdem bleibt.',listen:'Er denkt: Sie hat gesungen. Falsch.'}},
@@ -502,7 +515,7 @@ var R=M.room('skela_l',{ name:'Skela, linkes Ufer', scape:'k3_skela_l',
   actors:function(S,G){ sync(S,G); var L=[];
     if (zlataOut(G)){ var z=ap('zlata',[196,124,'L']); L.push({id:'zlata',ch:'zlata',x:z[0],y:z[1],f:z[2]||'L',name:'Zlata',idle:(n2(G)||fin(G))?'lamp':null,speechY:42}); }
     if (batoHere(G)){ var b=ap('bato',[340,118,'L']); L.push({id:'bato',ch:'bato',x:b[0],y:b[1],f:b[2]||'L',name:'Bato',ghost:true,reveal:true,idle:(n2(G)||fin(G))?'lamp':'listen',speechY:50,anchor:batoAnchor}); }
-    if (epi(G) && F(G,'k3.e.skela') && (!F(G,'k3.e.inKitchen')||F(G,'k3.e.mothers'))){ var n=ap('nada',[404,126,'R']); L.push({id:'nada',ch:'nada',x:n[0],y:n[1],f:n[2]||'R',name:'Nada',speechY:44}); }
+    if (epi(G) && F(G,'k3.e.skela') && (!F(G,'k3.e.inKitchen')||F(G,'k3.e.mothers'))){ var n=ap('nada',[404,126,'R']); L.push({id:'kolar',ch:'kolar',x:n[0],y:n[1],f:n[2]||'R',name:'Frau Kolar',speechY:40}); }   // an Nadas alter Stelle
     if (companions(G)){ var v=ap('vlado',[140,126,'R']), k=ap('kata',[162,128,'R']); L.push({id:'vlado',ch:'vlado',x:v[0],y:v[1],f:v[2]||'R',name:'Vlado',idle:'quiet',speechY:46}); L.push({id:'kata',ch:'kata',x:k[0],y:k[1],f:k[2]||'R',name:'Kata',idle:'arms',speechY:44}); }
     return L; },
   load:function(A){ var G=A.G; if (crossing(G) && A.mala) A.mala.visible=false; },   // Mala kommt erst mit der Fähre an
@@ -516,8 +529,8 @@ var R=M.room('skela_l',{ name:'Skela, linkes Ufer', scape:'k3_skela_l',
     if (d3(G) && A.first('!k3.sl.d3')){ var Z=A.npc('zlata'); await A.narrate('Bei Tag ist der Hof ein Hof. Hühner, ein Holzstoß, Wäsche an einer Leine. Zlata steht vor der Tür, als hätte sie gewartet.');
       await A.wait(600); await Z.say('Došli ste.'); await A.m('„Sie sind gekommen.“'); await A.wait(500); await A.m('Sie haben gesagt: bei Tag.'); await Z.say('Jesam.'); await A.wait(600); await Z.say('Kaffee gibt es keinen. Fragen Sie.');
       A.setFlag('k3.d3.zlata1'); G.flags['met.zlata']=true; return; }
-    if (epi(G) && F(G,'k3.e.skela') && !F(G,'k3.e.grave1')) return mothersStart(A);
-    if (epi(G) && F(G,'k3.e.told') && !F(G,'k3.e.mothers')) return mothersEnd(A); }
+    if (epi(G) && F(G,'k3.e.skela') && !F(G,'k3.e.grave1')) return graveStart(A);
+    if (epi(G) && F(G,'k3.e.told') && !F(G,'k3.e.mothers')) return graveEnd(A); }
 });
 Object.defineProperty(R,'noFollow',{configurable:true,get:function(){ return atGrave(M.GS); }});   // Mala bleibt am Grab, bis Marko fragt
 })(M);

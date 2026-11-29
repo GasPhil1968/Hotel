@@ -1,5 +1,7 @@
 # Kapitel 3 (Mostar) „wie bei Baphomet“: Fragen über Bilder, Schlüsse durch Zeigen, Tagebuch, Mala-Knopf
 
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md.** Die Schlüsse „Mala heißt Kleine“ und „Ein Grab ohne Namen“ ersetzen „Mala und Lana sind eine Spur“ und „Zwei Suchen, die sich nie trafen“ (BFD in `24_k3bf.js`, design/K3_UMBAU.md).
+
 Stand 14.11.2026. Code: `game/src/24_k3bf.js`. Kleine Haken:
 - `05_engine.js`: `menuLoop` zeigt die Themenleiste statt der Zeile „Nach etwas aus dem Notizbuch fragen …“ (`E.bfBar`, `E.choosePick`); `API.askOpt` gibt seine Antworttabelle mit (`table`); `useWithItem`/`E.giveTo` (Gegenstand im Gespräch zeigen = dieselbe Antwort wie „Gib … an …“); `pickNote` wählt im Modus über Polaroids.
 - `06_ui.js`: `M.bfFrame` (Leiste und Mala-Knopf zeichnen), Trefferflächen (`bf:`/`bfh`), „Notizen“ heißt „Tagebuch“, `E.openNotes` öffnet das Tagebuch.
