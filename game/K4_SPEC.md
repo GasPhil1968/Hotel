@@ -1,5 +1,7 @@
 # Kapitel 4 (München) – Vorgabe für Gerüst, Kunst und Skripte
 
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md und design/UMBAU_VERTRAG.md.** Mala und Marko waren keine Kinderfreunde; Malas Name und ihre Mutter sind in Kapitel 4 unbekannt. Geändert sind §7 („Mala fragen“), die Notizen `k4_c_grab`, `u4_grab`, `z4_stiefel`, `z4_kolar`, der Schalter `k4.p.mostar` (statt `k4.p.lana`), Dragicas Dose, das Bild `k4_stiefel` und die Regelversion `k4.rules` (2).
+
 Verbindlich für alle, die an Kapitel 4 arbeiten. **Grundlage ist `KAPITEL4_KONZEPT.md`.** Handlung, Zitate, Rätsellogik und die beiden Schlüsseldialoge stehen dort:
 - 4.5 Handlung;
 - 5 Figuren;
@@ -176,7 +178,7 @@ Freischalten mit `A.unlock('<ort>')`.
 | `await M.k4Bring(A,room,{at,enter,noMala})` | Szenenwechsel mit Marko, auch wenn Mala anderswo aktiv ist |
 | `M.k4Missing(G)` | was am Tag noch fehlt (ein Satz ohne Ort), für Bett und Hinweise |
 | `M.k4Queue(key)`, `M.K4REACT[key]` | Reaktionen im Leerlauf, z. B. `'ded:s4_name'` nach einem Schluss. Skripte dürfen eigene Reaktionen eintragen (`M.K4REACT['ded:…']=async function(A){…}`); sie ersetzen die Grundreaktion des Gerüsts. |
-| `M.k4Phone(A)`, `M.K4PHONE[key]` | das Handy („Anrufen“): Kontakte `jasna`, `ana`, `nada`, `kolar`, `davor`, `carmela` erscheinen nach dem Stand der Geschichte. Die Skripte tragen ihre Gespräche ein, z. B. `M.K4PHONE.davor=async function(A){…}` (S2; die Karte `vizitka` ruft `M.k4UseCard`, falls es sie gibt). |
+| `M.k4Phone(A)`, `M.K4PHONE[key]` | das Handy („Anrufen“): Kontakte `jasna`, `ana`, `dragica` (nach Dragicas Dose), `kolar`, `davor`, `carmela` erscheinen nach dem Stand der Geschichte. Die Skripte tragen ihre Gespräche ein, z. B. `M.K4PHONE.davor=async function(A){…}` (S2; die Karte `vizitka` ruft `M.k4UseCard`, falls es sie gibt). |
 | `M.k4Fireworks(GS)` | Feuerwerk sichtbar: in `k4_fin_n` immer, in `k4_fin_a` ab dem Schalter `k4.fin.late` (S1 setzt ihn kurz vor 23:15) |
 | Schalter `k4.bond` | zeigt den neuen Faden zwischen beiden, solange er gesetzt ist (S1 setzt und löscht ihn in Szenen) |
 
@@ -228,12 +230,12 @@ Alles Übrige sind Dialogfarben (Konzept 10.3).
 
 ## 7. „Mala fragen“ in Kapitel 4
 
-Das System bleibt nur für **Malas eigene Geschichte**, wenn Marko Ana oder Jasna von Lana erzählt. Für Markos Familie gibt es **keine** Rüge.
+Das System bleibt nur für **Malas eigene Geschichte**, wenn Marko Jasna im Prolog von Mostar erzählt (Malas Grab ohne Namen). Für Markos Familie gibt es **keine** Rüge. (Kanon 11/2026: `lana_jasna` und `lana_ana` entfallen.)
 
 Aufruf:
 
 ```js
-var ask=M.k4AskOpt(A,'lana_jasna');
+var ask=M.k4AskOpt(A,'grab_jasna');
 await A.menuLoop(function(){ return [ask, …].filter(Boolean); });
 ```
 
@@ -241,8 +243,7 @@ Die Antworten schreibt S1 in `M.K4ASK.<key>`.
 
 | key | Wann | Malas Antwort (Sinn) |
 |---|---|---|
-| `lana_jasna` | Prolog: Marko will Jasna sagen, dass er Lana gefunden hat | „Sag es ihr. Sie hat mir die Tür aufgemacht. Jeden Samstag.“ |
-| `lana_ana` | Tag 1: Ana erfährt, dass Lana tot ist | „Sag ihr das mit der Straßenbahn. Das war ihres.“ |
+| `grab_jasna` | Prolog: Marko will Jasna von Mostar erzählen, von dem Grab, auf dem nur MALA steht | „Sag es ihr. Ich habe keine, der man es sagen kann. Oder ich weiß nicht, wo sie ist. Dann sag es wenigstens deiner.“ |
 
 `M.k4Skipped` gibt es nicht. Wer nicht fragt, wird nicht gerügt; Mala sagt höchstens später etwas Eigenes.
 
@@ -259,15 +260,17 @@ Die Antworten schreibt S1 in `M.K4ASK.<key>`.
 | `k4.p.key` | Frau Huber hat den Schlüssel gegeben |
 | `k4.p.knock` | Malas Klopfen um 11:10 |
 | `k4.p.coffee` | Kaffee in der Džezva |
-| `k4.p.vanilice` | Nadas Dose an Jasna gegeben |
-| `k4.p.lana` | Jasna weiß, dass Lana tot ist |
+| `k4.p.vanilice` | Dragicas Dose an Jasna gegeben |
+| `k4.p.mostar` | Jasna weiß von Mostar und dem Grab ohne Namen (Pflicht im Prolog; ersetzt `k4.p.lana`, alte Stände werden umgestellt) |
+| `k4.rules` | Regelversion: 2 = Kanon 11/2026 (setzt das Gerüst beim Start und beim Laden alter Stände) |
 | `k4.p.jasna` | Jasna ist heim und hat „Nicht heute“ gesagt |
 | `k4.p.niko` | Niko hat Mala gesehen |
 | `k4.p.eve` | Heiligabend vorbei |
 | `k4.p.talk1` | Schlüsseldialog 1 |
 | `k4.d1.bread` | Jasnas Brot gefunden; geben setzt S3 `k4.g.bread` |
 | `k4.d1.walk` | Spaziergang mit Ana |
-| `k4.d1.drawing` | Ana hat Lanas Zeichnung erwähnt |
+| `k4.d1.anaLana` | Ana hat das Foto gezeigt (Name bleibt aus Kompatibilität) |
+| `k4.d1.drawing` | Ana hat Papas Straßenbahn erwähnt |
 | `k4.d1.dzezva` | Abendgespräch über Ruža |
 | `k4.d1.box` | Mala hat die Kiste gelesen |
 | `k4.d2.kolar` | Kolars Anruf |
@@ -323,7 +326,7 @@ Alle Notizen stehen in `game/src/13_k4_notes.js` (Gerüst). Skripte rufen `A.not
 - Schlüsse mit ihnen gehen erst danach. Als Mala darf der Spieler `z4_tot` schon vorher ziehen (Konzept 7.3, B2).
 - Die übrigen Notizen mit **(Mala)** (`s4_bunker`, `s4_carmela_hall`, `g4_kalt`, `r4_ursache`) erzählt sie Marko sofort. Sie gehören beiden.
 
-**Aus Mostar** legt das Gerüst beim Start `k4_c_lana` (Lana ist gefunden) und `k4_c_vater` (Kolars Frage, Markos Antwort) ins Notizbuch.
+**Aus Mostar** legt das Gerüst beim Start `k4_c_grab` (Mala unter dem Quittenbaum in Skela, Brett MALA, Exhumierung, Probe im Abgleich) und `k4_c_vater` (Kolars Frage, Markos Antwort) ins Notizbuch.
 
 **Im Gespräch** (`A.askNote(titel,{also:[…]})`) zeigt das Notizbuch in Kapitel 4 die gültigen Antworten aus `also` und füllt mit anderen offenen Notizen auf höchstens vier auf. Gebt deshalb bei jeder Frage `also` an.
 
@@ -333,14 +336,14 @@ Alle Notizen stehen in `game/src/13_k4_notes.js` (Gerüst). Skripte rufen `A.not
 | `u4_pantoffeln` | S1, `jwohnung` | Pantoffeln in Größe 44 an der Tür, gerade gestellt |
 | `u4_dach` | S1, `jwohnung` | Mappe „Vratnik – krov“: achtzehn Jahre Geld für Ružas Dach |
 | `u4_kiste` | S1, `jschlaf` | eine verschlossene Kiste im Schrank |
-| `u4_klopfen` | S1, Jasna | Sie kennt Lanas Klopfen noch: zweimal kurz, einmal lang |
+| `u4_grab` | S1, Jasna (Pflicht im Prolog) | Mostar, ein Grab ohne Namen: „Dann hat sie wenigstens eins.“ |
 | `u4_nichtheute` | S1, Jasna | „Nicht heute. Heute ist Heiligabend.“ |
-| `z4_stiefel` | S1, Spaziergang (Mala) | Erinnerung „Die gelben Stiefel“: Lana malte Ana eine Straßenbahn. Ana hat sie noch. |
+| `z4_stiefel` | S1, Spaziergang (Mala) | Nachhall „Die gelben Stiefel“: Papa malte Ana 1990 an der Haltestelle der Drei eine Straßenbahn. Ana hat sie noch. |
 | `z4_lesart` | S1, Džezva-Abend | Jasna: „Ruža hat geschrieben, er ist nicht zurückgekommen. Nicht, dass er tot ist. Ich kann lesen.“ |
 | `z4_nachricht` | S1, Kiste **(Mala)** | Rotkreuz-Nachricht Mai 1993: „nije se vratio“; Nachhall: Ruža wollte „poginuo“, die Jungenstimme bat um „nije se vratio“ |
 | `z4_antrag` | S1, Kiste **(Mala)**; zweiter Weg: Jasna auf die Frage nach dem Suchdienst (Tag 2) | Suchantrag 1994: „vermisst seit April 1993“ |
 | `z4_passierschein` | S1, Kiste **(Mala)** | Passierschein Mai 1992; Nachhall: Jasna am Busfenster bis zur Kurve, „Fahrt. Wir kommen nach.“ |
-| `z4_kolar` | S1, Kolars Anruf | Brauerei, April 1993, Rechenschieber „Z. V.“; Fassung ja: Übereinstimmung mit Anas Probe von 2004; Fassung nein: Kandidat |
+| `z4_kolar` | S1, Kolars Anruf | Brauerei, April 1993, „Zuerst dachten wir, er heißt Delić“ (zwei Flaschen mit diesem Namen, Saat für Kapitel 5), Rechenschieber „Z. V.“; Fassung ja: Übereinstimmung mit Anas Probe von 2004; Fassung nein: Kandidat |
 | `z4_kode` | S1, Kolars Anruf | „In den Akten von dreiundneunzig steht oft ‚nije se vratio‘. Das schreiben Familien, die es wissen und nicht schreiben können.“ |
 | `z4_ana2004` | S1, Kolars Anruf (Fassung ja) bzw. Ana (Fassung nein) | Ana hat 2004 in München eine Probe gegeben. |
 | `z4_ankunft` | S1, Jasna erkennt Sepp | Juni 1992 am Bahnhof: Ein Mann mit Gepäckträgermütze trug ihre Tasche. „Polako, gospođo.“ |
@@ -393,13 +396,13 @@ Alle Notizen stehen in `game/src/13_k4_notes.js` (Gerüst). Skripte rufen `A.not
 
 | Gegenstand | wer gibt | wofür |
 |---|---|---|
-| `vanilice` | Gerüst, Kapitelstart | Nadas Dose für Jasna (S1: an Jasna geben) |
+| `vanilice` | Gerüst, Kapitelstart | Dragicas Dose (Nachbarin aus Haus 7) für Jasna (S1: an Jasna geben) |
 | `brot` | S1, Tag 1 in der Küche | Jasnas vergessene Brotdose; im Heim an Jasna geben (S3) |
 | `aushang` | S2, Frau Wimmer, Tag 2 | „Wer kannte diesen Mann?“ mit Foto; abends Jasna (S1, automatisch in `M.k4JasnaNotice`) |
 | `brief_falsch` | S2, wenn der falsche Brief geschrieben wurde | bleibt im Inventar; im Epilog wegwerfen oder erklären (S1) |
 | `kanne` | S3, Gerda in der Zwischenwelt | an Alois geben (S3) |
 | `pantoffeln` | S1, Epilog | Zorans Pantoffeln |
-| `dose_voll` | S1, Epilog | Jasnas Plätzchen für Nada |
+| `dose_voll` | S1, Epilog | Dragicas Dose, voll mit Jasnas Plätzchen (`k4.e.nada`, `mala.c4end.nada`) |
 | `kuvert` | S2, Obermaier (mit `s4_name` und `s4_umschlag`) | Dampf am Teekessel (`bmission`) oder Herd (`jwohnung`) → `brief_dez` |
 | `brief_dez` | S2, aus dem Kuvert | lesen (`s4_dezember`), Mala zeigen (`s4_ziffern`); Schluss `s4_nummer` gibt den Anruf frei |
 | `stern` | S3, Gemeinschaftsraum (Fenster) | ans Fenster am Flurende (`k4.g.lamp`): Gerda wartet dort |
@@ -485,11 +488,11 @@ Dazu die vorhandenen Geräusche aus Kapitel 1 bis 3 (`phone`, `dial`, `hangup`, 
 | ID | Bild |
 |---|---|
 | `k4_bus` | Nachtbus, Schnee ab Salzburg, Mala am Fenster, Lichter |
-| `k4_stiefel` | 1990, Haltestelle der Drei: ein kleines Mädchen in gelben Gummistiefeln weint, eine Jugendliche malt ihr eine Straßenbahn |
+| `k4_stiefel` | Nachhall (Geisterfärbung): 1990, Haltestelle der Drei: ein kleines Mädchen in gelben Gummistiefeln weint, ihr Vater malt ihr auf die Rückseite eines Bauplans eine Straßenbahn |
 | `k4_kiste` | Nachhall (Geisterfärbung): Ruža schreibt an einem Küchentisch, ein Junge steht daneben |
 | `k4_kurve` | Nachhall: ein Busfenster von innen, eine Frau mit Kind auf dem Schoß sieht zurück, draußen ein Mann mit erhobener Hand, eine Kurve |
 | `k4_bunker` | Nachhall: ein Tisch im Bunker 1962, ein Beamter, ein junger Mann mit Pappkoffer |
-| `k4_april` | Markos Erinnerung, Sepia: eine Schlange von Menschen mit Kanistern vor einer Mauer, Frühling, zwei blaue Kanister mit roter Schrift im Vordergrund. **Keine Verletzten, kein Blut.** Das Bild zeigt den Moment davor. |
+| `k4_april` | Markos Erinnerung, Sepia: eine Schlange von Menschen mit Kanistern vor einer Mauer, Frühling, zwei blaue Kanister mit roter Schrift im Vordergrund. Ganz vorn am Hahn, neben dem Kinderwagen ohne Kind, klein und von hinten ein Mädchen mit zwei Flaschen (Saat für Kapitel 5). **Keine Verletzten, kein Blut.** Das Bild zeigt den Moment davor. |
 | `k4_depot` | Gerda als junge Frau am Depottor bei Nacht, Thermoskanne, eine Trambahn fährt ein |
 | `k4_home` | Epilog, letztes Bild: Küche, Neujahrssonne, drei Tassen, Pantoffeln |
 

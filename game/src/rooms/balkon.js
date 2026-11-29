@@ -2,7 +2,7 @@
    Jela („Pusti ga. Zimi spava. Ne zalijevaj.“); Davor über seinen Vater; Davors Angebot zu fahren (k4.v.car, Silvesternacht).
    Hier auch die Karte: M.k4UseCard und M.K4PHONE.davor (der Anruf, k4.v.called, schaltet Moosach frei). Vorbild: rooms/zelenika.js
    Kette 4 „Winterschlaf“ (design/K4_RAETSEL.md): Jela sagt auch, die Tüte erstickt ihn, er gehört in Jute wie die Feigen in Mostar
-   (k4.v.jute). Mala weiß von Nada: Kaffeesäcke. Jutesack (Bar Sport) + Schnur (Kiosk) = Wintermantel; auf den Zweig (k4.v.wrapped),
+   (k4.v.jute). Mala erinnert sich an Hände ohne Gesicht: Kaffeesäcke (Kanon 11/2026). Jutesack (Bar Sport) + Schnur (Kiosk) = Wintermantel; auf den Zweig (k4.v.wrapped),
    erst dann bietet Davor die Fahrt an (k4.v.car). ===== */
 (function(M){
 'use strict';
@@ -76,7 +76,7 @@ async function jelaCall(A){ var G=A.G, Dv=A.npc('davor'), Ln=A.npc('lena'); if (
   await A.narrate('Lena zieht die Plastiktüte ab und stopft sie in die Jackentasche. Dann stellt sie die Gießkanne in die Ecke, mit der Öffnung zur Wand, damit sie sie nicht mehr ansehen muss.');
   await Ln.say('Okay. Ich hör auf. Aber reden darf ich mit ihm?'); await A.m('Reden darfst du.');
   await A.wait(400); await Ln.say('Und Jute? Wo krieg ich denn Jute her? Ich hab nur Tüten. Und Papa hat nur Akten.'); await Dv.say('Ich habe auch Tüten.');
-  if (here(A)){ await A.wait(500); await A.g('Kaffeesäcke.'); await A.wait(400); await A.g('Mama hat jeden November den Oleander auf dem Balkon eingewickelt. Neunter Stock. In Kaffeesäcke, die gab es unten im Laden umsonst.');
+  if (here(A)){ await A.wait(500); await A.g('Kaffeesäcke.'); await A.wait(400); await A.g('Jemand hat jeden November einen Oleander auf einem Balkon eingewickelt. Ich sehe die Hände, nicht das Gesicht. In Kaffeesäcke, die gab es unten im Laden umsonst.');
     await A.g('Mit Schnur. Nicht zu fest. Oben Luft.'); await A.wait(300); await A.m('Kaffeesäcke. Wo gibt es in München Kaffeesäcke, die keiner mehr braucht?'); A.setFlag('k4.v.sack'); }
   else { await A.wait(400); await A.m('Jute. In Sarajevo hatte jeder einen Kaffeesack im Keller. Hier hat jeder Tüten.'); } }
 // ---------------------------------------------------------------- Davors Angebot (k4.v.car)
@@ -95,7 +95,7 @@ async function wrap(A){ var G=A.G, Dv=A.npc('davor'), Ln=A.npc('lena'); if (F(G,
   A.take('wintermantel'); A.setFlag('k4.v.wrapped'); A.rebuild();
   await A.narrate('Ich stülpe Enzos Kaffeesack über den Topf und den Zweig und ziehe die Kioskschnur zweimal herum.');
   if (here(A)){ await A.g('Nicht so fest.'); await A.wait(300); await A.narrate('Ich lockere die Schnur.'); await A.g('So. Und oben offen.'); }
-  else { await A.m('Nicht zu fest. Oben offen. So hat Nada es gemacht, sagt Mala.'); }
+  else { await A.m('Nicht zu fest. Oben offen. So hat es jemand gemacht, an den sich Mala erinnert, ohne Gesicht.'); }
   await A.wait(500); await Ln.say('Sieht aus wie ein kleiner Mönch.'); await A.wait(400); await Ln.say('Ein Mönch, der nach Kaffee riecht.');
   await A.wait(500); await Dv.say('Wie bei Jela. Genau so haben sie in Mostar vor dem Tor gestanden, sechs Stück, jeden Winter.');
   if (here(A)){ await A.wait(400); await A.g('Jetzt schläft er warm.'); }
@@ -148,11 +148,11 @@ var HS=[
    g:{look:'Ein Foto vom Haus. Lena hat es aufgehängt, nicht er.'}},
  {id:'davor',npc:'davor',name:'Davor',hgt:46,vis:function(S,G){ return zelHere(G); },talk:talkDavor,
    look:'Davor im Trenchcoat auf dem eigenen Balkon, als wäre er nur zu Besuch. Er sieht weniger müde aus als in Mostar. Etwas.',
-   give:{ vizitka:'Davor: „Die behalten Sie. Ich hab noch hundert. Keiner ruft an.“', photo_full:'Davor: „Sie mit zehn? Und das Mädchen? … Ich frage nicht.“', vanilice:'Davor: „Für Ihre Mutter. Das sieht man. Die bleiben zu.“' },
+   give:{ vizitka:'Davor: „Die behalten Sie. Ich hab noch hundert. Keiner ruft an.“', photo_full:'Davor: „Sie mit zehn? Mit der Großmutter. … Bei uns hat keiner Fotos von damals. Die sind alle in der Garage geblieben.“', vanilice:'Davor: „Für Ihre Mutter. Das sieht man. Die bleiben zu.“' },
    g:{look:'Er ist weniger grau als im November. Ein bisschen.',listen:'Er summt etwas, das sein Vater gesummt hat. Er weiß es nicht.'}},
  {id:'lena',npc:'lena',name:'Lena',hgt:44,vis:function(S,G){ return zelHere(G); },talk:talkLena,
    look:'Lena im pinken Anorak, die Kopfhörer um den Hals. An ihrem Rucksack hängt ein alter Schlüssel an einem Ring.',
-   give:{ photo_full:'Lena: „Ist das Ihre Schwester? Nein? Wer dann?“', vanilice:'Lena: „Darf ich eins? … Okay, nicht. Für Ihre Mutter.“' },
+   give:{ photo_full:'Lena: „Ist das Ihre Oma? Die guckt streng. Und Sie haben Ohren wie Papa.“', vanilice:'Lena: „Darf ich eins? … Okay, nicht. Für Ihre Mutter.“' },
    g:{look:'Sie redet mit dem Zweig, wenn keiner hinsieht.',listen:'Sie flüstert. „Halt durch.“ Zu einem Zweig.'}}
 ];
 M.room('balkon',{ name:'Davors Balkon', scape:'k4_balkon', music:'k4_muenchen',

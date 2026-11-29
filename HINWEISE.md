@@ -2323,7 +2323,7 @@ Offen, wenn: `G.phase==='k3_epi' && !!(M.k3DayReady && M.k3DayReady(G))`
 3. **Konkreter Ansatz:** Nichts mehr suchen.
 4. **Nächster Schritt:** Einen Moment warten: Der nächste Abschnitt beginnt von selbst.
 
-## Kapitel 4: München (50 Themen)
+## Kapitel 4: München (54 Themen)
 
 ### Der Kopf pocht `h4a`
 
@@ -2352,6 +2352,15 @@ Offen, wenn: `G.phase==='k4_pro' && N(G,'u4_sms') && !F(G,'k4.p.key')`
 3. **Konkreter Ansatz:** Im Westend, in Mamas Haus.
 4. **Nächster Schritt:** Im Treppenhaus bei Frau Huber klingeln.
 
+### Die Katze auf der Treppe `h4m`
+
+Offen, wenn: `G.phase==='k4_pro' && F(G,'k4.p.catBlock') && !F(G,'k4.p.catMoved')`
+
+1. **Problem einordnen:** Mucki liegt quer auf der Treppe und lässt Marko nicht vorbei.
+2. **Denkrichtung:** Frau Huber sagt: Sie mag keine Mannsbilder. Sie wartet auf Frau Vuković.
+3. **Konkreter Ansatz:** Katzen sehen Mala. Auf Mala hört Mucki vielleicht. *(Mala: Katzen sehen mich. Vielleicht kommt sie mit, wenn ich vorgehe.)*
+4. **Nächster Schritt:** Zu Mala wechseln und mit der Katze reden.
+
 ### Warten auf Mama `h4d`
 
 Offen, wenn: `G.phase==='k4_pro' && F(G,'k4.p.key') && !F(G,'k4.p.jasna') && !F(G,'k4.p.coffee')`
@@ -2366,18 +2375,18 @@ Offen, wenn: `G.phase==='k4_pro' && F(G,'k4.p.key') && !F(G,'k4.p.jasna') && !F(
 Offen, wenn: `G.phase==='k4_pro' && F(G,'k4.p.coffee') && !F(G,'k4.p.jasna')`
 
 1. **Problem einordnen:** Mama ist da. Marko hat ihr einiges mitgebracht.
-2. **Denkrichtung:** Nadas Gruß. Und eine Nachricht aus Mostar.
-3. **Konkreter Ansatz:** Die Dose von Nada geben. Von Lana erzählen. Und das mit der Probe.
-4. **Nächster Schritt:** Mit Mama reden: ihr Nadas Dose geben, von Lana erzählen, die Probe ansprechen.
+2. **Denkrichtung:** Dragicas Gruß aus Haus 7. Und eine Geschichte aus Mostar.
+3. **Konkreter Ansatz:** Die Dose von Dragica geben. Von Mostar erzählen. Und das mit der Probe.
+4. **Nächster Schritt:** Mit Mama reden: ihr Dragicas Dose geben, von Mostar erzählen, die Probe ansprechen.
 
-### Lana `h4e2`
+### Mostar `h4e2`
 
-Offen, wenn: `G.phase==='k4_pro' && F(G,'k4.p.jasna') && !F(G,'k4.p.lana')`
+Offen, wenn: `G.phase==='k4_pro' && F(G,'k4.p.jasna') && !F(G,'k4.p.mostar')`
 
 1. **Problem einordnen:** Mama weiß noch nicht, was in Mostar war.
-2. **Denkrichtung:** Den ganzen Herbst hat Marko gesucht. Mama hat Lana gekannt.
-3. **Konkreter Ansatz:** Mama von Lana erzählen. Sie ist noch in der Küche.
-4. **Nächster Schritt:** Mit Mama reden: „Ich muss dir etwas erzählen. Von Lana.“ – „Ich habe Lana gefunden.“
+2. **Denkrichtung:** Den ganzen Herbst war Marko unterwegs. Mama hat gefragt, was er sucht.
+3. **Konkreter Ansatz:** Mama von Mostar erzählen, von dem Grab ohne Namen. Sie ist noch in der Küche.
+4. **Nächster Schritt:** Mit Mama reden: „Ich muss dir etwas erzählen. Von Mostar.“ – „Ich war in Mostar. An einem Grab.“
 
 ### Heiligabend `p4a`
 
@@ -2415,14 +2424,14 @@ Offen, wenn: `G.phase==='k4_d1' && !N(G,'z4_stiefel')`
 3. **Konkreter Ansatz:** Die Theresienwiese.
 4. **Nächster Schritt:** Zur Theresienwiese gehen und mit Ana spazieren.
 
-### Ana weiß es noch nicht `d4f`
+### Ana und die Straßenbahn `d4f`
 
 Offen, wenn: `G.phase==='k4_d1' && !F(G,'k4.d1.walk') && !!(M.k4DayDone && M.k4DayDone(G)) && !(M.k4DayReady && M.k4DayReady(G))`
 
 1. **Problem einordnen:** Ana ist noch da. Mit den Kindern.
-2. **Denkrichtung:** *je nach Stand:* „k4.d1.anaLana“ / „Ana hat ein Foto auf dem Handy. Von Papa und dem Auto.“ / „Die Straßenbahn aus Malas Erinnerung. Ana hat sie aufgehoben.“ / „Ana weiß noch nicht, was mit Lana war.“
-3. **Konkreter Ansatz:** *je nach Stand:* „k4.d1.anaLana“ / „Ana nach dem Foto fragen.“ / „Ana von der Straßenbahn erzählen.“ / „Ana sagen, was mit Lana war. Wer geht, beendet den Tag.“
-4. **Nächster Schritt:** *je nach Stand:* „k4.d1.anaLana“ / „Mit Ana reden: „Zeigst du mir das Foto?““ / „Mit Ana reden: „Lana hat dir eine Straßenbahn gemalt.““ / „Mit Ana reden: „Ich muss dir etwas sagen. Über Lana.““
+2. **Denkrichtung:** *je nach Stand:* „k4.d1.anaLana“ / „Ana hat ein Foto auf dem Handy. Von Papa und dem Auto.“ / „Papas Straßenbahn aus Malas Nachhall. Ana hat sie aufgehoben.“ / „Zwanzig Jahre hat Ana die Zeichnung aufgehoben. Warum?“
+3. **Konkreter Ansatz:** *je nach Stand:* „k4.d1.anaLana“ / „Ana nach dem Foto fragen.“ / „Ana von der Straßenbahn erzählen.“ / „Ana fragen, warum sie die Zeichnung aufgehoben hat. Wer geht, beendet den Tag.“
+4. **Nächster Schritt:** *je nach Stand:* „k4.d1.anaLana“ / „Mit Ana reden: „Zeigst du mir das Foto?““ / „Mit Ana reden: „Papa hat dir eine Straßenbahn gemalt.““ / „Mit Ana reden: „Warum hast du sie aufgehoben?““
 
 ### Wieder der Druck `d4b`
 
@@ -2541,6 +2550,15 @@ Offen, wenn: `N(G,'s4_name') && !N(G,'s4_bitte') && !F(G,'k4.s.crossed')`
 3. **Konkreter Ansatz:** *je nach Stand:* „Morgen, an Gleis 11. Heute Abend ist er nicht dort.“
 4. **Nächster Schritt:** *je nach Stand:* „Morgen den Mann an Gleis 11 mit seinem richtigen Namen ansprechen.“ / „Den Mann an Gleis 11 mit seinem richtigen Namen ansprechen.“
 
+### Eine Nummer in Italien `s4n`
+
+Offen, wenn: `N(G,'s4_wusste') && N(G,'s4_bitte') && !N(G,'s4_nummer') && !F(G,'k4.s.call')`
+
+1. **Problem einordnen:** Carmela anrufen, bei ihm am Gleis. Aber ihre Briefe haben eine Adresse, keine Nummer.
+2. **Denkrichtung:** Sepp hatte etwas bei sich, als er erfror. Die Stadt hat es aufgehoben.
+3. **Konkreter Ansatz:** *je nach Stand:* „Herr Obermaier hat ein nasses Kuvert aus der Manteltasche. Er gibt es nur, wenn er weiß, wem es gehört: dem richtigen Namen und der Schwester.“ / „Aufreißen zerreißt es. Papier, das nass war, geht mit Dampf auf. Wo kocht Wasser?“ / „Unter der verlaufenen Tinte ist noch eine Stimme. Mala kann sie hören.“ / „In dem Brief ist noch eine Stimme. Zeig ihn mir.“ / „Die Vorwahl steht im Brief. Die Ziffern hat Mala gehört, auf Italienisch.“
+4. **Nächster Schritt:** *je nach Stand:* „Bei Herrn Obermaier nach dem Kuvert aus seiner Manteltasche fragen.“ / „Das Kuvert auf Frau Wimmers Teekessel in der Bahnhofsmission benutzen (oder auf Mamas Herd).“ / „Mala den Dezemberbrief geben.“ / „„Der Dezemberbrief“ und „Sätte, tre, tschinkwe …“ verbinden.“
+
 ### Peppinos Bitte `s4g`
 
 Offen, wenn: `N(G,'s4_bitte') && !F(G,'k4.s.call')`
@@ -2595,6 +2613,15 @@ Offen, wenn: `N(G,'g4_drei') && !N(G,'g4_versuch1') && !N(G,'g4_versuch2')`
 3. **Konkreter Ansatz:** Herr Kraus kann den Gong abstellen. Und Mala kann Gerda bitten, woanders zu warten. *(Mala: Kraus kann den Gong abstellen. Und ich kann Gerda bitten, woanders zu warten.)*
 4. **Nächster Schritt:** *je nach Stand:* „ Oder als Mala Gerda an das Depot erinnern, damit sie am Fenster wartet.“ / „ Gerda dagegen wartet nur woanders, wenn sie an früher denkt: an die Fotos in Zimmer 214.“ / „Morgen: Herrn Kraus bitten, den Gong abzustellen, und bis drei warten.“ / „k4.g.chimeOff“ / „Bis drei warten: die Uhr im Flur benutzen.“ / „An einem neuen Nachmittag (an der Uhr „Später wiederkommen“) Herrn Kraus bitten, den Gong abzustellen, und bis drei warten.“ / „Herrn Kraus bitten, den Gong abzustellen, und bis drei warten.“
 
+### Ein Licht am Fenster `g4l`
+
+Offen, wenn: `F(G,'k4.g.lampAsk') && !F(G,'k4.g.lamp') && !F(G,'k4.g.decided')`
+
+1. **Problem einordnen:** Gerda würde am Fenster warten. Aber da ist es finster.
+2. **Denkrichtung:** Am Depot hing eine Lampe über dem Tor. Unter der Lampe hat er sie gesehen.
+3. **Konkreter Ansatz:** *je nach Stand:* „Marko hat ein Licht dabei.“ / „Im Heim leuchtet es hier und da, es ist ja Weihnachten. Im Gemeinschaftsraum zum Beispiel.“
+4. **Nächster Schritt:** *je nach Stand:* „Den Papierstern auf das Fenster am Ende des Flurs benutzen. Dann als Mala Gerda noch einmal bitten.“ / „Im Gemeinschaftsraum den Papierstern vom Fenster nehmen und an das Fenster am Ende des Flurs hängen. Dann als Mala Gerda noch einmal bitten.“
+
 ### Der zweite Versuch `g4c`
 
 Offen, wenn: `N(G,'g4_drei') && (N(G,'g4_versuch1')!==N(G,'g4_versuch2'))`
@@ -2602,7 +2629,7 @@ Offen, wenn: `N(G,'g4_drei') && (N(G,'g4_versuch1')!==N(G,'g4_versuch2'))`
 1. **Problem einordnen:** Ein Versuch zeigt nur die Hälfte. Für den zweiten braucht es einen neuen Nachmittag.
 2. **Denkrichtung:** Jetzt das andere weglassen. Wer geht und wiederkommt, hat wieder drei Uhr vor sich.
 3. **Konkreter Ansatz:** *je nach Stand:* „Diesmal mit Gong. Aber Gerda wartet woanders. Bitten hilft nicht; erinnern schon: wo hat sie früher gewartet?“ / „Diesmal mit Gong. Ich bitte Gerda, am Fenster zu warten. Sie hört nur auf das, was früher war.“ / „Diesmal ohne Gong, und Gerda sitzt bei ihm. Herr Kraus.“
-4. **Nächster Schritt:** *je nach Stand:* „An einem neuen Nachmittag (an der Uhr „Später wiederkommen“ oder einmal hinaus und wieder herein) Herrn Kraus bitten, den Gong abzustellen, und bis drei warten.“ / „Nach drei, wenn Herr Lechner im Flur ist: als Mala in Zimmer 214 das Foto am Tor spüren. Dann als Mala Gerda an das Depot erinnern.“ / „Bis drei warten: die Uhr im Flur benutzen.“ / „An einem neuen Nachmittag (an der Uhr „Später wiederkommen“ oder einmal hinaus und wieder herein) als Mala Gerda an das Depot erinnern, dann bis drei warten.“
+4. **Nächster Schritt:** *je nach Stand:* „An einem neuen Nachmittag (an der Uhr „Später wiederkommen“ oder einmal hinaus und wieder herein) Herrn Kraus bitten, den Gong abzustellen, und bis drei warten.“ / „Nach drei, wenn Herr Lechner im Flur ist: als Mala in Zimmer 214 das Foto am Tor spüren. Dann als Mala Gerda an das Depot erinnern.“ / „Bis drei warten: die Uhr im Flur benutzen.“ / „Den Papierstern aus dem Gemeinschaftsraum an das Fenster am Ende des Flurs hängen, dann als Mala Gerda noch einmal bitten.“ / „An einem neuen Nachmittag (an der Uhr „Später wiederkommen“ oder einmal hinaus und wieder herein) als Mala Gerda an das Depot erinnern, dann bis drei warten.“
 
 ### Gong und Hand `g4d`
 
@@ -2657,6 +2684,15 @@ Offen, wenn: `I(G,'kanne') && !F(G,'k4.g.thermos')`
 2. **Denkrichtung:** Für wen?
 3. **Konkreter Ansatz:** Alois.
 4. **Nächster Schritt:** Alois die Kanne geben.
+
+### Ein Mantel für den Zweig `v4w`
+
+Offen, wenn: `F(G,'k4.v.jute') && !F(G,'k4.v.wrapped') && P(G,['k4_d1','k4_d2','k4_d3','k4_d4','k4_d5'])`
+
+1. **Problem einordnen:** Jela sagt: Der Zweig gehört in Jute, wie die Feigen in Mostar.
+2. **Denkrichtung:** Mala weiß, wie man so etwas macht. Von ihrer Mutter. *(Mala: Mama hat den Oleander in Kaffeesäcke gewickelt. Mit Schnur.)*
+3. **Konkreter Ansatz:** *je nach Stand:* „Der Mantel ist fertig.“ / „Kaffeesäcke gibt es, wo Kaffee nach etwas riecht. Schnur gibt es, wo jeden Morgen Zeitungsbündel ankommen.“
+4. **Nächster Schritt:** *je nach Stand:* „In Moosach den Wintermantel auf den Feigenzweig benutzen.“ / „In der Bar Sport Enzo nach einem leeren Kaffeesack fragen“ / „am Kiosk an Gleis 11 nach der Schnur von den Zeitungsbündeln fragen“ / „Jutesack und Schnur verbinden und in Moosach auf den Zweig benutzen“
 
 ### Ana, 2004 `z4a`
 
@@ -2744,9 +2780,9 @@ Offen, wenn: `G.phase==='k4_fin_n' && F(G,'k4.fin.talk') && !F(G,'k4.fin.done')`
 Offen, wenn: `G.phase==='k4_epi' && !F(G,'k4.e.done')`
 
 1. **Problem einordnen:** Neujahrsmorgen in Mamas Küche.
-2. **Denkrichtung:** Zwei Dinge sind heute noch dran: Nada wartet auf ein Wort, und Vesna hält eine Seite frei.
-3. **Konkreter Ansatz:** *je nach Stand:* „Mama kann Nada anrufen.“ / „Der Nachruf. Am Küchentisch, mit dem Notizbuch.“ / „Mala wartet am Fenster.“
-4. **Nächster Schritt:** *je nach Stand:* „Mit Mama reden: „Nada wartet auch.““ / „Mit Mama reden und den Nachruf schreiben.“ / „Einen Moment warten.“
+2. **Denkrichtung:** Zwei Dinge sind heute noch dran: Dragica wartet auf ein Wort aus München, und Vesna hält eine Seite frei.
+3. **Konkreter Ansatz:** *je nach Stand:* „Mama kann Dragica anrufen.“ / „Der Nachruf. Am Küchentisch, mit dem Notizbuch.“ / „Mala wartet am Fenster.“
+4. **Nächster Schritt:** *je nach Stand:* „Mit Mama reden: „Dragica wartet auch.““ / „Mit Mama reden und den Nachruf schreiben.“ / „Einen Moment warten.“
 
 ### Donnerstagabend `x4fight`
 

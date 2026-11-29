@@ -105,14 +105,14 @@ var HS=[
      await A.narrate('Ich greife nach ihr. Sie ist schneller. Drei rote Striche auf meinem Handrücken, sehr ordentlich, wie mit dem Lineal.'); await A.m('Sechzehn Jahre und kein bisschen langsamer.');
      if (huberHere(A.G)) await A.npc('huber').say('Hob i’s ned gsagt? Koane Mannsbilder.'); },
    push:function(A){ return catBlocks(A.G)?catBlock(A):A.m('Ich schiebe keine Katze. Katzen schieben einen selbst.'); },
-   with:{ vanilice:'Nadas Plätzchen für eine Katze? Mucki schnuppert und sieht mich an, als hätte ich sie beleidigt. Sie wartet nicht auf Plätzchen.', brot:'Eine Katze, die Brot frisst? Nicht diese.', photo_full:'Sie sieht das Foto an. Dann mich. Dann wieder neben mich.' },
+   with:{ vanilice:'Dragicas Plätzchen für eine Katze? Mucki schnuppert und sieht mich an, als hätte ich sie beleidigt. Sie wartet nicht auf Plätzchen.', brot:'Eine Katze, die Brot frisst? Nicht diese.', photo_full:'Sie sieht das Foto an. Dann mich. Dann gähnt sie.' },
    g:{look:catLookG,talk:async function(A){ var G=A.G, C=A.npc('mucki');
        if (catBlocks(G) && F(A,'k4.p.catBlock')) return catLead(A);
        if (catBlocks(G)){ if (C.actor) C.anim('watch'); await A.g('Hallo, Katze.'); await A.wait(300); await A.g('Sie liegt quer auf der Treppe und sieht zur Haustür. Sie wartet auf jemanden.'); return; }
        await A.g('Hallo, Katze.'); if (C.actor) C.anim('arch'); A.sfx('cat'); await A.wait(300); await A.g('Sie hört mich. Oder sie hört mich nicht und faucht trotzdem.'); }}},
  {id:'huber',npc:'huber',name:'Frau Huber',vis:function(S,G){ return huberHere(G); },talk:talkHuber,
    look:'Frau Huber. Klein, rund, geblümte Kittelschürze, die Brille an einer Kette. Sie steht in ihrer Tür, als hätte sie seit dem Morgen auf jemanden gewartet.',
-   give:{ vanilice:'Frau Huber: „Für mi? Naa, naa. De san für d’ Mama, des riech i durch’s Blech.“', photo_full:'Frau Huber: „A Trambahn! Und Sie, mit de Ohrn! Und des Madl … de schaut, als ob’s glei was anstellt.“' },
+   give:{ vanilice:'Frau Huber: „Für mi? Naa, naa. De san für d’ Mama, des riech i durch’s Blech.“', photo_full:'Frau Huber: „A Trambahn! Und Sie, mit de Ohrn! Und de Oma … de schaut, als ob’s gleich wen schimpft.“' },
    g:{look:'Sie redet mit der Katze, mit dem Radio, mit Marko. Mit mir nicht. Das ist in Ordnung.',listen:'Sie hört Radio. Volksmusik und Verkehr. Sie lacht über den Verkehr.'}}
 ];
 M.room('jhaus',{ name:'Treppenhaus', scape:'k4_jhaus',

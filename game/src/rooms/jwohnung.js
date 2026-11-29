@@ -1,6 +1,7 @@
 /* ===== rooms/jwohnung.js — Mamas Wohnung, Flur und Wohnküche. Prolog: Pantoffeln (u4_pantoffeln), Mappe „Vratnik – krov“
-   (u4_dach), Malas Klopfen um 11:10 (k4.p.knock), Kaffee in Großmutters Džezva (k4.p.coffee), Mama kommt heim (Nadas Dose,
-   Lana, „Nicht heute“: u4_klopfen, u4_nichtheute, k4.p.vanilice, k4.p.lana, k4.p.jasna). Die zu kurze Couch (M.k4Bed),
+   (u4_dach), Malas Klopfen um 11:10 (k4.p.knock; ihre eigene Gewohnheit, die keiner erkennt), Kaffee in Großmutters Džezva
+   (k4.p.coffee), Mama kommt heim (Dragicas Dose, Mostar und das Grab ohne Namen, „Nicht heute“: u4_grab, u4_nichtheute,
+   k4.p.vanilice, k4.p.mostar, k4.p.jasna; Kanon 11/2026, design/KANON_MALA.md). Die zu kurze Couch (M.k4Bed),
    Tag 1 die vergessene Brotdose (k4.d1.bread, Freigabe Heim). Die großen Abende stehen in 97_k4_fam_a.js, der Epilog in
    97_k4_fam_b.js. Mala allein darf nachts durch die Wohnungstüren (Gerüst). ===== */
 (function(M){
@@ -25,11 +26,11 @@ async function knock(A){ var G=A.G; if (F(A,'k4.p.knock')) return; A.setFlag('k4
     var d=M.stand('jwohnung','door')||[40,124,'L']; await A.walkG(d[0]+6,d[1]-2); await A.faceG('L'); await A.wait(500);
     A.sfx('knock'); await A.wait(260); A.sfx('knock'); await A.wait(700); A.sfx('knock'); await A.wait(900);
     await A.narrate('Es klopft an der Wohnungstür. Von innen. Zweimal kurz, einmal lang.');
-    await A.m('Mala.'); await A.wait(500); await A.g('Samstag.'); await A.wait(700);
-    await A.m('Du klopfst noch.'); await A.g('Jeden Samstag. Wo du gerade bist.'); await A.wait(500); await A.g('Du hast es nur nie gehört.');
-    var c=await A.choose([{t:'(Die Tür aufmachen.)',id:'open',silent:true},{t:'Ich war nie fertig. Samstags.',id:'late'}],{title:'Mala'});
+    await A.m('Mala?'); await A.wait(700); await A.g('Entschuldigung.'); await A.wait(500); await A.g('Das war meine Hand. Sie macht das manchmal.');
+    await A.m('Zweimal kurz, einmal lang.'); await A.wait(400); await A.g('So klopfe ich. Ich weiß nicht, seit wann.'); await A.wait(700); await A.g('Ich weiß auch nicht, für wen.');
+    var c=await A.choose([{t:'(Die Tür aufmachen.)',id:'open',silent:true},{t:'Für jemanden, der aufmacht. Vielleicht.',id:'late'}],{title:'Mala'});
     if (c==='open'){ A.sfx('door'); await A.narrate('Ich mache die Wohnungstür auf. Draußen das leere Treppenhaus, unten das Radio von Frau Huber.'); await A.wait(400); await A.g('Ich bin doch schon drin.'); await A.m('Ich weiß.'); await A.g('Du hast trotzdem aufgemacht. Das ist schön.'); A.sfx('door'); }
-    else { await A.g('Nie. Ich habe dir jedes Mal die Jacke zugemacht. Bis oben.'); await A.m('Und ich habe sie wieder aufgemacht.'); await A.g('Erst an der Haltestelle. Damit ich es nicht sehe. Ich habe es gesehen.'); }
+    else { await A.wait(600); await A.g('Dann hat lange keiner aufgemacht.'); await A.wait(500); await A.g('Oder ich habe an der falschen Tür geklopft.'); await A.m('Heute bist du an der richtigen.'); await A.g('Heute.'); }
   } finally { G.flags['mala.lock']=false; } }
 // ---------------------------------------------------------------- Kaffee in Großmutters Džezva, dann kommt Mama (14:20)
 async function coffee(A){ var G=A.G;
@@ -42,7 +43,7 @@ async function coffee(A){ var G=A.G;
     var s=M.stand('jwohnung','stove')||[260,124,'B']; await A.walkM(s[0],s[1]); await A.faceM('B');
     await A.narrate('Ich nehme Großmutters Džezva aus der Tasche. Wasser, Zucker, zwei Löffel Kaffee aus Mamas Dose. Die Dose ist rot, mit Blumen. Dieselbe wie bei Baka. Natürlich.');
     A.set('dzezva',true); A.sfx('boil'); await A.wait(900);
-    await A.m('Kaffee kocht man nicht, hat Baka gesagt.'); if (gHere(A)){ await A.g('Man wartet auf ihn.'); await A.wait(400); await A.g('Das hat sie zu mir auch gesagt. Jeden Samstag, wenn wir zu früh kamen.'); } else await A.m('Man wartet auf ihn.');
+    await A.m('Kaffee kocht man nicht, hat Baka gesagt.'); if (gHere(A)){ await A.g('Man wartet auf ihn.'); await A.wait(400); await A.g('Das hat bei uns auch eine gesagt. Ich weiß nicht mehr, wer. Nur den Satz.'); } else await A.m('Man wartet auf ihn.');
     A.sfx('pour'); await A.wait(500); A.sfx('cup');
     if (gHere(A)){ await A.narrate('Ich stelle zwei Tassen auf das Wachstuch.'); await A.g('Ich trinke nicht.'); await A.m('Für den Geruch.'); await A.wait(500); await A.g('…'); await A.wait(300); await A.g('Danke.'); }
     A.setFlag('k4.p.coffee'); await A.wait(900);
@@ -72,28 +73,35 @@ async function jasnaComes(A){ var G=A.G; if (F(A,'k4.p.jasnaHome')) return; G.fl
     if (gHere(A)){ await A.wait(400); await A.g('Sie hat ihn geklebt.'); }
   } finally { G.flags['mala.lock']=false; }
   await talkJasnaPro(A); }
-// ---------------------------------------------------------------- Mama am Heiligabend: Nadas Dose, Lana, die Probe
+// ---------------------------------------------------------------- Mama am Heiligabend: Dragicas Dose, Mostar (das Grab ohne Namen), die Probe
+// Kanon 11/2026: Die Dose ist von Dragica aus Haus 7. Malas Mutter kennt hier keiner, auch Mala nicht; sie hat nur Bruchstücke ohne Gesicht.
 async function giveVanilice(A){ var J=A.npc('jasna'); if (!A.has('vanilice')||F(A,'k4.p.vanilice')) return;
   await A.animM('give'); A.take('vanilice'); A.setFlag('k4.p.vanilice'); A.sfx('paper');
-  await J.say('Was ist das?'); await A.m('Von Nada. Sie hat gesagt: von Nada, vom Neunten.'); await A.wait(800);
+  await J.say('Was ist das?'); await A.m('Von Dragica. Aus Haus sieben. Sie hat gesagt: für deine Mutter. Von Dragica, aus dem Parterre.'); await A.wait(800);
   await A.narrate('Mama macht den Deckel auf. Sie riecht daran, bevor sie hineinsieht.'); await A.wait(500);
-  await J.say('Vanilice.'); await A.wait(900); await J.say('Nada Delić. Nach neunzehn Jahren.'); await A.wait(500); await J.say('Und sie schickt Vanilice.');
+  await J.say('Vanilice.'); await A.wait(900); await J.say('Dragica Lukić. Nach neunzehn Jahren.'); await A.wait(500); await J.say('Und sie schickt Vanilice.');
   await A.wait(700); await A.narrate('Sie isst eins. Langsam, über der hohlen Hand, damit nichts auf den Boden fällt.'); await J.say('Sie hat immer zu viel Zucker genommen.'); await A.wait(500); await J.say('Immer noch.');
-  if (gHere(A)){ await A.wait(600); await A.g('Mama.'); await A.wait(300); await A.g('Sie hat sie die ganze Nacht vorher gebacken. Das Blech war zu heiß, und sie hat es mit dem Geschirrtuch gehalten.'); await A.m('Woher weißt du das?'); await A.g('Ich weiß nicht. Ich weiß es, weil die Dose es weiß.'); } }
-async function tellLana(A){ var J=A.npc('jasna'), G=A.G; A.setFlag('k4.p.lana');
-  await A.m('Ich habe Lana gefunden. Lana Delić. In Mostar.'); await A.wait(800);
-  await A.m('Sie ist im Januar vierundneunzig gestorben. An der Neretva. Nada holt sie nach Hause.');
+  await A.wait(500); await J.say('Sitzt sie noch unten in der Halle? In ihrem Sessel?'); await A.m('Mit der Häkeldecke.'); await A.wait(600); await J.say('Dann steht das Haus noch.');
+  if (gHere(A)){ await A.wait(600); await A.g('Sie hat sie die ganze Nacht vorher gebacken. Das Blech war zu heiß, und sie hat es mit dem Geschirrtuch gehalten.'); await A.m('Woher weißt du das?'); await A.g('Die Dose weiß es.');
+    await A.wait(800); await A.g('Für mich hat auch einmal eine so gebacken. Mit einem Geschirrtuch um die Hand.'); await A.wait(600); await A.g('Das Gesicht weiß ich nicht mehr. Nur das Tuch.'); } }
+async function tellMostar(A){ var J=A.npc('jasna'), G=A.G; A.setFlag('k4.p.mostar');
+  await A.m('Ich war in Mostar. Nicht für die Zeitung.'); await A.wait(800);
+  await A.m('An einem Grab. In einem Dorf an der Neretva, unter einem Quittenbaum. Auf dem Brett steht nur MALA.');
   var t=M.apos('jwohnung','jasna_table',[200,122,'R']); await J.walk(t[0],t[1]); await J.face('R'); if (J.actor) J.idle('sit'); await A.wait(1300);
-  await J.say('Lana.'); await A.wait(1200);
-  await J.say('Sie hat dich jeden Samstag abgeholt. Zehn nach elf. Zweimal kurz, einmal lang.'); await A.wait(500);
-  await J.say('Ich habe aufgemacht, bevor du die Schuhe anhattest.'); A.note('u4_klopfen');
-  if (gHere(A)){ await A.wait(900); await A.g('Sie weiß es noch.'); }
-  await A.wait(700); if (J.actor) J.anim('wipe'); await J.say('Und Nada? Weiß sie es?'); await A.m('Ja. Ich war bei ihr.'); await J.say('Gut.'); await A.wait(700); await J.say('Gut.');
-  await A.wait(500); await J.say('Den ganzen Herbst warst du weg. Ana hat gesagt, du suchst etwas.'); await A.m('Ja.');
+  await J.say('Mala.'); await A.wait(900); await J.say('Das ist kein Name. So sagt man zu kleinen Mädchen.');
+  await A.m('Mehr hat sie nicht gesagt. Im Januar vierundneunzig. Eine Frau hat sie aus dem Schilf geholt und an ihrem Herd gepflegt, bis sie gestorben ist.'); await A.wait(900);
+  await J.say('Wie alt?'); await A.m('Siebzehn, vielleicht.'); await A.wait(1100); await J.say('Ein Kind.');
+  var c=await A.choose([{t:'Frau Kolar lässt sie exhumieren. Damit sie jemand findet.',id:'kolar'},{t:'Keiner weiß, wer sie war. Ich auch nicht.',id:'none'},{t:'(Nichts mehr sagen.)',id:'quiet',silent:true}],{title:'Mama'});
+  if (c==='kolar'){ await J.say('Die Frau aus Mostar. Die mit der Probe.'); await A.wait(700); await J.say('Gut. Wenn irgendwo eine Mutter sucht, soll sie etwas finden.'); if (gHere(A)){ await A.wait(600); await A.g('…'); } }
+  else if (c==='none'){ await J.say('Und trotzdem warst du an ihrem Grab.'); await A.m('Ja.'); await A.wait(500); await J.say('Gut.'); }
+  else { await A.wait(1300); await J.say('Du musst nicht alles sagen. Das hast du von mir.'); }
+  await A.wait(900); await J.say('Ein Grab ohne Namen.'); await A.wait(1200); await J.say('Dann hat sie wenigstens eins.'); A.note('u4_grab');
+  if (gHere(A)){ await A.wait(900); await A.g('Wenigstens eins.'); }
+  await A.wait(700); if (J.actor) J.anim('wipe'); await J.say('Den ganzen Herbst warst du weg. Ana hat gesagt, du suchst etwas.'); await A.m('Ja.');
   await A.wait(900); await A.narrate('Mama sagt nichts mehr dazu. Sie sieht auf meine Hände, als hätte ich dort etwas verloren.'); }
-async function askLana(A){ var done=false;
-  await A.menuLoop(function(){ if (done) return []; var ask=M.k4AskOpt?M.k4AskOpt(A,'lana_jasna'):null; return [ ask,
-    {t:'Ich habe Lana gefunden.',silent:true,go:async function(A){ await tellLana(A); done=true; return 'bye'; }},
+async function askMostar(A){ var done=false;
+  await A.menuLoop(function(){ if (done) return []; var ask=M.k4AskOpt?M.k4AskOpt(A,'grab_jasna'):null; return [ ask,
+    {t:'Ich war in Mostar. An einem Grab.',silent:true,go:async function(A){ await tellMostar(A); done=true; return 'bye'; }},
     {t:'(Doch nicht jetzt.)',silent:true,bye:true} ].filter(Boolean); }); }
 async function probe(A){ var J=A.npc('jasna'), G=A.G, yes=M.k4Variant(G)==='yes';
   await A.m('Mama. Wegen der Probe.'); await A.wait(500);
@@ -106,16 +114,16 @@ async function probe(A){ var J=A.npc('jasna'), G=A.G, yes=M.k4Variant(G)==='yes'
   if (gHere(A)){ await A.wait(900); await A.g('…'); } }
 async function talkJasnaPro(A){ var J=A.npc('jasna');
   await A.menuLoop(function(){ var p=F(A,'k4.p.jasna'); return [
-    {t:'(Nadas Dose geben.)',silent:true,if:A.has('vanilice')&&!F(A,'k4.p.vanilice'),go:function(A){ return giveVanilice(A); }},
-    {t:'Ich muss dir etwas erzählen. Von Lana.',silent:true,if:!F(A,'k4.p.lana'),go:function(A){ return askLana(A); }},
+    {t:'(Dragicas Dose geben.)',silent:true,if:A.has('vanilice')&&!F(A,'k4.p.vanilice'),go:function(A){ return giveVanilice(A); }},
+    {t:'Ich muss dir etwas erzählen. Von Mostar.',silent:true,if:!F(A,'k4.p.mostar'),go:function(A){ return askMostar(A); }},
     {t:'Mama. Wegen der Probe.',silent:true,if:!p,go:function(A){ return probe(A); }},
     {t:'Wie war die Arbeit?',once:'jpW',go:async function(A){ await J.say('Wie immer. Frau Obermüller hat mich für ihre Tochter gehalten.'); await A.wait(300); await J.say('Ich habe nicht widersprochen. An Heiligabend widerspricht man nicht.'); }},
     {t:'Arbeitest du an Silvester?',once:'jpS',if:F(A,'k4.p.silvester'),go:async function(A){ await J.say('Dieses Jahr nicht.'); await A.wait(700); await J.say('Ich habe getauscht.'); await A.m('Wegen mir?'); await J.say('Wegen einer Kollegin. Sie hat Kinder.'); if (gHere(A)){ await A.wait(400); await A.g('Sie lügt wie du. Kurz.'); } }},
     {t:'Die Pantoffeln an der Tür …',once:'jpP',if:N(A,'u4_pantoffeln'),go:async function(A){ await A.wait(600); await J.say('Was ist mit ihnen?'); await A.wait(900); await A.m('Nichts.'); await J.say('Dann lass sie stehen.'); }},
-    {t:(p&&F(A,'k4.p.lana'))?'(Ein Hemd anziehen.)':'(Später.)',silent:true,bye:true,go:async function(A){ if (p&&F(A,'k4.p.lana')){ await A.m('Ein Hemd.'); await A.wait(300); await J.say('Das blaue. Ich habe es dir gebügelt. Es liegt auf dem Sofa.'); if (gHere(A)) await A.g('Sie hat dir ein Hemd gebügelt, bevor du da warst.'); } else await J.say('Ich laufe nicht weg. Ich wohne hier.'); }}
+    {t:(p&&F(A,'k4.p.mostar'))?'(Ein Hemd anziehen.)':'(Später.)',silent:true,bye:true,go:async function(A){ if (p&&F(A,'k4.p.mostar')){ await A.m('Ein Hemd.'); await A.wait(300); await J.say('Das blaue. Ich habe es dir gebügelt. Es liegt auf dem Sofa.'); if (gHere(A)) await A.g('Sie hat dir ein Hemd gebügelt, bevor du da warst.'); } else await J.say('Ich laufe nicht weg. Ich wohne hier.'); }}
   ]; });
-  // Analyse K4-B04 (P14): ohne „Ich habe Lana gefunden“ endet der Prolog nicht; Marko sagt, was fehlt
-  if (F(A,'k4.p.jasna') && !F(A,'k4.p.lana')) await A.m('Und Lana. Mama weiß noch nicht, dass ich sie gefunden habe.');
+  // Analyse K4-B04 (P14), Kanon 11/2026: ohne Mostar (das Grab ohne Namen) endet der Prolog nicht; Marko sagt, was fehlt
+  if (F(A,'k4.p.jasna') && !F(A,'k4.p.mostar')) await A.m('Und Mostar. Mama weiß noch nicht, wo ich den Herbst über war.');
   if (F(A,'k4.p.jasna')) await M.k4DayCheck(A); }
 M.k4TalkJasnaPro=talkJasnaPro;
 // ---------------------------------------------------------------- Tag 1: die vergessene Brotdose
@@ -150,13 +158,13 @@ var HS=[
      sense:'Ihre Hände. Jeden Morgen, bevor sie geht. Sie stellt sie gerade, auch wenn sie gerade stehen.'}},
  {id:'photo',name:'Foto',look:function(A){ return A.m(A.cycle('jwPh',['Ein gerahmtes Foto: Papa mit Schnurrbart lehnt an einem roten Zastava. Auf der Motorhaube sitzt Ana, sechs, und lacht mit Zahnlücke.','Der rote Zastava. Papa hat ihn jeden Sonntag gewaschen und ist nie damit gefahren, sagt Dragica. Auf dem Foto glänzt er wie neu.'])); },
    take:'Das Foto bleibt, wo es ist. Der Nagel ist rostig. Es hängt seit vierundneunzig da.',
-   g:{look:function(A){ return A.g(N(A,'z4_stiefel')?'Die gelben Stiefel. Auf dem Foto sieht man sie nicht. Ich sehe sie trotzdem.':'Die kleine Ana. Sie hatte Stiefel, die zu groß waren. Gelb, glaube ich. Mehr weiß ich nicht.'); },
+   g:{look:function(A){ return A.g(N(A,'z4_stiefel')?'Der Mann mit dem Schnurrbart hat ihr eine Straßenbahn gemalt. Auf dem Foto sieht man es nicht. Ich weiß es trotzdem.':'Ein Mann, ein rotes Auto, ein kleines Mädchen. Er lehnt sich an, als hätte er alle Zeit der Welt.'); },
      sense:'Sie hat es abgestaubt, mit dem Ärmel. Jeden Tag. Den Mann zuerst, dann das Auto, dann das Kind.'}},
  {id:'coats',name:'Garderobe',look:function(A){ var G=A.G; return A.m(jasnaHere(G)||G.phase==='k4_pro_n'?'Die Garderobe. Mamas dunkelblauer Mantel, ein Schirm, den sie nie mitnimmt, meine Jacke daneben.':(G.phase==='k4_d5'?'Die Garderobe. Ein Schirm, den sie nie mitnimmt. Ihr Mantel fehlt. Heute hat sie frei und ist trotzdem früh weg. Zu Ana, vermutlich.':'Die Garderobe. Ein Schirm, den sie nie mitnimmt. Ihr Mantel fehlt. Sie ist bei der Arbeit.')); },
    take:'Ich nehme nichts von der Garderobe. Auch nicht den Schirm. Es schneit, es regnet nicht.',
    g:{look:'Kein Männermantel. Nur die Pantoffeln. Als wäre er nur kurz hinuntergegangen.'}},
  {id:'stove',name:'Herd',look:function(A){ return A.m(A.S.dzezva?'Großmutters Džezva auf der hinteren Platte. Sie sieht aus, als stünde sie hier seit Jahren.':'Ein Elektroherd mit vier Platten, blitzblank. Darüber ein Brett mit Gewürzen, alphabetisch.'); },
-   use:function(A){ return coffee(A); }, with:{ dzezva:function(A){ return coffee(A); }, vanilice:'Nadas Plätzchen gehören nicht auf den Herd. Die sind schon gebacken.',
+   use:function(A){ return coffee(A); }, with:{ dzezva:function(A){ return coffee(A); }, vanilice:'Dragicas Plätzchen gehören nicht auf den Herd. Die sind schon gebacken.',
      kuvert:function(A){ if (A.G.tod==='night') return A.m('Nicht jetzt. Mama schläft nebenan, und ich will ihr keinen fremden Brief erklären. Morgen.'); return M.k4Steam?M.k4Steam(A,'herd'):A.m('Dampf würde helfen.'); },
      brief_dez:'Der Brief ist schon offen. Noch mehr Dampf, und die Tinte läuft ganz weg.' },
    g:{look:function(A){ return A.g(A.S.dzezva?'Ružas Džezva auf ihrem Herd. Die beiden kennen sich.':'Ein Herd, an dem jemand jeden Tag kocht und nie für mehr als zwei.'); }}},
@@ -204,7 +212,7 @@ var HS=[
      return A.m(A.cycle('jwJas',['Mama. Klein, aufrecht, die weinrote Strickjacke. Am Scheitel der graue Ansatz, den sie nächste Woche wegfärben wird.','Sie hat die Ohrstecker an, die goldenen. Die hat sie in Sarajevo auch getragen. Sie hat sie nie abgelegt, glaube ich.'])); },
    give:{ vanilice:function(A){ return A.G.phase==='k4_pro'?giveVanilice(A):(M.k4GiveVanilice?M.k4GiveVanilice(A):giveVanilice(A)); },
      dzezva:'Mama: „Stell sie auf den Herd. Da gehört sie hin.“',
-     photo_full:async function(A){ var J=A.npc('jasna'); await J.say('Was ist das?'); await A.wait(600); await J.say('Die Drei. Und Baka. Und du mit diesen Ohren.'); await A.wait(800); await J.say('Und Lana.'); await A.wait(900); await J.say('Das Foto kenne ich nicht. Woher hast du es?'); await A.m('Aus Sarajevo.'); await J.say('Leg es auf den Tisch. Nicht weg. Auf den Tisch.'); },
+     photo_full:async function(A){ var J=A.npc('jasna'); await J.say('Was ist das?'); await A.wait(600); await J.say('Die Drei. Und Baka.'); await A.wait(800); await J.say('Und du, mit zehn. Mit diesen Ohren.'); await A.wait(900); await J.say('Das Foto kenne ich nicht. Woher hast du es?'); await A.m('Aus Sarajevo.'); await J.say('Leg es auf den Tisch. Nicht weg. Auf den Tisch.'); },
      mobitel:'Mama: „Ich will nicht telefonieren. Ich will, dass du isst.“',
      aushang:function(A){ return M.k4JasnaNotice?M.k4JasnaNotice(A):undefined; },
      brot:'Mama: „Die Brotdose? Die bringst du mir nicht nach Hause. Die bringst du mir zur Arbeit. Oder gar nicht.“' },
@@ -212,7 +220,7 @@ var HS=[
      listen:'Sie summt. Kein Lied. Nur damit es nicht still ist.'}},
  {id:'ana',npc:'ana',name:'Ana',vis:function(S,G){ return G.phase==='k4_epi'; },talk:function(A){ return M.k4TalkAnaEpi?M.k4TalkAnaEpi(A):A.npc('ana').say('Frohes neues Jahr, Bruder.'); },
    look:'Ana am Tisch, die Rotkreuz-Nachricht in beiden Händen. Sie liest sie zum dritten Mal.',
-   g:{look:'Sie liest. Sie hat Lanas Straßenbahn in ihrer Tasche. Sie hat es mir nicht gesagt, aber ich weiß es.'}}
+   g:{look:'Sie liest. In ihrer Tasche steckt die Straßenbahn, die ihr Vater gemalt hat. Sie hat es keinem gesagt. Ich höre das Papier.'}}
 ];
 async function folderRead(A){ if (A.G.phase==='k4_epi' && M.k4EpiRoof) return M.k4EpiRoof(A);
   await A.doc({style:'register',title:'VRATNIK – KROV',lines:['Überweisung · Sparkasse München nach Sarajevo','Empfänger: Ruža, Vratnik, Kuća 12','Verwendungszweck: krov · Dach','','03.1994 · 200 DM','… jeden Monat …','12.2011 · 100 €']});

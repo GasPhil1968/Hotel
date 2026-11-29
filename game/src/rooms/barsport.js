@@ -51,7 +51,7 @@ async function sack(A,E){ E=E||A.npc('enzo'); var G=A.G;
   await A.narrate('Er holt einen Sack aus der Ecke hinter der Theke, schüttelt ihn aus, dass es nach geröstetem Kaffee staubt, und faltet ihn wie eine Tischdecke.');
   await E.say('Per un fico si fa tutto.'); A.give('jute'); A.setFlag('k4.v.gotJute');
   await A.m('Sein Vater hat in Kalabrien die Feigen so eingewickelt, sagt er. Jeden November. Für eine Feige tut man alles.');
-  if (A.G.malaOn && A.malaHere()){ await A.wait(300); await A.g('Er riecht wie der Laden unter uns. Damals.'); } }
+  if (A.G.malaOn && A.malaHere()){ await A.wait(300); await A.g('Er riecht wie ein Laden, den ich kannte. Ich weiß nicht mehr, in welcher Straße.'); } }
 M.k4EnzoSack=sack;
 async function talkEnzo(A){ var E=A.npc('enzo'), G=A.G;
   var table={

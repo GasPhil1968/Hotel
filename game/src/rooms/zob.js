@@ -22,8 +22,8 @@ M.k4Arrive=async function(A){ var G=A.G; if (A.flag('k4.p.arriveDone')) return; 
     A.setFlag('k4.p.smsReply',c);
     if (c==='yes'){ A.sfx('click'); await A.narrate('Ich schreibe: „Bin da.“ Dann lösche ich den Punkt. Dann setze ich ihn wieder.'); if (G.malaOn) await A.g('Zwei Wörter. Für dich ist das ein Brief.'); }
     else { await A.m('Später. Sie backt.'); if (G.malaOn) await A.g('Sie hat geschrieben, dass sie dich nicht abholt. Das ist auch eine Art, Hallo zu sagen.'); }
-    if (G.malaOn){ await A.wait(400); await A.g('A. Wer ist A.?'); await A.m('Ana. Meine Schwester.'); await A.g('Die kleine Ana? Die immer hinter dir her war, wie ein Entchen?');
-      await A.m('Sie ist siebenundzwanzig. Sie hat zwei Kinder und einen Mann, der Bosnisch aus einem Buch lernt.'); await A.wait(300); await A.g('Das Entchen hat Kinder.'); }
+    if (G.malaOn){ await A.wait(400); await A.g('A. Wer ist A.?'); await A.m('Ana. Meine Schwester.'); await A.g('Eine Schwester. Davon hast du nie erzählt. Größer oder kleiner?'); await A.m('Kleiner.');
+      await A.m('Sie ist siebenundzwanzig. Sie hat zwei Kinder und einen Mann, der Bosnisch aus einem Buch lernt.'); await A.wait(300); await A.g('Kleiner, mit zwei Kindern. Das gibt es also auch.'); }
     await A.wait(700); A.headache(2600); await A.animM('headache'); await A.wait(300); await A.m('…');
     if (G.malaOn){ await A.g('Dein Kopf.'); await A.m('Zehn Stunden Bus.'); await A.wait(500); await A.g('Nein. Hier wartet einer. Ich spüre ihn auch. Dort hinten links, beim Pfeiler.'); await A.g('Lass mich nachsehen.'); }
     else await A.m('Mein Kopf. Hier am Bussteig ist etwas. Ich weiß, was das heißt.');
@@ -128,7 +128,7 @@ var HS=[
    g:{look:'Eine Brücke über Züge. Da oben will ich hin. Später.'}},
  {id:'bus',name:function(S){ return S.busIn?'Bus':'Bussteig'; },look:busLook,
    use:function(A){ return A.m(A.S.busIn?'Zurück? Ich bin gerade erst angekommen. Zehn Stunden reichen für ein Jahr.':'Hier fährt gerade keiner nach Sarajevo. Heute Abend wieder. Ohne mich.'); },
-   open:function(A){ return A.m(A.S.busIn?'Die Gepäckklappe ist zu. Meine Tasche habe ich. Nadas Dose auch.':'Da ist nichts zu öffnen. Nur ein leerer Steig.'); },
+   open:function(A){ return A.m(A.S.busIn?'Die Gepäckklappe ist zu. Meine Tasche habe ich. Dragicas Dose auch.':'Da ist nichts zu öffnen. Nur ein leerer Steig.'); },
    g:{look:function(A){ return A.g(pro(A.G)?'Ich habe die ganze Nacht Lichter gezählt. Bei Salzburg war ich bei viertausend. Dann hat es geschneit, und ich habe die Flocken gezählt. Das geht nicht.':'Von hier fahren sie nach Hause. Und kommen wieder, mit Dosen voller Plätzchen.'); }}},
  {id:'board',name:'Abfahrtsanzeige',look:'Eine elektronische Abfahrtsanzeige. Zagreb, Prag, Split, Belgrad, Sarajevo. Orange Buchstaben, die ab und zu ruckeln.',
    read:async function(A){ await A.doc({style:'register',title:'ABFAHRT · Departure',lines:['08:15  Zagreb','09:30  Praha','11:00  Split','13:45  Beograd','21:30  Sarajevo','','Ankunft Bussteig 14: Sarajevo 07:40 (+15)']});

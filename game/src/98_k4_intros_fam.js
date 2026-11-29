@@ -1,6 +1,6 @@
 /* ===== 98_k4_intros_fam.js — Kapitel 4, Familie (S1): Vorstellungen der Figuren, die Marko in München nicht kennt
    („???“ bis zum ersten Gespräch). Wastl am Taxistand, Frau Huber im Treppenhaus, Hansi am Pfeiler (ein Geist: erst Mala,
-   dann Marko), die Beamtin im Konsulat. Die Familie, Kolar, Nada, Davor und Lena kennt Marko schon (96_k4_story.js).
+   dann Marko), die Beamtin im Konsulat. Die Familie, Kolar, Davor und Lena kennt Marko schon (96_k4_story.js).
    Bairisch maßvoll; Mala versteht es nicht. ===== */
 (function(M){
 'use strict';

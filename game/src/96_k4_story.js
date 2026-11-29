@@ -40,29 +40,47 @@ M.k4CarryRead=function(){ var d3=null, d2=null; try{ d3=JSON.parse(localStorage.
   var c={ consent:'b', promise:'a', talk2:'a', sample:true, asks:3, skips:0, ana:false, father:false, fromSave:false }, abc=function(v){ return ['a','b','c'].indexOf(v)>=0; };
   if (d3 && typeof d3==='object'){ if (abc(d3.consent)) c.consent=d3.consent; if (abc(d3.promise)) c.promise=d3.promise; if (abc(d3.talk2)) c.talk2=d3.talk2;
     c.sample=!!d3.sample; c.asks=Math.max(0,+d3.asks||0); c.skips=Math.max(0,+d3.skips||0); c.fromSave=true; }
-  if (d2 && typeof d2==='object'){ c.ana=!!d2.ana; c.father=!!d2.father; }
+  if (d2 && typeof d2==='object'){ c.father=!!d2.father; }   // UMBAU_VERTRAG §3: aus mala.c2end nur noch hajra, father, bekir; „ana“ entfällt
   return c; };
 Object.defineProperty(M,'k4Carry',{configurable:true,get:function(){ var G=M.GS||{flags:{}}, F=G.flags||{};
   return { consent:F['k4.c3.consent']||'b', promise:F['k4.c3.promise']||'a', talk2:F['k4.c3.talk2']||'a', sample:F['k4.c3.sample']!==false, asks:F['k4.c3.asks']===undefined?3:F['k4.c3.asks'], skips:F['k4.c3.skips']||0,
     ana:!!F['k4.c2.ana'], father:!!F['k4.c2.father'], fromSave:!!F['k4.c3.fromSave'] }; }});
 M.k4Variant=function(G){ G=G||M.GS; return (G && G.flags && G.flags['k4.c3.sample']===false)?'no':'yes'; };
 
+// ---------------------------------------------------------------- Regelversion (Kanon 11/2026, design/KANON_MALA.md, design/UMBAU_VERTRAG.md)
+// 2 = Mala und Marko waren nie Kinderfreunde, Malas Name ist in Kapitel 4 unbekannt. Der Prolog endet mit Mostar (k4.p.mostar, u4_grab) statt mit Lana
+// (k4.p.lana, u4_klopfen); die Übernahmenotiz heißt k4_c_grab statt k4_c_lana; Dragicas Dose statt Nadas. Alte Stände werden beim Laden umgestellt.
+M.k4Rules=function(G){ G=G||M.GS; return (G&&G.flags&&G.flags['k4.rules'])||1; };
+function k4Migrate(G){ if (!CH4(G) || (G.flags['k4.rules']||0)>=2) return; var F=G.flags, N=G.notes;
+  function swap(a,b){ var i=N.indexOf(a); if (i<0) return; if (N.indexOf(b)<0) N[i]=b; else N.splice(i,1); }
+  swap('k4_c_lana','k4_c_grab');
+  if (F['k4.p.lana']){ F['k4.p.mostar']=true; swap('u4_klopfen','u4_grab'); } else { var j=N.indexOf('u4_klopfen'); if (j>=0) N.splice(j,1); }
+  if (G.phase!=='k4_pro') F['k4.p.mostar']=true;   // der Prolog ist vorbei: Mostar ist erzählt
+  // unbekannte Notizen (k4_c_lana, u4_klopfen) kann das Laden schon vorher verworfen haben: die neuen dann ergänzen
+  if (N.indexOf('k4_c_grab')<0) N.unshift('k4_c_grab');
+  if (F['k4.p.mostar'] && N.indexOf('u4_grab')<0) N.push('u4_grab');
+  delete F['k4.p.lana']; delete F['k4.asked.lana_jasna']; delete F['k4.asked.lana_ana']; F['k4.c2.ana']=false;
+  if (Array.isArray(F['k4.q'])) F['k4.q']=F['k4.q'].filter(function(k){ return k!=='ded:k4_c_lana'; });
+  F['k4.rules']=2; }
+M.k4Migrate=k4Migrate;
+M.MIGRATE=M.MIGRATE||[]; M.MIGRATE.push(k4Migrate);
+
 // ---------------------------------------------------------------- Kapitelstart
 M.startChapter4=async function(A){ var E=M.E; E.busy=true;
-  try{ var c=M.k4CarryRead(), G=A.G; M.setPhase('k4_pro');
+  try{ var c=M.k4CarryRead(), G=A.G; M.setPhase('k4_pro'); G.flags['k4.rules']=2;
     G.flags['k4.c3.consent']=c.consent; G.flags['k4.c3.promise']=c.promise; G.flags['k4.c3.talk2']=c.talk2; G.flags['k4.c3.sample']=c.sample; G.flags['k4.c3.asks']=c.asks; G.flags['k4.c3.skips']=c.skips;
     G.flags['k4.c2.ana']=c.ana; G.flags['k4.c2.father']=c.father; G.flags['k4.c3.fromSave']=c.fromSave;
     G.malaOn=false; G.active='marko'; var st=(M.ART.zob&&M.ART.zob.start)||[90,124,'R']; G.pos.marko={room:'zob',x:st[0],y:st[1],f:st[2]||'R'};
     ['dzezva','mobitel','olovka','photo_full','vizitka','vanilice'].forEach(function(i){ if (M.ITEMS[i] && !A.has(i)) A.give(i); });
-    ['k4_c_lana','k4_c_vater'].forEach(function(id){ A.note(id,true); });
+    ['k4_c_grab','k4_c_vater'].forEach(function(id){ A.note(id,true); });
     ['zob','westend','hbf'].forEach(function(l){ A.unlock(l); }); G.flags['k4.moves']=0;
-    ['nada','kolar','davor','lena','jela','mala','ana','jasna','tobias','mia','niko','anaC','jasnaW','jasnaC','miaC','nikoC'].forEach(function(id){ G.flags['met.'+id]=true; });   // Familie und Bekannte aus Mostar
+    ['kolar','davor','lena','jela','mala','ana','jasna','tobias','mia','niko','anaC','jasnaW','jasnaC','miaC','nikoC'].forEach(function(id){ G.flags['met.'+id]=true; });   // Familie und Bekannte aus Mostar
     await M.kinoIntro(A,4,{kicker:'Kapitel 4',title:'München',sub:'Prolog – Heiligabend',time:'Samstag, 24. Dezember 2011 · Morgen',ms:5200});
     A.music('k4_bus');
     var lines=['Zehn Stunden Bus. Ab Salzburg schneit es. Mala sitzt am Fenster und zählt die Lichter, die ganze Nacht, laut, auf Bosnisch.'];
     lines.push({a:'Am Grab habe ich „Ja“ gesagt. „Einfach so?“, hat sie gefragt. Seitdem frage ich mich, ob es einfach war.',b:'„Wenn es zu schwer wird, sagen wir es.“ Bisher hat keiner von uns etwas gesagt.',c:'„Frag mich in München noch mal.“ Ab Salzburg sieht sie mich an, als wäre München ein Datum.'}[c.consent]);
     lines.push(c.sample?'In der Jackentasche die Quittung aus Mostar: vier Kreise, oben mein Name, darunter seiner.':'In der Jackentasche nichts aus Mostar. „Heute nicht“, habe ich gesagt. Zweimal.');
-    lines.push('Auf meinem Schoß eine Blechdose. Nada hat sie mir am Busbahnhof in die Hand gedrückt: „Vanilice. Für deine Mutter. Sag ihr: von Nada, vom Neunten.“');
+    lines.push('Auf meinem Schoß eine Blechdose. Dragica hat sie mir im November in Sarajevo in die Hand gedrückt, unten in der Halle von Haus 7: „Vanilice. Die halten bis Weihnachten. Für deine Mutter. Sag ihr: von Dragica, aus dem Parterre.“ Ich habe sie durch ganz Mostar getragen.');
     if (c.fromSave && c.asks>=3) lines.push('Kurz vor München sagt Mala: „Du hast in Mostar oft gefragt. Das war gut.“'); else if (c.fromSave) lines.push('Kurz vor München sagt Mala: „Du hast in Mostar selten gefragt. Hier fragst du mehr.“ Es klingt nicht wie eine Bitte.');
     await A.memory({title:'Im Bus nach München',tint:'memory',blank:true,draw:M.mem&&M.mem.k4_bus,lines:lines});
     await A.goto('zob',{x:st[0],y:st[1],f:st[2]||'R',noEnter:true}); A.malaJoin({fadeIn:false}); A.music('k4_muenchen'); await A.wait(400);
@@ -140,7 +158,7 @@ var lv0=M.malaLeashVec;
 M.malaLeashVec=function(G,ma,mk){ if (!CH4(G)) return lv0?lv0(G,ma,mk):null; if (M.k4Leash(G)!=='bond') return false;
   if (mk && G.pos.marko.room===G.pos.mala.room) return {to:[mk.x,mk.y-26],bond:true}; return false; };
 
-// ---------------------------------------------------------------- „Mala fragen“: nur noch für Malas eigene Geschichte (Lana), ohne Rüge
+// ---------------------------------------------------------------- „Mala fragen“: nur noch für Malas eigene Geschichte (ihr Grab in Mostar), ohne Rüge
 M.K4ASK=M.K4ASK||{};
 M.k4AskOpt=function(A,key,label){ if (A.flag('k4.asked.'+key)) return null; if (!A.G.malaOn || !A.malaHere()) return null;
   return {t:label||'(Mala fragen.)',id:'ask_'+key,silent:true,go:async function(A){ A.setFlag('k4.asked.'+key); A.setFlag('k4.askCount',(A.flag('k4.askCount')||0)+1); if (M.K4ASK[key]) await M.K4ASK[key](A); else await A.g('Frag mich, wenn du es wissen willst. Nicht, wenn du es schon weißt.'); }}; };
@@ -154,9 +172,10 @@ M.malaToMarko=function(A){ if (CH4(A.G) && M.k4MalaToMarko) return M.k4MalaToMar
 M.malaLooksAtMarko=function(A){ if (CH4(A.G) && M.k4MalaLooksAtMarko) return M.k4MalaLooksAtMarko(A); return ml?ml(A):A.g('Er sieht müde aus.'); };
 
 // ---------------------------------------------------------------- Ein Abschnitt endet erst nach seinen Pflichtschritten
-// Analyse K4-B04 (P14): Im Prolog gehört „Ich habe Lana gefunden“ dazu; sonst schnitt „(Ein Hemd anziehen.)“ das Gespräch ab.
+// Analyse K4-B04 (P14): Im Prolog gehört das Gespräch über Mostar dazu (Kanon 11/2026: das Grab ohne Namen, k4.p.mostar); sonst schnitt
+// „(Ein Hemd anziehen.)“ das Gespräch ab.
 function dayDone(G){ var p=G.phase;
-  if (p==='k4_pro') return f(G,'k4.p.hansi')&&f(G,'k4.p.jasna')&&f(G,'k4.p.lana');
+  if (p==='k4_pro') return f(G,'k4.p.hansi')&&f(G,'k4.p.jasna')&&f(G,'k4.p.mostar');
   if (p==='k4_d1') return has(G,'s4_peppino')&&has(G,'g4_gerda')&&has(G,'z4_stiefel');
   if (p==='k4_d2') return has(G,'z4_ana2004')&&has(G,'s4_name')&&has(G,'g4_drei');
   if (p==='k4_d3') return f(G,'k4.s.crossed')&&f(G,'k4.g.decided')&&(M.k4Variant(G)==='yes'||f(G,'k4.e.sample2'));
@@ -167,8 +186,8 @@ function dayDone(G){ var p=G.phase;
   if (p==='k4_fin_n') return f(G,'k4.fin.done');
   if (p==='k4_epi') return f(G,'k4.e.done');
   return false; }   // Nächte (Heiligabend, Christtag, Dienstag, Donnerstag) enden im Bett: M.k4Bed
-// Analyse K4-B04 (P14): Der Christtag endet nicht mitten auf der Wiesn. Kommt die Stiefel-Erinnerung zuletzt, bleibt Zeit für Ana
-// (Straßenbahn, Foto, Lana); der Tag endet beim Weggehen oder nach „Lana ist tot“ (k4.d1.walk).
+// Analyse K4-B04 (P14): Der Christtag endet nicht mitten auf der Wiesn. Kommt der Nachhall der gelben Stiefel zuletzt, bleibt Zeit für Ana
+// (Foto, Papas Straßenbahn, warum sie sie aufgehoben hat); der Tag endet beim Weggehen oder nach Anas Satz über Papa (k4.d1.walk).
 function dayReady(G){ if (!dayDone(G)) return false;
   if (G.phase==='k4_d1' && G.pos && G.pos.marko && G.pos.marko.room==='wiesn' && !f(G,'k4.d1.walk')) return false;
   return true; }
@@ -188,7 +207,7 @@ M.k4DayCheck=async function(A){ var G=A.G, R=M.E.room; if (!CH4(G)||G.ended||!R|
   return false; };
 // was fehlt (ohne zu sagen, wo): für das Bett am Tag und für die Hinweise
 function missing(G){ var p=G.phase;
-  if (p==='k4_pro'){ if (!f(G,'k4.p.hansi')) return 'Am Busbahnhof war noch etwas. Mein Kopf weiß es besser als ich.'; if (f(G,'k4.p.jasna')&&!f(G,'k4.p.lana')) return 'Mama weiß noch nicht, dass ich Lana gefunden habe.'; return f(G,'k4.p.coffee')?'Erst Mama. Sie kommt um zwei.':'Erst Mama. Sie kommt um zwei. Bis dahin könnte ich Kaffee kochen, in Großmutters Džezva. Mama soll sie auf dem Herd sehen.'; }
+  if (p==='k4_pro'){ if (!f(G,'k4.p.hansi')) return 'Am Busbahnhof war noch etwas. Mein Kopf weiß es besser als ich.'; if (f(G,'k4.p.jasna')&&!f(G,'k4.p.mostar')) return 'Mama weiß noch nicht, wo ich den Herbst über war. Mostar.'; return f(G,'k4.p.coffee')?'Erst Mama. Sie kommt um zwei.':'Erst Mama. Sie kommt um zwei. Bis dahin könnte ich Kaffee kochen, in Großmutters Džezva. Mama soll sie auf dem Herd sehen.'; }
   if (p==='k4_d1'){ if (!has(G,'z4_stiefel')) return 'Ana wollte heute mit den Kindern raus. Mit uns.'; if (!has(G,'s4_peppino')) return 'Mein Kopf pocht. Irgendwo in der Stadt wartet einer.'; if (!has(G,'g4_gerda')) return 'Mama ist bei der Arbeit. Und ich habe den Tag noch nicht zu Ende gedacht.'; }
   if (p==='k4_d2'){ if (!has(G,'z4_ana2004')) return 'Ana. Ich muss mit Ana reden. Nicht am Telefon.'; if (!has(G,'s4_name')) return 'Sepp hat einen Namen. Ich habe ihn noch nicht.'; if (!has(G,'g4_drei')) return 'Und um drei geht im Heim ein alter Mann zum Aufzug. Warum, weiß ich nicht.'; }
   if (p==='k4_d3'){ if (!f(G,'k4.s.crossed')) return 'Sepp wartet noch auf seinen Brief.'; if (!f(G,'k4.g.decided')){ var v1=has(G,'g4_versuch1'), v2=has(G,'g4_versuch2'); if (v1!==v2) return 'Gerda kommt jeden Tag um drei. Einen Versuch habe ich gemacht. Einer fehlt – ich gehe hin, sobald ein neuer Nachmittag ist.'; if (v1&&v2) return 'Gerda kommt jeden Tag um drei. Sie muss hören, was die zwei Versuche gezeigt haben.'; return 'Gerda kommt jeden Tag um drei. Noch.'; } if (M.k4Variant(G)==='no' && !f(G,'k4.e.sample2')) return 'Die Probenkarte von Frau Kolar. Heute.'; }
@@ -319,9 +338,10 @@ M.idleHook=function(A){ if (idle0) idle0(A); var G=A.G; if (!CH4(G)) return; if 
 
 // ---------------------------------------------------------------- Ende des Kapitels
 M.CREDITS4=['DIE STILLEN','Kapitel 4: München','','','Marko Vuković','Mala','','Hansi Kirchmaier, der auf seine Ablösung wartete','Giuseppe Ruggiero, Gepäckträger Nr. 17','Gerda Lechner, die jeden Tag um drei kam','',
-  'Jasna Vuković','Ana · Tobias · Mia · Niko','Frau Huber und Mucki','Frau Wimmer · Signor Enzo · Herr Obermaier','Alois Lechner · Frau Ertl · Kevin · Herr Kraus','Wastl · Davor · Lena','Frau Kolar · Nada · Carmela','','',
+  'Jasna Vuković','Ana · Tobias · Mia · Niko','Frau Huber und Mucki','Frau Wimmer · Signor Enzo · Herr Obermaier','Alois Lechner · Frau Ertl · Kevin · Herr Kraus','Wastl · Davor · Lena','Frau Kolar · Carmela','','',
   'Alle Bilder, Töne und Lieder','entstehen im Spiel selbst.','Die Orte sind München nachempfunden.','Das Haus am Bavariapark gibt es nicht.','Alle Figuren sind erfunden.','','',
   'Für alle, die nicht zurückgekommen sind,','und für alle, die es aussprechen mussten.','','','FORTSETZUNG','Kapitel 5: Sarajevo','','',''];
+// mala.c4end: Schlüssel bleiben (UMBAU_VERTRAG §3). „nada“ heißt seit dem Kanon 11/2026: Mama hat Dragicas Plätzchendose voll zurückgegeben (k4.e.nada).
 M.endChapter4=async function(A){ var G=A.G; if (G.ended) return; G.ended=true;
   try{ localStorage.setItem('mala.c4end',JSON.stringify({at:Date.now(),sample:G.flags['k4.c3.sample']!==false,sample2:!!G.flags['k4.e.sample2'],kurve:!!G.flags['k4.fin.kurve'],slippers:!!G.flags['k4.e.slippers'],
       nada:!!G.flags['k4.e.nada'],fake:G.inv.indexOf('brief_falsch')>=0||!!G.flags['k4.s.fake'],davor:!!G.flags['k4.v.car'],consent2:G.flags['k4.e.consent2']||null,playMs:G.playMs||0}));

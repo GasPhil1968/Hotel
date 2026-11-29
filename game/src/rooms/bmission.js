@@ -302,10 +302,10 @@ var HS=[
    g:{look:function(A){ return A.g(A.S.letter79?'Der kurze Brief liegt obenauf. Um ihn ist es anders. Wärmer, und nasser.':'Um den Koffer fliegen Briefe. Hunderte. Für mich jedenfalls.'); },sense:function(A){ return senseLetters(A); }}},
  {id:'wimmer',npc:'wimmer',name:'Frau Wimmer',hgt:42,talk:talkWimmer,
    look:'Frau Wimmer hinter der Theke: grauer Bob, Lesebrille auf der Nase, eine fliederfarbene Bluse unter einer dunkelblauen Fleeceweste, das Namensschild an einem Band. Ernst und warm zugleich.',
-   give:{ kuvert:function(A){ return M.k4Steam(A,'kessel'); }, brief_dez:'Frau Wimmer: „Italienisch. Des müssen S’ mir übersetzen. Aber ned jetzt. Wenn’s fertig is.“', aushang:'Frau Wimmer: „Den hab i g’macht. Behalten S’ ihn.“', brief_falsch:'Frau Wimmer: „Des is ned meins. Und Ihres a ned, wenn S’ mi fragen.“', photo_full:'Frau Wimmer: „Des san Sie? Mit dene Ohren? Und des Madl daneben?“', vanilice:'Frau Wimmer: „Plätzchen ham ma selber. Behalten S’ de für Ihre Mama.“' },
+   give:{ kuvert:function(A){ return M.k4Steam(A,'kessel'); }, brief_dez:'Frau Wimmer: „Italienisch. Des müssen S’ mir übersetzen. Aber ned jetzt. Wenn’s fertig is.“', aushang:'Frau Wimmer: „Den hab i g’macht. Behalten S’ ihn.“', brief_falsch:'Frau Wimmer: „Des is ned meins. Und Ihres a ned, wenn S’ mi fragen.“', photo_full:'Frau Wimmer: „Des san Sie? Mit dene Ohren? Und de Oma schaut, als ob s’ Eahna glei d’ Ohrn langzieht.“', vanilice:'Frau Wimmer: „Plätzchen ham ma selber. Behalten S’ de für Ihre Mama.“' },
    g:{look:'Sie schenkt jedem nach, bevor die Tasse leer ist.',listen:'Sie zählt die Tassen. Eine zu viel. Jeden Tag eine zu viel.'}},
  {id:'gast1',npc:'gast1',name:'Toni',hgt:30,talk:talkGast1,look:'Ein alter Mann mit grauem Vollbart und Wollmütze, ein abgetragener Parka. Er hält die Tasse mit beiden Händen.',
-   give:{ aushang:'Toni: „Der Sepp. Freilich. Der hat mir amal den Rucksack trag’n.“', photo_full:'Toni: „Schöne Kinder. Wo san de jetzt?“' },
+   give:{ aushang:'Toni: „Der Sepp. Freilich. Der hat mir amal den Rucksack trag’n.“', photo_full:'Toni: „A schöns Buidl. Is des Eahna Oma? De schaut wia mei Oma.“' },
    g:{look:'Er hält die Tasse mit beiden Händen. Nicht wegen der Wärme. Damit sie ihm keiner wegnimmt.'}},
  {id:'gast2',npc:'gast2',name:'Reisende',hgt:30,vis:function(S,G){ return gast2Here(G); },talk:talkGast2,look:'Eine junge Frau in gelber Daunenjacke, kurze schwarze Haare, neben sich ein Rucksack, größer als sie im Sitzen.',
    g:{look:'Sie schreibt jemandem. Dann löscht sie es wieder.'}}

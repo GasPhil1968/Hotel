@@ -9,7 +9,7 @@ function n(id,c,g,s,t,o){ N[id]=Object.assign({c:c,g:g,s:s,t:t,show:true},o||{})
 function has(G,id){ return G.notes.indexOf(id)>=0; }
 function shared(G){ return !!G.flags['k4.r.shared']; }
 // ---------------------------------------------------------------- Aus Mostar (Kapitel 3)
-n('k4_c_lana','z4','Aus Mostar','Lana ist gefunden','Aus Mostar: Lana liegt unter dem Quittenbaum in Skela, bei Zlata. Nada holt sie nach Hause. Ich habe es ihr versprochen, und ich habe es gehalten.',{p:'p:mala'});
+n('k4_c_grab','z4','Aus Mostar','Ein Brett, auf dem MALA steht','Aus Mostar: Mala liegt unter dem Quittenbaum in Skela, bei Zlata. Auf dem Brett steht MALA, sonst nichts. Frau Kolar lässt sie exhumieren; die Probe geht in den Abgleich. Wer sie war, weiß keiner. Sie auch nicht.',{p:'p:mala'});
 n('k4_c_vater','z4','Aus Mostar','Mein Vater','Aus Mostar: Frau Kolar hat gefragt: „Und Sie? Haben Sie jemanden?“ Ich habe gesagt, ich wusste, dass er tot ist. Woher, habe ich nicht gesagt.',{p:'p:kolar'});
 // ---------------------------------------------------------------- Ankunft
 n('u4_sms','h4','Ankunft','Anas SMS','SMS von Ana: „Mama arbeitet bis 14 Uhr. Schlüssel bei Frau Huber, unten links. Ich hol dich NICHT ab, ich muss Plätzchen backen. A.“',{p:'i:mobitel'});
@@ -17,17 +17,17 @@ n('u4_sms','h4','Ankunft','Anas SMS','SMS von Ana: „Mama arbeitet bis 14 Uhr. 
 n('u4_pantoffeln','z4','Zu Hause','Pantoffeln, Größe 44','An Mamas Wohnungstür stehen Herrenpantoffeln, Größe 44, gerade nebeneinander, die Spitzen zur Tür. Frau Huber: „Die stehen da, seit sie eingezogen ist. Ich hab nie gefragt.“',{p:'p:huber'});
 n('u4_dach','z4','Zu Hause','„Vratnik – krov“','Im Regal eine Mappe: „Vratnik – krov“. Überweisungen nach Sarajevo, achtzehn Jahre lang, für Großmutters Dach. Das Haus steht seit 2003 leer.',{p:null});
 n('u4_kiste','z4','Zu Hause','Eine Kiste im Schrank','Oben in Mamas Kleiderschrank steht eine Holzkiste mit Schloss. Den Schlüssel trägt sie an ihrem Bund.',{p:null});
-n('u4_klopfen','z4','Lana','Zweimal kurz, einmal lang','Mama, als ich von Lana erzähle: „Zweimal kurz, einmal lang. So hat sie geklopft. Jeden Samstag um zehn nach elf.“ Sie weiß es nach achtzehn Jahren noch.',{p:'p:jasna'});
+n('u4_grab','z4','Zu Hause','Ein Grab ohne Namen','Ich habe Mama von Mostar erzählt. Von einem Grab unter einem Quittenbaum, auf dem nur MALA steht. Mama: „Ein Grab ohne Namen. Dann hat sie wenigstens eins.“',{p:'p:jasna'});
 n('u4_nichtheute','z4','Zu Hause','„Nicht heute“','Ich wollte mit Mama über die Probe reden. „Nicht heute. Heute ist Heiligabend.“ Dann hat sie den Kaffee umgerührt, der schon umgerührt war.',{p:'p:jasna'});
-// ---------------------------------------------------------------- Lana und Ana
-n('z4_stiefel','z4','Lana','Die gelben Stiefel','Mala auf der Theresienwiese: 1990, an der Haltestelle der Drei, ein kleines Mädchen in gelben Gummistiefeln weint. Lana malt ihr eine Straßenbahn. Das Mädchen war Ana. Ana hat die Zeichnung noch.',{p:'p:mala'});
+// ---------------------------------------------------------------- Ana und Papa (Kanon 11/2026: die Straßenbahn hat Papa gemalt)
+n('z4_stiefel','z4','Die Straßenbahn','Die gelben Stiefel','Mala auf der Theresienwiese, im Nachhall an Ana: 1990, an der Haltestelle der Drei. Ana in gelben Gummistiefeln weint, weil nur ich zu Baka mitdarf. Papa setzt sich zu ihr auf den Bordstein und malt ihr eine Straßenbahn, auf die Rückseite eines Plans. Ana hat die Zeichnung noch.',{p:'p:mala'});
 // ---------------------------------------------------------------- Die Kiste (Mala, geheim)
 n('z4_lesart','z4','Zwei Städte','„Ich kann lesen“','Mama am Abend, beim Kaffee aus Großmutters Džezva: „Ruža hat geschrieben, er ist nicht zurückgekommen. Nicht, dass er tot ist. Ich kann lesen.“',{p:'p:jasna'});
 n('z4_nachricht','z4','Die Kiste','Nachricht vom Roten Kreuz','In der Kiste (Mala): eine Rotkreuz-Nachricht, Mai 1993, von Ruža aus Sarajevo: „Zoran nije se vratio.“ Im Nachhall: Ruža wollte „poginuo“ schreiben, gefallen. Eine Jungenstimme bat: „Schreib: nicht zurückgekommen.“',{p:'p:mala'});
 n('z4_antrag','z4','Die Kiste','Suchantrag 1994','Ein Suchantrag von 1994 beim Suchdienst, in Mamas Schrift: „Vuković, Zoran. Vermisst seit April 1993.“',{p:'p:mala'});
 n('z4_passierschein','z4','Die Kiste','Passierschein, Mai 1992','In der Kiste (Mala): ein Passierschein für den Konvoi im Mai 1992, für eine Frau und ein Kind. Im Nachhall: Mama am Busfenster, bis zur Kurve. Eine Männerstimme draußen: „Fahrt. Wir kommen nach.“',{p:'p:mala'});
 // ---------------------------------------------------------------- Der Anruf
-n('z4_kolar','z4','Der Anruf','Die Brauerei','Frau Kolar am Telefon: In einem Grab an der Brauerei, April 1993, lag ein Rechenschieber mit den Buchstaben „Z. V.“. Die Proben werden verglichen.',{p:'p:kolar'});
+n('z4_kolar','z4','Der Anruf','Die Brauerei','Frau Kolar am Telefon: ein Grab ohne Namen an der Brauerei, April 1993. Zuerst dachten sie, er heißt Delić, weil zwei Flaschen mit diesem Namen bei ihm lagen. Dann der Rechenschieber mit den Buchstaben „Z. V.“. Die Proben werden verglichen.',{p:'p:kolar'});
 n('z4_kode','z4','Der Anruf','Was „nije se vratio“ heißt','Frau Kolar: „In den Akten von dreiundneunzig steht oft ‚nije se vratio‘. Das schreiben Familien, die es wissen und es nicht schreiben können.“',{p:'p:kolar'});
 n('z4_ana2004','z4','Der Anruf','Ana, 2004','Ana hat 2004 in München heimlich eine Probe gegeben. Für Papa. Mama weiß es nicht.',{p:'p:ana'});
 n('z4_ankunft','z4','Zu Hause','„Polako, gospođo“','Mama erkennt Sepp auf dem Aushang: Juni 1992, Hauptbahnhof, sie mit Ana an der Hand, eine Tasche, kein Deutsch. Ein Gepäckträger trug die Tasche bis zur Tram. „Polako, gospođo.“ Langsam, gnädige Frau.',{p:'p:jasna'});
@@ -80,7 +80,7 @@ M.defineNotes(N);
 
 // ---------------------------------------------------------------- Gruppen und Erledigung
 M.NOTE_GROUPS.h4=['Ankunft'];
-M.NOTE_GROUPS.z4=['Zu Hause','Lana','Die Kiste','Der Anruf','Zwei Städte','Die Kurve','Markos Kopf','Aus Mostar'];
+M.NOTE_GROUPS.z4=['Zu Hause','Die Straßenbahn','Die Kiste','Der Anruf','Zwei Städte','Die Kurve','Markos Kopf','Aus Mostar'];
 M.NOTE_GROUPS.s4=['Peppino','Der Sepp','Der Name','Carmela'];
 M.NOTE_GROUPS.g4=['Gerda','Drei Uhr','Der Versuch','Alois'];
 function by(id,list){ var x=M.NOTES[id]; x.doneBy=(x.doneBy||[]).concat(list); }
@@ -95,7 +95,7 @@ done('u4_sms',after('k4.p.key')); done('u4_nichtheute',after('k4.p.talk1')); don
 done('s4_genommen',function(G){ return has(G,'s4_name'); }); done('s4_termin',after('k4.s.farewell')); done('s4_bitte',after('k4.s.crossed'));
 done('g4_gerda',after('k4.g.decided')); done('g4_drei',function(G){ return has(G,'g4_beides'); }); done('g4_gong',function(G){ return has(G,'g4_beides'); }); done('g4_kalt',function(G){ return has(G,'g4_beides'); });
 done('g4_spaeter',after('k4.g.ertl')); done('g4_doku',after('k4.g.ertl')); done('g4_worte',after('k4.g.goodbye'));
-done('k4_c_lana',after('k4.p.lana')); done('k4_c_vater',function(G){ return has(G,'z4_dabei'); });
+done('k4_c_grab',after('k4.p.mostar')); done('u4_grab',after('k4.p.talk1')); done('k4_c_vater',function(G){ return has(G,'z4_dabei'); });
 done('r4_kopf',function(G){ return has(G,'r4_ursache'); }); done('z4_dabei',after('k4.fin.done')); done('z4_zweistaedte',after('k4.d5.bridge'));
 
 // ---------------------------------------------------------------- Malas Geheimnis: was sie in der Kiste gelesen hat

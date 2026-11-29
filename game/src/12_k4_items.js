@@ -6,9 +6,10 @@ function CH4(G){ return M.chapterOf&&M.chapterOf(G||M.GS)===4; }
 function paper(w,x,y,ww,hh,c,lines){ w.rect(x,y,ww,hh,c||P.s5); w.hl(x,x+ww-1,y,P.s6); w.vl(x+ww-1,y,y+hh-1,P.s3); for (var i=0;i<(lines||0);i++) w.hl(x+2,x+ww-4-((i*3)%5),y+3+i*2,P.s2); }
 function tin(w,body,lid,dots){ w.rect(5,9,22,11,body); w.hl(5,26,9,lid); w.rect(4,7,24,3,lid); w.hl(4,27,7,P.s6); w.hl(6,25,19,P.k1); for (var i=0;i<dots;i++) w.px(8+i*4,13+(i%2)*2,P.s6); }
 M.defineItems({
-  vanilice:{name:'Nadas Dose',icon:function(w){ tin(w,P.r2,P.r3,5); w.rect(12,12,8,4,P.s5); w.hl(13,18,13,P.y3); },
-    look:'Eine Blechdose mit Vanilice, Nadas Plätzchen. Sie hat sie mir in Sarajevo in die Hand gedrückt: „Für deine Mutter. Sag ihr: von Nada, vom Neunten.“',
-    mala:'Mama hat die immer zu Silvester gemacht. Sie riechen nach dem neunten Stock.'},
+  // Kanon 11/2026 (UMBAU_VERTRAG §3): die Dose ist von Dragica, der Nachbarin aus Haus 7; ID bleibt
+  vanilice:{name:'Dragicas Dose',icon:function(w){ tin(w,P.r2,P.r3,5); w.rect(12,12,8,4,P.s5); w.hl(13,18,13,P.y3); },
+    look:'Eine Blechdose mit Vanilice, Dragicas Plätzchen. Sie hat sie mir im November in Sarajevo in die Hand gedrückt, unten in der Halle von Haus 7: „Für deine Mutter. Sag ihr: von Dragica, aus dem Parterre. Die halten bis Weihnachten.“',
+    mala:'Vanille und Puderzucker. So hat es bei uns zu Silvester gerochen. Wer gebacken hat, weiß ich nicht mehr.'},
   brot:{name:'Mamas Brotdose',icon:function(w){ w.rect(5,8,22,12,P.b3); w.rect(5,8,22,3,P.b4); w.hl(5,26,8,P.b5); w.hl(6,25,19,P.b1); w.rect(13,9,6,1,P.s6); },
     look:'Mamas Brotdose, blau, mit einem Zettel auf dem Deckel: „J. V.“ Darin zwei Brote und ein Apfel. Sie hat sie auf der Anrichte vergessen.',
     mala:'Sie hat es heute Morgen eilig gehabt. Oder sie wollte nicht frühstücken, während du schläfst.'},
@@ -25,7 +26,7 @@ M.defineItems({
     look:'Papas Pantoffeln, Größe 44. Achtzehn Jahre an der Tür, die Spitzen nach draußen. Jetzt hat Mama sie mir gegeben.',
     mala:'Natürlich passen sie. Du hast seine Füße.'},
   dose_voll:{name:'Mamas Plätzchendose',icon:function(w){ tin(w,P.r2,P.r3,5); w.rect(11,11,10,5,P.y3); w.hl(12,19,12,P.y4); w.px(14,14,P.d2); w.px(17,13,P.d2); },
-    look:'Nadas Dose, wieder voll. Mamas Vanilice, noch warm. „Bring sie ihr zurück. Voll.“',
+    look:'Dragicas Dose, wieder voll. Mamas Vanilice, noch warm. „Bring sie ihr zurück. Voll. Im März.“',
     mala:'Jetzt riecht sie nach beiden Küchen.'}
 });
 // ---------------------------------------------------------------- Rätselketten (design/K4_RAETSEL.md): Sepps Kuvert, der Stern im Heim, der Wintermantel für den Feigenzweig
@@ -45,7 +46,7 @@ M.defineItems({
     mala:'Ein Licht, das man aufhängen kann. Am Tor hing eine Lampe. Für sie.'},
   jute:{name:'Jutesack',icon:function(w){ w.rect(6,5,20,16,P.e3); w.rect(6,5,20,2,P.e4); w.hl(6,25,20,P.e1); for (var y=7;y<20;y+=2) for (var x=7;x<25;x+=3) w.px(x+(y%4?1:0),y,P.e2); w.rect(10,10,12,5,P.e2); w.hl(11,20,12,P.r3); w.hl(11,18,13,P.k1); },
     look:'Ein leerer Kaffeesack aus Jute, aus Enzos Bar. Aufgedruckt: „CAFFÈ · SANTOS · 60 kg“. Er riecht nach geröstetem Kaffee und nach Hafen.',
-    mala:'Kaffeesäcke. Mama hat den Oleander jeden November darin eingewickelt. Im neunten Stock, auf dem Balkon.'},
+    mala:'Kaffeesäcke. Darin hat jemand jeden November einen Oleander eingewickelt. Auf einem Balkon. Ich sehe die Hände, nicht das Gesicht.'},
   schnur:{name:'Schnur',icon:function(w){ for (var i=0;i<5;i++) w.ellipse(16,12,9-i,6-i*0.8,i%2?P.s4:P.s3); w.ellipse(16,12,3,2,P.s2); w.hl(24,29,14,P.s3); w.px(29,15,P.s3); },
     look:'Die Schnur von den Zeitungsbündeln am Kiosk. Weißes Plastik, zäh, ein paar Meter. Die Kioskfrau hätte sie weggeworfen.',
     mala:'Schnur. Nicht zu fest. Sonst schneidet sie ein.'},
@@ -70,20 +71,22 @@ M.COMBOS['stern+kanne']='Licht und Tee. Das gehörte am Depot zusammen. Hier geh
 M.COMBOS['brot+vanilice']='Brot und Plätzchen. Beides für Mama. Nicht in eine Dose.';
 M.COMBOS['kanne+dzezva']='Kaffee aus der Džezva in Gerdas Kanne? Die gehört nicht mir.';
 M.COMBOS['brief_falsch+olovka']='Noch mehr schreiben macht den Brief nicht wahrer.';
-M.COMBOS['aushang+photo_full']='Sepp und wir drei an der Haltestelle. Zwei Fotos, die nichts miteinander zu tun haben. Oder doch: Beide sind von Leuten, die gewartet haben.';
+M.COMBOS['aushang+photo_full']='Sepp, und Baka und ich an der Haltestelle. Zwei Fotos, die nichts miteinander zu tun haben. Oder doch: Beide sind von Leuten, die gewartet haben.';
 
 // ---------------------------------------------------------------- mitgebrachte Gegenstände: in München eigene Sätze
 function wrap(id,k,fn){ var it=M.ITEMS[id]; if (!it) return; var o=it[k]; it[k]=function(A){ if (CH4(A.G)){ var r=fn(A); if (r!==undefined) return r; }
   if (typeof o==='function') return o(A); if (o!==undefined) return k==='mala'?A.g(o):A.m(o); return A.m('Das ist '+it.name+'.'); }; }
 wrap('dzezva','look',function(A){ return A.m(A.flag('k4.d1.dzezva')?'Großmutters Džezva. Mama hat sie gestern Abend auf den Herd gestellt, als wäre sie nie fort gewesen.':'Die Džezva meiner Großmutter. Ich habe sie nach München mitgenommen. Mama wird sie erkennen.'); });
-wrap('photo_full','look',function(A){ return M.showPhoto(A,true,'Großmutter Ruža, ich mit zehn, Lana mit Zopf. Hinter uns die Drei. „Mala i Mali · 1988“. Mama hat dieses Foto nie gesehen.'); });
-wrap('mobitel','look',function(A){ return A.m(A.G.flags['k4.p.key']?'Mein Handy. Anas SMS, Nadas „Jesi li stigao?“, und eine Nummer, die ich nicht anrufe.':'Mein Handy. Eine SMS von Ana.'); });
+// UMBAU_VERTRAG §3: photo_full ist Markos eigenes Foto (Ruža, Marko mit zehn, die Drei, 1988), kein Mädchen
+wrap('photo_full','look',function(A){ return M.showPhoto(A,true,'Großmutter Ruža, ich mit zehn, mit diesen Ohren. Hinter uns die Drei. 1988. Mama hat dieses Foto nie gesehen.'); });
+wrap('photo_full','mala',function(A){ return A.g('Deine Großmutter. Du mit zehn, mit diesen Ohren. Und die Drei. Die Drei kennt jeder in Sarajevo.'); });
+wrap('mobitel','look',function(A){ return A.m(A.G.flags['k4.p.key']?'Mein Handy. Anas SMS, eine von Vesna: „Frohe Weihnachten. Und schreib mir was.“ Und eine Nummer, die ich nicht anrufe.':'Mein Handy. Eine SMS von Ana.'); });
 // Das Handy: telefonieren. Wen ich anrufen kann, hängt vom Stand der Geschichte ab; die Gespräche schreiben die Skripte (M.K4PHONE[key]).
 M.K4PHONE=M.K4PHONE||{};
 function contacts(A){ var G=A.G, f=function(k){ return !!G.flags[k]; }, out=[];
   if (f('k4.p.jasna')) out.push({t:'(Mama anrufen.)',id:'jasna'});
   out.push({t:'(Ana anrufen.)',id:'ana'});
-  out.push({t:'(Nada anrufen.)',id:'nada'});
+  if (f('k4.p.vanilice')) out.push({t:'(Dragica anrufen.)',id:'dragica'});
   if (f('k4.d2.kolar')) out.push({t:'(Frau Kolar anrufen.)',id:'kolar'});
   if (A.has('vizitka')||f('k4.v.called')) out.push({t:'(Davor anrufen.)',id:'davor'});
   if ((f('k4.s.letters')&&G.notes.indexOf('s4_nummer')>=0)||f('k4.s.call')) out.push({t:'(Carmela anrufen.)',id:'carmela'});   // Kette 2: erst mit Rosas Nummer
@@ -91,7 +94,7 @@ function contacts(A){ var G=A.G, f=function(k){ return !!G.flags[k]; }, out=[];
 var DEFAULT={
   jasna:async function(A){ A.sfx('dial'); await A.wait(900); await A.phoneVoice('„Marko? Ich bin bei der Arbeit. Ist was passiert?“','jasna'); await A.m('Nein. Nichts.'); await A.phoneVoice('„Dann bis heute Abend.“','jasna'); A.sfx('hangup'); },
   ana:async function(A){ A.sfx('dial'); await A.wait(900); await A.phoneVoice('„Ich hab gerade beide Hände voll Kind. Schreib mir.“','ana'); A.sfx('hangup'); },
-  nada:async function(A){ A.sfx('dial'); await A.wait(900); await A.m('Es klingelt in Sarajevo, im neunten Stock. Keiner geht ran.'); A.sfx('hangup'); },
+  dragica:async function(A){ A.sfx('dial'); await A.wait(900); await A.m('Es klingelt in Sarajevo, im Parterre von Haus 7. Es klingelt lange. Dragica braucht für den Weg zum Telefon so lange, wie sie braucht.'); A.sfx('hangup'); },
   kolar:async function(A){ A.sfx('dial'); await A.wait(900); await A.phoneVoice('„Institut, Kolar. Ich melde mich, sobald ich mehr weiß, Herr Vuković. Versprochen.“','kolar'); A.sfx('hangup'); },
   davor:async function(A){ if (M.k4UseCard) return M.k4UseCard(A); A.sfx('dial'); await A.wait(900); await A.m('Davors Mailbox. Ich lege auf, bevor der Ton kommt.'); A.sfx('hangup'); },
   carmela:async function(A){ A.sfx('dial'); await A.wait(900); await A.m('Pietrafonda Nuova. Es klingelt lange. Ich lege auf. Nicht so, zwischen Tür und Angel.'); A.sfx('hangup'); }

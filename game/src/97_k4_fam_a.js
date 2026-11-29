@@ -1,7 +1,8 @@
 /* ===== 97_k4_fam_a.js — Kapitel 4, Familie (S1), Teil A: Heiligabend bei Ana (M.k4Eve), Schlüsseldialog 1 „Nur müde“
    (M.k4Talk1), die Morgen (M.k4Wake), der Džezva-Abend (M.k4Dzezva), Kolars Anruf in zwei Fassungen (M.k4KolarCall),
    Mama erkennt Sepp (M.k4JasnaNotice), der Streit (M.k4Fight); Mamas Abendgespräche (M.k4TalkJasna), das Handy
-   (M.K4PHONE.jasna/ana/nada/kolar) und die Sicherungen nach dem Laden (M.K4REACT['s1.*']). Konzept 4.5, 7.3, 8.1. ===== */
+   (M.K4PHONE.jasna/ana/dragica/kolar) und die Sicherungen nach dem Laden (M.K4REACT['s1.*']). Konzept 4.5, 7.3, 8.1.
+   Kanon 11/2026 (design/KANON_MALA.md): keine Kindheit von Mala und Marko, kein Nada-Faden; Kolars Anruf nennt beiläufig „Delić“. ===== */
 (function(M){
 'use strict';
 function F(A,k){ return !!A.flag(k); }
@@ -18,7 +19,6 @@ M.k4Eve=async function(A){ var G=A.G; if (F(A,'k4.p.eveIntro')) return; A.setFla
     await A.narrate('Anas Wohnung in Giesing, dritter Stock ohne Aufzug. Es riecht nach Würstchen, nach Mamas Sarma und nach viel zu vielen Plätzchen. Im Flur sechs Paar Schuhe, zwei davon so klein, dass sie nicht echt aussehen.');
     if (G.malaOn && A.malaHere()){ var w=M.apos('ana','mala',[440,118,'L']); A.walkG(w[0],w[1]); }
     await An.say(A.flag('k4.p.smsReply')==='yes'?'„Bin da.“ Zwei Wörter. Für deine Verhältnisse ein Roman.':'Da bist du. Geantwortet hast du natürlich nicht.');
-    if (c2.ana){ await A.wait(300); await An.say('Im November hast du angerufen. Aus Sarajevo. Das erste Mal seit Jahren. Und jetzt stehst du in meinem Flur.'); }
     await Mi.say('Bist du der Onkel aus Split?'); await A.m('Der bin ich.'); await Mi.say('Mama sagt, der kommt nie.'); await A.m('Jetzt bin ich da.'); await A.wait(500); await Mi.say('Dann bist du ja nicht der.');
     await A.wait(400); if (T.actor) T.anim('read'); await T.say('Moment. Moment …'); await A.wait(400); await T.say('Sretna Nova godina!');
     var c=await A.choose([{t:'Hvala. Ali Nova godina je tek za sedam dana.',id:'fix'},{t:'(Ihm die Hand geben.)',id:'hand',silent:true}],{title:'Tobias'});
@@ -51,7 +51,7 @@ M.k4Talk1=async function(A){ var G=A.G; if (F(A,'k4.p.talk1')) return;
     var c3=await A.choose([{t:'Nur müde.',id:'a'},{t:'Es geht.',id:'b'}],{title:'Mala'});
     if (c3==='b'){ await A.wait(500); await A.g('Es geht. Das heißt bei dir dasselbe wie nur müde.'); }
     await A.g('Du sagst „nur müde“, wie andere „nichts“ sagen.'); await A.m('Dann sage ich eben nichts.'); await A.wait(400); await A.g('Du sagst das seit Split.'); A.note('r4_kopf');
-    await A.wait(800); await A.g('In Mostar hast du gesagt: Mama soll alles wissen.'); await A.m('Das war deine Mama.'); await A.g('Ja.'); await A.wait(900); await A.g('Und deine wartet.');
+    await A.wait(800); await A.g('In Mostar hast du gesagt: Wenn mich eine sucht, soll sie es erfahren.'); await A.m('Das war für dich.'); await A.g('Ja.'); await A.wait(900); await A.g('Und deine wartet. Die weißt du sogar, wo sie wohnt.');
     var c4=await A.choose([{t:'Auf den Bus nach Sarajevo. Seit zweiundneunzig. Sie steigt nur nie ein.',id:'a'},{t:'(Nichts sagen.)',id:'b',silent:true}],{title:'Mala'});
     if (c4==='b'){ await A.wait(1200); await A.g('Worauf wartet sie, Marko?'); await A.m('Auf den Bus nach Sarajevo. Seit zweiundneunzig. Sie steigt nur nie ein.'); }
     await A.wait(500); await A.g('Nicht auf den Bus.');
@@ -63,7 +63,7 @@ M.k4Talk1=async function(A){ var G=A.G; if (F(A,'k4.p.talk1')) return;
     var c6=await A.choose([{t:'Was siehst du?',id:'a'},{t:'(Die Augen zumachen.)',id:'b',silent:true}],{title:'Mala'});
     if (c6==='b'){ await A.wait(900); await A.g('Ich sage es trotzdem.'); }
     await A.g('Zwei Leute in einer Wohnung, die denselben Satz nicht sagen. Und einen, der auf ihrer Couch schläft, mit den Füßen in der Luft, weil sie zu kurz ist.');
-    await A.m('Sie war schon immer zu kurz.'); await A.g('Du warst damals kürzer.');
+    await A.m('Sie war schon immer zu kurz.'); await A.g('Oder du bist zu lang geworden.');
     await A.wait(900); await A.m('Morgen frage ich sie. Nach der Probe.'); await A.g('Nach der Probe.'); await A.m('Damit fängt es an.'); await A.g('Damit fängst du an, weil es dann nicht um dich geht.'); await A.m('Es geht um Tata.'); await A.g('Ja.');
     await A.wait(1500); await A.g('Schlaf. Ich zähle die Fenster gegenüber. Bei dreiunddreißig ist noch eins hell.');
     var c7=await A.choose([{t:'Wer ist da noch wach?',id:'a'},{t:'(Nicht mehr fragen.)',id:'b',silent:true}],{title:'Mala'});
@@ -80,7 +80,7 @@ async function wakeD1(A,g){ var G=A.G;
   await A.doc({style:'letter',title:'SMS · Ana',lines:['Wir gehen um elf rodeln. Theresienwiese, an der Bavaria. Die Kinder wollen den Onkel sehen. Ich nicht. Komm trotzdem. A.']});
   A.unlock('wiesn'); await A.m('Rodeln an der Bavaria. „Ich nicht. Komm trotzdem.“ Das ist Ana.');
   if (!g) return;
-  await A.g('Die kleine Ana fährt Schlitten.'); await A.m('Ihre Kinder.'); await A.g('Dann eben die.');
+  await A.g('Deine Schwester fährt Schlitten?'); await A.m('Ihre Kinder.'); await A.g('Dann eben die.');
   await A.wait(700); A.headache(2400); await A.animM('headache'); await A.wait(300);
   await A.g('Dein Kopf.'); await A.m('Nur müde.'); await A.wait(600);
   await A.g('Hier ist keiner. Ich habe die ganze Nacht nachgesehen. Im Treppenhaus, bei der Katze, hinter den Wänden.'); await A.wait(600); await A.g('Keiner außer mir.');
@@ -180,7 +180,8 @@ M.k4KolarCall=async function(A){ var G=A.G; if (F(A,'k4.d2.kolar')) return; var 
       await A.phoneVoice('„Der Fund ist von zweitausenddrei. Ein Grab ohne Namen an der Brauerei in Sarajevo, April dreiundneunzig.“','kolar'); }
     else { await A.phoneVoice('„Sie haben in Mostar keine Probe gegeben. Das weiß ich. Ich habe es aufgeschrieben.“','kolar'); await A.wait(500);
       await A.phoneVoice('„Wir haben trotzdem einen Kandidaten. Ein Grab ohne Namen an der Brauerei in Sarajevo, April dreiundneunzig. Exhumiert zweitausenddrei.“','kolar'); }
-    await A.wait(600); await A.phoneVoice('„Bei ihm lag ein Rechenschieber. Eingeritzt: Z. V.“','kolar'); A.note('z4_kolar');
+    // Saat für Kapitel 5 (design/K5_ENTHUELLUNG.md §2): der Satz muss hier harmlos klingen; niemand im Spiel kennt Malas Namen
+    await A.wait(600); await A.phoneVoice('„Zuerst dachten wir, er heißt Delić. Bei ihm lagen zwei Flaschen mit diesem Namen. Dann der Rechenschieber. Eingeritzt: Z. V.“','kolar'); A.note('z4_kolar');
     if (!y){ await A.wait(700); await A.phoneVoice('„Und es gibt eine Probe aus München. Von zweitausendvier. Von wem, darf ich Ihnen nicht sagen. Sie gehört nicht Ihnen.“','kolar'); }
     await A.wait(1000); await A.narrate('Ein Rechenschieber. Er hat damit sogar die Einkaufsliste ausgerechnet.');
     var b=await A.choose([{t:'Das ist er.',id:'is'},{t:'Ein Rechenschieber.',id:'slide'},{t:'(Schweigen.)',id:'quiet',silent:true}],{title:'Frau Kolar'});
@@ -265,9 +266,9 @@ M.k4TalkJasna=async function(A){ var J=A.npc('jasna'), G=A.G, p=G.phase;
   ]; });
   await M.k4DayCheck(A); };
 M.k4GiveVanilice=async function(A){ var J=A.npc('jasna'); if (!A.has('vanilice')) return; await A.animM('give'); A.take('vanilice'); A.setFlag('k4.p.vanilice'); A.sfx('paper');
-  await A.m('Die hier ist von Nada. Ich trage sie seit Heiligabend mit mir herum. Sie hat gesagt: von Nada, vom Neunten.'); await A.wait(800);
-  await J.say('Seit Heiligabend.'); await A.wait(500); await J.say('Nada Delić. Nach neunzehn Jahren schickt sie Vanilice. Und du trägst sie eine Woche spazieren.'); await A.wait(500); await J.say('Gib her.');
-  if (gHere(A)) await A.g('Mama hätte gelacht.'); };
+  await A.m('Die hier ist von Dragica. Ich trage sie seit Sarajevo mit mir herum. Sie hat gesagt: von Dragica, aus dem Parterre.'); await A.wait(800);
+  await J.say('Seit Sarajevo.'); await A.wait(500); await J.say('Dragica Lukić. Nach neunzehn Jahren schickt sie Vanilice. Und du trägst sie einen Monat spazieren.'); await A.wait(500); await J.say('Gib her.');
+  if (gHere(A)) await A.g('Die Frau, die sie gebacken hat, hätte gelacht.'); };
 // ---------------------------------------------------------------- Donnerstagabend: Mala verrät sich, der Streit (Konzept 4.5 Tag 4, 5.3)
 M.k4Fight=async function(A){ var G=A.G; if (F(A,'k4.d4.fight')) return;
   await lock(A,async function(){
@@ -291,7 +292,7 @@ M.k4Fight=async function(A){ var G=A.G; if (F(A,'k4.d4.fight')) return;
     var d=await A.choose([{t:'Du hast in meinem Leben gelesen wie in einem Ort.',id:'ort'},{t:'Warum hast du nichts gesagt?',id:'why'}],{title:'Mala'});
     if (d==='why'){ await A.g('Du hast gesagt: frag nicht. Ich habe nicht gefragt.'); await A.m('Und gelesen.'); await A.wait(600); await A.m('Du hast in meinem Leben gelesen wie in einem Ort.'); }
     await A.wait(900); await A.g('Du hast in meinem Tod gelesen.'); await A.wait(600);
-    await A.g('Siebzehn Jahre wolltest du nichts wissen, und dann hast du alles gelesen. Den Fluss, das Seil, das Schilf.');
+    await A.g('In Mostar hast du alles über mich gehört, was es noch gab. Den Fluss, das Seil, das Schilf. Ich habe nicht gefragt, ob du darfst.');
     await A.m('Du hast es fünf Tage gewusst.'); await A.g('Und du achtzehn Jahre.'); await A.m('Das ist etwas anderes.');
     await A.wait(900); await A.g('Ja.'); await A.wait(800); await A.g('Bei mir waren es nur fünf Tage.');
     await A.wait(2200); A.music('k4_streit'); await A.narrate('Mala geht. Nicht durch die Tür. Sie geht einfach, und wo sie stand, ist nur noch die Küche.');
@@ -318,15 +319,14 @@ M.K4PHONE.ana=async function(A){ var G=A.G, p=G.phase; A.sfx('dial'); await A.wa
   else if (DAYS.indexOf(p)<0){ await A.m('Ana ist hier. Oder schläft. Ich rufe nicht an.'); A.sfx('hangup'); return; }
   else await A.phoneVoice('„Ich hab gerade beide Hände voll Kind. Schreib mir.“','ana');
   A.sfx('hangup'); };
-M.K4PHONE.nada=async function(A){ var G=A.G, p=G.phase; A.sfx('dial'); await A.wait(1300);
-  if (p==='k4_epi'){ await A.m(A.flag('k4.e.nada')?'Mama hat sie angerufen. Heute rede ich nicht dazwischen.':'Nicht ich. Nada wartet seit neunzehn Jahren auf einen Anruf aus dem siebten Stock. Von Mama.'); A.sfx('hangup'); return; }
-  if (A.first('!k4.nada1')){ await A.phoneVoice('„Mali? Bist du angekommen?“','nada'); await A.m('Ja. In München.');
-    await A.phoneVoice(F(A,'k4.p.vanilice')?'„Hat sie die Dose bekommen?“':'„Hast du ihr die Dose gegeben?“','nada');
-    if (F(A,'k4.p.vanilice')){ await A.m('Sie hat eins gegessen. Sie sagt, du nimmst zu viel Zucker.'); await A.wait(900); await A.phoneVoice('„Immer noch?“','nada'); await A.m('Immer noch.'); await A.wait(700); await A.phoneVoice('„Gut.“','nada'); }
-    else { await A.m('Noch nicht.'); await A.phoneVoice('„Dann gib sie ihr. Vanilice werden nicht besser, wenn sie reisen.“','nada'); }
-    if (gHere(A)){ await A.wait(700); await A.g('Mama.'); await A.wait(500); await A.g('Sag ihr nichts von mir. Sag ihr, es schneit.'); await A.m('Hier schneit es, teta Nada.'); await A.phoneVoice('„Bei uns auch. Seit gestern. Ich habe ihr Zimmer gelüftet. Der Schnee ist hereingekommen.“','nada'); } }
-  else { await A.phoneVoice(A.cycle('k4nd',['„Mali. Ich lüfte ihr Zimmer. Jeden Tag. Die Kolar sagt: Januar. Kein Datum. Ich habe trotzdem den Mantel gebügelt.“','„Mali? Ist etwas passiert?“ – „Nein.“ – „Dann ruf nicht an, wenn nichts passiert ist. Ich erschrecke jedes Mal.“']),'nada');
-    if (gHere(A) && A.first('!k4.nada2')){ await A.wait(600); await A.g('Sie bügelt den Mantel. Den zu großen.'); } }
+// Dragica, die Nachbarin aus Haus 7 (Kanon 11/2026: ihre Dose, nicht Nadas). Erst, wenn Mama die Dose hat.
+M.K4PHONE.dragica=async function(A){ var G=A.G, p=G.phase; A.sfx('dial'); await A.wait(1300);
+  if (p==='k4_epi'){ await A.m(A.flag('k4.e.nada')?'Mama hat sie angerufen. Heute rede ich nicht dazwischen.':'Nicht ich. Dragica wartet seit neunzehn Jahren auf einen Anruf aus München. Von Mama.'); A.sfx('hangup'); return; }
+  if (A.first('!k4.drag1')){ await A.wait(900); await A.phoneVoice('„Halo? Ko je?“','dragica'); await A.m('Teta Dragica. Marko. Aus München.'); await A.wait(500);
+    await A.phoneVoice('„Marko! Hat sie die Dose bekommen?“','dragica'); await A.m('Sie hat eins gegessen. Sie sagt, du nimmst zu viel Zucker.'); await A.wait(900);
+    await A.phoneVoice('„Immer noch?“','dragica'); await A.m('Immer noch.'); await A.wait(700); await A.phoneVoice('„Gut. Dann ist sie gesund. Wer meckert, ist gesund.“','dragica');
+    if (gHere(A)){ await A.wait(700); await A.g('Sie hat das Telefon im Flur. Sie steht und hält sich an der Wand fest. Ich höre es.'); } }
+  else { await A.phoneVoice(A.cycle('k4dg',['„Marko? Ist etwas passiert?“ – „Nein.“ – „Dann ruf nicht an, wenn nichts passiert ist. Ich erschrecke jedes Mal.“','„Bei uns schneit es. Der Hausmeister schippt nicht. Ich habe es ihm gesagt. Grüß deine Mutter.“']),'dragica'); }
   A.sfx('hangup'); };
 M.K4PHONE.kolar=async function(A){ var G=A.G; A.sfx('dial'); await A.wait(1100);
   if (!yes(A) && !F(A,'k4.e.sample2')) await A.phoneVoice('„Institut, Kolar. Die Karte ist im Konsulat, ab Mittwoch. Ein Stich, eine Sekunde, Herr Vuković.“','kolar');

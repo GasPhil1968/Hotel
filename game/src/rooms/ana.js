@@ -32,7 +32,7 @@ async function kitchen(A){ var An=A.npc('ana'); A.setFlag('k4.p.anaTalk');
 async function eveDinner(A){ var G=A.G, T=A.npc('tobias'), J=A.npc('jasna'), An=A.npc('ana'), Mi=A.npc('mia'); if (F(A,'k4.p.eve')) return; G.flags['mala.lock']=true;
   try{
     var t=M.stand('ana','table')||[220,124,'B']; await A.walkM(t[0],t[1]); await A.faceM('B');
-    await A.narrate('Würstel mit Kartoffelsalat, wie man das hier an Heiligabend isst. Daneben Mamas Sarma, weil Mama Würstel nicht für ein Essen hält. Sieben Sorten Plätzchen.'+(F(A,'k4.p.vanilice')?' In der Mitte Nadas Dose.':''));
+    await A.narrate('Würstel mit Kartoffelsalat, wie man das hier an Heiligabend isst. Daneben Mamas Sarma, weil Mama Würstel nicht für ein Essen hält. Sieben Sorten Plätzchen.'+(F(A,'k4.p.vanilice')?' In der Mitte Dragicas Dose.':''));
     await T.say('Und jetzt der Wein!'); await A.wait(500); A.sfx('cork'); await A.wait(200);
     await A.narrate('Tobias zieht den Korken. Ein kurzer, harter Knall.'); await A.wait(600);
     await A.narrate('Mama zuckt zusammen. Nur die Schultern, nur einen Augenblick. Dann reicht sie Mia den Kartoffelsalat.'); await A.wait(500);
@@ -70,7 +70,7 @@ async function confess2004(A,how){ var An=A.npc('ana'), G=A.G, yes=M.k4Variant(G
   var d=await A.choose([{t:'Gut. Nach Neujahr.',id:'ok'},{t:'Sie hat ein Recht darauf. Jetzt.',id:'now'}],{title:'Ana'});
   if (d==='now'){ await An.say('Ein Recht.'); await A.wait(600); await An.say('Und du? Hast du ihr je was gesagt? In achtzehn Jahren?'); await A.wait(1300); await A.m('…'); await A.wait(500); await A.m('Gut. Nach Neujahr.'); }
   else await An.say('Gut.'); A.setFlag('k4.d2.wait');
-  if (gHere(A)){ await A.wait(900); await A.g('Nada hat siebzehn Jahre gewartet, weil einer es gut gemeint hat.'); await A.wait(500); await A.m('Ich weiß.'); await A.g('Ich sage nur, was ich weiß. Entscheiden musst du.'); }
+  if (gHere(A)){ await A.wait(900); await A.g('Vielleicht wartet irgendwo eine auf mich. Weil es ihr keiner sagt. Weil einer es gut meint.'); await A.wait(500); await A.m('Ich weiß.'); await A.g('Ich sage nur, was ich weiß. Entscheiden musst du.'); }
   await M.k4DayCheck(A); }
 var ASK2_ALSO=['z4_ana2004','z4_kolar','z4_kode','k4_c_vater'];
 async function ask2(A){ var An=A.npc('ana'), n=await A.askNote('Was frage ich sie?',{also:ASK2_ALSO});
@@ -172,7 +172,7 @@ async function talkAna(A){ var An=A.npc('ana'), G=A.G, p=ph(G);
       {t:'Ana. Zweitausendvier.',silent:true,if:N(A,'z4_ana2004')&&!F(A,'k4.d2.ana'),go:function(A){ return confess2004(A,'note'); }},
       {t:'Frau Kolar hat eine Probe aus München. Von zweitausendvier.',silent:true,if:M.k4Variant(G)==='no'&&N(A,'z4_kolar')&&!N(A,'z4_ana2004'),go:function(A){ return confess2004(A,'kolar'); }},
       {t:'Ich muss dich etwas fragen.',silent:true,go:function(A){ return ask2(A); }},
-      {t:'Die Straßenbahn hängt am Kühlschrank.',once:'anD2t',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie herausgesucht. Gestern Abend. Mia hat gefragt, wer die gemalt hat.'); await A.wait(500); await An.say('Ich habe gesagt: eine große Schwester. Mia hat gesagt: Du hast doch keine.'); if (gHere(A)) await A.g('…'); }},
+      {t:'Die Straßenbahn hängt am Kühlschrank.',once:'anD2t',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie herausgesucht. Gestern Abend. Mia hat gefragt, wer die gemalt hat.'); await A.wait(500); await An.say('Ich habe gesagt: dein Djed. Sie hat gefragt, wo er ist.'); await A.wait(700); await An.say('Ich habe gesagt: nicht zurückgekommen. Ich habe gehört, wie ich es sage.'); if (gHere(A)) await A.g('…'); }},
       {t:'Wie ist es in der Praxis?',once:'anD2p',go:async function(A){ await An.say('Heute Vormittag ein Junge, der „Schnee“ nicht sagen kann. Er sagt „Nee“.'); await A.wait(300); await An.say('Bei dem Wetter hat er recht.'); }},
       {t:'Ich gehe.',bye:true,go:async function(A){ await An.say(F(A,'k4.d2.ana')?'Nach Neujahr. Versprochen?':'Geh. Ich muss um eins wieder Wörter verteilen.'); }}
     ].filter(Boolean); });
@@ -238,16 +238,16 @@ var HS=[
  {id:'kitchen',name:'Küchenzeile',look:'Eine Küchenzeile voller Töpfe, Plätzchendosen, Kinderbecher. Am Kühlschrank kleben Zeichnungen.',
    use:function(A){ var G=A.G; if (eve(G) && !F(A,'k4.p.anaTalk')) return kitchen(A); return A.m('Ich stelle meine Tasse in die Spüle. Ana stellt sie in die Spülmaschine. Das ist ihre Küche.'); },
    g:{look:'Sie kocht schnell. Mama hat langsam gekocht. Das Kind von beiden kocht gar nicht.'}},
- {id:'fridge',name:'Kühlschrank',look:function(A){ return A.m(F(A,'k4.d1.drawing')&&A.G.phase!=='k4_pro_n'&&A.G.phase!=='k4_d1'?'Zwischen Mias Sonnen und Nikos Kreisen hängt eine alte Zeichnung: eine blaue Straßenbahn, sieben Fenster, in jedem ein Gesicht. Unten rechts ein „L.“':'Am Kühlschrank Kinderzeichnungen: Sonnen mit Brillen, ein Hund, der aussieht wie ein Sofa, und ein Stundenplan.'); },
+ {id:'fridge',name:'Kühlschrank',look:function(A){ return A.m(F(A,'k4.d1.drawing')&&A.G.phase!=='k4_pro_n'&&A.G.phase!=='k4_d1'?'Zwischen Mias Sonnen und Nikos Kreisen hängt eine alte Zeichnung: eine blaue Straßenbahn, sieben Fenster, in jedem ein Gesicht. Durch das Papier scheinen Linien und Zahlen, ein Bauplan. Unten rechts, klein: „Z. V.“':'Am Kühlschrank Kinderzeichnungen: Sonnen mit Brillen, ein Hund, der aussieht wie ein Sofa, und ein Stundenplan.'); },
    open:'Würstel, Senf, Milch, eine Flasche Sekt für Silvester. Und eine Tupperdose mit Mamas Sarma, beschriftet: „ANA – NICHT ESSEN, FÜR MAMA“.',
-   g:{look:function(A){ return A.g(F(A,'k4.d1.drawing')&&A.G.phase!=='k4_pro_n'&&A.G.phase!=='k4_d1'?'Meine Straßenbahn. Zwischen den Bildern ihrer Kinder.':'Die Bilder ihrer Kinder. Lauter Sonnen. Hier scheint dauernd eine.'); }}},
+   g:{look:function(A){ return A.g(F(A,'k4.d1.drawing')&&A.G.phase!=='k4_pro_n'&&A.G.phase!=='k4_d1'?'Seine Straßenbahn. Zwischen den Bildern ihrer Kinder. Er hat auf alles seine Buchstaben geschrieben.':'Die Bilder ihrer Kinder. Lauter Sonnen. Hier scheint dauernd eine.'); }}},
  {id:'toys',name:'Spielsachen',look:'Eine Holzeisenbahn in der Ecke, Schienen im Kreis, ein Bahnhof aus einem Schuhkarton. Eine Lok liegt auf der Seite, verunglückt.',
    use:'Ich stelle die Lok wieder auf die Schienen. Mia stellt sie sofort wieder auf die Seite. „Sie hat einen Unfall gehabt. Das gehört dazu.“',
    g:{look:'Ein Zug, der im Kreis fährt. Er kommt immer wieder an. Das gefällt mir.'}},
  {id:'shoebox',name:'Schuhkarton',look:function(A){ return A.m(F(A,'k4.d1.drawing')?'Anas Schuhkarton im Regal, „ANA – PRIVAT“. Er ist jetzt offen. Die Zeichnung fehlt darin. Sie hängt am Kühlschrank.':'Ein Schuhkarton im Regal, mit Klebeband zugeklebt, beschriftet: „ANA – PRIVAT“.'); },
    open:function(A){ return A.m(sil(A.G)||A.G.phase==='k4_pro_n'?'Ana sieht mich an, bevor ich die Hand ausstrecke. Ich strecke sie nicht aus.':'Privat. Steht drauf. Ich kann lesen.'); },
    take:'„ANA – PRIVAT“. Ich bin dreiunddreißig, nicht dreizehn.',
-   g:{look:function(A){ return A.g(F(A,'k4.d1.drawing')?'Sie hat die Straßenbahn herausgenommen. Darin liegen noch Zeugnisse, ein Zahn, ein Foto von ihrem Vater.':'Darin liegt etwas, das nach mir riecht. Nach Kugelschreiber und Haltestelle.'); }}},
+   g:{look:function(A){ return A.g(F(A,'k4.d1.drawing')?'Sie hat die Straßenbahn herausgenommen. Darin liegen noch Zeugnisse, ein Zahn, ein Foto von ihrem Vater.':'Darin liegt etwas, das nach Bleistift riecht. Und nach einer Haltestelle nach dem Regen.'); }}},
  {id:'photos',name:'Fotowand',look:'Eine Fotowand. Hochzeit, Kinder, ein Urlaub am Gardasee. Ganz am Rand ein Bild von Papa mit dem Zastava, klein, schief gerahmt.',
    g:{look:'Ihr Leben. Es ist weitergegangen. Arbeit, Kinder, Wut, Plätzchen. So sieht ein Leben aus, das weiterging.'}},
  {id:'coats',name:'Garderobe',look:function(A){ return A.m(A.S.coatGone?'Die Garderobe. Kinderjacken, Tobias’ Parka, Anas grüner. Wo Mamas dunkelblauer Mantel hing, ist ein leerer Haken.':'Die Garderobe, zu voll. Mamas dunkelblauer Mantel ganz außen, als wollte er gleich gehen.'); },
@@ -257,7 +257,7 @@ var HS=[
    g:{look:function(A){ return A.g(A.S.fireworks||A.G.phase==='k4_fin_n'?'Blitz. Eins, zwei, drei. Knall. Ich zähle mit. Ich wollte nie mitzählen.':'Lichter. In jedem zweiten Fenster ein Stern.'); }}},
  {id:'ana',npc:'ana',name:'Ana',vis:function(S,G){ return !!who(G).ana; },talk:talkAna,
    look:function(A){ return A.m(sil(A.G)?'Ana, ein Glas in der Hand, das sie nicht trinkt. Sie sieht zur Tür, wenn sie glaubt, dass es keiner merkt.':'Ana. Senfgelber Pullover, Pferdeschwanz. Sie hat Mamas Augen und sieht damit schneller.'); },
-   give:{ vanilice:'Ana: „Nadas Plätzchen? Die sind für Mama. Ich esse sie sonst auf. Alle.“', photo_full:async function(A){ var An=A.npc('ana'); await An.say('Wer ist das?'); await A.wait(500); await An.say('Baka. Du. Und Lana.'); await A.wait(800); await An.say('Ich will eine Kopie. Nicht heute. Aber ich will eine.'); } },
+   give:{ vanilice:'Ana: „Dragicas Plätzchen? Die sind für Mama. Ich esse sie sonst auf. Alle.“', photo_full:async function(A){ var An=A.npc('ana'); await An.say('Wer ist das?'); await A.wait(500); await An.say('Baka. Und du, mit diesen Ohren. Und die Drei.'); await A.wait(800); await An.say('Ich will eine Kopie. Nicht heute. Aber ich will eine.'); } },
    g:{look:'Sie verschränkt die Arme wie ihre Mutter. Und lacht wie ihr Vater, sagt das Foto.',listen:'Sie zählt Teller. Nicht die Lichter. Die Teller. Damit keiner zu kurz kommt.'}},
  {id:'tobias',npc:'tobias',name:'Tobias',vis:function(S,G){ return !!who(G).tobias; },talk:talkTobias,
    look:'Tobias, groß und schlaksig, im Norwegerpullover mit Rentieren. Er hält ein kleines Sprachbuch in der Hand wie einen Reiseführer für ein Land, in dem er schon wohnt.',
