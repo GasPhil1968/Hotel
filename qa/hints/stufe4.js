@@ -277,7 +277,7 @@ const SPECS = {
   f3c2: () => P.talk('Zlata', /wach/),
   f3d: () => P.talk('_mala'),
   f3c: () => P.talk('Zlata'),
-  e3a: () => P.item('use2', 'Handy', null, /Nada in Sarajevo/),
+  e3a: () => P.item('use2', 'Handy', null, /Bierdeckel/),
   e3c: () => P.travel('Ostbusbahnhof'),
   f3e: () => P.act('take', /Seil/),
   e3b: () => [P.go(/Alte Brücke|Brücke/), P.act('use', 'crest')],
@@ -364,6 +364,9 @@ const SPECS = {
   h5n: (t) => /^Als Mala/.test(t) ? [P.mala(), P.act('draw', 'balcony')] : P.act('use', 'balcony'),
   h5q: () => P.act('use', 'lane_kula'),
   h5r: () => P.talk('Mama'),
+  h5s: (t) => /leere Stelle neben dem Hahn/.test(t) ? [P.mala(), P.act('look', 'senada')] : /Kinderwagen spüren/.test(t) ? [P.mala(), P.act('sense', 'senada')]
+    : /Amra/.test(t) ? [P.go('Kovači'), P.talk('Hajra', /Amra/)] : /Dragica/.test(t) ? [P.go('Alipašino'), P.act('walk', 'haustor_door'), P.talk('Dragica', /Senada/)]
+    : /Senada Hodžić/.test(t) ? P.talk('Senada', /Senada Hodžić/) : [P.mala(), P.nact('cross', 'senada')],
   h5o: (t) => /Kanister mit dem Hahn/.test(t) ? P.use('tap', 'kanister') : [P.go('Vratnik'), P.act('walk', 'ruza_gate')],
   x5day: () => P.wait(75000)
 };

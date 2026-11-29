@@ -85,11 +85,11 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     const lb2 = await D.ev(() => ({ mode: M.E.titleMode, labels: M.titleLabels() }));
     ok(lb2.mode === 'next' && lb2.labels[0] === 'Weiter mit Kapitel 3: Mostar', 'nach dem Abspann von Kapitel 2: „Weiter mit Kapitel 3: Mostar“ (' + lb2.labels.join(' · ') + ')');
     const c2 = await D.ev(() => JSON.parse(localStorage.getItem('mala.c2end') || 'null'));
-    ok(c2 && c2.hajra === true && c2.father === true && c2.bekir === false && c2.confess === undefined && c2.ana === undefined, 'M.endChapter2 merkt die Übernahme in mala.c2end (' + JSON.stringify(c2) + ')');
+    ok(c2 && c2.hajra === true && c2.father === true && c2.bekir === true && c2.confess === undefined && c2.ana === undefined, 'M.endChapter2 merkt die Übernahme in mala.c2end (' + JSON.stringify(c2) + ')');
     await tapTitle('Weiter mit Kapitel 3'); mem = await busMemory(); await calm(); await waitDlg('(Antworten.)');
     s = await st(); ok(s.phase === 'k3_pro' && s.room === 'ostbus', '„Weiter“ startet Kapitel 3 (' + s.phase + ', ' + s.room + ')');
     ok(mem.some(l => /Hajras Pita/.test(l)), 'Übernahme wirkt: Hajras Pita auf dem leeren Sitz im Bus');
-    ok(await D.ev(() => { const c = M.k3Carry; return c.hajra && c.father && !c.bekir && c.fromSave; }), 'M.k3Carry aus Kapitel 2 übernommen (Pita, Vater)');
+    ok(await D.ev(() => { const c = M.k3Carry; return c.hajra && c.father && c.bekir && c.fromSave; }), 'M.k3Carry aus Kapitel 2 übernommen (Pita, Vater, Bekir)');
     await choose('(Antworten.)'); await D.ev(() => localStorage.removeItem('mala.c2end'));
   });
 
@@ -220,7 +220,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
 
   // ================================================================== 9. Lenas Satz
   await T(9, 'Lenas Satz: „djede“, dann Deutsch, dann richtig', async () => {
-    await load('Davor hört die Einladung'); await at('zelenika');
+    await load('Lena zeigt Mate die Fotos'); await at('zelenika');
     await talk('lena', 'Du wolltest deinem Großvater'); await clearLog(); await choose('Djede');
     ok(!(await F('k3.b.son')) && await said('So sagt man in der Schule.'), '„Djede, došli smo.“ – Mate: „So sagt man in der Schule.“');
     await choose('Du wolltest deinem Großvater'); await clearLog(); await choose('auf Deutsch');
@@ -299,9 +299,10 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     // Freitag
     await load('Katas E-Mail übersetzt'); await exit('door'); await go('herberge'); await exit('stairs'); await bed(); await refused('k3_d1', 'Freitag ohne Schublade, das Bett');
     await exit('door'); await go('bulevar'); await exit('to_vulk'); await mala(); await act('look', 'drawer3'); await marko(); await talk('kata', 'Die Schublade.');
-    await D.ev(() => M.TA.choose('Die unterste'));
+    await D.ev(() => M.TA.choose('Die unterste')); await calm(); await stillPhase('k3_d1', 'nach der Schublade: der Tag ist reif, aber noch nicht vorbei');
+    await exit('door'); await go('herberge'); await waitDlg('(Den Tag beenden.)', 90000); await choose('(Den Tag beenden.)');
     const svN1 = await captureSave(SLOT, (g) => g.phase === 'k3_d1_n' && !g.flags['k3.d1.father'], 'Stand beim Wechsel in die Freitagnacht'); await calm();
-    await stillPhase('k3_d1_n', 'mit der Schublade beginnt die Freitagnacht von selbst');
+    await stillPhase('k3_d1_n', 'in der Herberge beendet: die Freitagnacht beginnt');
     // Freitagnacht: der beim Wechsel gespeicherte Stand (Vatergespräch steht aus), nach Neustart der Seite
     await reload(2, svN1.GS); await calm(); await at('herberge'); await exit('stairs'); await bed(); await refused('k3_d1_n', 'Freitagnacht vor dem Vatergespräch (nach Neuladen), das Bett');
     await exit('door'); await act('use', 'table'); await calm(); await flag('k3.d1.father'); await exit('stairs'); await bed(); await D.until(s => s.phase === 'k3_d2', 60000, 'Samstag'); await calm(); await stillPhase('k3_d2', 'nach dem Vatergespräch: das Bett, Samstag');
@@ -344,7 +345,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
   // ================================================================== 14. Laden in jeder Phase, Laderegeln
   await T(14, 'Laden in jeder Phase (neue Seite) und unterbrochene Wechsel', async () => {
     const PH = [['k3_pro', 'Herberge „Neretva“'], ['k3_pro_n', 'Mala klatscht ohne Ton'], ['k3_d1', 'Peilung 2 vom Minarett'], ['k3_d1_n', 'Tagesende: Freitag · Nacht'], ['k3_d2', 'Maja: Samstags kommen'],
-      ['k3_d2_n', 'Mala findet Bato'], ['k3_d3', 'Lichtprobe'], ['k3_fin_n', 'Mala steigt ein'], ['k3_epi', 'Karte „Epilog'], ['k3_epi_d', 'die zwei Mütter']];
+      ['k3_d2_n', 'Mala findet Bato'], ['k3_d3', 'Lichtprobe'], ['k3_fin_n', 'Mala steigt ein'], ['k3_epi', 'Karte „Epilog'], ['k3_epi_d', 'das Skizzenbuch (Straßenbahnen']];
     for (const [ph, label] of PH) {
       const g = gsOf(label); const r = await reload(2, g); await calm();
       const s = await st(); const room0 = g.pos[g.active].room;
@@ -387,6 +388,7 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     await talk('davor', 'Darf ich die Briefe lesen'); await bye('(Gehen.)'); await act('use', 'stairs'); await act('open', 'drawer');
     await comb('b3_letters', 'b3_kidsroom', 'b3_invite'); await comb('b3_cards', 'b3_pencil', 'b3_dida');
     await talk('davor', 'Kad ćete doći'); await calm(); await at('zelenika'); ok(await F('k3.b.invite'), 'die Einladung übersetzt, alle im Hof');
+    await talk('lena', 'Zeig ihm die beiden Fotos'); await bye('(Gehen.)'); ok(await F('k3.b.doubt'), 'Regel 2: Lena zeigt Mate die Fotos');
     await talk('lena', 'Du wolltest deinem Großvater', 'Došli smo, dida'); await calm(); ok(await F('k3.b.son'), '„Došli smo, dida.“ – Mate erkennt seinen Sohn');
     await clearLog(); await talk('lena', 'Stell dich ans Tor'); await calm();
     ok(await F('k3.b.dead') && await said('Ans Tor? Wieso?') && !(await said('Wie Jela gesagt hat')) && await N('b3_lenakey'), 'der Schlüssel am Tor ohne Rückgriff auf den Samstag („Ans Tor? Wieso?“), Mate: „Ich bin nicht mehr da.“');
@@ -439,10 +441,10 @@ function ok(c, what) { if (c) { pass++; line('  ok   ' + what); } else { fails++
     await load('Gespräch 2 „Keine Nacht mehr“'); await exit('door'); await at('vulkanizer'); await clearLog();
     await talk('vlado', 'Nach etwas aus dem Notizbuch', 'NOTE:v3_cab'); await calm();
     ok(await F('k3.v.free'), 'nach Gespräch 2 wirkt der Satz aus dem Führerhaus auch über das Notizbuch als Botschaft');
-    await load('Gespräch 2 „Wie Großmutter“', (g) => { g.flags['k3.v.cabHeard'] = true; }); await exit('door'); await at('vulkanizer'); await clearLog();
+    await load('Gespräch 2 „Keine Nacht mehr“', (g) => { g.flags['k3.v.cabHeard'] = true; }); await exit('door'); await at('vulkanizer'); await clearLog();
     await talk('vlado', 'Ich soll Ihnen etwas sagen', '(Ihm sagen', 'NOTE:v3_cab'); await calm();
     ok(await said('Das haben Sie schon am Freitag gesagt.'), 'am Freitag schon gehört: Vlado erinnert sich daran (isolierter Teststand)');
-    await load('Gespräch 2 „Wie Großmutter“', (g) => { g.notes = g.notes.filter(n => n !== 'v3_cab' && n !== 'v3_hewas'); delete g.flags['k3.v.cab']; }); await exit('door'); await at('vulkanizer'); await clearLog();
+    await load('Gespräch 2 „Keine Nacht mehr“', (g) => { g.notes = g.notes.filter(n => n !== 'v3_cab' && n !== 'v3_hewas'); delete g.flags['k3.v.cab']; }); await exit('door'); await at('vulkanizer'); await clearLog();
     await talk('vlado', 'Ich soll Ihnen etwas sagen', '(Mala fragen.)'); await calm();
     ok(await said('Ich zeige es dir.') && !(await said('Du warst dabei, als ich es dir gezeigt habe')), 'ohne den Nachhall im Führerhaus: Mala will es ihm erst zeigen (isolierter Teststand)');
     await bye('(Noch nicht.)', '(Gehen.)');
