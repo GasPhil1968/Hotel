@@ -51,7 +51,7 @@ function limb(b,a,c,r,col){ var minx=Math.floor(Math.min(a[0],c[0])-r-1), maxx=M
 
 // ---------------------------------------------------------------- Kinder (von Hand). Seitenansicht, nach rechts gemalt, für 'L' gespiegelt.
 // Das Mädchen: dunkler Zopf mit rotem Band, verwaschene Jeansjacke, dunkle Hose, helle Turnschuhe.
-// Der Junge (Mali): gestreifter Pullover, zwei Nummern zu groß, Wollmütze mit hellem Rand, große Ohren, Cordhose.
+// Der Junge (Marko mit zehn): gestreifter Pullover, zwei Nummern zu groß, Wollmütze mit hellem Rand, große Ohren, Cordhose.
 // Dazu zwei andere Kinder für den Sommer 1992 (kurzes Haar, T-Shirt, kurze Hose; Pagenkopf, Kleid).
 var KID={
   girl:{ th:7.4, sh:7.2, tl:9.2, tw:2.7, hem:1.6, hr:4.7, ua:5.0, fa:4.7, lr:[1.4,1.2], ar:[1.05,0.95],
@@ -265,83 +265,6 @@ M.mem.k2_bus=function(b){ var w=b.w,h=b.h, X0=12, X1=219, Y0=6, Y1=67, RC=7, x, 
   M.light(b,M.lf.sum(M.lf.band(64,104,0,-1.5),M.lf.pool(116,34,130,46,0.5,1)));
   edgeDark(b,1.8); };
 
-// ================================================================ 2. Samstag (ghost): ein entwerteter Fahrschein in einer Kinderhand, zwei Hände an derselben Stange
-M.mem.k2_saturday=function(b){ var w=b.w,h=b.h, x, y, i;
-  // Decke, Neonröhre, waagrechte Haltestange
-  fill(b,0,0,w,13,function(x,y){ return ra(R('s2 s3 s4'),0.3+y/15,x,y); });
-  b.rect(16,3,200,2,P.l1); b.hl(16,215,5,P.s5); b.hl(16,215,2,P.s4);
-  for (x=0;x<w;x++){ b.px(x,10,P.y4); b.px(x,11,P.y2); } for (i=0;i<4;i++) b.vl(i*64+30,6,10,P.m2);
-  // Fenster gegenüber: draußen zieht die Stadt vorbei
-  var WY0=15, WY1=50;
-  for (y=WY0;y<WY1;y++) for (x=0;x<w;x++){ var sk=12+fbm(x*0.06,0,2,4)*14, c;
-    if (y-WY0<sk*0.7) c=ra(R('b4 b5 s6 l1'),0.4+(y-WY0)/20,x,y);
-    else { var st=Math.sin(y*1.7+fbm(x*0.03,y,2,6)*3)*0.5+(fbm(x*0.05,y*2,2,5)-0.5); c=ra(R('s1 s2 s3 s3 s4'),0.45+st*0.5,x,y); if (((y*5+(x>>4))%11)===0) c=P.s5; }
-    b.px(x,y,c); }
-  for (i=0;i<4;i++){ var px0=i*66-8; b.rect(px0,WY0,9,WY1-WY0,P.s4); b.vl(px0,WY0,WY1-1,P.s5); b.vl(px0+8,WY0,WY1-1,P.s2); b.vl(px0+9,WY0,WY1-1,P.m3); b.vl(px0-1,WY0,WY1-1,P.m3); }
-  b.hl(0,w-1,WY0-1,P.m3); b.hl(0,w-1,WY0-2,P.m1); b.hl(0,w-1,WY1,P.m3); b.hl(0,w-1,WY1+1,P.m4); b.hl(0,w-1,WY1+2,P.m2);
-  // Wand unter den Fenstern, Sitzbänke (Kunstleder, rotbraun) mit Haltegriffen, Boden
-  fill(b,0,53,w,6,function(x,y){ return y<54?P.s4:(y>57?P.s2:P.s3); });
-  for (y=59;y<82;y++) for (x=0;x<w;x++){ var seg=(x+20)%58, c2=ra(R('r0 r1 t1 t2 t3'),0.7-(y-59)/28+(seg<3?-0.45:0)+(seg>54?-0.25:0),x,y); if ((seg===19||seg===38) && y>61) c2=M.DN[c2]; b.px(x,y,c2); }
-  for (i=0;i<4;i++){ var gx=i*58+18; b.rect(gx,56,9,2,P.m4); b.px(gx,58,P.m2); b.px(gx+8,58,P.m2); }
-  fill(b,0,82,w,h-82,function(x,y){ return ((y+(x>>1))%3===0)?P.k1:P.k2; });
-  // die Stange (gelb lackiert), mit dem Entwerter
-  var PC=112; for (y=10;y<h;y++){ b.px(PC-2,y,P.y1); b.px(PC-1,y,P.y3); b.px(PC,y,P.y4); b.px(PC+1,y,P.y3); b.px(PC+2,y,P.y1); }
-  b.rect(PC-4,9,9,3,P.y2); b.hl(PC-4,PC+4,9,P.y4);
-  b.rect(PC-6,70,13,10,P.t2); b.rect(PC-5,71,11,8,P.t4); b.hl(PC-4,PC+4,73,P.k1); b.hl(PC-6,PC+6,70,P.t5); b.px(PC+3,76,P.r4);
-  // die große Hand: Jeansärmel von rechts (Ober- und Unterarm), Manschette mit Knopf, Farbe an den Fingern
-  limb(b,[244,48],[188,38],7.2,[P.c1,P.c2,P.c0]); limb(b,[188,38],[133,29],6.0,[P.c2,P.c3,P.c1]); b.line(186,33,138,25,P.c4); b.line(188,43,140,34,P.c1); b.line(214,38,190,34,P.c3);
-  limb(b,[128,29],[135,28],5.6,[P.c3,P.c4,P.c2]); b.px(133,33,P.y3); b.px(134,33,P.y4);
-  fist(b,PC,21,1,[P.p4,P.p5,P.p3]);
-  b.px(109,25,P.b4); b.px(110,25,P.b3); b.px(108,31,P.y4); b.px(111,34,P.r4);
-  // die kleine Hand darunter: gestreifter Ärmel von unten rechts
-  limb(b,[126,56],[170,112],4.6,stripes([126,56],[170,112],3,[P.s5,P.s6,P.s4],[P.r2,P.r3,P.r1])); limb(b,[124,55],[128,59],4.2,[P.s5,P.s6,P.s4]);
-  fist(b,PC,46,0.72,[P.p4,P.p5,P.p3]);
-  // vorn: der Fahrschein mit Löchern in der Kinderhand (Ärmel gestreift, Finger dahinter, der Daumen vorn)
-  var tx=48, ty=64, tw=46, th=23, SKN=[P.p4,P.p5,P.p3];
-  limb(b,[-12,118],[33,99],11,stripes([-12,118],[33,99],4,[P.s5,P.s6,P.s4],[P.r2,P.r3,P.r1]));
-  b.ellipse(42,94,10,8,function(x,y){ return y<90?P.p5:(x<36?P.p3:P.p4); });                 // die Faust unter dem Schein
-  for (i=0;i<3;i++){ var kfx=50-i*0.6, kfy=88.5+i*3.6; b.ellipse(kfx,kfy,3.4,2,function(x,y){ return y<kfy?P.p5:P.p4; }); b.hl(Math.round(kfx-2),Math.round(kfx+2),Math.round(kfy+1.6),P.p3); }   // die gekrümmten Finger
-  b.poly([[tx,ty],[tx+tw,ty-2],[tx+tw+1,ty+th-2],[tx+1,ty+th]],P.s5);
-  b.line(tx,ty,tx+tw,ty-2,P.s6); b.line(tx+tw,ty-2,tx+tw+1,ty+th-2,P.s3); b.line(tx+1,ty+th,tx+tw+1,ty+th-2,P.s3); b.line(tx,ty,tx+1,ty+th,P.s4);
-  b.poly([[tx+1,ty+1],[tx+tw-1,ty-1],[tx+tw-1,ty+6],[tx+1,ty+8]],P.r3); M.microText(b,'GRAS',tx+4,ty+2,P.s6); b.rect(tx+tw-10,ty+1,6,4,P.s5); M.microText(b,'3',tx+tw-9,ty,P.r2);
-  M.microText(b,'VOŽNJA',tx+5,ty+11,P.n1); M.microText(b,'0471',tx+11,ty+17,P.s2);
-  for (var gx2=0;gx2<3;gx2++) for (var gy2=0;gy2<2;gy2++){ var hx=tx+29+gx2*5, hy=ty+10+gy2*5; b.rect(hx,hy,4,4,P.s4); b.rect(hx+1,hy+1,2,2,P.s5); }
-  [[tx+30,ty+11],[tx+40,ty+11],[tx+35,ty+16]].forEach(function(p){ b.rect(p[0],p[1],2,2,P.k1); b.px(p[0]+2,p[1]+1,P.s3); b.px(p[0],p[1]+2,P.s6); });
-  limb(b,[44,87],[51,82],2.9,SKN); b.px(52,81,P.s6); b.px(51,80,P.p5); b.px(53,82,P.p5); b.px(49,85,P.p3);   // der Daumen vorn auf dem Schein
-  M.light(b,M.lf.sum(M.lf.k(-0.3),M.lf.pool(120,30,70,40,1.0,1),M.lf.pool(66,80,64,30,1.2,1),M.lf.band(82,104,0,-0.8)));
-  edgeDark(b,2.0); };
-
-// ================================================================ 3. Die Uhr (ghost): Betonhochhaus bei Nacht, grüne Ziffern, zwei Kinder sehen hinauf und rennen los
-M.mem.k2_clock=function(b){ var w=b.w,h=b.h, x, y, i;
-  M.sky(b,0,0,w,96,'night',41); M.vgrad(b,0,56,w,40,R('k2 n0 n1 n1 n2'));
-  // Nachbartürme, ferner
-  tower(b,0,38,40,96,{night:1,lit:0.12,seed:5,fl:4,bay:10});
-  tower(b,204,232,34,96,{night:1,lit:0.14,seed:9,fl:4,bay:10});
-  // Haus 7 in Untersicht
-  towerP(b,124,96,31,120,92,16,{g:0.9,bays:7,lit:0.24,seed:7,side:12,ramp:R('k2 m0 m1 m2')});
-  // auf dem Dach: Gestell, Kasten, grüne Ziffern
-  for (i=0;i<5;i++){ var px=96+i*14; b.vl(px,25,31,P.k2); } b.line(96,31,152,25,P.k2); b.line(96,25,152,31,P.k2);
-  b.rect(92,10,64,16,P.k1); b.rect(93,11,62,14,P.k0); b.hl(92,155,10,P.m1); b.hl(92,155,25,P.m0);
-  M.light(b,M.lf.pool(124,18,86,30,1.8,1.3));
-  b.rect(93,11,62,14,P.k0);
-  clock7(b,98,12,9,12,'11:10',P.a6,undefined,3,2);
-  haloPx(b,94,11,60,14,function(c){ return c===P.a6; },P.a3);
-  for (x=94;x<155;x++) for (y=12;y<25;y++) if (b.get(x,y)===P.a6 && (x+y)%5===0) b.px(x,y,P.l1);
-  for (x=96;x<152;x++) if (bayer(x,26)<0.5) b.px(x,26,P.a3);
-  // Hof: Weg, Wiese, Laterne, Klettergerüst
-  fill(b,0,96,w,h-96,function(x,y){ var c=ra(R('k1 k2 m0 m1'),0.35+(y-96)/14+(fbm(x,y,6,3)-0.5)*0.4,x,y); if (y===96) c=P.m1; return c; });
-  b.rect(0,92,w,4,P.g0); for (x=0;x<w;x+=2) if (hash(x,3)<0.6) b.px(x,91,P.g1);
-  for (i=0;i<4;i++){ var ax=184+i*12; for (x=ax;x<ax+11;x++){ var yy=94-Math.round(Math.sin((x-ax)/10*Math.PI)*14); b.px(x,yy,P.m1); } }
-  b.hl(184,231,94,P.m0);
-  b.rect(20,44,2,52,P.m0); b.vl(20,44,95,P.m1); b.rect(15,40,11,4,P.m1); b.rect(16,44,9,2,P.y4);
-  // die Kinder: das Mädchen läuft schon los und sieht noch hinauf, sie zieht den Jungen an der Hand
-  var g=kid(b,66,100,{kind:'girl',f:'R',ln:2.5,lk:-0.8,hip:[0.5,-16.4],nf:[6,0,'f'],ff:[-5.5,-1.5,'t'],nh:[5,-20],fh:[-6.5,-17],braid:[-4.5,6.5],open:1});
-  kid(b,46,101,{kind:'boy',f:'R',ln:1,lk:-0.9,nf:[3.5,0,'f'],ff:[-3,-1,'t'],nh:[g.fh[0]-46,g.fh[1]-101+1],fh:[-3,-14],open:1});
-  // Licht: Laterne, der grüne Schein von oben
-  M.light(b,M.lf.sum(M.lf.pool(24,92,58,20,1.9,1),M.lf.pool(56,84,36,28,1.3,1)));
-  b.rect(16,44,9,2,P.y4); b.px(19,45,P.l0); b.px(20,45,P.l1);
-  edgeDark(b,2.0); };
-
 // ================================================================ 4. Unter der Uhr (ghost): November 1972, Tomaž unter der Sahat-kula mit dem offenen Kästchen
 M.mem.k2_tomaz=function(b){ var w=b.w,h=b.h, G=97, x, y, i;
   M.vgrad(b,0,0,w,G,R('k1 n0 n0 n1 n1 n2 n2'));
@@ -483,32 +406,6 @@ M.mem.k2_listen=function(b){ var w=b.w,h=b.h, CT=80, x, y, i;
   b.hl(117,127,10,P.y5);
   edgeDark(b,2.2); };
 
-// ================================================================ 8. Die Stimme (ghost): Samstag kurz nach elf, die Drei an der Haltestelle unter der Dachuhr
-M.mem.k2_voice=function(b){ var w=b.w,h=b.h, x, y, i;
-  M.vgrad(b,0,0,w,96,R('b2 b3 b4 b4 b5 s6'));
-  // ferne Türme im Dunst
-  tower(b,0,34,30,92,{seed:3,fl:4,bay:11,ramp:R('b2 b3 s4 s5')}); tower(b,190,232,22,92,{seed:4,fl:4,bay:11,ramp:R('b2 b3 s4 s5')});
-  // Haus 7 mit der Dachuhr, hinter der Haltestelle
-  tower(b,50,170,27,96,{seed:7,fl:5,bay:12,laundry:10});
-  for (i=0;i<4;i++){ var px=92+i*14; b.vl(px,21,26,P.m1); } b.rect(84,11,56,11,P.k1); b.rect(85,12,54,9,P.k0); b.hl(84,139,21,P.m2); b.hl(84,139,11,P.m2);
-  clock7(b,92,13,6,7,'11:12',P.a6,undefined,2); haloPx(b,85,12,54,9,function(c){ return c===P.a6; },P.a2);
-  // Oberleitung, Mast
-  b.line(0,24,w-1,28,P.k2); b.line(0,27,w-1,31,P.m1); b.vl(214,26,99,P.m1); b.vl(215,26,99,P.m2); b.hl(210,219,30,P.m1);
-  // Wartehäuschen
-  b.rect(6,58,48,3,P.s4); b.hl(6,53,58,P.s6); b.hl(6,53,60,P.s2); b.vl(10,61,99,P.m1); b.vl(50,61,99,P.m1); fill(b,11,61,39,26,function(x,y){ return (bayer(x,y)<0.3)?P.b4:P.b3; }); b.hl(11,49,87,P.w2); b.hl(11,49,88,P.w1);
-  b.rect(26,44,10,10,P.s6); b.rect(27,45,8,8,P.y4); M.microText(b,'3',29,46,P.k1); b.vl(30,54,58,P.m2);
-  // die Straßenbahn: rot, cremefarbenes Fensterband, die vordere Tür offen
-  var tr=M.scn.tram(b,60,99,{s:0.75,dir:'L',doors:'open',line:'3'}), dx0=100, dx1=119;
-  for (y=tr.winT;y<95;y++) for (x=dx0+1;x<dx1;x++){ var c=(y<tr.winB)?((y-tr.winT)<2?P.s3:P.s5):P.m1; if (y>=tr.winB && y<tr.winB+2) c=P.s3; b.px(x,y,c); }
-  b.vl(116,tr.winT,94,P.y3); b.vl(117,tr.winT,94,P.y2); b.hl(dx0,dx1,95,P.m4); b.hl(dx0,dx1,96,P.m2);
-  // Bahnsteig vorn
-  fill(b,0,99,w,5,function(x,y){ return y===99?P.s5:(y===100?P.s4:ra(R('s2 s3'),0.5+hash(x>>3,y)*0.3,x,y)); });
-  // die Kinder: das Mädchen auf der Stufe beugt sich hinaus und zieht den Jungen an der Hand in den Wagen
-  var g=kid(b,110,95,{kind:'girl',f:'L',ln:3,lk:0.25,nf:[1.5,0,'f'],ff:[-3,0,'f'],nh:[8,-14],fh:[-5,-27],braid:[2.5,7.8]});
-  kid(b,94,103,{kind:'boy',f:'R',ln:2.5,lk:-0.35,nf:[5,-4,'f'],ff:[-4,0,'t'],nh:[g.nh[0]-94,g.nh[1]-103],fh:[-4,-15],open:1});
-  M.light(b,M.lf.sum(M.lf.k(0.1),M.lf.band(0,104,0.3,-0.8)));
-  edgeDark(b,1.8); };
-
 // ================================================================ 9. Schwarzer Schnee (ghost): August 1992, verbrannte Seiten über der Miljacka, Kinder auf der Lateinerbrücke
 M.mem.k2_snow=function(b){ var w=b.w,h=b.h, WL=86, x, y, i;
   // Himmel: rauchiger Morgen, eine blasse Sonne, die Rauchsäule von links
@@ -582,39 +479,9 @@ M.mem.k2_desk=function(b){ var w=b.w,h=b.h, G=94, x, y, i;
   for (i=0;i<26;i++){ var t=hash(i,7), dx=Math.floor(198-52*t+(hash(i,9)-0.5)*24*t), dy=Math.floor(-12+108*t); if (dy>0 && bayer(dx,dy)<0.6) b.px(dx,dy,P.s5); }
   edgeDark(b,2.0); };
 
-// ================================================================ 11. Neunter Stock (ghost): ein dunkles Treppenhaus, das Mädchen zählt die Stufen, die gemalte 9, der tote Aufzug
-M.mem.k2_ninth=function(b){ var w=b.w,h=b.h, x, y, i, L=56;
-  // Betonwände, fleckig
-  fill(b,0,0,w,h,function(x,y){ var c=M.tex.plaster(x,y,R('m1 m2 m3'),30); if (fbm(x,y,12,5)<0.35) c=M.DN[c]; return c; });
-  // Fensterschlitz links mit grauem Tageslicht
-  b.rect(14,6,10,52,P.m1); fill(b,16,8,6,48,function(x,y){ return ra(R('s3 s4 s5'),0.4+fbm(x,y,6,3)*0.5,x,y); }); b.hl(15,22,31,P.m2); b.hl(13,24,58,P.m3);
-  // Podest oben rechts mit dem Aufzug und der gemalten 9
-  fill(b,150,L,w-150,2,function(x,y){ return y===L?P.m4:P.m3; }); b.rect(150,L+2,w-150,4,P.m1);
-  b.rect(180,10,38,L-10,P.m0); b.rect(182,12,16,L-12,P.m2); b.rect(199,12,17,L-12,P.m2); b.vl(198,12,L-1,P.k1); b.hl(182,215,12,P.m3);
-  b.rect(186,18,8,6,P.k2); b.rect(203,18,8,6,P.k2); b.px(196,40,P.m4); b.px(201,40,P.m4); b.rect(222,28,5,9,P.m2); b.px(224,30,P.r2); b.px(224,34,P.k2);
-  b.rect(182,27,36,14,P.s5); b.hl(182,217,27,P.s6); b.hl(183,216,40,P.s3); M.microText(b,'VAN',194,29,P.k2); M.microText(b,'FUNKCIJE',184,35,P.k2);
-  b.line(181,26,185,28,P.s4); b.line(214,28,218,26,P.s4);
-  M.big(b,'9',163,13,P.s5,3,false);
-  for (i=0;i<4;i++){ var dx=[158,163,167,169][i]; b.vl(dx,35,36+[3,5,2,4][i],P.s4); }
-  // unten, am Absatz darunter, noch eine verblasste 8
-  M.big(b,'8',30,68,P.m4,2,false); for (y=68;y<82;y++) for (x=24;x<38;x++) if (b.get(x,y)===P.m4 && hash(x,y)<0.3) b.px(x,y,P.m3);
-  // der Treppenlauf von links unten nach rechts oben
-  var N=8, RS=6, RN=12;
-  for (var k=1;k<=N;k++){ var ty=L+k*RS, xr=150-(k-1)*RN, xl=xr-RN; b.rect(xl,ty,RN,h-ty,P.m1); b.hl(xl,xr-1,ty,P.m4); b.hl(xl,xr-1,ty+1,P.m3); b.vl(xl,ty,ty+RS-1,P.m2); }
-  b.poly([[150,L+6],[150-N*RN,L+N*RS+6],[150-N*RN,h],[150,h]],function(x,y){ var c=b.get(x,y); return (c===P.m1||c===P.m2)?P.m0:c; });
-  // das Mädchen, Stufe um Stufe, die Fahrscheine in der Hand
-  var gx=120, gy=L+3*RS;
-  var g=kid(b,gx,gy,{kind:'girl',f:'R',ln:2.5,lk:0.35,nf:[8,-RS,'f'],ff:[-3,0,'t'],nh:[6,-21],fh:[1,-25],braid:[-1.6,8.2],sz:1.03,open:1});
-  var tx=Math.round(g.nh[0]), ty2=Math.round(g.nh[1]); b.rect(tx,ty2-3,4,3,P.s6); b.rect(tx+1,ty2-4,4,3,P.s5); b.px(tx+2,ty2-3,P.k1);
-  // Geländer vor dem Lauf
-  b.line(150-N*RN+4,L+N*RS-20,150,L-14,P.w1); b.line(150-N*RN+4,L+N*RS-19,150,L-13,P.w2);
-  for (k=1;k<=N;k++){ var bx=150-(k-1)*RN-6, by=L+k*RS; b.vl(bx,by-21+Math.round(RS*0.5),by-1,P.k2); }
-  M.light(b,M.lf.sum(M.lf.k(-1.2),M.lf.beam(20,30,130,76,8,40,2.4),M.lf.pool(19,32,20,34,1.8,1),M.lf.pool(164,26,22,20,0.8,1)));
-  edgeDark(b,2.2); };
-
-// ================================================================ Das Foto „Mala i Mali · 1988“ als Bild (Overlay 'photo'; Wunsch des Autors: beim Ansehen das Foto zeigen, nicht nur den Text)
+// ================================================================ Das Foto (Overlay 'photo'): Markos eigenes Foto, 1988 (Kanon 11/2026, UMBAU_VERTRAG §3: kein Mädchen, keine Hälften)
 // Abzug 168 × 112 mit weißem Rand, ein Farbfoto von 1988 (warm, leicht ausgeblichen). Hinter der Haltestelle die Drei, davor Ruža (aus dem
-// Figurenbaukasten, Ivkas Kopftuch und Mantel), Mali im gestreiften Pullover und das Mädchen mit Zopf, Hand in Hand. Als halbes Foto fehlt die rechte Hälfte.
+// Figurenbaukasten, Ivkas Kopftuch und Mantel) und Marko mit zehn im gestreiften Pullover, an ihrer Hand. Ruža hält seine Schülerkarte.
 var PHW=168, PHH=112, PHB=5;
 var PHOTO_TINT=M.tintMake(function(r,g,b){ var L=0.3*r+0.59*g+0.11*b; return [r*0.70+L*0.14+34, g*0.62+L*0.12+24, b*0.46+L*0.10+14]; });
 function photoScene(b){ var w=PHW, h=PHH, x, y;
@@ -628,10 +495,10 @@ function photoScene(b){ var w=PHW, h=PHH, x, y;
   fill(b,0,94,w,h-94,function(x,y){ return ra(R('m0 m1 m2'),0.3+(y-94)/18+(fbm(x,y,5,2)-0.5)*0.5,x,y); });
   // Haltestellenschild
   b.vl(24,46,88,P.m2); b.rect(19,38,11,10,P.s6); b.rect(20,39,9,8,P.y4); M.microText(b,'3',22,40,P.k1);
-  // Ruža, von vorn, die Hände vor dem Bauch; Mali und das Mädchen Hand in Hand
-  fig(b,60,100,F({lh:[-4,-20],rh:[4,-20],ho:[0,1]}),'F','ivka');
-  var g=kid(b,116,100,{kind:'girl',f:'L',ln:0.5,lk:-0.15,nf:[2,0,'f'],ff:[-2,0,'f'],nh:[7,-13],fh:[-2,-14],braid:[1.5,8.6],sz:1.02});
-  kid(b,92,100,{kind:'boy',f:'R',ln:0.5,lk:-0.2,nf:[2,0,'f'],ff:[-2,0,'f'],nh:[g.nh[0]-92,g.nh[1]-100],fh:[-3,-14]});
+  // Ruža, von vorn, in der einen Hand die Schülerkarte; Marko neben ihr, an ihrer anderen Hand
+  fig(b,66,100,F({lh:[-5,-22],rh:[6,-20],ho:[0,1]},'F'),'F','ivka');
+  b.rect(58,76,4,3,P.s6); b.px(61,77,P.r3);   // die Karte in ihrer Hand
+  kid(b,86,100,{kind:'boy',f:'L',ln:0.5,lk:-0.2,nf:[2,0,'f'],ff:[-2,0,'f'],nh:[8,-17],fh:[-3,-14]});
   // Licht wie ein Nachmittag im Spätsommer, Vignette, dann die Farben des alten Abzugs
   M.light(b,M.lf.sum(M.lf.k(0.15),M.lf.band(0,h,0.1,-0.5))); edgeDark(b,1.2);
   M.tintApply(b,PHOTO_TINT);
@@ -643,7 +510,6 @@ M.mem.photoPrint=function(full){ var pw=PHW+2*PHB, ph=PHH+2*PHB, out=new M.Buf(p
   photoScene(pic); out.rect(0,0,pw,ph,P.s6); for (y=0;y<ph;y++) for (x=0;x<pw;x++){ if (hash(x+3,y+9)<0.02) out.px(x,y,P.s5); }
   out.blit(pic,PHB,PHB);
   if (!full){ for (y=0;y<ph;y++){ var t=photoTear(Math.max(0,y-PHB))+PHB; for (x=t;x<pw;x++) out.d[y*pw+x]=T; out.px(t-1,y,((y)&1)?P.s6:P.s5); if (y%3===0) out.px(t-2,y,P.s6); } }
-  else { for (y=PHB;y<ph-PHB;y++){ var t2=photoTear(y-PHB)+PHB; if (y%2===0) out.px(t2,y,M.UP[out.get(t2,y)]); } }   // der Riss bleibt als feine helle Linie
   return out; };
 function wrapWords(s,maxw){ var out=[], cur=''; String(s||'').split(' ').forEach(function(wd){ var t=cur?cur+' '+wd:wd; if (M.textWidth(t)>maxw && cur){ out.push(cur); cur=wd; } else cur=t; }); if (cur) out.push(cur); return out; }
 M.defineOverlay('photo',function(fb,ov){ var d=ov.data; if (!ov.pic) ov.pic=M.mem.photoPrint(!!d.full);

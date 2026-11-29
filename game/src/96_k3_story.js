@@ -56,9 +56,9 @@ async function run(A,fn){ var E=M.E, wb=E.busy; E.busy=true; try{ await fn(A); }
 
 // ---------------------------------------------------------------- Übernahme aus Sarajevo
 var C2KEY='mala.c2end';
-// Vertrag (design/UMBAU_VERTRAG.md §3): K2 schreibt hajra, father, bekir; confess und ana entfallen. Bekirs Schalter benennt K2 (Vorschlag k2.bekir.done).
-M.storeC2End=function(G){ try{ var F=G.flags||{}, d={ at:Date.now(), hajra:!!(G.seen&&G.seen['pansion:hjEpi']), father:!!F['k2.i.father'],
-    bekir:!!(F['k2.bekir.done']||F['k2.b.done']), playMs:G.playMs||0 }; localStorage.setItem(C2KEY,JSON.stringify(d)); }catch(e){} };
+// Vertrag (design/UMBAU_VERTRAG.md §3): K2 schreibt hajra, father, bekir; confess und ana entfallen. K2 schreibt selbst (96_k2_story.js); dies ist nur der Rückfall.
+M.storeC2End=M.storeC2End||function(G){ try{ var F=G.flags||{}, d={ at:Date.now(), hajra:!!(G.seen&&G.seen['pansion:hjEpi']), father:!!F['k2.i.father'],
+    bekir:!!(F['k2.f2.bekirDone']||F['k2.bekir.done']), playMs:G.playMs||0 }; localStorage.setItem(C2KEY,JSON.stringify(d)); }catch(e){} };
 var end2=M.endChapter2;
 if (end2) M.endChapter2=async function(A){ var G=A.G; await end2(A); M.storeC2End(G); M.E.afterCredits='ch3'; };
 // gelesen werden nur hajra, father, bekir (Vorgaben false); ein Eintrag gilt, sobald er ein Objekt ist (alte Einträge mit confess/ana ebenso)

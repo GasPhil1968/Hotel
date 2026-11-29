@@ -1,4 +1,4 @@
-/* ===== rooms/stanica.js — Busbahnhof und Bahnhof: Ankunft (Mark statt Kuna), der Karton aus Split, die Fahrt nach Mostar ===== */
+/* ===== rooms/stanica.js — Busbahnhof und Bahnhof: Ankunft (Mark statt Kuna), der Karton aus Split, Bekir und die Busnacht, die Fahrt nach Mostar ===== */
 (function(M){
 'use strict';
 var P=M.P;
@@ -53,19 +53,81 @@ async function talkSenada(A){ var S=A.npc('senada');
     {t:'Danke.',bye:true}
   ]; }); }
 async function talkFadila(A){ var Fa=A.npc('fadila'), p=A.G.phase;
-  if (p==='k2_fin'){ if (A.has('karton')||A.flag('k2.f2.opened')) return Fa.say('Sie haben Ihr Paket. Mehr habe ich nicht.');
+  if (p==='k2_fin'){ if ((A.has('karton')||A.flag('k2.f2.opened')) && !(A.hasNote('f2_log')&&!A.has('knjiga')&&!A.flag('k2.f2.bookBack')) && !(A.has('knjiga')&&A.flag('k2.f2.bekirAsk')&&!A.flag('k2.f2.entered'))) return Fa.say(A.flag('k2.f2.entered')?'Primljeno. Mehr gibt es nicht zu stempeln.':'Sie haben Ihr Paket. Mehr habe ich nicht.');
     await A.menuLoop(function(){ return [
-      {t:'Ich möchte ein Paket abholen. Aus Split.',go:async function(A){ await Fa.say('Nummer?'); if (!A.hasNote('f2_parcel')){ await A.m('Die Nummer … kommt per SMS. Mein Handy ist leer.'); await Fa.say('Ohne Nummer kein Paket. Ohne Ausweis auch nicht.'); return 'bye'; }
+      {t:'Ich möchte ein Paket abholen. Aus Split.',if:!A.has('karton')&&!A.flag('k2.f2.opened'),go:async function(A){ await Fa.say('Nummer?'); if (!A.hasNote('f2_parcel')){ await A.m('Die Nummer … kommt per SMS. Mein Handy ist leer.'); await Fa.say('Ohne Nummer kein Paket. Ohne Ausweis auch nicht.'); return 'bye'; }
           await A.m('Viertausendvierhunderteinundsiebzig.'); await Fa.anim('stamp'); await Fa.say('Ausweis.'); await A.narrate('Sie sieht lange auf meinen Ausweis. Dann auf mich. Dann wieder auf den Ausweis.'); await Fa.say('Vuković, Marko. Geboren in Sarajevo.'); await A.m('Ja.');
           await Fa.say('Dann ist es ja nach Hause gekommen.'); A.sfx('thud'); A.give('karton'); A.setFlag('k2.f2.parcel'); await A.m('…'); await A.m('Ein Karton, in Packpapier, mit Paketband. Darunter, in meiner Schrift: SARAJEVO.'); A.save(); return 'bye'; }},
+      {t:'Haben Sie noch die alten Bücher? Von dreiundneunzig.',if:A.hasNote('f2_log')&&!A.has('knjiga')&&!A.flag('k2.f2.bookBack'),go:function(A){ return fadilaBook(A,Fa); }},
+      {t:'Ich möchte etwas in Ihr Buch eintragen.',if:A.has('knjiga')&&A.flag('k2.f2.bekirAsk')&&!A.flag('k2.f2.entered'),go:async function(A){ await M.k2BekirEntry(A); return 'bye'; }},
       ...M.k2Extra('fadila',A,Fa),
       {t:'Danke.',bye:true}
     ]; }); return; }
   if (p==='k2_epi') return busTicket(A,Fa);
   return Fa.say(A.cycle('faL',['Pakete und Fahrkarten. Gepäck bis achtzehn Uhr.','Nummer, Ausweis, Unterschrift. In dieser Reihenfolge.'])); }
+// ---------------------------------------------------------------- Bekir, der Fahrer der Busnacht (neuer Geist, Kanon 11/2026; nur im Finale)
+// Er fuhr in der Nacht zum 28.11.1993 einen Bus nach Split und blieb auf der Rückfahrt „unterwegs“. Er fragt, ob das schon Sarajevo ist.
+// Fall: Mala liest sein Fahrtenbuch und hört von der Achtundvierzigsten; Marko liest Fadilas Buch; Schluss; Marko trägt die Ankunft ein, Fadila stempelt.
+function bekirHere(G){ return G.phase==='k2_fin' && !G.flags['k2.f2.bekirDone']; }
+async function talkBekir(A){ var Bk=A.npc('bekir'); A.found('bekir');
+  if (!A.hasNote('f2_bekir')){ A.G.flags['met.bekir']=true; await A.wait(400);
+    await Bk.say('Ist das schon Sarajevo?'); await A.g('Ja.'); await Bk.say('Nein. Das sagen sie an jeder Kontrolle.'); await A.wait(600); await Bk.say('Ich fahre, bis ich meinen Busbahnhof sehe. Mit Plastikfolie in den Fenstern und einem Mann hinter der Scheibe, der jede Ankunft einträgt.');
+    await A.g('Das hier ist der Busbahnhof.'); await Bk.say('Der hat Glas in den Fenstern. Unserer nicht.'); A.note('f2_bekir'); }
+  await A.menuLoop(function(){ return [
+    {t:'Wer sind Sie?',once:'bk1',go:async function(A){ await Bk.say('Bekir. Omerović. Centrotrans, seit einundsiebzig. Achtzehn Jahre ohne Unfall.'); await A.wait(500); await Bk.say('Ich habe sie nach Split gebracht. Alle. Jetzt fahre ich heim. Die Strecke ist lang.'); }},
+    {t:'Darf ich Ihr Fahrtenbuch sehen?',if:!A.hasNote('f2_log'),go:async function(A){ await Bk.say('Lesen kannst du? Dann lies. Anfassen nicht, es ist schon nass genug.');
+        await A.doc({style:'ghost',title:'PUTNI LIST · Bekir O. · 27./28.11.1993',lines:['Sarajevo, polazak: 0:00','kontrola: 11','Split, dolazak: 28.11., 19:40','putnika: 47 (po spisku)','','Split, polazak: 29.11., 6:00','Sarajevo, dolazak: —']});
+        await A.g('Bei Sarajevo, Ankunft, steht nichts.'); await Bk.say('Weil ich noch nicht da bin. Was man nicht ist, schreibt man nicht hin.'); A.note('f2_log'); }},
+    {t:'Wer war in Ihrem Bus?',once:'bk2',if:A.hasNote('f2_log'),go:async function(A){ await Bk.say('Siebenundvierzig auf der Liste. Ich zähle immer zweimal.'); await A.wait(600); await Bk.say('Achtundvierzig im Bus.'); await A.wait(900);
+        await Bk.say('Eine stand auf keiner Liste. Eine Frau hat sie in letzter Minute die Stufen hinaufgeschoben. Die Mutter, nehme ich an. Ich habe nicht gefragt.');
+        await Bk.say('Sie wollte nicht fahren. Sie hat an der Tür gestanden und gesagt: Ich kann nicht. Ich habe es einem versprochen, der nicht mehr fragen kann.'); await A.wait(800);
+        await Bk.say('Die Frau hat gesagt: Versprechen halten die, die leben. Und ich habe die Tür zugemacht.'); await A.wait(900); await Bk.say('Letzte Reihe. Die ganze Fahrt hat sie aus dem hinteren Fenster gesehen. Bis Split.');
+        await A.g('Wie hieß sie?'); await Bk.say('Ich habe nicht nach Namen gefragt. Wer nicht auf der Liste steht, hat keinen. So war das damals.'); A.note('f2_girl'); }},
+    A.askOpt({ f2_home:function(A){ return bekirHome(A,Bk); }, f2_book:function(A){ return A.hasNote('f2_home')?bekirHome(A,Bk):Bk.say('Ein Buch von hier? Dann steht darin, was hier angekommen ist. Lies es. Ich habe keine Zeit, ich muss fahren.'); },
+      f2_girl:'Letzte Reihe. Hinteres Fenster. Bis Split. Mehr weiß ich nicht.', f2_log:'Kontrollen: elf. An jeder hätte sie aussteigen können. Sie ist sitzen geblieben.',
+      m2_split_register:'Ein Hotel in Split? Dort habe ich sie abgeliefert. Die Namen hat einer am Tresen aufgeschrieben, nicht ich.',
+      f2_bus:async function(A){ await Bk.say('Die Achtundvierzigste?'); await A.wait(800); await Bk.say('Das weiß ich nicht. Du sitzt wie sie. Mehr sage ich nicht. Ich bin Fahrer, kein Schalter.'); } },'Das weiß ich nicht. Ich weiß nur die Strecke.'),
+    {t:'(Gehen.)',bye:true}
+  ]; }); }
+async function bekirHome(A,Bk){ if (A.flag('k2.f2.bekirAsk')) return Bk.say('Ins Buch. Ankunft, Fahrgäste, Fahrer. Mit Stempel. Vorher glaube ich nichts.');
+  await A.g('Ihr Bus ist angekommen, Bekir. Am zweiten Dezember. Ohne Sie.'); Bk.agitate(2600); await A.wait(900); await Bk.say('Ohne mich?'); await Bk.say('Wer fährt meinen Bus ohne mich?');
+  await A.wait(800); await Bk.say('Das glaube ich, wenn es im Buch steht. Ankunft, Fahrgäste, Fahrer. Ordentlich, mit Stempel.'); await Bk.say('Sonst ist eine Fahrt nicht zu Ende.'); A.setFlag('k2.f2.bekirAsk');
+  await A.wait(500); await A.g('Marko. Er will es eingetragen haben. Mit Stempel.'); A.save(); }
+// Marko trägt die Ankunft in Fadilas Buch ein (Kugelschreiber auf das Buch); Fadila stempelt
+M.k2BekirEntry=async function(A){ if (A.flag('k2.f2.entered')) return A.m('Es steht drin. Mit Stempel.');
+  if (!A.flag('k2.f2.bekirAsk')) return A.m(A.hasNote('f2_home')?'Ich schreibe nicht einfach in ein fremdes Buch. Erst soll Bekir wissen, was hier steht. Mala kann es ihm sagen.':'Ich schreibe nicht in fremde Bücher. Nicht ohne Grund.');
+  if (!A.room || A.room.id!=='stanica') return A.m('Nicht hier. Am Schalter, bei Fadila. Ohne ihren Stempel zählt es nicht.');
+  var res=await A.puzzle({title:'Die Ankunft eintragen',hint:'Fadilas Buch, die Zeile vom 28. November 1993. Was fehlt oder falsch ist, steht in Bekirs Fahrtenbuch, in Fadilas Buch und in dem, was Bekir erzählt hat. Tippe auf eine Zeile, um eine andere Fassung zu wählen.',button:'Eintragen',
+    slots:[['putnika: 47','putnika: 48','putnika: 46'],['Split, dolazak: 27.11.','Split, dolazak: 28.11.','Split, dolazak: 29.11.'],['Sarajevo, dolazak: —','Sarajevo, dolazak: 29.11.1993','Sarajevo, dolazak: 2.12.1993'],['vozač: —','vozač: nepoznat','vozač: Bekir O.']],
+    init:[0,0,0,0],
+    check:function(sel){ var ok=[1,1,2,2], msg=['Siebenundvierzig standen auf der Liste. Bekir hat zweimal gezählt. Wie viele saßen im Bus?','Wann kam der Bus in Split an? Das steht in Bekirs Fahrtenbuch.','Wann war der Bus wieder hier? Das steht in Fadilas Buch.','Bei der Rückkehr steht kein Fahrer. Wessen Fahrt war das?'];
+      for (var i=0;i<sel.length;i++) if (sel[i]!==ok[i]) return {ok:false,bad:i,msg:msg[i]}; return {ok:true}; }});
+  if (!res){ await A.m('Ich schreibe es erst hin, wenn es stimmt.'); return; }
+  A.setFlag('k2.f2.entered'); A.sfx('paper'); await A.m('„Putnika: 48. Split, dolazak 28.11. Sarajevo, dolazak 2.12.1993. Vozač: Bekir O.“'); await A.m('Mit meinem Kugelschreiber. In einem fremden Buch.');
+  var Fa=A.npc('fadila'); if (Fa && Fa.actor){ await Fa.say('Sie haben in mein Buch geschrieben.'); await A.m('Eine Ankunft. Achtzehn Jahre zu spät.'); await A.wait(600); await A.narrate('Fadila liest die Zeile. Sie liest sie zweimal. Dann nimmt sie den Stempel.');
+    await Fa.anim('stamp'); A.sfx('stamp'); await Fa.say('Primljeno.'); await A.m('Angenommen.'); await A.wait(500); await Fa.say('Bekir Omerović. Mein Vater hat ihn gekannt. Er hat gesagt, Bekir kam immer pünktlich. Immer.'); await Fa.say('Ordnung muss sein.'); }
+  else { A.sfx('stamp'); await A.m('Fadilas Stempel liegt am Schalter. „Primljeno.“ Angenommen.'); }
+  A.take('knjiga'); A.setFlag('k2.f2.bookBack'); await bekirRealize(A); };
+async function bekirRealize(A){ var Bk=A.npc('bekir'); if (!Bk || !Bk.actor){ A.setFlag('k2.f2.bekirDone'); A.save(); return; } A.found('bekir'); A.G.flags['mala.lock']=true;
+  await A.wait(600); await A.narrate('Am alten Bahnsteig stellt jemand einen Motor ab. Für einen Augenblick sehe ich ihn auch: einen Mann in einer braunen Lederjacke, ein Fahrtenbuch in der Hand.');
+  await Bk.say('Dolazak. Sarajevo.'); await A.wait(800); await Bk.say('Zweiter Dezember.'); Bk.agitate(3200); await A.wait(900); await Bk.say('Ohne mich.');
+  await A.realize('bekir');
+  await A.wait(700); await Bk.say('Ich bin unterwegs geblieben. Irgendwo hinter der letzten Kontrolle. Ich weiß nicht mehr, wo.'); await A.wait(800); await Bk.say('Aber der Bus ist angekommen. Achtundvierzig hin. Und einer zurück, der nicht zählt.');
+  await A.wait(900); await Bk.say('Du.'); await A.g('Ja?'); await A.wait(700); await Bk.say('Du sitzt auch so, als wolltest du aus dem hinteren Fenster sehen.'); await A.g('…');
+  await Bk.say('Ich habe sie nicht nach dem Namen gefragt. Das tut mir leid. Man muss nach Namen fragen.'); await A.g('Vielleicht hätte sie ihn Ihnen gar nicht gesagt.'); await Bk.say('Vielleicht.'); await A.wait(800);
+  await Bk.say('Ende der Linie.'); var b=M.stand('stanica','bus')||[86,120,'B']; await A.crossOpen(b[0],b[1]-2,{w:20,h:64,wait:700});
+  if (Bk.actor){ Bk.set('speed',100); var w=Bk.walk(b[0],b[1]); await A.wait(800); Bk.actor.fadeOut=A.gt; A.sfx('shimmer'); await w; } await A.wait(900); A.sfx('tramDoor'); await A.crossClose(); A.despawn('bekir');
+  A.setFlag('k2.f2.bekirDone'); A.G.flags['mala.lock']=false; await A.wait(700); await A.g('Er hat die Tür zugemacht. Von innen.'); await A.m('Und jetzt?'); await A.g('Jetzt ist seine Fahrt zu Ende.'); await A.wait(900); await A.g('Achtundvierzig.');
+  if (A.hasNote('f2_girl') && !A.hasNote('f2_bus')){ await A.wait(600); await A.m('Die, die nicht fahren wollte. Am achtundzwanzigsten in Split.'); await A.g('Am achtundzwanzigsten …'); } A.save(); }
+async function fadilaBook(A,Fa){ await Fa.say('Dreiundneunzig?'); await A.m('Abfahrten. Ende November. Ein Bus nach Split, um Mitternacht.'); await A.wait(600);
+  await Fa.say('Alles, was nicht verbrannt ist, ist im Schrank. Ich werfe nichts weg. Mein Vater hat hier auch nichts weggeworfen.'); await A.narrate('Sie holt ein dickes Buch mit Wasserflecken auf dem Umschlag und schiebt es durch die Klappe.');
+  A.give('knjiga'); A.sfx('paper'); await Fa.say('Lesen dürfen Sie. Hineinschreiben nicht.'); A.save(); }
+M.k2ReadKnjiga=async function(A){ await A.doc({style:'log',title:'KNJIGA POLAZAKA I DOLAZAKA · 1993',lines:['28.11. · 0:00 · Split (konvoj) · vozač: Bekir O. · putnika: 47','           Split, dolazak: —','           Sarajevo, dolazak: —','','2.12. · dolazak iz Splita · isti autobus, prazan','           vratio konvoj · vozač: —','           napomena: Bekir O. ostao na putu.']});
+  if (!A.hasNote('f2_book')){ A.note('f2_book'); await A.wait(500); await A.m('Achtundzwanzigster November, Mitternacht, nach Split. Fahrer Bekir O., siebenundvierzig Fahrgäste.'); await A.wait(600); await A.m('Und am zweiten Dezember: derselbe Bus, leer, von einem Konvoi zurückgebracht. Kein Fahrer.'); await A.wait(500); await A.m('„Bekir O. ostao na putu.“ Unterwegs geblieben.');
+    if (A.G.malaOn){ await A.wait(700); await A.g('Sein Bus ist angekommen.'); } } };
 // ---------------------------------------------------------------- Epilog: die Fahrkarte nach Mostar
 async function busTicket(A,Fa){ if (A.has('busticket2')) return Fa.say('Bahnsteig vier. In zwanzig Minuten.');
-  if (!A.flag('k2.epi.nada')){ await A.m('Erst Nada. Ich habe ihr etwas versprochen.'); return; }
+  if (!A.flag('k2.epi.dragica')){ await A.m('Erst zu Dragica. Ich gehe nicht ohne Abschied aus dieser Stadt. Nicht noch einmal.'); return; }
   await Fa.say('Kamo?'); await A.m('Mostar.'); await A.wait(500); await Fa.say('Povratna?'); await A.m('…');
   var c=await A.choose([{t:'Ja. Hin und zurück.',id:'both'},{t:'Nur hin.',id:'one'}],{title:'Schalter'});
   if (c==='one'){ await A.m('…'); await A.wait(900); await A.m('Nein. Hin und zurück. Ich habe jemandem versprochen zurückzukommen.'); } else await A.m('Ja. Hin und zurück.');
@@ -94,9 +156,17 @@ var HS=[
    look:'Hinter dem Paketschalter eine Frau mit einer Lesebrille an der Kette. Sie stempelt, als würde jeder Stempel etwas beweisen.',
    g:{look:'Sie schreibt jede Nummer zweimal. Einmal ins Buch, einmal in ihren Kopf.'}},
  {id:'bus',name:function(S,G){ return G.phase==='k2_epi'?'Bus nach Mostar':'Bus aus Split'; },look:function(A){ if (A.G.phase==='k2_epi') return A.m(A.flag('k2.epi.ticket')?'Der Bus nach Mostar. Der Fahrer raucht neben der Tür und sieht auf die Uhr.':'Ein Bus mit dem Schild „MOSTAR“. Ich brauche eine Fahrkarte.');
-     return A.m(A.cycle('busL',['Der Bus aus Split. Der Fahrer hat den Motor abgestellt und isst schon. Der Platz in der neunten Reihe ist leer.','Neunte Reihe, Fenster. Da hat Mala gesessen, bis Konjic. Danach nicht mehr.'])); },
+     return A.m(A.cycle('busL',['Der Bus aus Split. Der Fahrer hat den Motor abgestellt und isst schon. Der Platz in der achten Reihe ist leer.','Achte Reihe, Fenster. Da hat Mala gesessen, bis Konjic. Danach nicht mehr.'])); },
    use:async function(A){ if (A.G.phase!=='k2_epi') return A.m('Der fährt zurück nach Split. Ich nicht.'); if (!A.has('busticket2')) return A.m('Ohne Fahrkarte nimmt mich keiner mit. Fadila verkauft sie.'); return M.k2Departure?M.k2Departure(A):A.m('…'); },
-   g:{look:'Ich bin da drin gesessen, bis zu den Hochhäusern. Dann war es zu viel.'}},
+   g:{look:function(A){ if (bekirHere(A.G)) return A.g('Für mich steht hier ein anderer Bus. Älter, mit Pappe in den Fenstern. Vorn ein Schild: SARAJEVO – SPLIT.'); if (A.G.phase==='k2_fin') return A.g('Der alte Bus ist fort. Hinten, wo die letzte Reihe war, hängt noch etwas in der Luft.'); return A.g('Ich bin da drin gesessen, bis zu den Hochhäusern. Dann war es zu viel.'); },
+     sense:async function(A){ if (A.G.phase!=='k2_fin') return A.g('Diesel, nasse Mäntel, ein Fahrer, der isst. Niemand, der festhängt.');
+       if (A.hasNote('f2_bus')) return M.k2MemBusNight(A);
+       if (A.hasNote('f2_girl')) return A.g('Die letzte Reihe. Wer saß da? Wenn ich wüsste, wann der Bus angekommen ist … und wo.');
+       return A.g('Hinten, letzte Reihe. Da hat jemand gesessen und aus dem Fenster gesehen. Ich bekomme es nicht zu fassen.'); }}},
+ {id:'bekir',npc:'bekir',name:'Bekir',gname:'Busfahrer',hgt:46,vis:function(S,G){ return bekirHere(G); },
+   talk:function(A){ return A.isMala()?talkBekir(A):(A.isFound('bekir')?A.m('Neben dem Bus steht für Mala ein Fahrer. Ich sehe nur, dass die Tauben dort nicht landen.'):A.m('Neben dem Bus ist es kälter als anderswo. Die Tauben landen dort nicht.')); },
+   look:function(A){ return A.m(A.isFound('bekir')?'Die Stelle neben dem Bus, an der für Mala Bekir steht. Für mich ist sie leer und kalt.':'Neben dem Bus ist es kälter als anderswo. Die Tauben landen dort nicht.'); },
+   g:{look:'Ein Busfahrer in einer braunen Lederjacke, ein Fahrtenbuch unter dem Arm. Er sieht auf die Uhr und dann auf die Straße, als käme er gleich an.',talk:function(A){ return talkBekir(A); }}},
  {id:'timetable',name:'Abfahrtstafel',look:'„POLASCI“. Mostar, Tuzla, Zagreb, Beograd, München, Wien. Split, 7:00. Die Welt passt auf eine Tafel.',read:'Mostar 6:30, 9:15, 14:00. Split 7:00. Beograd 22:00. München, jeden Freitag.',g:{look:'Früher stand hier „Dubrovnik“ ganz oben. Glaube ich. Ich weiß nicht, woher ich das weiß.'}},
  {id:'kiosk',name:'Kiosk',look:'Ein Kiosk mit Zeitungen, Zigaretten, Fahrscheinen. „KARTE“ auf einem Pappschild.',use:function(A){ return talkSenada(A); },g:{look:'Kioske riechen überall gleich. Nach Papier und Kälte.'}},
  {id:'newspapers',name:'Zeitungen',look:'„Oslobođenje“, „Dnevni avaz“. Auf der ersten Seite ein Minister, ein Fußballspiel und eine Gasrechnung.',take:'Ich habe keine Mark. Und die Nachrichten sind dieselben wie in Split. Nur in anderen Buchstaben.',read:'„Gaspreise steigen im Dezember.“ „Željo verliert in Tuzla.“ Und klein, unten: „Rotes Kreuz: Noch immer 7.000 Vermisste.“',
@@ -126,13 +196,14 @@ M.room('stanica',{ name:'Busbahnhof', scape:'k2_stanica',
   music:function(G){ return G.phase==='k2_epi'?'k2_sarajevo':(G.phase==='k2_fin'?'k2_istraga':'k2_sarajevo'); },
   state:function(G){ return {tramIn:false,busTo:'split'}; },
   actors:function(S,G){ var L=[], on=['k2_pro','k2_fin','k2_epi'].indexOf(G.phase)>=0; if (!on) return L; S.busTo=G.phase==='k2_epi'?'mostar':'split';
+    if (bekirHere(G)){ var bk=M.apos('stanica','bekir',[116,122,'L']); L.push({id:'bekir',ch:'bekir',x:bk[0],y:bk[1],f:bk[2]||'L',name:'Bekir',ghost:true,reveal:true,idle:null,speechY:46}); }
     var f=M.apos('stanica','fikret',[176,124,'R']); L.push({id:'fikret',ch:'fikret',x:f[0],y:f[1],f:f[2]||'R',name:'Fikret',idle:G.flags['k2.p1.km']?'wipe':'gesture',speechY:44});
     var s=M.apos('stanica','senada',[250,104,'F']); L.push({id:'senada',ch:'senada',x:s[0],y:s[1],f:s[2]||'F',name:'Senada',idle:'read',speechY:34});
     var d=M.apos('stanica','fadila',[96,104,'F']); L.push({id:'fadila',ch:'fadila',x:d[0],y:d[1],f:d[2]||'F',name:'Fadila',idle:G.phase==='k2_pro'?'stamp':null,speechY:34});
     return L; },
   hotspots:HS,
   enter:async function(A,from){ var p=A.G.phase;
-    if (p==='k2_fin' && A.first('k2stFin')){ await A.m('Der Busbahnhof bei Tag. Ohne Nebel sieht er kleiner aus. Und ehrlicher.'); }
+    if (p==='k2_fin' && A.first('k2stFin')){ await A.m('Der Busbahnhof bei Tag. Ohne Nebel sieht er kleiner aus. Und ehrlicher.'); if (A.G.malaOn && bekirHere(A.G)){ await A.wait(700); await A.g('Da. Neben dem Bus.'); await A.wait(500); await A.g('Da steht einer und wartet. Mit einem Fahrtenbuch.'); } }
     if (p==='k2_epi' && A.first('k2stEpi')){ await A.m('Schnee auf dem Bahnsteig. Die ersten Spuren sind meine. Neben meinen keine.'); if (A.G.malaOn) await A.g('Doch. Man sieht sie nur nicht.'); } }
 });
 // ---------------------------------------------------------------- Epilog: die Abfahrt nach Mostar
@@ -141,13 +212,14 @@ M.k2Departure=async function(A){ if (A.flag('k2.epi.done')) return; A.setFlag('k
   await A.wait(700); await A.g('Hin und zurück.'); await A.m('Hin und zurück.'); await A.wait(800);
   await A.menuLoop(function(){ return [
     {t:'Hast du Angst vor Mostar?',once:'de1',go:async function(A){ await A.g('Ja.'); await A.wait(700); await A.g('Vor dem Fluss. Er war so laut.'); await A.m('Ich bin da.'); await A.g('Ich weiß. Diesmal bist du da.'); }},
-    {t:'Wie soll ich dich nennen? Lana oder Mala?',once:'de2',go:async function(A){ await A.g('Lana haben mich alle genannt.'); await A.wait(600); await A.g('Mala nur du.'); await A.m('Dann bleibe ich bei Mala.'); await A.g('Dann bleibe ich bei dir.'); }},
-    {t:'Danke, dass du mich nach Hause gebracht hast.',once:'de3',go:async function(A){ await A.g('Du hast mich nach Hause gebracht. Ich hätte den Weg nicht gefunden. Ich hatte ihn vergessen, mit dir zusammen.'); }},
+    {t:'Was machst du mit dem zweiten Fahrschein?',once:'de2',go:async function(A){ await A.g('Ich behalte ihn. Bis ich weiß, wem er gehört.'); await A.m('Und wenn du es nie weißt?'); await A.wait(700); await A.g('Dann weiß es der Fahrschein. Er wartet. Das kann er.'); }},
+    {t:'Danke, dass du mir von der Busnacht erzählt hast.',once:'de3',go:async function(A){ await A.g('Danke, dass du nicht gesagt hast, es war nicht schlimm.'); await A.wait(600); await A.g('Es war schlimm. Und jetzt weiß es noch einer.'); }},
+    {t:'Wo willst du sitzen?',once:'de5',go:async function(A){ await A.g('Vorn.'); await A.wait(600); await A.g('Diesmal will ich sehen, wohin wir fahren.'); }},
     {t:'(Schweigen und in den Schnee sehen.)',once:'de4',silent:true,go:async function(A){ await A.wait(2400); A.sfx('tramBellFar'); await A.wait(1000); await A.g('Die Eins.'); await A.m('Die fährt in die Altstadt.'); await A.g('Ich weiß. Wir fahren woandershin.'); }},
     {t:'Steigen wir ein.',bye:true}
   ]; });
   A.sfx('pa'); await A.voice('„Autobus za Mostar, peron četiri.“',P.s4); A.sfx('bus'); await A.wait(700); A.idleG(null); A.G.flags['mala.lock']=false;
   await A.fade(8,1600); A.music('k2_end'); M.E.fade=0;
-  await A.memory({title:'Im Bus nach Mostar',tint:'memory',draw:M.mem&&M.mem.k2_road,lines:['Der Bus fährt aus der Stadt, an der Miljacka entlang nach Westen. Hinter uns die Hochhäuser, dann die Hügel, dann der Schnee.','Mala sitzt am Fenster. Ich sitze daneben, damit sie nicht herausfällt.','Sie öffnet ihre Dose. Darin liegen jetzt nur noch zwei Fahrscheine, beide entwertet. Das Foto habe ich.','Ihre Leine zeigt nach Südwesten. Die Straße auch.']});
+  await A.memory({title:'Im Bus nach Mostar',tint:'memory',draw:M.mem&&M.mem.k2_road,lines:['Der Bus fährt aus der Stadt, an der Miljacka entlang nach Westen. Hinter uns die Hochhäuser, dann die Hügel, dann der Schnee.','Mala sitzt am Fenster, in der ersten Reihe. Ich sitze daneben.','Sie sitzt vorn. Sie öffnet ihre Dose. Darin liegen zwei Fahrscheine, ungelocht bis auf Alijas Stern. Einer ist für jemanden.','Ihre Leine zeigt nach Südwesten. Die Straße auch.']});
   await A.card({kicker:'',title:'Ende des zweiten Kapitels',sub:'Fortsetzung: Mostar',ms:5600}); await M.endChapter2(A); };
 })(M);

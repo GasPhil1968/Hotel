@@ -434,7 +434,12 @@ function ghostShapes(){ if (GH) return GH; GH=[]; var who=[['mladen','R',36,122]
     var pts=[]; for (var y=0;y<60;y++) for (var x=0;x<48;x++){ if (tb.get(x,y)!==T) continue; if (tb.get(x-1,y)!==T||tb.get(x+1,y)!==T||tb.get(x,y-1)!==T||tb.get(x,y+1)!==T) pts.push(x-20,y-56); }
     GH.push({x:g[2],y:g[3],pts:pts,ph:i*1.7}); });
   return GH; }
-function ghost(fb,v,S,GS){ var t=v.t, cam=v.cam; ghostShapes().forEach(function(g){ var a=0.5+Math.sin(t*0.6+g.ph)*0.2, sx=g.x-cam; if (sx<-30||sx>fb.w+30) return;
+function ghost(fb,v,S,GS){ var t=v.t, cam=v.cam;
+  // Kanon 11/2026, Finale: für Mala steht hier Bekirs alter Bus, Pappe in der Frontscheibe, ein Schild „SARAJEVO – SPLIT“
+  if (GS && GS.phase==='k2_fin' && !(GS.flags&&GS.flags['k2.f2.bekirDone'])){ var bx0=BUS.x0+3-cam, bx1=BUS.x1-3-cam, by0=BUS.top+5, by1=BUS.top+24;
+    for (var yy=by0;yy<by1;yy++) for (var xx=bx0;xx<bx1;xx++){ if (xx<0||xx>=fb.w) continue; var pane=((xx-bx0)/((bx1-bx0)/3))|0; if (((xx+yy+pane)&3)===0 || bayer(xx+Math.floor(t*3),yy)<0.35) fb.d[yy*fb.w+xx]=(pane===1)?P.x4:P.x5; }
+    if (bx0>=0 && bx0+40<fb.w) M.microText(fb,'SARAJEVO-SPLIT',bx0+2,BUS.top-1,P.x6); }
+  ghostShapes().forEach(function(g){ var a=0.5+Math.sin(t*0.6+g.ph)*0.2, sx=g.x-cam; if (sx<-30||sx>fb.w+30) return;
     for (var i=0;i<g.pts.length;i+=2){ var X=sx+g.pts[i]+Math.round(Math.sin(t*1.3+g.pts[i+1]*0.3+g.ph)*0.4), Y=g.y+g.pts[i+1]; if (X<0||X>=fb.w||Y<0||Y>=144) continue; if (bayer(X+Math.floor(t*6),Y)>a) continue; fb.d[Y*fb.w+X]=(Y<g.y-40)?P.x6:P.x5; } }); }
 
 // ---------------------------------------------------------------- Lauffläche

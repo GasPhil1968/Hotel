@@ -64,61 +64,53 @@ n('s2_ash','s2','Der Leser','Asche auf dem Balkon','Milka: Am Morgen nach dem Br
 n('s2_fragments','s2','Das Buch','Im Buch liegen die Seiten','Im Buch liegen die verbrannten Seiten der Bibliothek, die Barać vom Himmel gefangen hat. Er wollte sie zurückgeben.',{show:true,p:'i:rilke'});
 n('s2_desk','s2','Der Leser','Die Ausleihtheke','Mala, in der Vijećnica: Der Professor steht an der verkohlten Ausleihtheke. „Geschlossen. Wieder geschlossen.“',{show:true,p:'p:ivan'});
 n('s2_kurrent','s2','Die Wache','Kurrentschrift','Amra hat eine Bauakte von 1894 in deutscher Kurrentschrift gefunden und kann sie nicht lesen.',{p:'p:amra'});
-// ---------------------------------------------------------------- Malas Spur
-n('m2_f_saturday','m2','Malas Splitter','Splitter: Samstags','Malas Splitter, als sie meinen Fahrschein sah: „Die Löcher. Samstags. Wir.“',{show:true,p:'p:mala',frag:true});
-n('m2_f_clock','m2','Malas Splitter','Splitter: die leuchtende Uhr','Malas Splitter unter der Kula: „Wir trafen uns auch unter einer Uhr. Einer mit leuchtenden Ziffern.“',{show:true,p:'p:mala',frag:true});
-n('m2_f_voice','m2','Malas Splitter','Splitter: „Halt dich fest, Mali!“','Malas Splitter beim Foto der Haltestelle: Eine Stimme, ihre eigene: „Halt dich fest, Mali!“ Samstag, 11:10.',{show:true,p:'p:mala',frag:true});
-n('m2_f_snow','m2','Malas Splitter','Splitter: der schwarze Schnee','Malas Splitter an der Lateinerbrücke: „Ich habe auch eins gefangen, ein schwarzes Blatt. Ich habe es jemandem geschenkt.“',{show:true,p:'p:mala',frag:true});
-n('m2_f_ninth','m2','Malas Splitter','Splitter: neunter Stock','Malas Splitter: „Neunter Stock. Der Aufzug ging nicht mehr. Ich habe die Stufen gezählt.“',{show:true,p:'p:mala',frag:true});
-n('m2_photo','m2','Die Drei','Foto: Haltestelle 1987','Ein Foto aus Jakobs Kiste: Haltestelle Alipašino Polje, 1987. Hinter der Straßenbahn ein Hochhaus mit einer Uhr auf dem Dach.',{show:true,p:'i:photo_stop'});
+// ---------------------------------------------------------------- Malas Spur (Kanon 11/2026: Mala ist eine Fremde; siehe design/K2_UMBAU.md)
+n('m2_f_star','m2','Malas Splitter','Splitter: ein Stern','Malas Splitter, als sie meinen Fahrschein sah: „In meiner Dose ist auch etwas mit einem Loch. Einem Stern.“',{show:true,p:'p:mala',frag:true});
+n('m2_f_midnight','m2','Malas Splitter','Splitter: Mitternacht','Malas Splitter unter der Kula: Sie hat einmal auf eine Abfahrt gewartet, um Mitternacht. Sie wollte, dass sie nie kommt.',{show:true,p:'p:mala',frag:true});
+n('m2_f_kiosk','m2','Malas Splitter','Splitter: der Kiosk','Malas Splitter beim Foto der Haltestelle: An dem Kiosk daneben hat sie etwas gekauft. Im Winter. Sie ist von weit her dorthin gelaufen.',{show:true,p:'p:mala',frag:true});
+n('m2_f_snow','m2','Malas Splitter','Splitter: der schwarze Schnee','Malas Splitter an der Lateinerbrücke: „Ich habe auch eins gefangen, ein schwarzes Blatt. Ich habe es aufgehoben. Ich weiß nicht mehr, wo.“',{show:true,p:'p:mala',frag:true});
+n('m2_f_promise','m2','Malas Splitter','Splitter: versprochen','Malas Splitter: „Ich habe es jemandem versprochen. Ich weiß nicht mehr, wem. Ich weiß nur, dass ich es nicht gehalten habe.“',{show:true,p:'p:mala',frag:true});
+n('m2_photo','m2','Die Drei','Foto: Haltestelle 1987','Ein Foto aus Jakobs Kiste: Haltestelle Alipašino Polje, 1987. Hinter der Straßenbahn ein Hochhaus mit einer Uhr auf dem Dach, daneben ein Kiosk.',{show:true,p:'i:photo_stop'});
 n('m2_stop','m2','Die Drei','Die alte Haltestelle','Rade: Die Haltestelle Alipašino Polje lag früher anders. Nach dem Krieg wurde sie verlegt.',{p:'p:rade'});
 n('m2_clocktower','m2','Die Drei','Das Hochhaus mit der Uhr','Rade: Nur ein Hochhaus hatte eine Uhr auf dem Dach: das Siebener in der B-Phase. Die Uhr brannte 1992 aus.',{show:true,p:'p:rade'});
-n('m2_kids','m2','Die Drei','Die zwei Kinder um 11:10','Rade: Samstags um 11:10 stiegen in Alipašino immer zwei Kinder ein. Ein Mädchen und ein kleiner Junge. Sie nannte ihn „Mali“.',{show:true,p:'p:rade'});
-n('m2_building','m2','Die Drei','Mala kennt das Siebener','Die Uhr mit den leuchtenden Ziffern war die Dachuhr des Hochhauses Nr. 7. Mala hat dort jemanden getroffen.',{show:true,p:'p:mala'});
-n('m2_alija','m2','Die Drei','Alija vom Kiosk','Alija, der Geist an der alten Kioskstelle: „Das letzte Mal kaufte die Kleine zwei Fahrscheine. Für später, hat sie gesagt.“',{show:true,p:'p:alija'});
-n('m2_ticket','m2','Die Drei','Malas Fahrschein','In Malas Dose: ein Fahrschein der Linie 3, mit einem sternförmigen Loch. Hinten: „12.11.93“.',{show:true,p:'i:ticket_m'});
+n('m2_marko7','m2','Die Drei','Da habe ich gewohnt','Das Hochhaus mit der Uhr ist das Siebener, Haus Nummer 7 in Alipašino Polje. Da habe ich gewohnt. Siebter Stock.',{show:true,p:'p:marko'});
+n('m2_alija','m2','Die Drei','Alija vom Kiosk','Alija, der Geist an der alten Kioskstelle: Im November 1993 kaufte Mala bei ihm zwei Fahrscheine der Drei, als keine fuhr. „Für die erste Drei nach dem Krieg.“',{show:true,p:'p:alija'});
+n('m2_ticket','m2','Die Drei','Malas Fahrschein','In Malas Dose: ein Fahrschein der Linie 3, mit Alijas Stern gelocht. Hinten: „Za prvu trojku poslije rata. 12.11.93.“ Darunter liegt noch einer.',{show:true,p:'p:mala'});
 n('m2_notrams','m2','Die Drei','Keine Bahn im November 1993','Rade: „Im November dreiundneunzig fuhr keine einzige Straßenbahn. Nicht eine.“',{show:true,p:'p:rade'});
-n('m2_promise','m2','Die Drei','Ein Versprechen','Widerspruch: ein entwerteter Fahrschein für eine Fahrt, die es nicht gab. Kein Fahrschein. Ein Versprechen.',{show:true,p:'i:ticket_m'});
-n('m2_marko7','m2','Die Drei','Ich habe im Siebener gewohnt','Ich habe als Kind im Hochhaus Nr. 7 gewohnt. Siebter Stock.',{show:true,p:'p:marko'});
-n('m2_mali','m2','Die Drei','Mali','Das Mädchen und der kleine Junge in der Drei, samstags um 11:10, aus dem Siebener. Ich bin samstags zu Großmutter gefahren. Nicht allein.',{show:true,p:'p:marko'});
-n('m2_housebook','m2','Haus 7','Das Hausbuch','Hausbuch von Haus 7, 1991: 7. Stock: Vuković, Zoran, Jasna, Marko, Ana. 9. Stock: Delić, Esad, Nada, Lana.',{show:true,p:'p:dragica'});
-n('m2_lana','m2','Mala','Lana Delić?','Im Register in Split stand „…ić, L., 17, Sarajevo“. Im neunten Stock von Haus 7 wohnte 1991 Lana Delić, geboren 1976.',{show:true,p:'p:mala'});
-n('m2_pupil','m2','Haus 7','Ich war in der Kellerschule','Im Klassenbuch der Kellerschule, 8. Klasse: „Vuković, Marko“. Ich war hier unten. Ich erinnere mich an nichts.',{show:true,p:'p:marko'});
-n('m2_drewtrams','m2','Mala','Dieselbe Drei','Die Straßenbahn an Zoras Tafel ist dieselbe wie die Kreide im Salon in Split. Dieselbe Hand.',{show:true,p:'p:mala'});
-n('m2_lana_teacher','m2','Mala','„Lana und der kleine Vuković“','Zora zu Mala: „Lana. Du und der kleine Vuković, immer die Straßenbahnen.“',{show:true,p:'p:zora'});
-n('m2_lore','m2','Mala','Die Toten erinnern sich mit den Lebenden','Zora: „Wir Toten erinnern uns mit den Lebenden, Kind. Du bist so leer, weil einer dich vergessen hat.“',{show:true,p:'p:zora'});
+n('m2_promise','m2','Die Drei','Ein Versprechen','Widerspruch: ein Fahrschein für eine Fahrt, die es nicht gab. Kein Fahrschein. Ein Versprechen.',{show:true,p:'p:mala'});
+n('m2_pupil','m2','Haus 7','Ich war in der Kellerschule','Im Klassenbuch der Kellerschule, 8. Klasse: „Vuković, Marko“. Ich war hier unten.',{show:true,p:'p:marko'});
+n('m2_lore','m2','Mala','Woran die Toten hängen','Zora: „Wir Toten hängen nicht an Orten, Kind. Wir hängen an dem, was wir versprochen haben.“ Und zu Mala: „Du hast auch etwas versprochen. Du weißt nur nicht mehr, wem.“',{show:true,p:'p:zora'});
 // ---------------------------------------------------------------- Fall 3: Das verschlossene Zimmer
-n('s3_dragica','s3','Haus 7','„Mali Marko vom Siebten“','Dragica, auf ihrem Posten in der Halle, erkennt mich: „Mali Marko vom Siebten!“',{p:'p:dragica'});
+n('s3_dragica','s3','Haus 7','„Marko vom Siebten“','Dragica, auf ihrem Posten in der Halle, erkennt mich: „Marko vom Siebten!“',{p:'p:dragica'});
 n('s3_zora','s3','Zora','Die Lehrerin im Keller','Dragica: Im Krieg hat die Lehrerin Zora unten im Schutzraum Schule gehalten. „Drei Jahre lang. Bei Kerzenlicht.“',{show:true,p:'p:dragica',doneIf:flag('k2.s3.inShelter')});
-n('s3_nada','s3','Haus 7','Nada vom Neunten','Dragica: „Nada vom Neunten redet mit keinem mehr. Seit ihre Tochter weg ist.“',{show:true,p:'p:dragica',doneIf:flag('k2.f2.nadaOpen')});
 n('s3_roll','s3','Zora','Jemand ruft Namen auf','Mala, hinter der Stahltür: Im Dunkeln steht eine Frau an einer Tafel und ruft Namen auf. Keiner antwortet.',{show:true,p:'p:zora'});
 n('s3_locked','s3','Der Schlüssel','Šehić hat den Schlüssel','Šehić, Vorsitzender des Hausrats, hat den Schlüssel zum Schutzraum. „Nur mit Beschluss!“',{show:true,p:'p:sehic',doneIf:function(G){ return G.inv.indexOf('key_shelter')>=0||!!G.flags['k2.s3.inShelter']; }});
 n('s3_hanka','s3','Der Schlüssel','Hanka','Mala, an Šehićs Tür: Er spricht mit dem Foto seiner Frau. „Ich habe den Keller zugesperrt, Hanka. Damit keiner mehr da unten sitzen muss.“',{show:true,p:'p:sehic',doneIf:function(G){ return G.inv.indexOf('key_shelter')>=0||!!G.flags['k2.s3.inShelter']; }});
 n('s3_bell','s3','Zora','Die Klingel','Mirza: „Früher klingelte es unten, wenn oben jemand den Knopf drückte. Damit die Kinder kamen.“',{show:true,p:'p:mirza',doneIf:flag('k2.s3.deskkey')});
 n('s3_deskkey','s3','Zora','Unter dem Pult','Mala: Als die Klingel ging, holte Zora einen kleinen Schlüssel unter dem Pult hervor. „Pause vorbei!“',{show:true,p:'p:zora',doneIf:function(G){ return G.inv.indexOf('deskkey')>=0||!!G.flags['k2.s3.cabinet']; }});
-n('s3_register','s3','Zora','Die Namen','Im Klassenbuch: die Namen der Kinder der Kellerschule, 1993/94. Mirza Hodžić, Selma Karić, Damir Kovač und viele andere.',{show:true,p:'i:dnevnik'});
+n('s3_register','s3','Zora','Die Namen','Im Klassenbuch: die Namen der Kinder der Kellerschule, 1993/94. Mirza Hodžić, Selma Karić, Damir Kovač, Amina Begić und viele andere.',{show:true,p:'i:dnevnik'});
 n('s3_guilt','s3','Zora','„Moja krivica“','Klassenbuch, 22.1.1994, Zoras Schrift: „Mirza H. – ranjen. Moja krivica.“ Verwundet. Meine Schuld.',{show:true,p:'i:dnevnik'});
-n('s3_helper','s3','Zora','Die Helferin','Klassenbuch: „Pomoćnica, crtanje: Lana Delić“. Helferin, Zeichnen.',{show:true,p:'i:dnevnik'});
 n('s3_stamp','s3','Zora','„Mit Stempel“','Zora: „Wenn alle da sind, verteile ich die Zeugnisse. Mit Stempel. Damit es zählt.“',{show:true,p:'p:zora',doneIf:flag('k2.s3.stamped')});
 n('s3_rescued','s3','Zora','„Sie hat mich hineingetragen“','Mirza: „Ihre Schuld? Sie ist hinausgelaufen, in die Splitter, und hat mich hineingetragen.“',{show:true,p:'p:mirza'});
 n('s3_truth','s3','Zora','Keine Schuld','Widerspruch: Zora hielt für ihre Schuld, was ihre Tat war. Sie hat Mirza das Leben gerettet. Er lebt.',{show:true,p:'p:zora'});
-n('s3_board','s3','Zora','Die Tafel','Mala sieht an Zoras Tafel, unter Rechnungen und Namen, eine Straßenbahn mit der Nummer 3, mit Kreide gezeichnet.',{show:true,p:'p:mala'});
 // ---------------------------------------------------------------- Finale
 n('f2_parcel','f2','Der Karton','Paket 4471','Sanjas SMS: „Paket 4471, Busbahnhof Sarajevo, ab Mittwoch 14 Uhr. Pass auf dich auf.“',{show:true,p:'i:mobitel',doneIf:function(G){ return G.inv.indexOf('karton')>=0||!!G.flags['k2.f2.opened']; }});
-n('f2_photo','f2','Lana','Das ganze Foto','Die beiden Hälften passen: Großmutter Ruža, ich mit zehn, und ein Mädchen mit Zopf. „Mala i Mali · 1988“.',{show:true,p:'i:photo_full'});
-n('f2_memory','f2','Lana','Ich erinnere mich','Lana Delić vom neunten Stock. Samstags die Drei. Sie nannte mich Mali, ich sie Mala. Ich habe ihr diesen Namen gegeben.',{show:true,p:'p:mala'});
-n('f2_room','f2','Lana','Lanas Zimmer','Nada hat Lanas Zimmer seit 1993 nicht geöffnet. Für mich hat sie es aufgeschlossen.',{p:'p:nada'});
-n('f2_postcard','f2','Lana','Die Postkarte','Postkarte aus Split an Nada, Januar 1994: „Mama, ich komme nach Hause. Ich hole Mali.“',{show:true,p:'p:nada'});
-n('f2_missing','f2','Lana','Vermisst','Nada: „Sie ist nie angekommen. Für das Rote Kreuz ist sie vermisst. Seit siebzehn Jahren.“',{show:true,p:'p:nada'});
-n('f2_oven','f2','Lana','Am Ofen','Mala, in Großmutters Küche: Nachhall Januar 1994. Großmutter liest ein Formular, weint, und legt es in das Wärmefach des Herds.',{show:true,p:'p:mala',doneIf:function(G){ return G.inv.indexOf('rcm')>=0||!!G.flags['k2.f2.rcmRead']; }});
-n('f2_rcm','f2','Lana','Die Rotkreuz-Nachricht','Rotkreuz-Nachricht vom 18.12.1993: „Mali, ich warte jeden Abend auf der Treppe im Hotel Palma. Wenn du nicht kommst, komme ich dich holen.“',{show:true,p:'i:rcm'});
-n('f2_cameback','f2','Lana','Sie kam mich holen','Lana ist im Januar 1994 von Split losgefahren, um mich zu holen. Ich habe ihre Nachricht nie bekommen.',{show:true,p:'p:mala'});
-n('f2_whyabreise','f2','Lana','Darum steht bei Abreise nichts','Im Register steht bei „Abreise“ nichts, weil sie nicht abgereist ist. Sie ist aufgebrochen. Zu mir.',{show:true,p:'p:mala'});
-n('f2_bridge','f2','Lana','Die Brücke','Malas letzter Splitter: ein Lastwagen, eine Brücke, die nicht mehr da war, und Wasser. Ihre Leine zeigt jetzt nach Südwesten.',{show:true,p:'p:mala'});
+n('f2_photo','f2','Der Karton','Das Foto','Im Karton: mein Foto. Großmutter Ruža, ich mit zehn, hinter uns die Drei. 1988. Großmutter hält etwas in der Hand: meine Schülerkarte. Sie hat sie immer für mich getragen.',{show:true,p:'i:photo_full'});
+n('f2_oven','f2','Die Küche','Am Herd','Mala, in Großmutters Küche: Nachhall Januar 1994. Großmutter legt eine kleine Karte in das Wärmefach des Herds. „Za poslije. Kad tramvaj opet krene.“ Für später. Wenn die Bahn wieder fährt.',{show:true,p:'p:mala',doneIf:function(G){ return G.inv.indexOf('karta_m')>=0||!!G.flags['k2.f2.karta']; }});
+n('f2_karta','f2','Die Küche','Meine Schülerkarte','Im Wärmefach: meine Schülermonatskarte, Linie 3, 1992. Hinten in Papas Schrift: „Ne gubi!“ Nicht verlieren.',{show:true,p:'i:karta_m'});
+n('f2_bekir','f2','Bekir','Der Fahrer am alten Bahnsteig','Mala sieht neben dem Bus einen Busfahrer, einen Geist: Bekir. Er will seine letzte Fahrt zu Ende bringen. „Ist das schon Sarajevo?“',{show:true,p:'p:bekir'});
+n('f2_log','f2','Bekir','Bekirs Fahrtenbuch','Bekirs Fahrtenbuch, gelesen von Mala: Sarajevo ab 0:00, Split an 28.11.1993, 19:40. Rückfahrt Split ab 29.11., 6:00. Bei „Sarajevo, an“ steht nichts.',{show:true,p:'p:bekir'});
+n('f2_girl','f2','Bekir','Eine, die nicht fahren wollte','Bekir: „Siebenundvierzig Namen, achtundvierzig im Bus. Eine stand auf keiner Liste. Sie wollte nicht fahren. Sie hat es einem versprochen, der nicht mehr fragen kann.“ Die Mutter hat sie hineingesetzt. Kein Name.',{show:true,p:'p:bekir'});
+n('f2_book','f2','Bekir','Fadilas Buch von 1993','Abfahrtsbuch des Busbahnhofs, 1993: „28.11., 0:00, Split, Vozač Bekir O., 47 putnika.“ Ankunft 2.12.1993: derselbe Bus, leer, von einem Konvoi zurückgebracht. Beim Fahrer: „ostao na putu“. Unterwegs geblieben.',{show:true,p:'i:knjiga'});
+n('f2_home','f2','Bekir','Der Bus kam an. Bekir nicht.','Bekirs Bus kam am 2. Dezember 1993 zurück, leer. Bekir nicht. Er fährt seit achtzehn Jahren die Rückfahrt, und keiner hat seine Ankunft eingetragen.',{show:true,p:'p:bekir'});
+n('f2_bus','f2','Die Dose','Die Achtundvierzigste','Bekirs Bus kam am 28. November 1993 in Split an. Im Register des Hotel Palma: „…ić, L., 17, Sarajevo. Ankunft 28.11.1993.“ Die, die nicht fahren wollte, war Mala.',{show:true,p:'p:mala'});
+n('f2_busnight','f2','Die Dose','Die Nacht des Busses','Malas Erinnerung: Mitternacht, der Bus, die letzte Reihe. „Ich kann nicht fahren. Ich habe jemandem etwas versprochen, der nicht mehr fragen kann.“ Die Mutter: „Versprechen halten die, die leben.“ Sie ist gefahren.',{show:true,p:'p:mala'});
+n('f2_tickets','f2','Die Dose','Zwei Fahrscheine','In Malas Dose: zwei Fahrscheine der Linie 3, beide mit Alijas Stern. Hinten: „Za prvu trojku poslije rata. 12.11.93.“ Einer ist ihrer. Der andere ist für den, dem sie es versprochen hat. Sie weiß nicht mehr, wer.',{show:true,p:'p:mala'});
+n('f2_bridge','f2','Die Dose','Die Brücke','Malas letzter Splitter: ein Lastwagen, eine Brücke, die nicht mehr da war, und Wasser. Ihre Leine zeigt jetzt nach Südwesten.',{show:true,p:'p:mala'});
 M.defineNotes(N);
 // ---------------------------------------------------------------- Gruppen und Erledigung
 M.NOTE_GROUPS.p2=['Ankunft','Mala']; M.NOTE_GROUPS.s1=['Tomaž','Die Uhr','Der Abend','Emina']; M.NOTE_GROUPS.s2=['Der Leser','Das Buch','Das Antiquariat','Die Wache'];
-M.NOTE_GROUPS.s3=['Haus 7','Zora','Der Schlüssel']; M.NOTE_GROUPS.m2=['Malas Splitter','Die Drei','Haus 7','Mala','Aus Split']; M.NOTE_GROUPS.f2=['Der Karton','Lana'];
+M.NOTE_GROUPS.s3=['Haus 7','Zora','Der Schlüssel']; M.NOTE_GROUPS.m2=['Malas Splitter','Die Drei','Haus 7','Mala','Aus Split']; M.NOTE_GROUPS.f2=['Der Karton','Bekir','Die Dose','Die Küche'];
 function by(id,list){ var x=M.NOTES[id]; x.doneBy=(x.doneBy||[]).concat(list); }
 function done(id,fn){ M.NOTES[id].doneIf=fn; }
 by('s1_note',['s1_twosevens']); by('s1_alaturka',['s1_twosevens']); by('s1_sunset',['s1_2316']); by('s1_2316',['s1_missed']); by('s1_closed',['s1_left']); by('s1_curfew',['s1_left']); by('s1_left',['s1_missed']);
@@ -128,14 +120,21 @@ by('s1_soldier',['s1_both']); by('s1_waited',['s1_both']); by('s1_letters',['s1_
 by('s2_stamp',['s2_provenance']); by('s2_ledger',['s2_provenance']); by('s2_ash',['s2_fragments']); by('s2_relic',['s2_fragments']); by('s2_due',['s2_noreturn']); by('s2_fire',['s2_noreturn']);
 ['s2_provenance','s2_fragments'].forEach(function(id){ done(id,function(G){ return G.inv.indexOf('rilke')>=0||!!G.flags['k2.s2.free']; }); });
 ['s2_noreturn','s2_desk'].forEach(function(id){ done(id,flag('k2.s2.free')); });
-by('m2_f_clock',['m2_building']); by('m2_clocktower',['m2_building']); by('m2_ticket',['m2_promise']); by('m2_notrams',['m2_promise']); by('m2_kids',['m2_mali']); by('m2_marko7',['m2_mali']);
-by('m2_photo',['m2_clocktower']); done('m2_building',flag('k2.s3.arrived')); done('m2_alija',function(G){ return G.notes.indexOf('m2_ticket')>=0; });
-by('m2_split_register',['f2_whyabreise']); M.NOTES.m2_split_register.doneIf=function(G){ return !!(G.flags&&G.flags['k2.f2.ride']); };   // QA BUG-006: bleibt nach m2_lana sichtbar, weil das Finale es für „Darum steht bei Abreise nichts“ braucht
-by('m2_housebook',['m2_lana']); by('m2_f_ninth',['m2_lana']); by('m2_split_chalk',['m2_drewtrams']); by('s3_board',['m2_drewtrams']);   // Analyse K2-B10 (P24): standen versehentlich im Kommentar oben
-by('m2_f_saturday',['m2_mali']); by('m2_f_voice',['m2_mali']); by('m2_f_snow',['f2_memory']); by('m2_split_journal',['f2_whyabreise']);
-['m2_promise','m2_mali','m2_lana','m2_pupil','m2_drewtrams','m2_lana_teacher','m2_lore'].forEach(function(id){ done(id,flag('k2.f2.opened')); });
-by('s3_guilt',['s3_truth']); by('s3_rescued',['s3_truth']); done('s3_truth',flag('k2.s3.free')); ['s3_register','s3_helper','s3_roll'].forEach(function(id){ done(id,flag('k2.s3.free')); });
-by('f2_rcm',['f2_cameback']); by('f2_postcard',['f2_cameback']); by('f2_cameback',['f2_whyabreise']); ['f2_photo','f2_memory','f2_missing','f2_whyabreise'].forEach(function(id){ done(id,flag('k2.f2.ride')); });
+// Malas Spur: das Foto und Rades Uhr ergeben Markos eigene Erinnerung (Alipašino); Alija, der Fahrschein, keine Bahn: ein Versprechen
+by('m2_photo',['m2_marko7']); by('m2_clocktower',['m2_marko7']); by('m2_stop',['m2_marko7']); done('m2_marko7',flag('k2.s3.arrived'));
+by('m2_ticket',['m2_promise']); by('m2_notrams',['m2_promise']); done('m2_alija',function(G){ return G.notes.indexOf('m2_ticket')>=0; });
+done('m2_f_kiosk',function(G){ return G.notes.indexOf('m2_alija')>=0; }); done('m2_f_star',function(G){ return G.notes.indexOf('m2_ticket')>=0; });
+by('m2_promise',['m2_f_promise']); ['m2_pupil','m2_f_midnight','m2_f_snow'].forEach(function(id){ done(id,flag('k2.f2.started')); });
+['m2_f_promise','m2_lore'].forEach(function(id){ done(id,function(G){ return G.notes.indexOf('f2_busnight')>=0; }); });
+// das Register aus Split bleibt sichtbar, bis Bekirs Ankunftsdatum damit verbunden ist (QA BUG-006: im Finale braucht es noch einen Schluss)
+by('m2_split_register',['f2_bus']); M.NOTES.m2_split_register.doneIf=function(G){ return !!(G.flags&&G.flags['k2.f2.ride']); };
+by('m2_split_journal',['f2_bus']);
+by('s3_guilt',['s3_truth']); by('s3_rescued',['s3_truth']); done('s3_truth',flag('k2.s3.free')); ['s3_register','s3_roll'].forEach(function(id){ done(id,flag('k2.s3.free')); });
+// Bekirs Fall
+by('f2_log',['f2_home']); by('f2_book',['f2_home']); ['f2_bekir','f2_home','f2_book','f2_log'].forEach(function(id){ done(id,flag('k2.f2.bekirDone')); });
+by('f2_girl',['f2_bus']); done('f2_bus',function(G){ return G.notes.indexOf('f2_busnight')>=0; });
+done('f2_photo',function(G){ return G.inv.indexOf('karta_m')>=0||!!G.flags['k2.f2.karta']; });
+['f2_busnight','f2_tickets','f2_karta'].forEach(function(id){ done(id,flag('k2.f2.ride')); });
 done('f2_bridge',flag('k2.epi.done'));
 Object.keys(N).forEach(function(id){ var x=M.NOTES[id]; if (!x.p) x.p=x.c==='m2'?'p:mala':null; });
 // ---------------------------------------------------------------- Schlussfolgerungen und Widersprüche
@@ -154,22 +153,19 @@ M.defineDeductions({
   's2_stamp+s2_fire':{to:'s2_noreturn',if:function(G){ return has(G,'s2_due'); },no:'Ein Leihzettel und ein Feuer. Was hat er selbst dazu gesagt?',say:'Er wollte zurückgeben, was es nicht mehr gab. Die Frist lief nach dem Feuer ab.'},
   's2_ash+s2_relic':{to:'s2_fragments',say:'Er fing die Asche auf, und er hütete das Buch wie eine Reliquie. Die verbrannten Seiten sind im Buch.'},
   's3_guilt+s3_rescued':{to:'s3_truth',say:'„Meine Schuld“, schreibt sie. „Sie hat mich hineingetragen“, sagt er. Sie hat ihr Leben lang für eine Schuld gehalten, was eine Rettung war.'},
-  'm2_split_chalk+s3_board':{to:'m2_drewtrams',say:'Dieselbe Drei. Dieselben zu vielen Fenster. Wer im Salon in Split gezeichnet hat, hat auch hier gezeichnet.'},
-  'm2_f_clock+m2_clocktower':{to:'m2_building',say:'Eine Uhr mit leuchtenden Ziffern. Die Uhr auf dem Siebener. Mala hat sich dort mit jemandem getroffen.'},
-  'm2_f_clock+m2_photo':{to:'m2_building',if:function(G){ return has(G,'m2_clocktower'); },no:'Eine Uhr auf einem Hochhaus. Aber auf welchem?',say:'Die Uhr auf dem Foto ist die Uhr aus Malas Splitter.'},
-  'm2_ticket+m2_notrams':{to:'m2_promise',say:'Ein Fahrschein, entwertet für eine Fahrt im November dreiundneunzig. Aber da fuhr keine Bahn. Das war kein Fahrschein. Das war ein Versprechen.'},
+  // Markos eigene Erinnerung: das Hochhaus mit der Uhr (neuer Auslöser für Alipašino Polje)
+  'm2_photo+m2_clocktower':{to:'m2_marko7',say:'Die Uhr auf dem Foto. Das Siebener in der B-Phase. Ich kenne den Weg von der Haltestelle bis zur Haustür, jeden Schritt. Da habe ich gewohnt. Siebter Stock.'},
+  'm2_stop+m2_clocktower':{to:'m2_marko7',say:'Die alte Haltestelle, und darüber die Uhr vom Siebener. Da bin ich jeden Tag ausgestiegen. Da habe ich gewohnt.'},
+  'm2_ticket+m2_notrams':{to:'m2_promise',say:'Ein Fahrschein, gelocht im November dreiundneunzig. Aber da fuhr keine Bahn. Das war kein Fahrschein. Das war ein Versprechen.'},
   'm2_alija+m2_notrams':{to:'m2_promise',if:function(G){ return has(G,'m2_ticket'); },no:'Zwei Fahrscheine, „für später“. Aber ich habe keinen gesehen.',say:'Zwei Fahrscheine für eine Bahn, die nicht fuhr. Für später. Für nach dem Krieg.'},
-  'm2_kids+m2_marko7':{to:'m2_mali',say:'Das Mädchen und der kleine Junge aus dem Siebener, samstags um 11:10. Ich bin samstags zu Großmutter gefahren. Ich war der Junge. Ich war Mali.'},
-  'm2_split_register+m2_housebook':{to:'m2_lana',if:function(G){ return has(G,'m2_f_ninth')||has(G,'s3_nada')||!!G.flags['k2.lift.ninth']; },no:'Viele Namen enden auf „ić“. Welches Stockwerk? Irgendwer hat doch vom Neunten gesprochen.',say:'„…ić, L., 17.“ Delić, Lana, neunter Stock, geboren 1976. Sie war siebzehn im Winter dreiundneunzig.'},
-  'm2_split_register+s3_helper':{to:'m2_lana',say:'„…ić, L., 17.“ Und im Klassenbuch: Helferin, Zeichnen, Lana Delić. Siebzehn im Winter dreiundneunzig. Lana Delić, neunter Stock.'},
-  's3_nada+m2_housebook':{to:'m2_lana',if:function(G){ return has(G,'m2_split_register'); },no:'Nada vom Neunten. Delić. Aber was hat das mit Mala zu tun?',say:'Nada vom Neunten, seit ihre Tochter weg ist. Im Hausbuch: Delić, Esad, Nada, Lana. Und im Register in Split: „…ić, L., 17“.'},
-  'm2_f_ninth+m2_housebook':{to:'m2_lana',if:function(G){ return has(G,'m2_split_register'); },no:'Im neunten Stock wohnten die Delić. Aber was hat das mit Mala zu tun?',say:'Neunter Stock: Delić. Lana. Und im Register in Split: „…ić, L., 17, Sarajevo.“'},
-  'f2_rcm+f2_postcard':{to:'f2_cameback',say:'„Wenn du nicht kommst, komme ich dich holen.“ Und an ihre Mutter: „Ich hole Mali.“ Sie ist losgefahren. Zu mir.'},
-  'f2_cameback+m2_split_register':{to:'f2_whyabreise',say:'Darum steht bei „Abreise“ nichts. Sie ist nicht abgereist. Sie ist aufgebrochen.'},
-  'f2_rcm+m2_split_journal':{to:'f2_whyabreise',if:function(G){ return has(G,'f2_cameback'); },no:'Sie hat auf der Treppe gewartet. Und dann?',say:'Sie wartete auf der Treppe, jeden Abend. Bis sie aufhörte zu warten und losging.'}
+  // Bekirs Fall
+  'f2_log+f2_book':{to:'f2_home',say:'In Bekirs Fahrtenbuch fehlt die Ankunft in Sarajevo. In Fadilas Buch steht sie: am zweiten Dezember, der Bus, leer. Der Bus ist angekommen. Bekir nicht.'},
+  'f2_bekir+f2_book':{to:'f2_home',if:function(G){ return has(G,'f2_log'); },no:'Ein Fahrer und ein altes Buch. Was steht in seinem eigenen Fahrtenbuch?',say:'Er fragt, ob das schon Sarajevo ist. Sein Bus ist seit dem zweiten Dezember dreiundneunzig hier. Er nicht.'},
+  'f2_girl+m2_split_register':{to:'f2_bus',say:'Bekirs Bus kam am achtundzwanzigsten November in Split an. Im Register des Palma: „Ankunft 28.11.1993.“ Die, die nicht fahren wollte, war Mala.'},
+  'f2_log+m2_split_register':{to:'f2_bus',if:function(G){ return has(G,'f2_girl'); },no:'Bekirs Bus kam am achtundzwanzigsten in Split an. Wie im Register. Aber wer saß darin?',say:'Split an 28.11.1993. Im Register: Ankunft 28.11.1993. Und in Bekirs Bus saß eine, die nicht fahren wollte. Das war Mala.'}
 });
 // nach bestimmten Schlüssen öffnet sich ein Ort auf dem Stadtplan
-M.onDeduce=function(to,G){ if (to==='m2_building'){ G.map.neboder=true; } if (to==='s1_twosevens'){ G.map.ferhadija=true; } };
+M.onDeduce=function(to,G){ if (to==='m2_marko7'){ G.map.neboder=true; } if (to==='s1_twosevens'){ G.map.ferhadija=true; } };
 // ---------------------------------------------------------------- Antworten bei falschen Verbindungen: je nach Figur, Fall und Wiederholung
 // Analyse Muster 7 (P09): Absagen bleiben neutral. Sie behaupten keine Richtung (‚hat nichts mit Mala zu tun‘, ‚nicht vermischen‘, ‚Wunschdenken‘),
 // weil sie sonst gerade die richtige Idee abweisen; Beinahe-Treffer bekommen eigene Sätze.

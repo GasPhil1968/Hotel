@@ -1,5 +1,7 @@
 # MALA – Kapitel 2: Sarajevo
 
+> **Kanon geändert 11/2026, siehe design/KANON_MALA.md und design/K2_UMBAU.md.** Mala und Marko waren nie befreundet; Mala ist nicht Lana Delić aus Haus 7, Nada und die gemeinsame Kindheit kommen in Kapitel 2 nicht mehr vor. Abschnitt 1 (Grundidee), die Figurenliste (Nada, Dragicas Foto, Alija, Rade), Malas Spur, das Finale und der Epilog unten beschreiben die alte Fassung; verbindlich für die Umsetzung ist jetzt design/K2_UMBAU.md (neu: Bekir am Busbahnhof, die Dose mit zwei Fahrscheinen, Malas eigene Busnacht, Markos Schülerkarte in Ružas Küche). Fall 1 bis 3 gelten weiter.
+
 Entwurf, Handlung und Rätselarchitektur. Dieses Dokument ist die verbindliche Grundlage für Kunst, Skripte und Tests. Es verrät alles; die Lösung für Spieler steht in `LOESUNG2.md`.
 
 > **Umsetzung:** Kapitel 2 ist nach diesem Entwurf gebaut. Die gemessenen Werte (Zeilen, Optionen, Schlüsse, Hinweise), alle ausgeführten Tests und die Abweichungen vom Entwurf stehen in [`BERICHT_K2.md`](BERICHT_K2.md). Zwei Ergänzungen gegenüber diesem Entwurf: Auch der Nebengeist Alija hat eine Erkenntnisszene (beim Einsteigen in die letzte Drei), und die Hinweise umfassen 50 Themen statt der hier geplanten.

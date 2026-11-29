@@ -10,7 +10,7 @@ function lendAgainOpt(A,N){ var tin=A.flag('k2.s1.tin'), need=!tin || A.flag('k2
   return {t:'Darf ich mir das Stemmeisen noch einmal leihen?',if:!A.has('chisel')&&(A.flag('k2.chisel.back')||A.flag('k2.f2.chiselBack'))&&chiselWork(A.G)&&need,go:async function(A){
     await N.say('Noch eine Fuge?'); await A.m(tin?'Eine alte Klappe an einem Herd. Festgerostet.':'Dieselbe. Ich war zu schnell.'); await N.say('Dann nehmen Sie es. Es hängt sowieso nicht gern am Nagel.'); A.sfx('chain'); A.give('chisel'); A.setFlag('k2.chisel.again'); }}; }
 async function talkNedzad(A){ var N=A.npc('nedzad'), p=A.G.phase;
-  if (p==='k2_fin'){ if (A.has('chisel') && A.flag('k2.f2.rcmRead')){ return returnChisel(A,N); }
+  if (p==='k2_fin'){ if (A.has('chisel') && A.flag('k2.f2.karta')){ return returnChisel(A,N); }
     var again=lendAgainOpt(A,N); if (again.if) return again.go(A);
     return N.say(A.cycle('ndF',A.has('chisel')?['Das Stemmeisen? Behalten Sie es, solange Sie es brauchen.','Kupfer vergisst nichts. Jeder Schlag bleibt drin.']:['Großvaters Stemmeisen hängt wieder am Nagel. Wenn Sie es brauchen, sagen Sie es.','Kupfer vergisst nichts. Jeder Schlag bleibt drin.'])); }
   if (p==='k2_s2') return N.say(A.cycle('ndS2',['Der Wiener hat sich gefreut. Mit ß! Er hat gesagt, sonst schreiben alle „ss“.','Mein Großvater wäre stolz gewesen. Auf Sie, nicht auf mich.','Regen ist gut für Kupfer. Es wird dunkler. Ehrlicher.']));

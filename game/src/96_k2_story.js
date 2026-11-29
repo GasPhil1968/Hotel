@@ -38,9 +38,40 @@ function applyCarry(A,c){ var G=A.G; G.flags['k2.c1.answer']=c.answer; G.flags['
   ['m_register','m_journal','m_chalk'].forEach(function(k){ if (c.notes.indexOf(k)<0) c.notes.push(k); });
   c.notes.forEach(function(k){ if (CARRY[k]) A.note(CARRY[k],true); }); }
 
+// ---------------------------------------------------------------- Regelversion und Spielstände (Kanon 11/2026, design/K2_UMBAU.md §6)
+// k2.rules 2: Mala ist eine Fremde. Ältere Stände mitten in Kapitel 2 werden umgeschrieben: alte Notizen ersetzt oder entfernt,
+// Gegenstände der alten Fassung (halbes Foto, alte Fahrscheine, Rotkreuz-Nachricht) getauscht, Pflichtbedingungen erfüllbar gemacht.
+var K2_RULES=2;
+// Altlasten der Fassung vor 11/2026, nur für das Laden: validate() wirft unbekannte Notizen und Gegenstände vor der Migration weg.
+// Sie werden nie angezeigt (doneIf), die Migration ersetzt oder entfernt sie sofort.
+(function(){ var LN={}, LI={};
+  ['m2_f_saturday','m2_f_clock','m2_f_voice','m2_f_ninth','m2_kids','m2_building','m2_mali','m2_housebook','m2_lana','m2_drewtrams','m2_lana_teacher','s3_nada','s3_helper','s3_board','f2_memory','f2_room','f2_postcard','f2_missing','f2_rcm','f2_cameback','f2_whyabreise'].forEach(function(id){
+    if (!M.NOTES[id]) LN[id]={c:id.slice(0,2),g:'Alt',s:'(ältere Fassung)',t:'(ältere Fassung)',legacy:true,doneIf:function(){ return true; }}; });
+  ['photo_m','ticket_m','ticket_l','rcm'].forEach(function(id){ if (!M.ITEMS[id]) LI[id]={name:'(ältere Fassung)',legacy:true,icon:function(w){ w.rect(9,8,14,10,P.s4); },look:'…'}; });
+  M.defineNotes(LN); M.defineItems(LI); })();
+function k2Migrate(G){ if (!G || !G.flags || M.chapterOf(G)!==2) return; if ((G.flags['k2.rules']|0)>=K2_RULES) return; G.flags['k2.rules']=K2_RULES;
+  var f=G.flags, notes=G.notes=G.notes||[], inv=G.inv=G.inv||[], has=function(id){ return notes.indexOf(id)>=0; };
+  var addN=function(id){ if (M.NOTES[id] && notes.indexOf(id)<0) notes.push(id); }, delN=function(id){ var i=notes.indexOf(id); if (i>=0) notes.splice(i,1); };
+  var addI=function(id){ if (inv.indexOf(id)<0) inv.push(id); }, delI=function(id){ var i=inv.indexOf(id); if (i>=0) inv.splice(i,1); };
+  [['m2_f_saturday','m2_f_star'],['m2_f_clock','m2_f_midnight'],['m2_f_voice','m2_f_kiosk'],['m2_f_ninth','m2_f_promise'],['m2_building','m2_marko7']].forEach(function(r){ if (has(r[0])){ delN(r[0]); addN(r[1]); } });
+  if (has('m2_marko7')){ G.map=G.map||{}; G.map.neboder=true; }
+  ['m2_kids','m2_mali','m2_housebook','m2_lana','m2_drewtrams','m2_lana_teacher','s3_nada','s3_helper','s3_board','f2_memory','f2_room','f2_postcard','f2_missing','f2_rcm','f2_cameback','f2_whyabreise'].forEach(delN);
+  if (inv.indexOf('photo_m')>=0){ delI('photo_m'); addI('photo_full'); }
+  if (f['k2.f2.opened'] && inv.indexOf('photo_full')>=0) addN('f2_photo');
+  ['ticket_m','ticket_l','rcm'].forEach(delI);
+  var kuca=(G.rooms&&G.rooms.kuca)||{};
+  if (f['k2.f2.rcmRead'] || kuca.msgTaken){ if (!f['k2.f2.karta']) addI('karta_m'); f['k2.f2.karta']=true; addN('f2_karta'); }
+  ['k2.f2.memory','k2.f2.nadaOpen','k2.f2.lanaOpen','k2.f2.echoRoom','k2.lift.ninth','k2.f2.confess','k2.f2.vM','k2.f2.vL','k2.s3.nadaTried','k2.f2.rcmRead'].forEach(function(k){ delete f[k]; });
+  if (f['k2.epi.nada']){ f['k2.epi.dragica']=true; delete f['k2.epi.nada']; }
+  ['marko','mala'].forEach(function(w){ var p=G.pos&&G.pos[w]; if (p && p.room==='stan'){ p.room='haustor'; p.x=180; p.y=124; p.f='L'; } });
+  // letzte Nacht und Epilog: der Busbahnhof ist nicht mehr erreichbar, Bekirs Fall und die Dose gelten als erledigt
+  if (['k2_fin_n','k2_epi'].indexOf(G.phase)>=0){ f['k2.f2.bekirDone']=true; addN('f2_busnight'); addN('f2_tickets'); if (G.phase==='k2_fin_n' && !f['k2.f2.rideStart'] && !f['k2.f2.karta']) addI('karta_m'); f['k2.f2.karta']=true; if (f['k2.f2.rideStart']) f['k2.f2.shown']=true; } }
+M.k2Migrate=k2Migrate; M.K2_RULES=K2_RULES;
+M.MIGRATE=M.MIGRATE||[]; M.MIGRATE.push(k2Migrate);
+
 // ---------------------------------------------------------------- Kapitelstart
 M.startChapter2=async function(A){ var E=M.E; E.busy=true;
-  try{ var c=M.k2Carry(); M.setPhase('k2_pro'); A.G.malaOn=false; A.G.pos.marko={room:'stanica',x:60,y:124,f:'R'}; applyCarry(A,c);
+  try{ var c=M.k2Carry(); M.setPhase('k2_pro'); A.G.flags['k2.rules']=K2_RULES; A.G.malaOn=false; A.G.pos.marko={room:'stanica',x:60,y:124,f:'R'}; applyCarry(A,c);
     ['dzezva','mobitel','olovka'].forEach(function(i){ if (!A.has(i)) A.give(i); }); A.unlock('stanica');
     await M.kinoIntro(A,2,{kicker:'Kapitel 2',title:'Sarajevo',sub:'Prolog – Die Linie Drei',time:'Samstag, 19. November 2011 · Nachmittag',ms:5200});
     A.music('k2_bus');
@@ -79,7 +110,7 @@ M.canTravel=async function(A,L){ if (M.chapterOf(A.G)!==2) return travel1?travel
   if (p==='k2_pro_n' && L.id!=='kula' && L.id!=='pansion' && L.id!=='carsija'){ await A.m('Mitten in der Nacht? Die Stadt schläft. Nur das Lied von vorhin geht mir nicht aus dem Kopf.'); return false; }
   if (p==='k2_s3' && !f('k2.s3.called') && L.id!=='pansion'){ await A.m('Nicht, bevor ich mit Sanja gesprochen habe. Sonst verliere ich den Mut.'); return false; }
   if ((p==='k2_fin_n') && L.id!=='neboder'){ await A.g('Nicht dorthin. Heute Nacht fährt die Drei.'); return false; }
-  if (p==='k2_epi' && L.id!=='stanica' && L.id!=='neboder'){ await A.m('Heute nicht mehr. Nada wartet, und der Bus fährt bald.'); return false; }
+  if (p==='k2_epi' && L.id!=='stanica' && L.id!=='neboder'){ await A.m('Heute nicht mehr. Dragica wartet, und der Bus fährt bald.'); return false; }
   return true; };
 
 // ---------------------------------------------------------------- Mala: Gespräche (in Kapitel 2 aus 97_k2_mala.js)
@@ -113,13 +144,16 @@ M.k2StartFinale=async function(A){ if (A.flag('k2.f2.started')) return; A.setFla
 M.k2StartFinNight=async function(A){ if (A.flag('k2.f2.night')) return; A.setFlag('k2.f2.night'); await A.fade(8,1100); await card(A,'','Die letzte Fahrt der Drei','Mittwoch · Nacht',4200);
   A.phase('k2_fin_n'); A.music('k2_finale'); asMarko(A); await A.goto('neboder',{x:96,y:126,f:'L',noEnter:false}); A.save(); };
 M.k2StartEpilogue=async function(A){ if (A.flag('k2.epi.started')) return; A.setFlag('k2.epi.started'); await A.fade(8,1200); await card(A,'Epilog','Der erste Schnee','Donnerstag, 24. November · Morgen');
-  A.phase('k2_epi'); clean(A,['tramkarta_v','ticket_m','photo_stop','chisel','key_kuca','drawing','sweater','ashpage','key_shelter','km','olovka']); A.G.pos.marko={room:'neboder',x:300,y:126,f:'R'}; asMarko(A); await A.goto('neboder',{x:300,y:126,f:'R',noEnter:false}); A.save(); };
+  A.phase('k2_epi'); clean(A,['tramkarta_v','knjiga','photo_stop','chisel','key_kuca','drawing','sweater','ashpage','key_shelter','km','olovka']); A.G.pos.marko={room:'neboder',x:300,y:126,f:'R'}; asMarko(A); await A.goto('neboder',{x:300,y:126,f:'R',noEnter:false}); A.save(); };
 
 // ---------------------------------------------------------------- Ende des Kapitels
-M.CREDITS2=['DIE STILLEN','Kapitel 2: Sarajevo','','','Marko Vuković','Mala','','Tomaž Zupan, der um sieben kam','Ivan Barać, der zurückgeben wollte','Zora Marić, die die Namen bewahrte','und Alija, der Fahrscheine für später verkaufte','',
-  'Fikret · Senada · Hajra · Rade','Emina · Lejla · Šaćir · Nedžad','Jakob · Amra · Ilija · Milka','Dragica · Nada · Mirza · Sulejman','Selma · Damir · Fadila','','',
+M.CREDITS2=['DIE STILLEN','Kapitel 2: Sarajevo','','','Marko Vuković','Mala','','Tomaž Zupan, der um sieben kam','Ivan Barać, der zurückgeben wollte','Zora Marić, die die Namen bewahrte','Bekir Omerović, der seine letzte Fahrt zu Ende brachte','und Alija, der Fahrscheine für später verkaufte','',
+  'Fikret · Senada · Hajra · Rade','Emina · Lejla · Šaćir · Nedžad','Jakob · Amra · Ilija · Milka','Dragica · Mirza · Sulejman','Selma · Damir · Fadila','','',
   'Alle Bilder, Töne und Lieder','entstehen im Spiel selbst.','Die Orte sind Sarajevo nachempfunden.','Alle Figuren sind erfunden.','','',
   'Für alle, die in Kellern Schule hielten,','und für alle, die noch gesucht werden.','','','FORTSETZUNG','Kapitel 3: Mostar','','',''];
-M.endChapter2=async function(A){ M.GS.ended=true; try{ localStorage.setItem('mala.c2end',JSON.stringify({at:Date.now()})); }catch(e){} M.E.markChapterEnd(2);
+// Übergabe an Kapitel 3 (UMBAU_VERTRAG.md §3): Kapitel 2 schreibt mala.c2end selbst. confess und ana entfallen, bekir ist neu.
+M.storeC2End=function(G){ try{ G=G||M.GS; var d={ at:Date.now(), v:K2_RULES, whyMostar:G.flags['k2.epi.whyMostar']||'bridge', hajra:!!(G.seen&&G.seen['pansion:hjEpi']), father:!!G.flags['k2.i.father'], bekir:!!G.flags['k2.f2.bekirDone'], playMs:G.playMs||0 };
+  localStorage.setItem('mala.c2end',JSON.stringify(d)); }catch(e){} };
+M.endChapter2=async function(A){ M.GS.ended=true; M.storeC2End(A.G); M.E.markChapterEnd(2);
   if (await M.kinoOutro(A,2)) M.E.fade=0; else await A.fade(8,1400); M.E.fade=0; M.E.creditLines=M.CREDITS2; M.E.creditMusic='k2_end'; M.E.afterCredits=null; M.E.startCredits(); };
 })(M);

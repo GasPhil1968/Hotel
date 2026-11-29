@@ -69,7 +69,7 @@ const REOPEN_OK = {
 const STRAND_OF = { k1_gate: 'tor', k3_back: 'tor' };
 // Durchgehende Stränge: vom ersten bis zum letzten Thema soll immer eines offen sein (Prüfung D)
 const STRANDS = {
-  m1: 'Kapitel 2, Malas Spur: von Jakobs Foto bis „Lana Delić?“ läuft sie neben den Fällen her'
+  m1: 'Kapitel 2, Malas Spur: von Jakobs Foto bis zum Versprechen läuft sie neben den Fällen her (Kanon 11/2026)'
 };
 
 const SPECS = {
@@ -169,10 +169,9 @@ const SPECS = {
   s1h: () => P.talk('tomaz', /Kaserne/),
   s1i: () => [P.mala(), P.nact('cross', 'tomaz')],
   m1a: () => P.give('Rade', /Foto/),
-  m1b: (t) => /^Rade nach/.test(t) ? P.ask('Rade', 'm2_f_clock') : P.combine('m2_f_clock', 'm2_clocktower'),
+  m1b: () => P.combine('m2_photo', 'm2_clocktower'),
   m1b2: () => [P.go('Alipašino'), P.mala(), P.talk('alija')],
   m1d: (t) => /^Rade fragen/.test(t) ? P.talk('Rade', /November/) : P.combine('m2_ticket', 'm2_notrams'),
-  m1e: () => P.combine(),
   m1f: () => P.talk('_mala'),
   m1c: () => P.talk('_mala', /Dose/),
   s2a: () => [P.mala(), P.act('look', /Vitrine/)],
@@ -184,7 +183,6 @@ const SPECS = {
   s2g: () => [P.mala(), P.nact('cross', 'ivan')],
   i1: () => [P.act('use', 'Bank'), P.talk('_mala')],
   s3z: () => P.act('use', /Telefon/, /Sanja/),
-  s3a: (t) => /Hausbuch lesen/.test(t) ? P.act('read', 'Hausbuch') : P.combine('m2_split_register', 'm2_housebook'),
   s3b: (t, G) => /lauschen/.test(t) ? [P.mala(), P.act('listen', /Šehić/)] : P.talk('Šehić', /Schlüssel/, { ask: true }, P.note('s3_hanka')),
   s3b2: () => P.use(/Stahltür/, 'key_shelter'),
   s3c: () => P.skip('Zusammenspiel in zwei Räumen (Mala unten, Marko oben an der Klingel)'),
@@ -194,14 +192,17 @@ const SPECS = {
   s3h: () => [P.mala(), P.nact('cross', 'Zora')],
   f1: (t) => /Paketschalter/.test(t) ? P.talk('fadila', /Paket/) : [P.use(/Steckdose/, 'mobitel'), P.act('walk', /Tür/)],
   f1b: () => P.item('open', /Karton/),
-  f2: () => P.give('_mala', 'ticket_m'),
-  f3: (t) => /Lanas Zimmer/.test(t) ? [P.talk('Nada', /Lanas Zimmer/), P.act('read', /Postkarte/)] : P.give('Nada', /Foto/),
-  f4: (t) => /^Hajra/.test(t) ? P.talk('Hajra') : /Kohleherd oder das Wärmefach spüren/.test(t) ? [P.mala(), P.act('sense', /Herd|Wärmefach/)] : /Nachricht vom Roten Kreuz lesen/.test(t) ? P.item('read', 'rcm')
-    : /mit Nada besprechen/.test(t) ? P.talk('Nada', /Roten Kreuz/) : /Wärmefach mit dem Stemmeisen/.test(t) ? P.use(/Wärmefach/, 'chisel') : P.talk('Nedžad'),
-  f5: () => P.combine(),
-  f6: (t) => /Bank/.test(t) ? [P.room('carsija'), P.act('use', 'bench')] : /^An der Haltestelle/.test(t) ? [P.act('use', 'tram_stop'), P.use('validator', 'ticket_m'), P.use('validator', 'ticket_l')] : [P.talk('_mala', /Fahrschein/), P.act('use', 'tram_stop'), P.use('validator', 'ticket_m'), P.use('validator', 'ticket_l')],
-  f7: () => P.talk('_mala'),
-  e1: () => P.give('Nada', 'rcm'),
+  // Kanon 11/2026: Bekirs Fall, die Dose, Großmutters Küche, die letzte Drei mit Markos Schülerkarte
+  f2: () => [P.mala(), P.talk('bekir')],
+  f3: (t) => /Fahrtenbuch fragen/.test(t) ? [P.mala(), P.talk('bekir', /Fahrtenbuch/)] : /alten Büchern/.test(t) ? P.talk('fadila', /alten Bücher/) : /Buch in der Leiste lesen/.test(t) ? P.item('read', 'knjiga') : P.combine('f2_log', 'f2_book'),
+  f4: (t) => /ansprechen/.test(t) ? [P.mala(), P.ask('bekir', 'f2_home')] : /noch einmal geben/.test(t) ? P.talk('fadila', /alten Bücher/) : P.item('use', 'olovka', 'knjiga'),
+  f5: () => P.combine('f2_girl', 'm2_split_register'),
+  f5b: () => [P.mala(), P.act('sense', /Bus/)],
+  f6b: () => P.talk('_mala', /beide Fahrscheine/),
+  f7: (t) => /^Hajra/.test(t) ? P.talk('Hajra', /Schlüssel/) : /Kohleherd spüren/.test(t) ? [P.mala(), P.act('sense', /Herd/)] : /^Nedžad/.test(t) ? P.talk('Nedžad') : P.use(/Wärmefach/, 'chisel'),
+  f8: () => P.talk('_mala', /Fahren wir/),
+  f6: (t) => /Bank/.test(t) ? [P.room('carsija'), P.act('use', 'bench')] : /^An der Haltestelle/.test(t) ? [P.act('use', 'tram_stop'), P.talk('cab')] : P.talk('cab'),
+  e1: () => P.talk('Dragica'),
   e2: () => [P.talk('Fadila'), P.act('use', /Bus/)],
 
   // ================================================================ Kapitel 3: Mostar (15_hints_k3.js)

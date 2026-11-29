@@ -29,7 +29,6 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
   const arrangeSolve = async (ids) => { await D.until(s => s.overlay === 'arrange', 20000, 'Ordnen'); await D.page.waitForTimeout(120);
     await D.ev((want) => { const ov = M.E.overlay; if (ov.data.check(ov.ord ? ov.ord.map(k => ov.data.items[k].id) : ov.data.start.map(k => ov.data.items[k].id)).ok) throw new Error('Briefe schon geordnet'); ov.ord = want.map(id => ov.data.items.findIndex(it => it.id === id)); }, ids); await tapHit('go'); await D.drain(); };
   const glyphSolve = async () => { await D.until(s => s.overlay === 'glyphs', 20000, 'Schrift'); await D.page.waitForTimeout(120); await D.ev(() => { const ov = M.E.overlay; ov.rd = ov.data.words.map(w => w.map(c => c.k ? c.ok : -1)); }); await tapHit('go'); await D.drain(); };
-  const halvesSolve = async () => { await D.until(s => s.overlay === 'halves', 20000, 'Hälften'); await tapHit('sw'); await tapHit('p1'); await tapHit('go'); await D.until(s => s.overlay !== 'halves', 20000, 'zusammengelegt'); await D.drain(); };
   const mala = async () => D.switchTo('mala'); const marko = async () => D.switchTo('marko');
   const go = async (loc) => { if ((await room()) !== 'map') { throw new Error('nicht auf dem Stadtplan'); } await D.travel(loc); await D.drain(); };
   const toMap = async (exitId) => { await D.exit(exitId || 'exit'); await D.drain(); await at('map'); };
@@ -44,7 +43,7 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
     await D.act('use', 'validator', 'tramkarta'); await D.drain(); await inv('tramkarta_v'); await flag('k2.p1.rode'); await log('entwertet, Fahrt');
     await D.exit('door'); await D.drain(); await at('carsija'); await log('Baščaršija'); await shot('carsija');
     await D.act('talk', 'malaBench'); await D.drain(); await note('p2_bench');
-    await D.act('use', 'malaBench', 'tramkarta_v'); await D.drain(); await flag('k2.p2.back'); await note('m2_f_saturday'); await expect(await D.ev(() => M.GS.malaOn), 'Mala ist wieder da'); await log('Mala kommt mit (Splitter: Samstags)');
+    await D.act('use', 'malaBench', 'tramkarta_v'); await D.drain(); await flag('k2.p2.back'); await note('m2_f_star'); await expect(await D.ev(() => M.GS.malaOn), 'Mala ist wieder da'); await log('Mala kommt mit (Splitter: ein Stern)');
     await talk('rade', 'Ich suche Kovači', 'Auf Wiedersehen'); await note('p2_rade_ruza'); await log('Rade kennt Ruža');
     await toMap(); await go('pansion'); await at('pansion'); await shot('pansion');
     await talk('hajra', 'Kennen Sie diese Džezva', 'Danke, teta Hajra'); await note('p2_hajra'); await log('Ružas Džezva');
@@ -66,7 +65,7 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
     await D.act('read', 'workbench'); await D.drain(); await note('s1_date'); await note('s1_name'); await mala(); await D.act('sense', 'workbench'); await D.drain(); await note('s1_father'); await marko(); await log('Auftragsbuch 1972');
     await D.exit('exit'); await D.drain(); await toMap(); await go('ferhadija'); await D.exit('passage'); await D.drain(); await at('antikvarijat'); await shot('antik');
     await D.act('read', 'almanacs'); await D.drain(); await note('s1_sunset'); await comb('s1_twosevens', 's1_sunset', 's1_2316'); await log('Takvim: 23:16');
-    await D.act('use', 'photobox'); await D.drain(); await inv('photo_stop'); await note('m2_photo'); await D.act('use', '_mala', 'photo_stop'); await D.drain(); await note('m2_f_voice'); await log('Foto der Haltestelle, Splitter');
+    await D.act('use', 'photobox'); await D.drain(); await inv('photo_stop'); await note('m2_photo'); await D.act('use', '_mala', 'photo_stop'); await D.drain(); await note('m2_f_kiosk'); await log('Foto der Haltestelle, Splitter: der Kiosk');
     await D.exit('door'); await D.drain(); await toMap(); await go('carsija'); await D.exit('lane_kula'); await D.drain(); await D.exit('kafana_door'); await D.drain(); await at('kafana');
     await talk('sacir', 'Erinnern Sie sich an einen jungen Soldaten', 'Danke, Gospodine'); await note('s1_soldier'); await note('s1_closed');
     await comb('s1_closed', 's1_curfew', 's1_left'); await comb('s1_left', 's1_2316', 's1_missed'); await comb('s1_soldier', 's1_waited', 's1_both'); await log('Elf Minuten, beide haben gewartet');
@@ -84,18 +83,18 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
     await D.act('talk', 'tomaz'); await D.drain(); await D.pickNote('s1_campus'); await D.drain(); await D.pickNote('s1_twosevens'); await D.drain(); await flag('k2.s1.free'); await log('Die Kula schlägt sieben, Erkenntnis');
     await expect((await D.st()).active === 'mala', 'Mala aktiv'); await D.act('cross', 'tomaz'); await D.drain(); await D.choose('Ihre Hand'); await D.drain(); await at('limbo'); await shot('limbo_tomaz');
     await D.act('use', 'prop'); await D.drain(); await D.choose('auf sieben'); await D.drain(); await D.exit('arch'); await D.drain(); await at('kula');
-    await D.choose('Sie war da'); await D.drain(); await flag('k2.s1.done'); await note('m2_f_clock'); await log('Tomaž ist hinüber, Splitter: Uhr');
+    await D.choose('Sie war da'); await D.drain(); await flag('k2.s1.done'); await note('m2_f_midnight'); await log('Tomaž ist hinüber, Splitter: Mitternacht');
     await D.exit('exit'); await D.drain(); await toMap(); await go('pansion'); await D.act('use', 'bed'); await D.drain(); await expect(await phase() === 'k2_s2', 'Fall 2'); await log('Zweiter Fall');
     { await D.until(s => s.dlg && s.dlg.some(t => /Vielleicht/.test(t)), 15000, 'Vesna ruft an'); await D.choose('Diesmal schreibe ich'); await D.drain(); await log('Vesna ruft an (Kapitel-1-Figur)'); }
     // ================= MALAS SPUR I (MALA_ORDER=alt: erst Fall 2 und Zwischenspiel, die Spur erst im dritten Akt)
     const ALT = process.env.MALA_ORDER === 'alt';
     const spurI = async () => {
-    await go('carsija'); await talk('rade', 'Ihm das Foto zeigen', 'Auf Wiedersehen'); await note('m2_clocktower'); await note('m2_kids'); await comb('m2_f_clock', 'm2_clocktower', 'm2_building'); await log('Das Siebener');
+    await go('carsija'); await talk('rade', 'Ihm das Foto zeigen', 'Auf Wiedersehen'); await note('m2_clocktower'); await note('m2_stop'); await comb('m2_photo', 'm2_clocktower', 'm2_marko7'); await expect(await D.ev(() => !!M.GS.map.neboder), 'Alipašino Polje freigeschaltet'); await log('Da habe ich gewohnt: Alipašino Polje');
     await toMap(); await go('neboder'); await at('neboder'); await note('m2_marko7'); await shot('neboder');
-    await mala(); await talk('alija', 'Was habe ich zuletzt', '(Gehen.)'); await note('m2_alija'); await marko(); await log('Alija: zwei Fahrscheine');
-    await talk('_mala', 'Darf ich sehen, was in deiner Dose', 'Komm.'); await note('m2_ticket'); await comb('m2_kids', 'm2_marko7', 'm2_mali'); await log('Malas Fahrschein; ich war Mali');
+    await mala(); await talk('alija', 'Was habe ich bei Ihnen gekauft', '(Gehen.)'); await note('m2_alija'); await marko(); await log('Alija: zwei Fahrscheine');
+    await talk('_mala', 'Darf ich sehen, was in deiner Dose', 'Komm.'); await note('m2_ticket'); await log('Malas Fahrschein, darunter ein zweiter');
     await toMap(); await go('carsija'); await talk('rade', 'Fuhren im November', 'Auf Wiedersehen'); await note('m2_notrams'); await comb('m2_ticket', 'm2_notrams', 'm2_promise');
-    await D.act('talk', '_mala'); await D.drain(); await note('m2_f_ninth'); await log('Ein Versprechen; neunter Stock');
+    await D.act('talk', '_mala'); await D.drain(); await note('m2_f_promise'); await log('Ein Versprechen, nicht gehalten');
     await toMap(); };
     await toMap('door'); if (!ALT) await spurI();
     // ================= FALL 2: Die Leihfrist
@@ -124,9 +123,9 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
     await D.act('use', 'phone'); await D.drain(); await D.choose('Sanja'); await D.drain(); await D.choose('im Regal liegt ein Foto'); await D.drain(); await D.choose('Ja.'); await D.drain(); await flag('k2.s3.called'); await log('Sanja schickt den Karton');
     await toMap('door'); if (ALT) { await log('andere Reihenfolge: Malas Spur erst jetzt'); await spurI(); } await go('neboder'); await D.exit('haustor_door'); await D.drain(); await at('haustor'); await note('s3_dragica'); await shot('haustor');
     await talk('dragica', 'Wer wohnt hier noch', 'Was war im Keller', 'Kann ich das Hausbuch', 'Danke, teta Dragica'); await note('s3_zora');
-    await D.act('read', 'housebook'); await D.drain(); await note('m2_housebook'); await comb('m2_split_register', 'm2_housebook', 'm2_lana'); await log('Lana Delić?');
+    await D.act('read', 'housebook'); await D.drain(); await log('Hausbuch: siebter Stock, Vuković');
     await mala(); await D.exit('shelter_door'); await D.drain(); await at('skloniste'); await talk('zora', 'Was wollen Sie ihnen geben', 'Wo sind die Zeugnisse', '(Schweigen.)'); await note('s3_stamp'); await note('s3_roll');
-    await D.act('look', 'blackboard'); await D.drain(); await note('s3_board'); await comb('m2_split_chalk', 's3_board', 'm2_drewtrams'); await D.exit('exit'); await D.drain(); await at('haustor'); await log('Zora im Dunkeln');
+    await D.act('look', 'blackboard'); await D.drain(); await D.exit('exit'); await D.drain(); await at('haustor'); await log('Zora im Dunkeln');
     await D.act('listen', 'sehic_door'); await D.drain(); await note('s3_hanka'); await marko();
     await talk('sehic', 'Ich brauche den Schlüssel'); await D.choose('Nach etwas aus dem Notizbuch'); await D.drain(); await D.pickNote('s3_hanka'); await D.drain(); await D.choose('Sie haben den Keller zugesperrt'); await D.drain(); await D.choose('Auf Wiedersehen'); await D.drain(); await inv('key_shelter'); await log('Šehićs Schlüssel');
     await D.act('open', 'shelter_door'); await D.drain(); await flag('k2.s3.inShelter');
@@ -143,27 +142,27 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
     await D.exit('shelter_door'); await D.drain(); await D.act('use', 'desk', 'pecat'); await D.drain(); await flag('k2.s3.stamped'); await D.exit('exit'); await D.drain(); await log('gestempelt');
     await D.exit('exit'); await D.drain(); await toMap(); await go('carsija'); await talk('damir', 'Ihm das Klassenbuch zeigen'); await D.drain(); await flag('k2.s3.damir');
     await expect(await phase() === 'k2_s3_n', 'Nacht: die letzte Stunde'); await at('haustor'); await log('Damir kommt; Nacht'); await shot('haustor_n');
-    await D.exit('shelter_door'); await D.drain(); await at('skloniste'); await D.act('use', 'desk', 'dnevnik'); await D.drain(); await flag('k2.s3.free'); await note('m2_lore'); await note('m2_lana_teacher'); await log('Prisutna. Erkenntnis.');
+    await D.exit('shelter_door'); await D.drain(); await at('skloniste'); await D.act('use', 'desk', 'dnevnik'); await D.drain(); await flag('k2.s3.free'); await note('m2_lore'); await log('Prisutna (für Amina). Erkenntnis.');
     await D.act('cross', 'zora'); await D.drain(); await D.choose('Ihre Hand'); await D.drain(); await at('limbo'); await D.act('use', 'prop'); await D.drain(); await D.exit('arch'); await D.drain(); await at('skloniste'); await flag('k2.s3.done'); await log('Zora ist hinüber');
     await D.exit('exit'); await D.drain(); await D.exit('exit'); await D.drain(); await toMap(); await go('pansion'); await D.act('use', 'bed'); await D.drain(); await expect(await phase() === 'k2_fin', 'Finale'); await log('Finale');
-    // ================= FINALE: Malas Spur
+    // ================= FINALE: Malas Spur (Kanon 11/2026: Bekirs Fall, die Dose, Großmutters Küche)
     await D.act('use', 'socket', 'mobitel'); await D.drain(); await flag('k2.f2.charging'); await D.exit('door'); await D.drain(); await note('f2_parcel'); await log('SMS: Paket 4471');
-    await toMap('door'); await go('stanica'); await talk('fadila', 'Ich möchte ein Paket'); await inv('karton'); await D.item('open', 'karton'); await D.drain(); await inv('photo_m'); await inv('ticket_m'); await log('Der Karton aus Split ist offen');
-    await D.act('use', '_mala', 'ticket_m'); await D.drain(); await halvesSolve(); await note('f2_photo'); await note('f2_memory'); await log('Die zwei Hälften. Lana.');
-    await toMap(); await go('neboder'); await D.exit('haustor_door'); await D.drain(); await D.exit('stairs'); await D.drain(); await at('stan'); await shot('stan');
-    await talk('nada', 'Darf ich Lanas Zimmer'); await D.choose('Danke, Frau Delić'); await D.drain(); await flag('k2.f2.lanaOpen');
-    await D.act('read', 'postcard'); await D.drain(); await note('f2_postcard'); await talk('nada', 'Was ist mit Lana geschehen', 'Danke, Frau Delić'); await note('f2_missing'); await log('Lanas Zimmer, die Postkarte');
-    await D.exit('door'); await D.drain(); await D.exit('exit'); await D.drain(); await toMap(); await go('pansion'); await talk('hajra', 'Haben Sie noch einen Schlüssel', 'Danke, teta Hajra'); await inv('key_kuca');
+    await toMap('door'); await go('stanica'); await talk('fadila', 'Ich möchte ein Paket'); await inv('karton'); await D.item('open', 'karton'); await D.drain(); await inv('photo_full'); await note('f2_photo'); await log('Der Karton aus Split ist offen: das Foto, die Schülerkarte darauf');
+    await mala(); await talk('bekir', 'Darf ich Ihr Fahrtenbuch', 'Wer war in Ihrem Bus', '(Gehen.)'); await note('f2_bekir'); await note('f2_log'); await note('f2_girl'); await marko(); await log('Bekir am alten Bahnsteig: eine, die nicht fahren wollte');
+    await talk('fadila', 'Haben Sie noch die alten Bücher', 'Danke.'); await inv('knjiga'); await D.item('read', 'knjiga'); await D.drain(); await note('f2_book'); await comb('f2_log', 'f2_book', 'f2_home'); await log('Fadilas Buch: der Bus kam an, Bekir nicht');
+    await mala(); await ask('bekir', 'f2_home', '(Gehen.)'); await flag('k2.f2.bekirAsk'); await marko(); await log('Bekir will die Ankunft im Buch');
+    await D.item('use', 'olovka', 'knjiga'); await solve([1, 1, 2, 2]); await flag('k2.f2.entered'); await flag('k2.f2.bekirDone'); await log('Ankunft eingetragen und gestempelt: Bekirs Fahrt ist zu Ende');
+    await comb('f2_girl', 'm2_split_register', 'f2_bus'); await mala(); await D.act('sense', 'bus'); await D.drain(); await note('f2_busnight'); await note('f2_tickets'); await marko(); await log('Die Achtundvierzigste: Malas Busnacht, zwei Fahrscheine');
+    await toMap(); await go('pansion'); await talk('hajra', 'Haben Sie noch einen Schlüssel', 'Danke, teta Hajra'); await inv('key_kuca');
     await toMap('door'); await go('vratnik'); await D.act('open', 'ruza_gate'); await D.drain(); await at('kuca'); await shot('kuca');
-    await mala(); await D.act('sense', 'stove'); await D.drain(); await note('f2_oven'); await marko(); await D.act('use', 'compartment', 'chisel'); await D.drain(); await inv('rcm');
-    await D.item('read', 'rcm'); await D.drain(); await note('f2_rcm'); await comb('f2_rcm', 'f2_postcard', 'f2_cameback'); await comb('f2_cameback', 'm2_split_register', 'f2_whyabreise'); await log('Die Nachricht vom Roten Kreuz');
+    await mala(); await D.act('sense', 'stove'); await D.drain(); await note('f2_oven'); await marko(); await D.act('use', 'compartment', 'chisel'); await D.drain(); await inv('karta_m'); await note('f2_karta'); await log('Meine Schülerkarte aus dem Wärmefach');
     await D.exit('door'); await D.drain(); await D.choose('Heute Nacht'); await D.drain(); await expect(await phase() === 'k2_fin_n', 'letzte Nacht'); await at('neboder'); await log('Die letzte Fahrt'); await shot('neboder_n');
-    await talk('_mala', 'Gib mir deinen Fahrschein', 'Komm.'); await inv('ticket_l'); await D.act('use', 'tram_stop'); await D.drain(); await at('tramvaj');
-    await D.act('use', 'validator', 'ticket_m'); await D.drain(); await D.act('use', 'validator', 'ticket_l'); await D.drain(); await D.choose('Ich bin nicht gekommen'); await D.drain(); await flag('k2.f2.rideEnd'); await log('Beide entwertet, Geständnis');
+    await D.act('use', 'tram_stop'); await D.drain(); await at('tramvaj');
+    await D.act('talk', 'cab'); await D.drain(); await D.choose('Zuhören'); await D.drain(); await flag('k2.f2.rideEnd'); await log('Die Karte gezeigt; Malas Geständnis, Marko hört zu');
     await D.exit('door'); await D.drain(); await at('carsija'); await D.act('use', 'bench'); await D.drain(); await note('f2_bridge'); await expect(await phase() === 'k2_epi', 'Epilog'); await log('Die Leine zeigt nach Südwesten');
     // ================= EPILOG
-    await D.exit('haustor_door'); await D.drain(); await D.exit('stairs'); await D.drain(); await at('stan'); await D.act('use', 'nada', 'rcm'); await D.drain(); await D.choose('Brücke'); await D.drain(); await flag('k2.epi.nada'); await log('Nada: Bring sie mir nach Hause');
-    await D.exit('door'); await D.drain(); await D.exit('exit'); await D.drain(); await toMap(); await go('stanica'); await talk('fadila'); await D.choose('Hin und zurück'); await D.drain(); await inv('busticket2');
+    await D.exit('haustor_door'); await D.drain(); await at('haustor'); await talk('dragica'); await D.choose('Brücke'); await D.drain(); await flag('k2.epi.dragica'); await log('Dragica: Warum Mostar? Die Dose für Jasna');
+    await D.exit('exit'); await D.drain(); await toMap(); await go('stanica'); await talk('fadila'); await D.choose('Hin und zurück'); await D.drain(); await inv('busticket2');
     await D.act('use', 'bus'); await D.drain(); await D.until(s => s.dlg, 20000, 'letztes Gespräch'); await D.ev(() => M.TA.choose('Steigen wir ein'));
     for (let i = 0; i < 40; i++) { const s2 = await D.st(); if (s2.screen === 'credits' || s2.screen === 'title') break; if (s2.overlay) await D.ev(() => M.TA.closeOverlay()); await D.page.waitForTimeout(300); }
     await D.until(s => s.screen === 'credits' || s.screen === 'title', 60000, 'Abspann'); await expect(await D.flag('k2.epi.done'), 'Abfahrt'); await expect(await D.ev(() => !!localStorage.getItem('mala.c2end')), 'Kapitel 2 als beendet gemerkt'); await log('Abspann');
