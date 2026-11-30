@@ -17,3 +17,6 @@ __pycache__/
 # Mac-App: Bauordner und fertige ZIPs (zu groß für das Repository)
 desktop/.build/
 dist/mac/
+
+# Video ganzer Kapitel (zu groß für das Repository)
+design/k5_video/*.mp4
