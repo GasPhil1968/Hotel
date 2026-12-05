@@ -1,3 +1,13 @@
+DIE STILLEN – NACHTRAG 5. DEZEMBER 2026: GEGENSTAND IN DER HAND, BEIDE GESICHTER
+
+- Wer mit der Maus einen Gegenstand gewählt hat, sieht ihn jetzt am
+  Zeiger. Über dem Ziel steht der ganze Satz („Benutze … mit …“). Mit
+  einem Gegenstand in der Hand erscheint über Ausgängen kein Gehpfeil mehr.
+- Bei der Wahl der Antwort stehen beide Gesichter oben: wer fragt und wen
+  man fragt.
+- Hintergrund und Bilder: design/SPIELVIDEO_VERGLEICH.md.
+
+
 DIE STILLEN – NACHTRAG 5. DEZEMBER 2026: FIGUREN, SPRECHER, AUSGÄNGE
 
 - Randlicht: In dunklen Räumen bekommt Marko eine Lichtkante von der
