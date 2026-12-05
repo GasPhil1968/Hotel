@@ -241,7 +241,9 @@ var HS=[
 async function readRegister(A){ await A.doc({style:'register',title:'Popis smještenih osoba · Hotel Palma · 1993',w:252,lines:['Soba 28 · Hodžić, Emina, 44 · Doboj · 03.10.1993','Soba 28 · Hodžić, Amar, 9 · Doboj · 03.10.1993','Soba 29 · Kovačević, Ruža, 71 · Bugojno · 17.10.1993','Soba 30 · Begić, Senad, 38 · Zenica · 02.11.1993','Soba 31 · …ić, L(?), 17 · Sarajevo · dolazak 28.11.1993 · odlazak: —','Soba 32 · Marić, Ana, 6 · Mostar · 05.12.1993'],faded:[4]});
   if (!A.hasNote('m_register')){ A.note('m_register'); await A.m('Zimmer 31. Ein Name, vom Wasser fast ausgelöscht. „…ić, L., siebzehn, Sarajevo. Ankunft 28.11.1993.“ Abreise: nichts.'); }
   if (A.malaHere()){ await A.g('Hör auf zu lesen.'); await A.m('Mala …'); await A.g('Es gibt viele Mädchen aus Sarajevo. Viele mit L.'); } }
-M.room('palma',{ name:'Hotel Palma', scape:'palma', music:function(GS){ return GS.phase==='c3_night'?'case3':'case3'; },
+M.room('palma',{ name:'Hotel Palma', scape:'palma',
+  // Randlicht (Trailer-Vergleich 12/2026): die Leselampe auf dem Lesetisch wärmt die Kante der Figuren, die ihr zugewandt ist; nachts das Fenster kalt
+  rims:function(S,GS,tod){ if (tod==='day') return null; return [{x:160,y:96,R:260,k:1.2,col:'w'},{x:295,y:30,R:150,k:0.55,col:'c'}]; }, music:function(GS){ return GS.phase==='c3_night'?'case3':'case3'; },
   actors:function(S,GS){ var L=[]; if (ljerkaUp(GS)){ var p=M.apos('palma','ljerka',[92,112,'F']); L.push({id:'ljerka',ch:'ljerka',x:p[0],y:p[1],f:p[2]||'F',name:'Ljerka'}); }
     if (brunoInLodge(GS)){ var b=M.apos('palma','bruno',[52,108,'F']); L.push({id:'bruno',ch:'bruno',x:b[0],y:b[1],f:b[2]||'F',name:'Bruno',ghost:true,reveal:true,idle:'porter',talk:'porterTalk',anchor:function(){ var q=M.spot('palma','bell'); return [q[0]+(q[2]>>1),q[1]+(q[3]>>1)]; }}); }
     if (GS.flags['c3.woke'] && !GS.flags['c3.ljerkaUp']){ var n=M.apos('palma','ljerkaNight',[96,116,'F']); L.push({id:'ljerkaNight',ch:'ljerkaNight',x:n[0],y:n[1],f:n[2]||'F',name:'Ljerka'}); }

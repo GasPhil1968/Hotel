@@ -1,3 +1,15 @@
+DIE STILLEN – NACHTRAG 5. DEZEMBER 2026: FIGUREN, SPRECHER, AUSGÄNGE
+
+- Randlicht: In dunklen Räumen bekommt Marko eine Lichtkante von der
+  nächsten Lampe (warm) oder vom Fenster (kühl). Zuerst in der Lobby des
+  Hotel Palma bei Nacht. Er verschwindet nicht mehr im Hintergrund.
+- Sprechermarke: Über der Figur, die gerade spricht, blinkt eine kleine
+  Marke in ihrer Farbe. Kasten und Porträt bleiben, wo sie waren.
+- Ausgänge: Mit der Maus wird der Zeiger über einem Ausgang zum Pfeil in
+  Gehrichtung. Auf Touch ändert sich nichts.
+- Hintergrund und Bilder: design/TRAILER_VERGLEICH.md.
+
+
 DIE STILLEN – NACHTRAG 29. NOVEMBER 2026: WARUM MOSTAR
 
 - Marko fährt nach Mostar, weil Mala es will, nicht wegen eines

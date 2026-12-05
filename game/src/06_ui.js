@@ -97,6 +97,9 @@ function drawScene(){ var r=E.rebuildIfDirty(), bg=r.bg, room=E.room, S=M.RS(roo
       if (gst){ gst.alpha*=(o.alpha===undefined?1:o.alpha); drawGhost(a,p,f,sx,a.y-lift,gst); if (isM && !ghostView) malaMotes(sx,a.y-lift,gst.alpha); return; }
       if (k3pm){ o.mask=amask; o.mv=1; }
       if (k3L){ var LA=M.k3LightsAt(a.x,a.y); if (LA && LA.length) o.rim=LA.map(function(q){ return {lx:q.l.x-cx+ox,ly:q.l.y,s:q.s,col:q.l.col}; }); }
+      else if (room.rims){ var RL=null; try{ RL=room.rims(S,gs,tod); }catch(e){ RL=null; }   // Randlicht (Trailer-Vergleich 12/2026): Figuren lösen sich im Dunkeln von der Wand, Licht von der Seite der Lampe
+        if (RL && RL.length){ var rr=[]; RL.forEach(function(l){ var dx=l.x-a.x, dy=(l.y-(a.y-24))*1.2, d=Math.sqrt(dx*dx+dy*dy); if (d>=l.R) return; var st=l.k*(1-d/l.R); if (st>=0.12) rr.push({lx:l.x-cx+ox,ly:l.y,s:st,col:l.col}); });
+          if (rr.length) o.rim=rr.sort(function(p1,p2){ return p2.s-p1.s; }).slice(0,2); } }
       M.drawPose(fb,sx,a.y-lift,p,f,a.ch,o);
       if (p.um>=3 && M.umAnchor){ var ua=M.umAnchor(p,a.ch), sc=a.scale||1; if (ua){ var ux=sx+(f==='L'?-ua.x:ua.x)*sc; M.RAIN_SHIELD.push([ux-(ua.R+1)*sc,a.y-lift+(ua.y-1)*sc,ux+(ua.R+1)*sc,a.y-lift+1]); } } }
     else if (l.print) drawPrint(l.print,view);
@@ -375,7 +378,7 @@ function drawSpeechBust(sp,pr,noText){ var o=sp.opt||{}, a=pr.a, col=o.color!==u
   var px=right?W-4-PW:4, lh=10, song=!!o.song, tw=W-PW-30-(song?12:0), lines=M.wrap(sp.text,tw), gls=(song&&o.gloss)?M.wrap(o.gloss,tw):[], bx0=right?4:PW+10, bx1=right?W-PW-10:W-4, by0=6, by1=by0+(lines.length+gls.length)*lh+9;
   var bw=0; lines.concat(gls).forEach(function(l){ bw=Math.max(bw,M.textWidth(l)); }); var boxW=Math.min(bx1-bx0,bw+14+(song?12:0)); if (right) bx1=bx0+boxW; else bx1=bx0+boxW;
   var talking=E.gt()-sp.at<Math.min(4500,sp.text.length*55+250), variant=talking?((Math.floor(E.gt()/140)%2)?'o':'n'):idleVariant(0);
-  drawBust(pr.ch,px,4,variant,right); if (noText) return;
+  drawBust(pr.ch,px,4,variant,right); speakerMark(a,col); if (noText) return;
   var gh=M.PORTRAIT_GHOSTS&&M.PORTRAIT_GHOSTS[pr.ch], frame=pr.ch==='mala'?P.x4:(gh?P.v4:P.s6);
   fb.rect(bx0,by0,bx1-bx0,by1-by0,P.k0); fb.hl(bx0,bx1-1,by0,frame); fb.hl(bx0,bx1-1,by1-1,frame); fb.vl(bx0,by0,by1-1,frame); fb.vl(bx1-1,by0,by1-1,frame);
   // gesungene Zeile (97_k3_auftritt.js): zwei kleine Noten wippen am Rand, darunter gedämpft die Übersetzung
@@ -384,6 +387,12 @@ function drawSpeechBust(sp,pr,noText){ var o=sp.opt||{}, a=pr.a, col=o.color!==u
   if (o.phone) M.text(fb,'☎',right?bx0+2:bx1-10,by1-1,frame);   // Hörer-Zeichen an der Unterkante: die Stimme kommt aus dem Telefon
   if (E.tapText() && E.busy && E.gt()>=sp.until && (Math.floor(E.gt()/400)%2)){ var ix=bx1-6, iy=by1-6; for (var t=0;t<3;t++) fb.hl(ix-2+t,ix+2-t,iy+t,frame); } }
 
+// Sprechermarke (Trailer-Vergleich 12/2026): Im Vergleichstrailer steht der Satz über dem Kopf des Sprechers. Unser Brustbild bleibt oben in der
+// Ecke; damit man trotzdem im Bild sieht, wer spricht, wippt über dem Kopf der sprechenden Figur ein kleiner Winkel in der Farbe ihrer Sätze.
+function speakerMark(a,col){ if (!a || !E.actorShown(a) || !E.room || E.k3close || E.overlay) return; var p=speakerPos(a.id); if (!p) return;
+  var x=p[0], y=p[1]+5+((Math.floor(E.gt()/260)%2)?1:0); if (x<3||x>W-4||y<3||y>=SH-4) return;
+  for (var r=0;r<3;r++){ for (var i=-(3-r);i<=3-r;i++){ fb.px(x+i,y+r-1,P.k0); } }   // dunkler Rand, damit der Winkel auf hellem und dunklem Grund steht
+  for (var r2=0;r2<2;r2++){ for (var j=-(2-r2);j<=2-r2;j++) fb.px(x+j,y+r2-1,col); } fb.px(x,y+1,col); }
 // ---------------------------------------------------------------- Sprechtext
 function speakerPos(who){ var a=E.ACT[who]; if (a && E.actorShown(a) && E.room){ return [Math.round(a.x)-Math.round(E.camX), Math.round(a.y)-(a.speechY||(a.idle&&/sit|mend|cards|guitar/.test(a.idle)?40:54))]; } return null; }
 function drawSpeech(){ var sp=E.speech; if (!sp) return;
@@ -767,7 +776,17 @@ E.startCredits=function(){ E.screen='credits'; E.creditsAt=E.gt(); M.music(E.cre
 var busyAt=0; function hudRest(){ if (!E.busy||E.dlg||E.overlay||E.menu||E.screen!=='game'){ busyAt=0; return; } if (!busyAt) busyAt=E.gt(); if (E.gt()-busyAt<900) return;
   for (var i=SH*W;i<W*H;i++) fb.d[i]=M.DN[fb.d[i]]; }
 function drawCursor(){ if (!pointer.show||pointer.touch||(WIDE&&pointer.y>=1000)) return; var x=Math.round(pointer.x), y=Math.round(pointer.y), c=hover||hoverUI?((Math.floor(E.gt()/140)%2)?(isG()?P.x5:P.y4):P.s6):(isG()?P.x3:P.y3); if (E.busy&&E.screen==='game'&&!E.dlg) c=P.k2;
+  var ex=null; if (hover && hover.id && !hover.item && !E.dlg && !E.menu && E.room && pointer.y<SH){ try{ ex=uiExit(hover); }catch(e){ ex=null; } }
+  if (ex){ var d=exitDir(hover); exitArrow(x,y,d,c); return; }   // Trailer-Vergleich 12/2026: Ausgänge erkennt man am Zeiger, nicht erst am Namen
   for (var i=2;i<=5;i++){ fb.px(x-i,y,c); fb.px(x+i,y,c); fb.px(x,y-i,c); fb.px(x,y+i,c); } }
+// Richtung eines Ausgangs: aus hs.exitDir, sonst aus der Lage im Bild (Rand links/rechts, unten = zurück, sonst hinein)
+function exitDir(hs){ if (hs.exitDir) return hs.exitDir; var r=hs.r||[0,0,0,0], cx=r[0]+r[2]/2-Math.round(E.camX), cy=r[1]+r[3]/2;
+  if (cx<56) return 'L'; if (cx>W-56) return 'R'; if (cy>SH-26) return 'D'; return 'U'; }
+// Pfeil 9 × 9 mit dunklem Rand, Spitze am Zeigerpunkt
+function exitArrow(x,y,d,c){ var pts=[]; for (var k=0;k<5;k++){ for (var w=-k;w<=k;w++) pts.push([k,w]); } for (var t=0;t<4;t++){ pts.push([5+t,-1]); pts.push([5+t,0]); pts.push([5+t,1]); }
+  function tr(p){ var a=p[0], b=p[1]; if (d==='R') return [x-a,y+b]; if (d==='L') return [x+a,y+b]; if (d==='D') return [x+b,y-a]; return [x+b,y+a]; }
+  pts.forEach(function(p){ var q=tr(p); for (var oy=-1;oy<=1;oy++) for (var ox2=-1;ox2<=1;ox2++){ var X=q[0]+ox2, Y=q[1]+oy; if (X>=0&&Y>=0&&X<W&&Y<H) fb.px(X,Y,P.k0); } });
+  pts.forEach(function(p){ var q=tr(p); if (q[0]>=0&&q[1]>=0&&q[0]<W&&q[1]<H) fb.px(q[0],q[1],c); }); }
 function applyFade(){ var n=Math.round(E.fade); if (n===0) return; var tb=n<0?M.UP:M.DN, m=Math.abs(n); for (var i=0;i<fb.d.length;i++){ var c=fb.d[i]; for (var k=0;k<m;k++) c=tb[c]; fb.d[i]=c; } if (n<=-7){ for (var j=0;j<fb.d.length;j++) if (bayer(j%W,(j/W)|0)<(m-6)/3) fb.d[j]=P.l1; } }
 // Stempel (Schluss gezogen, Treffer im Kreuzverhör): fällt in 120 ms, liegt, blendet gerastert aus; dumpfer Ton (04_audio.js „stamp“)
 M.stampFx=function(t){ E.stampFx={t:t,at:E.gt()}; M.sfx('stamp'); };
