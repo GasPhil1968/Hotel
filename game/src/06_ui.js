@@ -253,7 +253,15 @@ function drawSwitch(){ var g=GS(), c=ui(), x=SW_X, y=INV_Y-1, w=SW_W, h=SLOT_H+2
   M.text(fb,lab2,x+Math.floor((w-M.textWidth(lab2))/2),y+h-10,!shown?P.s3:(!avail?P.k2:(hot?c.hi:(other==='mala'?P.x4:P.y3)))); }
 function arrowH(x,y,left,on,hot){ var c=ui(), col=on?(hot?c.hi:c.tx):c.dim; for (var i=0;i<6;i++){ var xx=left?x+i:x-i; fb.vl(xx,y-i,y+i,col); } }
 // Satzzeile: mit dem Finger steht der Name nur, solange er liegt; nie „Benutze X mit X“
-function sentence(){ var v=E.pending?'Benutze':'', h=hover; if (h && ((pointer.touch&&!pointer.down) || (h.item&&h.item===E.pending))) h=null; var hn=h?E.nameOf(h):''; if (E.pending){ var pn=M.ITEMS[E.pending].name; return 'Benutze '+pn+' mit '+(hn||'…'); } return hn; }
+// Redesign 2: Gegenstand, Ziel und Handlung als natürlicher Satz – „Tanzfoto Bruno zeigen“, „Kurbel mit Grammofon kombinieren“,
+// „Schlüssel mit Schublade benutzen“ (vorher immer „Benutze X mit Y“). Figuren bekommen „zeigen“, Gegenstände im Inventar „kombinieren“.
+function useLabel(id,h,other){ var it=M.ITEMS[id]; if (!it) return ''; var a=it.name;
+  if (!other && h && h.item) other=h.item; if (other && other!==id && M.ITEMS[other]) return a+' mit '+M.ITEMS[other].name+' kombinieren';
+  var n=(h && !h.item)?E.nameOf(h):''; if (!n) return a+' mit … benutzen';
+  if (h.npc || h===E.MALA_HS || h===E.MARKO_HS) return a+' '+n+' zeigen';
+  return a+' mit '+n+' benutzen'; }
+M.useLabel=useLabel;
+function sentence(){ var h=hover; if (h && ((pointer.touch&&!pointer.down) || (h.item&&h.item===E.pending))) h=null; if (E.pending) return useLabel(E.pending,h); return h?E.nameOf(h):''; }
 
 // ---------------------------------------------------------------- Verb-Menü (nur Verben, die etwas bewirken)
 var POP_RH=13;
@@ -335,13 +343,13 @@ function idleVariant(seed){ return ((E.gt()+seed)%4300)<120?'b':'n'; }
 // schon gefragt sind (Punkt), „fresh“ beim Fragen nach dem Notizbuch: seit dem letzten Mal sind neue Notizen dazugekommen (Pfeil in Bernstein).
 function optState(o,talk,list){ var g=GS(); if (o.bye) return '';
   if (o.ask){ var k=g.seen['askN:'+((E.conv&&E.conv.npc)||(E.room&&E.room.id))]; return (k!==undefined && E.shownNotes && E.shownNotes()>k)?'fresh':''; }
-  if (!talk||o.noGray) return ''; if (g.seen['ask:'+o.t]) return 'asked';
-  return list.some(function(q){ return !q.bye&&!q.noGray&&!q.ask&&g.seen['ask:'+q.t]; })?'new':''; }
+  if (!talk||o.noGray) return ''; if (g.seen['ask:'+(o.sk||o.t)]) return 'asked';
+  return list.some(function(q){ return !q.bye&&!q.noGray&&!q.ask&&g.seen['ask:'+(q.sk||q.t)]; })?'new':''; }
 M.convSide=function(){ var pa=convPartner(), me=E.ACT[GS().active]; if (!pa) return null; return (!me||pa.x>=me.x)?'R':'L'; };
 function dlgBye(){ if (!E.dlg) return -1; for (var i=E.dlg.opts.length-1;i>=0;i--) if (E.dlg.opts[i].bye) return i; return -1; }
 // während der Auswahl: oben das Gegenüber, unten die Liste der Sätze
 function drawConv(){ if (!convOn()) return; if (!E.dlg) return; var pa=convPartner();
-  if (pa && !E.speech){ var right=true, me=E.ACT[GS().active]; if (me) right=pa.x>=me.x; drawBust(pa.ch,right?W-4-PW:4,4,idleVariant(1700),right);
+  if (pa && !E.speech){ var right=true, me=E.ACT[GS().active]; if (me) right=pa.x>=me.x; drawBust(pa.ch,right?W-4-PW:4,4,(M.portraitMood?M.portraitMood(pa.ch,pa.mood):'')+idleVariant(1700),right);
     // Spielvideo-Vergleich 12/2026 (7:28): Während man wählt, stehen beide Gesichter oben – wer fragt und wen man fragt, jeweils auf seiner Seite
     if (me && me!==pa && E.actorShown(me)) drawBust(me.ch,right?4:W-4-PW,4,idleVariant(300),!right); }
   if (LISTH){ SUBW.dlg=E.dlg; E.dlg.lay=null; if (!WIDE) fb.rect(0,SH,W,H-SH,P.k0); return; }   // Liste als HTML (07_subs.js): Untertitelschicht oder Fingereingabe (T05); Leiste darunter dunkel
@@ -395,10 +403,12 @@ function drawSpeechBust(sp,pr,noText){ var o=sp.opt||{}, a=pr.a, col=o.color!==u
       pick(a.id==='marko'||a.id==='mala'); if (!other) pick(false); }
     right=other?(a.x>other.x):((a.x-E.camX)>W/2); }
   else if (o.phone){ var mk=E.ACT.marko; right=!(mk && E.actorShown(mk) && (mk.x-E.camX)>W/2); }   // am Telefon: gegenüber von Marko
+  // Redesign 2: das Brustbild verdeckt nie die Figur, die gerade spricht oder handelt – steht sie am Rand darunter, wechselt es die Seite
+  if (a && E.actorShown(a) && a.y-50<4+PH){ var asx=a.x-E.camX, L0=right?W-4-PW:4; if (asx>L0-10 && asx<L0+PW+10) right=!right; }
   var px=right?W-4-PW:4, lh=10, song=!!o.song, tw=W-PW-30-(song?12:0), lines=M.wrap(sp.text,tw), gls=(song&&o.gloss)?M.wrap(o.gloss,tw):[], bx0=right?4:PW+8, bx1=right?W-PW-8:W-4, by0=8, by1=by0+(lines.length+gls.length)*lh+9;
   // Redesign 12/2026 (Vergleichsvideo 5:07/6:20): Der Satz steht direkt am Gesicht des Sprechers – vorher stand ein kurzer Satz am anderen Bildrand
   var bw=0; lines.concat(gls).forEach(function(l){ bw=Math.max(bw,M.textWidth(l)); }); var boxW=Math.min(bx1-bx0,bw+14+(song?12:0)); if (right) bx0=bx1-boxW; else bx1=bx0+boxW;
-  var talking=E.gt()-sp.at<Math.min(4500,sp.text.length*55+250), variant=talking?((Math.floor(E.gt()/140)%2)?'o':'n'):idleVariant(0);
+  var talking=E.gt()-sp.at<Math.min(4500,sp.text.length*55+250), variant=talking?((Math.floor(E.gt()/140)%2)?'o':'n'):idleVariant(0); if (a && M.portraitMood) variant=M.portraitMood(pr.ch,a.mood)+variant;
   drawBust(pr.ch,px,4,variant,right); speakerMark(a,col); if (noText) return;
   var gh=M.PORTRAIT_GHOSTS&&M.PORTRAIT_GHOSTS[pr.ch], frame=pr.ch==='mala'?P.x4:(gh?P.v4:P.s6);
   // durchscheinender Streifen (die Szene bleibt dahinter zu ahnen), am Gesicht eine Kante in der Farbe des Sprechers – kein geschlossener Rahmen
@@ -427,7 +437,19 @@ function speakerMark(a,col){ if (!a || !E.actorShown(a) || !E.room || E.k3close 
 function speakerPos(who){ var a=E.ACT[who]; if (a && E.actorShown(a) && E.room){ return [Math.round(a.x)-Math.round(E.camX), Math.round(a.y)-(a.speechY||(a.idle&&/sit|mend|cards|guitar/.test(a.idle)?40:54))]; } return null; }
 function drawSpeech(){ var sp=E.speech; if (!sp) return;
   if (SUBS && !E.overlay){ SUBW.sp=sp; var pr0=(sp.opt&&sp.opt.voice)?null:speechPortrait(sp); if (pr0) drawSpeechBust(sp,pr0,true); return; }   // Satz in der Untertitelschicht
-  if (sp.opt&&sp.opt.voice) return drawSpeechVoice(sp); var pr=speechPortrait(sp); if (pr) return drawSpeechBust(sp,pr); return drawSpeechPlain(sp); }
+  if (sp.opt&&sp.opt.from) return drawSpeechAt(sp); if (sp.opt&&sp.opt.voice) return drawSpeechVoice(sp); var pr=speechPortrait(sp); if (pr) return drawSpeechBust(sp,pr); return drawSpeechPlain(sp); }
+// Redesign 2 (Vergleichsvideo 3:30/4:42): Wer nicht zu sehen ist – hinter einer Tür, einem Vorhang, im Nebenraum –, spricht dort, wo die Stimme
+// herkommt: kleiner Kasten mit Spitze zur Quelle, ohne Brustbild. opt.from = Hotspot-ID oder [x,y] in Raumkoordinaten.
+function drawSpeechAt(sp){ var o=sp.opt, ax, ay, top;
+  if (Array.isArray(o.from)){ ax=o.from[0]; ay=o.from[1]; top=ay; }
+  else { var h=E.room&&E.room.hotspots.find(function(q){ return q.id===o.from; }), r=h&&E.hsRect?E.hsRect(h):null; if (!r) return drawSpeechVoice(sp); ax=r[0]+r[2]/2; ay=r[1]+r[3]/2; top=r[1]; }
+  ax=Math.round(ax-E.camX); var col=o.color!==undefined?o.color:P.l0, lines=M.wrap(sp.text,128), lh=10, bw=0; lines.forEach(function(l){ bw=Math.max(bw,M.textWidth(l)); });
+  var w=bw+10, h2=lines.length*lh+5, x0=Math.max(2,Math.min(W-2-w,ax-(w>>1))), y0=Math.round(top)-h2-7; if (y0<2) y0=Math.min(SH-h2-2,Math.round(ay)+10);
+  var below=y0>ay; fb.rect(x0,y0,w,h2,P.k0); fb.hl(x0,x0+w-1,y0,col); fb.hl(x0,x0+w-1,y0+h2-1,P.k1);
+  var tx=Math.max(x0+4,Math.min(x0+w-5,ax)); for (var q=0;q<4;q++){ var yy=below?y0-1-q:y0+h2+q; fb.hl(tx-3+q,tx+3-q,yy,q===0?P.k0:(below?P.k0:col)); }
+  var t=E.gt(), shake=(t-sp.at<350)?Math.round(Math.sin(t/30)):0;   // die Stimme setzt hörbar ein: kurzes Zittern
+  lines.forEach(function(l,i){ M.text(fb,l,x0+5+shake,y0+3+i*lh,col); });
+  if (E.tapText() && E.busy && E.gt()>=sp.until && (Math.floor(E.gt()/400)%2)){ var ix=x0+w-6, iy=y0+h2-6; for (var q2=0;q2<3;q2++) fb.hl(ix-2+q2,ix+2-q2,iy+q2,col); } }
 function drawSpeechVoice(sp){ var lines=M.wrap(sp.text,230), lh=10, top=12, t=E.gt(), bw=0; lines.forEach(function(l){ bw=Math.max(bw,M.textWidth(l)); });
   var x0=160-(bw>>1)-8, x1=160+(bw>>1)+8, y0=top-5, y1=top+lines.length*lh+3;
   for (var y=Math.max(0,y0);y<=Math.min(SH-1,y1);y++) for (var x=Math.max(0,x0);x<=Math.min(W-1,x1);x++){ var e=Math.min(x-x0,x1-x,y-y0,y1-y); if (e<0) continue; if (bayer(x,y)<Math.min(1,e/5)*0.85){ var k=y*W+x; fb.d[k]=M.DN[M.DN[M.DN[fb.d[k]]]]; } }
@@ -716,7 +738,7 @@ function drawPending(){ if (!pendingOn()) return;
   if (pointer.touch||!pointer.show||(WIDE&&pointer.y>=1000)) return;
   var it=M.ITEMS[E.pending], ic=iconOf(E.pending), x=Math.round(pointer.x)+missDx(E.pending), y=Math.round(pointer.y);
   if (pointer.y<SH){ var ix=Math.min(W-ic.w-1,x+6), iy=Math.min(SH-ic.h-1,y+5); fb.blit(ic,ix,iy);
-    if (hover && !hover.item){ var t=E.nameOf(hover); if (t){ var lab='Benutze '+it.name+' mit '+t, lw=M.textWidth(lab), lx=Math.max(2,Math.min(W-2-lw,x-(lw>>1))), ly=y-17; if (ly<2) ly=y+ic.h+8; M.text(fb,lab,lx,ly,P.l0,P.k0); } } } }
+    if (hover && !hover.item){ var t=E.nameOf(hover); if (t){ var lab=useLabel(E.pending,hover), lw=M.textWidth(lab), lx=Math.max(2,Math.min(W-2-lw,x-(lw>>1))), ly=y-17; if (ly<2) ly=y+ic.h+8; M.text(fb,lab,lx,ly,P.l0,P.k0); } } } }
 function drawReveal(){ if (!reveal) return; if (E.gt()-reveal.at>REVEAL_MS||E.busy||E.dlg||E.overlay||E.menu||E.screen!=='game'||!E.room||E.room.noVerbs){ reveal=null; return; }
   var cx0=Math.round(E.camX), k=(E.gt()-reveal.at)/REVEAL_MS; if (k>0.85&&!M.reduceMotion()&&(Math.floor(E.gt()/90)%2)) return; var g=isG(), S=M.RS(E.room.id), list=[];
   E.room.hotspots.forEach(function(h){ if (h.vis&&!h.vis(S,GS())) return; if (h.who==='m'&&g) return; if (h.who==='g'&&!g) return; var r=E.hsRect(h); if (!r) return; if (!E.hsLit(h,r)) return; if (r[2]*r[3]>W*SH*0.25||h.noReveal) return;
@@ -841,8 +863,8 @@ function drawMsg(){ drawStamp(); if (!E.msg||E.gt()>E.msg.until||E.menu) return;
     if (show) M.text(fb,show,x0,y+i*9,E.msg.note?(isG()?P.x5:P.y4):P.s6); });
   if (pen) penAt(pen[0],pen[1]); }
 function drawDrag(){ if (!drag||!drag.on||(WIDE&&pointer.y>=1000)) return; var it=M.ITEMS[drag.id], ic=iconOf(drag.id); var x=Math.round(pointer.x), y=Math.round(pointer.y), ix=x-(ic.w>>1), iy=y-ic.h-8; fb.blit(ic,ix,iy);
-  var tgt=null; if (pointer.y<SH && hover && !hover.item) tgt=E.nameOf(hover); else { var u=uiAt(pointer.x,pointer.y); if (u&&u[0]==='i'){ var o=invList()[+u.slice(2)]; if (o&&o!==drag.id) tgt=M.ITEMS[o].name; } }
-  var lab=tgt?('Benutze '+it.name+' mit '+tgt):it.name, lw=M.textWidth(lab), lx=Math.max(2,Math.min(W-2-lw,x-(lw>>1))), ly=Math.max(2,iy-11); M.text(fb,lab,lx,ly,tgt?P.l0:P.s4,P.k0); }
+  var tgt=null, lab=it.name; if (pointer.y<SH && hover && !hover.item){ tgt=E.nameOf(hover); if (tgt) lab=useLabel(drag.id,hover); } else { var u=uiAt(pointer.x,pointer.y); if (u&&u[0]==='i'){ var o=invList()[+u.slice(2)]; if (o&&o!==drag.id){ tgt=M.ITEMS[o].name; lab=useLabel(drag.id,null,o); } } }
+  lab=lab||it.name; var lw=M.textWidth(lab), lx=Math.max(2,Math.min(W-2-lw,x-(lw>>1))), ly=Math.max(2,iy-11); M.text(fb,lab,lx,ly,tgt?P.l0:P.s4,P.k0); }
 M.renderFrame=function(){ SUBS=!!(M.subsOn&&M.subsOn()); LISTH=SUBS||!!(M.listHtml&&M.listHtml()); SUBW.sp=null; SUBW.dlg=null;
   if (E.screen==='intro'){ if (!(M.drawIntro && M.drawIntro(fb)) && E.screen==='title') drawTitle(); }   // Intro vor dem Titel (89_intro.js); am Ende schaltet es selbst auf den Titel
   else if (E.screen==='kino'){ if (!(M.drawKino && M.drawKino(fb))) fb.rect(0,0,W,H,P.k0); }   // Zwischenfilm (89_kino.js)

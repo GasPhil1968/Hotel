@@ -1,3 +1,28 @@
+DIE STILLEN – NACHTRAG 5. DEZEMBER 2026: LICHT, FRAGEN, STIMMEN HINTER TÜREN
+
+- Hotel Palma bei Nacht: Lesetisch, Portierloge und Tanzfoto sind die
+  drei hellen Stellen, der Rest tritt zurück. Marko nimmt die Farbe der
+  Lampe an, neben der er steht, und hebt sich mit einer feinen Lichtkante
+  von dunklen Wänden ab. Beim Nehmen greift er sichtbar an den Rahmen und
+  liest die Rückseite.
+- Zeigt man Bruno das Tanzfoto, dreht sich Marko zu ihm und reicht es
+  hin. Bruno wird unruhig, sein Bild wird traurig.
+- Wer klopft, hört die Antwort zuerst hinter der Tür: Ljerkas „Ja? …
+  Moment.“ steht klein an der Tür „PRIVAT“, erst dann geht sie auf.
+- „Nach etwas aus dem Notizbuch fragen …“ zeigt jetzt die Themen, zu
+  denen das Gegenüber etwas weiß. Marko stellt die Frage als ganzen Satz.
+  „Etwas anderes aus dem Notizbuch …“ öffnet wie bisher das Notizbuch.
+- Nach jeder Antwort steht die Auswahl dort, wo man war.
+- Die Sätze für Gegenstände klingen natürlicher: „Tanzfoto Bruno zeigen“,
+  „… mit … kombinieren“.
+- Pension in Kovači bei Nacht: Das Licht fällt zu den Ecken ab, Marko
+  bleibt auch am Ofen und an der Wand gut zu erkennen.
+- Behoben: Beim Ziehen eines Gegenstands mit der Maus konnte ein Fehler
+  im Hintergrund auftreten.
+- Spielstände bleiben gültig, Geschichte und Rätsel sind unverändert.
+- Hintergrund, Vorher-nachher-Bilder, Stilfibel: design/REDESIGN_KATHY_2.md.
+
+
 DIE STILLEN – NACHTRAG 5. DEZEMBER 2026: INVENTAR, GESPRÄCHE, LOBBY NEU
 
 - Ein Klick auf einen Gegenstand nimmt ihn in die Hand. Mit der Maus

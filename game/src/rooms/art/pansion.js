@@ -47,7 +47,7 @@ var LV={};
 function levels(tod){ if (LV[tod]) return LV[tod]; var a=[], n=7, A=TF[tod]||TF.night, B=TF.lamp;
   for (var i=0;i<n;i++){ (function(t){ a.push(M.tintMake(function(r,g,b){ var p=A(r,g,b), q=B(r,g,b); return [lerp(p[0],q[0],t),lerp(p[1],q[1],t),lerp(p[2],q[2],t)]; })); })(Math.pow(i/(n-1),1.2)); }
   return LV[tod]=a; }
-function lightAt(x,y,tod){ var dx=(x-LAMP[0])/165, dy=(y-74)/92, d=dx*dx+dy*dy, a=d<1?Math.pow(1-d,0.9)*0.92:0;
+function lightAt(x,y,tod){ var dx=(x-LAMP[0])/138, dy=(y-70)/96, d=dx*dx+dy*dy, a=d<1?Math.pow(1-d,1.25)*0.92:0;   // Redesign 2: engerer Lichtkegel, die Rückwand fällt zu den Ecken ab (keine gleichmäßig cremefarbene Fläche)
   var g=Math.hypot((x-LAMP[0])/26,(y-LAMP[1]-3)/14); if (g<1) a=Math.max(a,1-g*0.3);
   var sx=STOVE_DOOR[0]+3, sy=STOVE_DOOR[1]+12, s=Math.hypot((x-sx)/34,(y-sy)/16); if (s<1) a=Math.max(a,(1-s)*0.55);
   return a>1?1:a; }
@@ -270,7 +270,7 @@ function walk(x,y){ if (y<101||y>140||x<6||x>314) return false; var f=R3.floor(x
 var BR=R3.rect(BED.X0,BED.X1,BED.Y0,FY,BED.Z0,BED.Z1), SR=R3.rect(STOVE.X0,STOVE.X1,STOVE.Y0,FY,STOVE.Z0,STOVE.Z1), WR=R3.rect(WARD.X0,WARD.X1,WARD.Y0,FY,WARD.Z0,WARD.Z1), PR=R3.rect(PT.X0,PT.X1,PT.Y0,FY,PT.Z0,PT.Z1);
 M.defineArt('pansion',{
   width:W, paint:paint, layers:layers, dynamic:dyn, ghost:ghost, walk:walk,
-  actorLut:function(a,S,GS,tod){ if (tod==='day'||!TF[tod]) return null; var L=levels(tod); return L[Math.max(0,Math.min(L.length-1,Math.round(lightAt(a.x,a.y-22,tod)*(L.length-1))))].a; },
+  actorLut:function(a,S,GS,tod){ if (tod==='day'||!TF[tod]) return null; var L=levels(tod), n=L.length-1, lo=2; return L[Math.max(lo,Math.min(n,Math.round(lo+lightAt(a.x,a.y-22,tod)*(n-lo))))].a; },   // wie Palma: Figuren nie unter Stufe 2 (sie bleiben im Dunkeln lesbar)
   spots:{
     door:[DOOR.x-3,DOOR.y-10,DOOR.w+6,DOOR.h+10],
     bed:[BR[0],62,Math.min(BR[2],275-BR[0]),BR[1]+BR[3]-62],

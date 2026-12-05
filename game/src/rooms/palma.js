@@ -108,7 +108,7 @@ async function translate(A,B){ var res=await A.puzzle({title:'Brunos Satz übers
   await B.say('Da. Tako.'); await A.wait(600); await B.say('Sada. Molim.'); A.note('c3_message'); A.setFlag('c3.translated'); await A.m('„Jetzt. Bitte.“'); A.save(); }
 async function showToBruno(A,item){ var B=A.npc('bruno');
   if (!A.isMala() && !A.isFound('bruno')) return A.m('Da ist niemand, dem ich das zeigen könnte. Nur eine Mütze auf dem Stuhl.');
-  if (item==='photo2'){ await B.say('Danica.'); await A.wait(800); await B.say('Moja Danica. Svaku nedjelju … poslije ponoći … u salonu.'); A.note('c3_sunday'); await A.m('„Jeden Sonntag, nach Mitternacht, im Salon.“ Seine Stimme ist klarer geworden.');
+  if (item==='photo2'){ B.mood('sad'); B.agitate(2200); await B.say('Danica.'); await A.wait(800); await B.say('Moja Danica. Svaku nedjelju … poslije ponoći … u salonu.'); A.note('c3_sunday'); await A.m('„Jeden Sonntag, nach Mitternacht, im Salon.“ Seine Stimme ist klarer geworden.');
     if (!A.G.flags['c3.ins.danica']){ await A.wait(700); await B.say('… pa je otišla … a ja … sam …'); await A.m('„Und dann ist sie gegangen. Und ich … allein.“'); } return gainInsight(A,B,'photo2'); }
   if (item==='musicbook'){ await B.say('Ljerka … svirala je … tako lijepo …'); await A.wait(800); await B.say('Zagreb … htjela je … u Zagreb.'); A.note('c3_wanted'); await A.m('„Sie hat so schön gespielt. Sie wollte nach Zagreb.“');
     if (!A.G.flags['c3.ins.ljerka']){ await A.wait(700); await B.say('Sviraj, mala … sviraj …'); await A.m('„Spiel, Kleine.“'); } return gainInsight(A,B,'musicbook'); }
@@ -121,7 +121,9 @@ async function showToBruno(A,item){ var B=A.npc('bruno');
   return B.say('Signore … ?'); }
 var BRUNO_GIVE={}; ['photo2','musicbook','envelope','keyring','crank','record','brunoletter','documents'].forEach(function(k){ BRUNO_GIVE[k]=function(A){ return showToBruno(A,k); }; });
 // ---------------------------------------------------------------- Finale: Ljerka wecken
-async function wakeLjerka(A){ await A.anim('knock'); A.sfx('knock'); await A.wait(1400); A.sfx('door');
+async function wakeLjerka(A){ await A.anim('knock'); A.sfx('knock'); await A.wait(900);
+  // Redesign 2: die Tür als Auftritt – erst die Stimme hinter PRIVAT, dort, wo sie herkommt; dann geht die Tür auf
+  await A.npc('ljerkaNight').say('Ja? … Moment.',{from:'private'}); await A.wait(500); A.sfx('door');
   var p=M.apos('palma','ljerkaNight',[96,116,'F']); A.setFlag('c3.woke'); var L=A.spawn({id:'ljerkaNight',ch:'ljerkaNight',x:p[0],y:p[1],f:p[2]||'F',name:'Ljerka'});
   if (!A.flag('c3.brunoUp')) A.setFlag('c3.brunoUp');
   await L.say('Gospodine Vuković. Es ist zwei Uhr nachts.'); await A.m('Ich habe etwas gefunden, das Ihnen gehört.');
@@ -223,7 +225,9 @@ var HS=[
    take:'Den Mantel lasse ich hängen. Er gehört hierher.', g:{look:'Sein Mantel. Er hat ihn jeden Abend um zehn ausgezogen und jeden Morgen um sechs wieder an.',sense:'Etwas Schweres in der Tasche. Etwas, das er jede Nacht berührt hat.'}},
  {id:'photos',name:'Alte Fotos',look:'Das Hotel 1936, mit Sonnenschirmen. Das Personal 1965: zwanzig Leute in Uniform, vorne rechts ein junger Portier mit Schnurrbart.',g:{look:'Der junge Portier. Er lächelt nicht. Er passt auf.'}},
  {id:'photo_dance',name:'Tanzfoto',vis:function(S){ return !S.photoTaken; },look:'Ein Schwarzweißfoto im Messingrahmen: ein Paar, tanzend, im Salon unter dem Kronleuchter. Sie lacht. Er sieht nur sie an.',
-   take:async function(A){ await A.reach(function(){ A.set('photoTaken',true); A.give('photo2'); }); await A.m('Hinten drauf, in Bleistift: „B. i D., nedjelja, 1960.“ Ich hänge es nachher zurück.'); },
+   take:async function(A){ await A.reach(function(){ A.set('photoTaken',true); A.give('photo2'); });
+     // Redesign 2: vom Haken nehmen, umdrehen, die Rückseite lesen – an der Wand bleibt der helle Fleck unter der Leuchte
+     await A.faceM('F'); A.anim('read'); await A.m('Hinten drauf, in Bleistift: „B. i D., nedjelja, 1960.“ Ich hänge es nachher zurück.'); },
    g:{look:'Sie haben getanzt, als gäbe es keine Gäste. Es gab keine Gäste. Es war nach Mitternacht.'}},
  {id:'reading_table',name:'Lesetisch',look:'Ein Lesetisch mit grüner Lampe und zwei Sesseln. Das einzige gute Licht im Haus, sagt Ljerka.',
    use:function(A){ if (!A.has('documents')&&!A.flag('c3.read')) return A.m('Ohne Dokumente gibt es hier nichts zu übersetzen.'); return M.readDocuments(A); },
@@ -243,7 +247,7 @@ async function readRegister(A){ await A.doc({style:'register',title:'Popis smje�
   if (A.malaHere()){ await A.g('Hör auf zu lesen.'); await A.m('Mala …'); await A.g('Es gibt viele Mädchen aus Sarajevo. Viele mit L.'); } }
 M.room('palma',{ name:'Hotel Palma', scape:'palma',
   // Randlicht (Trailer-Vergleich 12/2026): die Leselampe auf dem Lesetisch wärmt die Kante der Figuren, die ihr zugewandt ist; nachts das Fenster kalt
-  rims:function(S,GS,tod){ if (tod==='day') return null; return [{x:160,y:96,R:260,k:1.2,col:'w'},{x:295,y:30,R:150,k:0.55,col:'c'},{x:16,y:36,R:100,k:1.0,col:'w'}]; } /* dritte Quelle: Bilderleuchte über dem Tanzfoto (Redesign 12/2026) */, music:function(GS){ return GS.phase==='c3_night'?'case3':'case3'; },
+  rims:function(S,GS,tod){ if (tod==='day') return null; var r=[{x:160,y:96,R:260,k:1.2,col:'w'},{x:295,y:30,R:150,k:0.55,col:'c'},{x:16,y:36,R:100,k:1.0,col:'w'}]; if (tod==='night') r.push({x:68,y:58,R:70,k:0.8,col:'w'}); return r; } /* dritte Quelle: Bilderleuchte über dem Tanzfoto (Redesign 12/2026) */, music:function(GS){ return GS.phase==='c3_night'?'case3':'case3'; },
   actors:function(S,GS){ var L=[]; if (ljerkaUp(GS)){ var p=M.apos('palma','ljerka',[92,112,'F']); L.push({id:'ljerka',ch:'ljerka',x:p[0],y:p[1],f:p[2]||'F',name:'Ljerka'}); }
     if (brunoInLodge(GS)){ var b=M.apos('palma','bruno',[52,108,'F']); L.push({id:'bruno',ch:'bruno',x:b[0],y:b[1],f:b[2]||'F',name:'Bruno',ghost:true,reveal:true,idle:'porter',talk:'porterTalk',anchor:function(){ var q=M.spot('palma','bell'); return [q[0]+(q[2]>>1),q[1]+(q[3]>>1)]; }}); }
     if (GS.flags['c3.woke'] && !GS.flags['c3.ljerkaUp']){ var n=M.apos('palma','ljerkaNight',[96,116,'F']); L.push({id:'ljerkaNight',ch:'ljerkaNight',x:n[0],y:n[1],f:n[2]||'F',name:'Ljerka'}); }

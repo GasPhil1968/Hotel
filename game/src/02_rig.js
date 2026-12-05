@@ -392,7 +392,7 @@ M.drawPose=function(fb,x,y,pose,facing,chId,opt){ opt=opt||{}; var s=M.poseBuf(p
   if (opt.rim && opt.rim.length && sc===1 && al>=1) rimPass(fb,s,bx,by,fl,opt.rim,H,mask,mv); };
 // Kapitel 3, Punkt 2: Licht der Lampen auf der Figur. Jede Lampe (Bildschirmkoordinaten lx/ly, Stärke s, Farbe w/c) färbt die Kante,
 // die ihr zugewandt ist (Nachbarpixel in Richtung Lampe ist leer), in Lampenfarbe – warm aus der Rampe f, kalt aus b; bei starkem Licht
-// eine Stufe dunkler auch das Pixel dahinter. Schwaches Licht gerastert. Steht die Lampe fast genau über/hinter der Figur, bekommen
+// eine Stufe dunkler auch das Pixel dahinter. Schwaches Licht: durchgehend, ein bis zwei Stufen dunkler. Steht die Lampe fast genau über/hinter der Figur, bekommen
 // auch die Seiten einen schwachen Saum (Gegenlicht).
 var RIMW=null, RIMC=null;
 function rimCol(c,col){ if (!RIMW){ RIMW=[P.f2,P.f3,P.f4,P.f5]; RIMC=[P.b1,P.b2,P.b4,P.b5]; } var L=M.lum(c), r=col==='c'?RIMC:RIMW; return r[L<55?0:(L<100?1:(L<160?2:3))]; }
@@ -402,8 +402,9 @@ function rimPass(fb,s,bx,by,fl,rims,H,mask,mv){ var W=fb.w, sw=s.w, sh=s.h, d=s.
     for (var j=0;j<sh;j++){ var Y=by+j; if (Y<0||Y>=H) continue; for (var i=0;i<sw;i++){ var X=bx+i; if (X<0||X>=W || !occ(X,Y)) continue;
       var dx=R.lx-X, dy=R.ly-Y, ax=Math.abs(dx), ay=Math.abs(dy), sx=ax>ay*0.5?(dx>0?1:-1):0, sy=ay>ax*0.5?(dy>0?1:-1):0;
       var edge=!occ(X+sx,Y+sy), side=false; if (!edge && back) side=(!occ(X-1,Y)||!occ(X+1,Y)) && j<sh*0.75;
-      if (!edge && !side) continue; var k=Y*W+X, a=side?st*0.45:st; if (a<0.55 && bayer(X,Y)>=a/0.55) continue;
-      var c=rimCol(fb.d[k],R.col); fb.d[k]=c; if (mask) mask[k]=mv;
+      if (!edge && !side) continue; var k=Y*W+X, a=side?st*0.45:st; if (a<0.14) continue;
+      // Redesign 2: schwaches Licht als durchgehende, dunklere Kante statt gerasterter Punkte (las sich als gestrichelte Umrisslinie)
+      var c=rimCol(fb.d[k],R.col); if (a<0.55) c=M.DN[c]; if (a<0.3) c=M.DN[c]; fb.d[k]=c; if (mask) mask[k]=mv;
       if (edge && st>0.7 && occ(X-sx,Y-sy) && bayer(X+1,Y)<st-0.45){ var k2=(Y-sy)*W+(X-sx); if (Y-sy>=0&&Y-sy<H&&X-sx>=0&&X-sx<W) fb.d[k2]=M.DN[c]; } } } } }
 
 // ---------------------------------------------------------------- Posen-Bibliothek

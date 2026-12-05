@@ -309,8 +309,10 @@ function choose(opts,o){ o=o||{}; opts=opts.map(function(x,i){ return typeof x==
   if (E.overlay && E.overlay.kind==='map'){ if (E.overlay.data) E.overlay.data.acting=false; closeOverlay(null); E.busy=true; }   // die Szene läuft weiter gesperrt; M.mapGo gibt frei
   if (o.conv!==false) convStart(null);
   var to0=trTo(GS.active);   // Sprachfassung: an wen die Antwort geht, steht fest, wenn die Auswahl aufgeht – nicht erst nach langer Bedenkzeit
-  return new Promise(function(res){ E.dlg={opts:opts,res:res,top:0,title:o.title||null,free:o.free,to:to0,atR:nowR()}; }).then(async function(op){ if (!op.bye && !op.noGray) GS.seen['ask:'+op.t]=1; if (!op.silent) await say(op.t,GS.active,{to:to0}); return op.id; }); }
-E.chooseDone=function(i){ var d=E.dlg; if (!d) return; E.dlg=null; d.res(d.opts[i]); };
+  // Redesign 2: Platz merken – o.keep {t, top}: die Liste öffnet an derselben Stelle, die zuletzt gewählte Zeile hat den Fokus
+  var top0=0, kf0=null; if (o.keep){ var ki=-1; opts.forEach(function(x,i){ if (ki<0 && x.t===o.keep.t) ki=i; }); if (ki>=0){ kf0=ki; top0=Math.max(0,Math.min(ki,o.keep.top||0)); } }
+  return new Promise(function(res){ E.dlg={opts:opts,res:res,top:top0,kf:kf0,title:o.title||null,free:o.free,to:to0,atR:nowR()}; }).then(async function(op){ if (!op.bye && !op.noGray) GS.seen['ask:'+(op.sk||op.t)]=1; if (!op.silent) await say(op.t,GS.active,{to:to0}); return op.id; }); }
+E.chooseDone=function(i){ var d=E.dlg; if (!d) return; E.dlg=null; E.lastDlgTop=d.top||0; d.res(d.opts[i]); };
 // Themenleiste (24_k3bf.js): eine Wahl aus der Leiste beendet die Auswahl ohne Satz
 E.choosePick=function(){ var d=E.dlg; if (!d) return; E.dlg=null; d.res({id:'__bf',t:'',silent:true,noGray:true,bye:false}); };
 function convStart(npc){ if (!E.conv||E.conv.room!==room) E.conv={room:room,npc:null}; if (npc && ACT[npc]) E.conv.npc=npc; }
@@ -346,7 +348,7 @@ function take(id){ var i=GS.inv.indexOf(id); if (i>=0) GS.inv.splice(i,1); if (E
 function setR(k,v){ S[k]=v; dirty=true; navDirty=true; }
 function flag(k){ return GS.flags[k]; }
 function setFlag(k,v){ GS.flags[k]=(v===undefined?true:v); dirty=true; navDirty=true; }
-function npcHandle(id){ var a=ACT[id]; if (!a){ var nop=function(){ return Promise.resolve(); }; return { x:160,y:120,f:'F',actor:null,say:function(t){ return say(t,'@'+id,{color:M.CAST_COLORS[id]||P.s5}); },walk:nop,face:nop,anim:function(n,h){ if (h) h(); return nop(); },show:function(){},hide:function(){},place:function(){},idle:function(){},freeze:function(){},set:function(){},mood:function(){},agitate:function(){} }; }
+function npcHandle(id){ var a=ACT[id]; if (!a){ var nop=function(){ return Promise.resolve(); }; return { x:160,y:120,f:'F',actor:null,say:function(t,o){ return say(t,'@'+id,Object.assign({color:M.CAST_COLORS[id]||P.s5},o||{})); },walk:nop,face:nop,anim:function(n,h){ if (h) h(); return nop(); },show:function(){},hide:function(){},place:function(){},idle:function(){},freeze:function(){},set:function(){},mood:function(){},agitate:function(){} }; }
   return { get x(){ return a.x; }, get y(){ return a.y; }, get f(){ return a.f; }, actor:a,
     say:function(t,opt){ return say(t,id,opt); }, walk:function(x,y){ a.rtUntil=gt+12000; return walkActor(a,x,y); }, face:function(f){ return faceOn(a,f); },
     routine:function(v){ if (v===false){ a.rtHold=true; } else { a.rtHold=false; if (v) a.routine=v; a.rtUntil=gt+3000; } }, home:function(x,y,f){ a.home=[x,y,f||a.f]; },
@@ -430,16 +432,33 @@ async function menuLoop(getOpts){
     if (!opts.length) return;
     // Kapitel 3 „wie bei Baphomet“ (24_k3bf.js): statt „Nach etwas aus dem Notizbuch fragen …“ eine Themenleiste unter den Sätzen
     var bf=M.bfMenuOn?M.bfMenuOn(opts):null; if (bf){ opts=opts.filter(function(o){ return !o.ask; }); bfNpc=bf.npc; E.bfBar={ask:bf.ask,npc:bf.npc,page:0,pick:null,pop:null}; }
-    var i; try{ i=await choose(opts.map(function(o,k){ return {t:o.t,id:k,silent:o.silent||!!o.ask,bye:!!o.bye,ask:!!o.ask,noGray:!!(o.ask||o.noGray)}; })); }
+    var keepKey=(room&&room.id)+':'+((E.conv&&E.conv.npc)||''), i; E.dlgKeep=E.dlgKeep||{};
+    try{ i=await choose(opts.map(function(o,k){ return {t:o.t,id:k,silent:o.silent||!!o.ask,bye:!!o.bye,ask:!!o.ask,noGray:!!(o.ask||o.noGray)}; }),{keep:E.dlgKeep[keepKey]}); }
     finally{ var pk=E.bfBar&&E.bfBar.pick, bar=E.bfBar; E.bfBar=null; }
     if (i==='__bf' && pk){ var rb=await M.bfDoPick(API,pk,bar); if (rb==='bye' || moved()){ if (M.bfMenuEnd) M.bfMenuEnd(bfNpc); return; } continue; }
-    var o=opts[i]; if (!o) return; if (o.once) GS.seen['dlg:'+o.once]=1;
+    var o=opts[i]; if (!o) return; if (o.once) GS.seen['dlg:'+o.once]=1; if (!o.bye) E.dlgKeep[keepKey]={t:o.t,top:E.lastDlgTop||0};
     if (o.bye && bfNpc && M.bfMenuEnd) M.bfMenuEnd(bfNpc);
     if (o.ask){ GS.seen['askN:'+((E.conv&&E.conv.npc)||room.id)]=shownNotes();   // Redesign 12/2026: „wieder interessant“, sobald danach neue Notizen dazukommen (06_ui.js)
+      // Redesign 2: Notizbuch-Themen, zu denen diese Figur etwas sagt, stehen gleich als Fragen da (ohne Suchen im Notizbuch);
+      // nach jeder Antwort öffnet die Themenliste wieder an derselben Stelle, „Zurück“ führt ins Gespräch
+      if (o.table && !(E.nbStyle && E.nbStyle()==='think') && !(M.k3bf && M.k3bf())){ var rt=await askTopics(o); if (rt==='bye' || moved()) return; continue; }
       var nid=await pickNote(o.askTitle); if (nid){ var ra=await o.ask(API,nid); if (ra==='bye' || moved()) return; } continue; }
     if (o.go){ var r=await o.go(API); if (r==='bye' || moved()) return; }
     if (o.bye) return; }
 }
+function topicLabel(id){ var n=M.NOTES[id]; return n?(n.s||n.t):id; }
+function topicQ(id){ var t=topicLabel(id); return /^[„"»]/.test(t)?t:'„'+t+'“'; }   // Zitat-Notizen haben ihre Anführungszeichen schon
+async function askTopics(o){ var npc=(E.conv&&E.conv.npc)||room.id; E.topicKeep=E.topicKeep||{};
+  var all=E.nbAll?E.nbAll(true):GS.notes.slice(), topics=all.filter(function(id){ return o.table[id]!==undefined; });
+  if (!topics.length){ var nid=await pickNote(o.askTitle); return nid?await o.ask(API,nid):undefined; }
+  var rows=topics.map(function(id){ return {t:topicQ(id),id:id,silent:true,sk:'topic:'+npc+':'+id}; });
+  rows.push({t:'Etwas anderes aus dem Notizbuch …',id:'__nb',silent:true,noGray:true}); rows.push({t:'Zurück',id:null,silent:true,bye:true,noGray:true});
+  var nid2=await choose(rows,{title:'Wonach fragen?',keep:E.topicKeep[npc]}); if (nid2===null || nid2===undefined) return;
+  var k=rows.findIndex(function(x){ return x.id===nid2; }); E.topicKeep[npc]={t:rows[k].t,top:E.lastDlgTop||0};
+  if (nid2==='__nb'){ if (E.__qaPick){ nid2=E.__qaPick; E.__qaPick=null; } else { nid2=await pickNote(o.askTitle); if (!nid2) return; } }
+  // ausgeschriebene Frage: nur wenn die Antwort ein fertiger Satz ist (Antwort-Funktionen stellen ihre Frage selbst)
+  var h=o.table[nid2]; if (h===undefined || typeof h==='string' || Array.isArray(h)) await say(topicQ(nid2)+' – was ist damit?',GS.active);
+  return await o.ask(API,nid2); }
 // Standard-"Frag nach"-Option für eine Person: ask-Tabelle {notizId: handler}, sonst askAny
 // Antworten als Text spricht das Gegenüber (vorher sprach sie die gespielte Figur, also mit falschem Porträt)
 API.askOpt=function(table,fallback,label){ return {t:label||'Nach etwas aus dem Notizbuch fragen …',table:table,ask:async function(A,nid){ var h=table[nid]; if (h===undefined) h=fallback; if (typeof h==='function') return await h(A,nid);
@@ -548,6 +567,9 @@ async function useWithItem(hs,withItem,ctx){ var it=M.ITEMS[withItem], h=hs.with
         if (h===undefined) h=hs.withAny;
         // Redesign 12/2026: Treffer oder Fehlversuch – bei einem Fehlversuch bleibt der Gegenstand danach in der Hand (06_ui.js, nochmal versuchen)
         E.lastUse={item:withItem,hs:hs.id,hit:h!==undefined&&h!==null};
+        // Redesign 2: Zeigen ist eine Handlung – Marko dreht sich zur Figur und hält ihr das Ding hin, erst dann antwortet sie
+        if (E.lastUse.hit && hs.npc && GS.active==='marko' && ACT.marko && ACT[hs.npc] && hs.npc!=='marko' && actorShown(ACT.marko) && actorShown(ACT[hs.npc]) && Math.abs(ACT[hs.npc].x-ACT.marko.x)>4){
+          await faceOn(ACT.marko,ACT[hs.npc].x<ACT.marko.x?'L':'R'); await playAnimOn(ACT.marko,'give'); }
         if (h!==undefined && h!==null) await respond(h,ctx); else await say(pick(hs.npc?DEF.m.give:DEF.m.usewith),'marko'); }
 // Themenleiste (24_k3bf.js): einen Gegenstand im Gespräch zeigen – dieselbe Antwort wie „Gib … an …“
 E.giveTo=async function(npc,item){ var hs=npc==='mala'?MALA_HS:null; if (!hs && room) room.hotspots.forEach(function(h){ if (h.npc===npc) hs=h; }); if (!hs) return say(pick(DEF.m.give),'marko'); return useWithItem(hs,item,{key:hs.id+':give:'+item,hs:hs,item:item}); };
@@ -764,7 +786,10 @@ M.TA={
   exit:function(id){ var hs=room.byId[id]; if (!hs) throw new Error('kein Ausgang '+id); E.pop=null; doVerb(hs.gexit&&GS.active==='mala'?'pass':'walk',hs); },
   item:function(verb,id,other){ doItem(verb,id,other); },
   choose:function(sub){ if (!E.dlg) throw new Error('keine Auswahl offen'); var i=E.dlg.opts.findIndex(function(o){ return o.t.indexOf(sub)>=0; }); if (i<0) throw new Error('Option nicht gefunden: '+sub+' | '+E.dlg.opts.map(function(o){ return o.t; }).join(' / ')); E.chooseDone(i); },
-  pickNote:function(id){ if (E.dlg){ var k=E.dlg.opts.findIndex(function(o){ return o.id===id; }); if (k<0) throw new Error('Gedanke nicht in der Auswahl: '+id); E.chooseDone(k); return; } if (!E.overlay||E.overlay.kind!=='notebook') throw new Error('kein Notizbuch offen');
+  pickNote:function(id){ if (E.dlg){ var k=E.dlg.opts.findIndex(function(o){ return o.id===id; }), kn=E.dlg.opts.findIndex(function(o){ return o.id==='__nb'; });
+      if (k<0 && kn>=0 && id){ var al0=E.nbAll?E.nbAll(true):GS.notes; if (al0.indexOf(id)<0) throw new Error('Notiz steht im Notizbuch nicht zur Wahl: '+id); E.__qaPick=id; E.chooseDone(kn); return; }
+      if (k<0 && kn>=0 && !id){ E.chooseDone(E.dlg.opts.length-1); return; }
+      if (k<0) throw new Error('Gedanke nicht in der Auswahl: '+id); E.chooseDone(k); return; } if (!E.overlay||E.overlay.kind!=='notebook') throw new Error('kein Notizbuch offen');
     if (id && E.nbOpen){ var al=E.overlay.data&&E.overlay.data.also, L=E.nbAll?E.nbAll(true,al):E.nbOpen(true,al); if (L.indexOf(id)<0) throw new Error('Notiz steht im Notizbuch nicht zur Wahl: '+id);   // Tests wählen nur, was ein Spieler sehen kann
       if (E.nbOpen(true,al).indexOf(id)<0){ (M.__nbOlder=M.__nbOlder||[]).push(GS.phase+':'+id); if (E.nbTab) E.nbTab(E.nbLists(true,al).done.indexOf(id)>=0?'done':'heard'); } }   // Analyse P22: auf einer anderen Seite als „Offen“ (für die Prüfung gezählt)
     closeOverlay(id); },

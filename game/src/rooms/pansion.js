@@ -123,6 +123,7 @@ var HS=[
 ];
 M.room('pansion',{ name:'Pension in Kovači', scape:'k2_pansion',
   music:function(G){ return G.tod==='night'?'k2_noc':'k2_sarajevo'; },
+  rims:function(S,GS,tod){ if (tod==='day') return null; return [{x:166,y:10,R:200,k:1.1,col:'w'},{x:166,y:46,R:120,k:0.5,col:'c'},{x:58,y:118,R:70,k:0.8,col:'w'}]; },   // Redesign 2: Deckenlampe, Fenster (kalt), Ofentür
   state:function(G){ return {coffee:false,charging:false,catAt:'bed'}; },
   actors:function(S,G){ var L=[]; S.catAt=G.tod==='night'?'window':'bed'; if (['k2_pro','k2_s1','k2_s2','k2_s3','k2_fin'].indexOf(G.phase)>=0){ var h=M.apos('pansion','hajra',[210,122,'L']); L.push({id:'hajra',ch:'hajra',x:h[0],y:h[1],f:h[2]||'L',name:'Hajra',idle:'tray',speechY:40}); } return L; },
   hotspots:HS,

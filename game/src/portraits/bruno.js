@@ -83,10 +83,22 @@ var MOUTH={x:32,y:34,rows:[
 "3nwnn3",
 "  5   ",
 "  444 "]};
+// Redesign 2: traurig (Brunos Blick auf das Tanzfoto) – innere Brauenenden höher, schwere Lider, Mundwinkel nach unten
+var SAD={x:29,y:18,rows:[
+"    z  z",
+"",
+"",
+"",
+"  333   4333",
+"  III   3II"]};
+var SADM={x:30,y:34,rows:[
+"3       3",
+"3"]};
 function put(b,lg,rows,x0,y0){ for (var j=0;j<rows.length;j++){ var r=rows[j]; for (var i=0;i<r.length;i++){ var ch=r[i]; if (ch===' '||ch==='.') continue; var c=lg[ch]; if (c===undefined) throw new Error('Porträt-Legende ohne '+ch); b.px(x0+i,y0+j,c); } } }
 function patch(b,lg,p){ if (p) put(b,lg,p.rows,p.x,p.y); }
-M.definePortrait('bruno',{ paint:function(b,v){
+M.definePortrait('bruno',{ moods:{sad:'s'}, paint:function(b,v){
   put(b,L,BASE,0,0);
+  if (v.sad){ patch(b,L,SAD); patch(b,L,SADM); }
   if (v.mouth){ patch(b,L,MOUTH); }
   if (v.eyes){ patch(b,L,EYES); }
 } });

@@ -32,7 +32,7 @@ module.exports = { id: 'BUG-021', title: 'Notizbuch: Seiten „Erledigt“ und �
   await FX.load(D, 'k2_14_zwei_siebenen.json', { addNotes: ['s1_name'] }); await D.settle(); await D.ev(() => { M.__speechLog = []; M.__nbOlder = []; });
   await D.act('talk', 'tomaz'); await D.drain(); await D.choose('Nach etwas aus dem Notizbuch'); await D.pickNote('s1_name'); await D.drain(); await FX.closeMenu(D); await D.drain();
   const t4 = await FX.said(D), older = await D.ev(() => M.__nbOlder || []);
-  check('P24 Tomaž: Antwort auf eine Notiz unter „Gehört“', /Zupan\. Tomaž Zupan/.test(t4) && older.some(x => /s1_name/.test(x)), t4.slice(0, 160));
+  check('P24 Tomaž: Antwort auf eine Notiz unter „Gehört“', /Zupan\. Tomaž Zupan/.test(t4) && (older.some(x => /s1_name/.test(x)) || /– was ist damit\?/.test(t4))   /* Redesign 2: das Thema steht direkt in der Themenliste */, t4.slice(0, 160));
   // (4b) Kapitel 1, Mira am Fährterminal: die Tickets aus dem Koffer
   await FX.load(D, 'k1_43_nina.json', { pos: 'terminal', addNotes: ['c2_case'] }); await D.settle(); await D.ev(() => { M.__speechLog = []; });
   await D.act('talk', 'mira'); await D.drain(); await D.choose('Nach etwas aus dem Notizbuch'); await D.pickNote('c2_case'); await D.drain(); await FX.closeMenu(D); await D.drain();

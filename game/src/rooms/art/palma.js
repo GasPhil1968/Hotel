@@ -50,7 +50,7 @@ function shade(buf,ox,oy,tod,Ls,skip){ if (tod==='day'||!TF[tod]) return; var L=
   for (var y=0;y<buf.h;y++) for (var x=0;x<buf.w;x++){ var k=y*buf.w+x, c=buf.d[k]; if (c===T) continue; var X=x+ox, Y=y+oy; if (skip && skip(X,Y)) continue;
     var f=lightAt(Ls,X,Y)*(n-1), i=Math.floor(f); if (f-i>bayer(X,Y)) i++; if (i>n-1) i=n-1; buf.d[k]=M.tintPx(L[i],c,X,Y); } }
 function lightsFor(tod){
-  if (tod==='night') return [[TAB.x0+14,TAB.top-6,70,44,1.0],[TAB.x0+14,TAB.top+6,34,22,0.4],[16,50,16,20,0.55]];
+  if (tod==='night'){ var ll=CACHE.llamp||[68,52]; return [[TAB.x0+14,TAB.top-6,70,44,1.0],[TAB.x0+14,TAB.top+6,34,22,0.4],[16,50,16,20,0.55],[16,84,20,30,0.32],[ll[0],ll[1]+8,30,30,0.7]]; }
   return [[SX(PEND[0][0],PEND[0][2]),60,92,82,0.62],[SX(PEND[1][0],PEND[1][2]),60,92,82,0.62],[TAB.x0+14,TAB.top-6,56,36,0.75],
     [133,80,40,26,0.55],[268,84,34,30,0.55],[60,66,34,26,0.85],[148,46,18,14,0.35],[241,46,18,14,0.35]]; }
 
@@ -315,7 +315,7 @@ function paint(S,GS,tod){ var b=new M.Buf(W,144,P.k0), weather=M.scn.weather(GS)
   paintPendants(b);
   var notSky=function(x,y){ return !sky[y*W+x]; };
   var ctc=M.lf.sum(M.lf.pool(96,118,58,4,-1.2),M.lf.pool(50,110,26,3,-1),M.lf.pool(TAB.x0+14,TAB.base+1,40,4,-1.2),M.lf.pool(282,116,42,6,-0.8));
-  if (tod==='night') M.light(b,M.lf.sum(ctc,M.lf.vignette(W,144,1.6),M.lf.pool(TAB.x0+14,112,48,30,0.8),M.lf.pool(TAB.x0+14,128,6,14,0.8),M.lf.pool(225,104,18,30,0.5),M.lf.pool(16,50,12,17,0.6),M.lf.k(-0.35)),0,0,notSky);
+  if (tod==='night') M.light(b,M.lf.sum(ctc,M.lf.vignette(W,144,1.6),M.lf.pool(TAB.x0+14,112,48,30,0.8),M.lf.pool(TAB.x0+14,128,6,14,0.8),M.lf.pool(225,104,18,30,0.5),M.lf.pool(16,50,12,17,0.6),M.lf.pool((CACHE.llamp||[68])[0],62,24,26,0.55),M.lf.pool((COAT.X0+COAT.X1)/2,COAT.Y0+16,34,28,-0.75),M.lf.pool(116,30,26,14,-0.5),M.lf.k(-0.42)),0,0,notSky);
   else { var p0=SX(PEND[0][0],PEND[0][2]), p1=SX(PEND[1][0],PEND[1][2]);
     M.light(b,M.lf.sum(ctc,M.lf.vignette(W,144,1.5),M.lf.pool(p0,60,70,70,0.5),M.lf.pool(p1,60,70,70,0.5),M.lf.pool(p0,124,7,22,0.9),M.lf.pool(p1,124,7,22,0.9),M.lf.pool(TAB.x0+14,112,40,24,0.5),M.lf.pool(133,104,5,14,0.6),M.lf.pool(268,124,5,12,0.6),M.lf.pool(16,50,13,17,0.35),M.lf.k(-0.1)),0,0,notSky); }
   shade(b,0,0,tod,lightsFor(tod),function(x,y){ return !!sky[y*W+x]; });
@@ -326,11 +326,12 @@ function afterLights(b,tod){ var ex=ENT.X0, ew=ENT.X1-ENT.X0, ey=ENT.Y0;
   b.hl(11,21,32,P.y3); b.hl(11,21,33,P.y5); b.px(16,33,P.l0); b.px(15,33,P.l0); for (var gx=10;gx<=22;gx++) if (bayer(gx,34)<0.5) b.px(gx,34,M.UP[M.UP[b.get(gx,34)]]);   // Bilderleuchte über dem Tanzfoto
   b.rect(ex+4,ey-10,ew-8,7,P.g4); b.hl(ex+4,ex+ew-5,ey-10,P.g5); b.hl(ex+4,ex+ew-5,ey-4,P.g3); M.microText(b,'IZLAZ',ex+((ew-19)>>1),ey-9,P.s6);
   for (var yy=ey-15;yy<ey+1;yy++) for (var xx=ex-1;xx<ex+ew+1;xx++){ var d=Math.hypot((xx-ex-ew/2)/15,(yy-ey+6.5)/7); if (d<1 && (yy<ey-10||yy>ey-4||xx<ex+4||xx>ex+ew-5) && bayer(xx,yy)<(1-d)*0.55) b.px(xx,yy,tod==='night'?P.g1:M.UP[b.get(xx,yy)]); }
-  if (tod==='night') return;
+  var l=CACHE.llamp; b.poly([[l[0]-3,l[1]-1],[l[0]+4,l[1]-1],[l[0]+1.5,l[1]-4],[l[0]-0.5,l[1]-4]],P.g4); b.hl(rd(l[0])-2,rd(l[0])+2,rd(l[1]),P.y5);   // Logenlampe brennt immer: Brunos Platz
+  if (tod==='night'){ b.px(rd(l[0]),rd(l[1])+1,P.l0); b.hl(rd(l[0])-1,rd(l[0])+1,rd(l[1])+1,P.y4); return; }
   PEND.forEach(function(pp){ var x=rd(SX(pp[0],pp[2])), y=rd(SY(pp[1],pp[2])), r=4.6*K(pp[2])/1.4; b.ellipse(x+0.5,y+0.5,r,r*0.95,P.y4); b.ellipse(x,y,r*0.7,r*0.65,P.y5); b.ellipse(x-1,y-1,r*0.3,r*0.3,P.l1); b.hl(x-2,x+2,rd(y+r),P.y3); });
   [148.5,241].forEach(function(cx){ var x=Math.round(cx); b.poly([[x-6,40],[x-2,40],[x-3,45],[x-5,45]],P.y4); b.poly([[x+2,40],[x+6,40],[x+5,45],[x+3,45]],P.y4); b.hl(x-6,x-2,40,P.y5); b.hl(x+2,x+6,40,P.y5); b.px(x-4,44,P.l0); b.px(x+4,44,P.l0); });
   CACHE.newel.forEach(function(g){ b.ellipse(g[0]+0.5,g[1],g[2],g[2],P.y4); b.px(g[0],g[1]-1,P.l1); b.px(g[0]-1,g[1],P.y5); });
-  var l=CACHE.llamp; b.poly([[l[0]-3,l[1]-1],[l[0]+4,l[1]-1],[l[0]+1.5,l[1]-4],[l[0]-0.5,l[1]-4]],P.g4); b.hl(rd(l[0])-2,rd(l[0])+2,rd(l[1]),P.y5); }
+  }
 
 // ---------------------------------------------------------------- Ebenen: Loge (Glas, Brüstung), Tresen, Lesetisch, Sessel, Palmen
 function finishLayer(L,tod,pre){ if (pre) M.light(L,pre,L.ox,L.oy); shade(L,L.ox,L.oy,tod,lightsFor(tod)); }
@@ -416,7 +417,7 @@ function dyn(fb,v,S,GS){ var weather=M.scn.weather(GS), tod=v.tod;
   var pd=CACHE.pend; if (pd){ var ang=Math.sin(v.t*Math.PI)*0.3, x0=pd[0], y0=pd[1], L=pd[2], col=tod==='night'?P.n1:P.y3, rod=tod==='night'?P.k2:P.y1;
     for (var i=0;i<L-2;i++) fb.px(rd(x0+Math.sin(ang)*i),y0+i,rod); var bx=rd(x0+Math.sin(ang)*(L-2)), by=y0+L-2;
     fb.px(bx,by,col); fb.px(bx-1,by,col); fb.px(bx+1,by,col); fb.px(bx,by-1,col); fb.px(bx,by+1,col); fb.px(bx-1,by-1,tod==='night'?P.n2:P.y4); }
-  if (tod!=='day'){ var rl=CACHE.rlamp; if (rl) M.glow(fb,rl[0],rl[1]+1,15,v.t,0.32); }
+  if (tod!=='day'){ var rl=CACHE.rlamp; if (rl) M.glow(fb,rl[0],rl[1]+1,15,v.t,0.32); var ll=CACHE.llamp; if (ll) M.glow(fb,ll[0],ll[1]+2,9,v.t+1.3,0.26); }
   if (tod==='night' && Math.sin(v.t*13.1)+Math.sin(v.t*7.7)>1.86){ var ex2=ENT.X0, ew2=ENT.X1-ENT.X0, ey2=ENT.Y0; for (var yy=ey2-10;yy<ey2-3;yy++) for (var xx=ex2+4;xx<ex2+ew2-4;xx++){ var sx=xx-v.cam; if (sx>=0&&sx<fb.w) fb.d[yy*fb.w+sx]=M.DN[fb.d[yy*fb.w+sx]]; } } }
 function ghost(fb,v,S,GS){ var t=v.t, kx=KEYS.X0+6*KEYS.cw, ky=KEYS.Y0+3*KEYS.ch, a=0.35+Math.sin(t*1.3)*0.2;
   for (var y=ky-3;y<ky+KEYS.ch+4;y++) for (var x=kx-3;x<kx+KEYS.cw+4;x++){ var d=Math.hypot(x-kx-2,y-ky-3.5)/6; if (d<1 && bayer(x+(t*2|0),y)<(1-d)*a){ var k=y*fb.w+x; fb.d[k]=M.UP[fb.d[k]]; } }
@@ -426,7 +427,7 @@ function ghost(fb,v,S,GS){ var t=v.t, kx=KEYS.X0+6*KEYS.cw, ky=KEYS.Y0+3*KEYS.ch
 function WALK(x,y,S,GS){ if (y<100||y>140||x<4||x>316) return false; var f=fl(x,y); if (!f) return false; var X=f.X, Z=f.Z;
   if (X>RW-3) return false;
   if (X>ST.X0-3 && Z<ST.Zb+3) return false;
-  if (Z<LODGE.Z1+1.5 && X<LODGE.X1+1.5) return false;
+  if (Z<LODGE.Z1+1.5 && X<LODGE.X1+1.5 && (X>LODGE.X0-6 || Z<5)) return false;
   if (Z>=DESK.Z0-1.5 && Z<=DESK.Z1+1.5 && X>DESK.X0-3 && X<DESK.X1+2) return false;
   if (y>=TAB.base-6 && x>=112 && x<=212) return false;
   if (y>=130 && (x<36||x>300)) return false;
@@ -434,7 +435,9 @@ function WALK(x,y,S,GS){ if (y<100||y>140||x<4||x>316) return false; var f=fl(x,
   return true; }
 M.defineArt('palma',{
   width:W, paint:paint, layers:layers, walk:WALK, dynamic:dyn, ghost:ghost,
-  actorLut:function(a,S,GS,tod){ if (tod==='day'||!TF[tod]) return null; return levels(tod)[tod==='night'?1:3].a; },
+  // Redesign 2: die Figur nimmt das Licht ihres Standorts an (Brusthöhe), nicht eine feste Stufe – im Lampenkreis warm, an der Tür kalt
+  actorLut:function(a,S,GS,tod){ if (tod==='day'||!TF[tod]) return null; var L=levels(tod), n=L.length-1, lo=2, f=lightAt(lightsFor(tod),a.x,a.y-22);
+    return L[Math.max(lo,Math.min(n,Math.round(lo+f*(n-lo))))].a; },
   spots:{
     door:[ENT.X0-3,ENT.Y0-2,ENT.X1-ENT.X0+6,FY-ENT.Y0+2],
     reception:[50,82,94,35],
@@ -462,7 +465,7 @@ M.defineArt('palma',{
     // Bruno sitzt nachts in der Loge (x 54): Marko steht daneben, nicht davor
     door:[225,104,'B'], reception:[100,122,'B'], lodge:[80,118,'B'], bell:[76,122,'B'], switchboard:[34,118,'B'], pigeonholes:[80,122,'B'],
     drawer:[103,110,'L'], phonebook:[103,110,'L'], stairs:[258,120,'R'], chain:[262,120,'B'], hooks:[176,106,'B'], coat13:[HK13,106,'B'],
-    photos:[84,122,'B'], photo_dance:[22,116,'B'], reading_table:[161,116,'F'], armchairs:[130,118,'F'], palms:[40,124,'L'],
+    photos:[84,122,'B'], photo_dance:[16,101,'B'], reading_table:[161,116,'F'], armchairs:[130,118,'F'], palms:[40,124,'L'],
     register:[138,111,'B'], private:[114,110,'B'], window:[262,122,'R'], clock:[258,120,'B']
   },
   actorPos:{ ljerka:[92,112,'F'], bruno:[54,106,'F','bruno',true,'porter'], ljerkaNight:[114,110,'F'] },
