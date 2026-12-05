@@ -318,6 +318,8 @@ E.convStart=convStart;
 
 // ---------------------------------------------------------------- Notizen
 function hasNote(id){ return GS.notes.indexOf(id)>=0; }
+function shownNotes(){ var n=0; GS.notes.forEach(function(id){ if (M.NOTES[id]&&M.NOTES[id].show) n++; }); return n; }
+E.shownNotes=shownNotes;
 function addNote(id,quiet){ if (!M.NOTES[id]) throw new Error('unbekannte Notiz '+id); if (hasNote(id)) return false; GS.notes.push(id); if (!M.NOTES[id].show) return true; GS.noteNew[id]=1; if (!quiet){ M.sfx('note'); M.sfx('pen'); E.msg={t:'Neue Notiz: '+(M.NOTES[id].s||M.NOTES[id].t),until:gt+3200,note:1,at:gt}; } return true; }
 E.hasNote=hasNote; E.addNote=addNote;
 // zwei Notizen verbinden
@@ -433,7 +435,8 @@ async function menuLoop(getOpts){
     if (i==='__bf' && pk){ var rb=await M.bfDoPick(API,pk,bar); if (rb==='bye' || moved()){ if (M.bfMenuEnd) M.bfMenuEnd(bfNpc); return; } continue; }
     var o=opts[i]; if (!o) return; if (o.once) GS.seen['dlg:'+o.once]=1;
     if (o.bye && bfNpc && M.bfMenuEnd) M.bfMenuEnd(bfNpc);
-    if (o.ask){ var nid=await pickNote(o.askTitle); if (nid){ var ra=await o.ask(API,nid); if (ra==='bye' || moved()) return; } continue; }
+    if (o.ask){ GS.seen['askN:'+((E.conv&&E.conv.npc)||room.id)]=shownNotes();   // Redesign 12/2026: „wieder interessant“, sobald danach neue Notizen dazukommen (06_ui.js)
+      var nid=await pickNote(o.askTitle); if (nid){ var ra=await o.ask(API,nid); if (ra==='bye' || moved()) return; } continue; }
     if (o.go){ var r=await o.go(API); if (r==='bye' || moved()) return; }
     if (o.bye) return; }
 }
@@ -523,8 +526,9 @@ async function doVerb0(v,hs,withItem){ var tok=++actionTok, isG=GS.active==='mal
     if (unmetNpc(hs)){ if ((v==='talk'||withItem) && M.introduce) await M.introduce(API,hs.npc); else if (v==='look' && !isG && M.lookUnknown && M.lookUnknown(hs.npc)){ await say(M.lookUnknown(hs.npc),GS.active); return; } }
     API.reach=function(fn){ var an=reachFor(hs); if (!an||isG){ if (fn) fn(); return Promise.resolve(); } return playAnimOn(player(),an,fn); };
     if (withItem){
-      if (isG){ await say(withItem==='tin'?pick(['Nein.','Die bleibt bei mir.']):pick(DEF.g.notouch),'mala'); }
-      else await useWithItem(hs,withItem,ctx); }
+      // Redesign 12/2026: Wer das Ding gerade in der Hand hatte, zeigt es; das Gespräch zeigt es neben dem Satz (06_ui.js, Beleg im Bild)
+      if (isG){ E.lastUse={item:withItem,hs:hs.id,hit:false}; await say(withItem==='tin'?pick(['Nein.','Die bleibt bei mir.']):pick(DEF.g.notouch),'mala'); }
+      else { if (hs.npc) E.evidence={item:withItem,npc:hs.npc}; try{ await useWithItem(hs,withItem,ctx); } finally{ E.evidence=null; } } }
     else { var val=verbHandler(hs,v);
       if (val!==undefined) await respond(val,ctx);
       else if (isG && hs.npc && ACT[hs.npc] && !ACT[hs.npc].ghost && hs.npc!=='marko' && v==='talk') await say(pick(DEF.g.living),'mala');
@@ -542,6 +546,8 @@ async function useWithItem(hs,withItem,ctx){ var it=M.ITEMS[withItem], h=hs.with
         if (h===undefined && hs===MALA_HS){ h=it.mala!==undefined?it.mala:(M.showToMalaDefault||null); if (typeof h==='string'){ var mt=h; h=function(A){ return A.g(mt); }; }
           if (GS.flags['mala.voice'] && h){ var h0=h; h=async function(A,c){ await A.m('Ich halte einem Lichtfleck etwas hin. So weit ist es schon.'); return h0(A,c); }; } }
         if (h===undefined) h=hs.withAny;
+        // Redesign 12/2026: Treffer oder Fehlversuch – bei einem Fehlversuch bleibt der Gegenstand danach in der Hand (06_ui.js, nochmal versuchen)
+        E.lastUse={item:withItem,hs:hs.id,hit:h!==undefined&&h!==null};
         if (h!==undefined && h!==null) await respond(h,ctx); else await say(pick(hs.npc?DEF.m.give:DEF.m.usewith),'marko'); }
 // Themenleiste (24_k3bf.js): einen Gegenstand im Gespräch zeigen – dieselbe Antwort wie „Gib … an …“
 E.giveTo=async function(npc,item){ var hs=npc==='mala'?MALA_HS:null; if (!hs && room) room.hotspots.forEach(function(h){ if (h.npc===npc) hs=h; }); if (!hs) return say(pick(DEF.m.give),'marko'); return useWithItem(hs,item,{key:hs.id+':give:'+item,hs:hs,item:item}); };
@@ -580,7 +586,7 @@ async function doItem0(v,id,other){ E.busy=true;
     if (GS.active==='mala'){ if (v==='look'){ var gl=it.glook!==undefined?it.glook:((typeof it.mala==='string'||Array.isArray(it.mala))?it.mala:undefined);
         if (gl===undefined) await respond(it.look,ctx); else if (typeof gl==='function') await respond(gl,ctx); else await say(Array.isArray(gl)?pick(gl):gl,'mala'); }
       else await say(pick(['Nein.','Die bleibt bei mir.']),'mala'); return; }
-    if (other){ var h=M.COMBOS[id+'+'+other]; if (h===undefined) h=M.COMBOS[other+'+'+id];
+    if (other){ var h=M.COMBOS[id+'+'+other]; if (h===undefined) h=M.COMBOS[other+'+'+id]; E.lastUse={item:id,other:other,hit:h!==undefined&&id!==other};
       if (id===other){ await say('Das ist ein und dasselbe.','marko'); }
       else if (h!==undefined) await respond(h,ctx); else await say(pick(DEF.m.itemitem),'marko'); }
     else if (v==='look'||v==='walk') await respond(it.look||('Das ist '+it.name+'.'),ctx);

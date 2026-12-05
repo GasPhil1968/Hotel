@@ -243,7 +243,7 @@ async function readRegister(A){ await A.doc({style:'register',title:'Popis smje�
   if (A.malaHere()){ await A.g('Hör auf zu lesen.'); await A.m('Mala …'); await A.g('Es gibt viele Mädchen aus Sarajevo. Viele mit L.'); } }
 M.room('palma',{ name:'Hotel Palma', scape:'palma',
   // Randlicht (Trailer-Vergleich 12/2026): die Leselampe auf dem Lesetisch wärmt die Kante der Figuren, die ihr zugewandt ist; nachts das Fenster kalt
-  rims:function(S,GS,tod){ if (tod==='day') return null; return [{x:160,y:96,R:260,k:1.2,col:'w'},{x:295,y:30,R:150,k:0.55,col:'c'}]; }, music:function(GS){ return GS.phase==='c3_night'?'case3':'case3'; },
+  rims:function(S,GS,tod){ if (tod==='day') return null; return [{x:160,y:96,R:260,k:1.2,col:'w'},{x:295,y:30,R:150,k:0.55,col:'c'},{x:16,y:36,R:100,k:1.0,col:'w'}]; } /* dritte Quelle: Bilderleuchte über dem Tanzfoto (Redesign 12/2026) */, music:function(GS){ return GS.phase==='c3_night'?'case3':'case3'; },
   actors:function(S,GS){ var L=[]; if (ljerkaUp(GS)){ var p=M.apos('palma','ljerka',[92,112,'F']); L.push({id:'ljerka',ch:'ljerka',x:p[0],y:p[1],f:p[2]||'F',name:'Ljerka'}); }
     if (brunoInLodge(GS)){ var b=M.apos('palma','bruno',[52,108,'F']); L.push({id:'bruno',ch:'bruno',x:b[0],y:b[1],f:b[2]||'F',name:'Bruno',ghost:true,reveal:true,idle:'porter',talk:'porterTalk',anchor:function(){ var q=M.spot('palma','bell'); return [q[0]+(q[2]>>1),q[1]+(q[3]>>1)]; }}); }
     if (GS.flags['c3.woke'] && !GS.flags['c3.ljerkaUp']){ var n=M.apos('palma','ljerkaNight',[96,116,'F']); L.push({id:'ljerkaNight',ch:'ljerkaNight',x:n[0],y:n[1],f:n[2]||'F',name:'Ljerka'}); }

@@ -1,3 +1,29 @@
+DIE STILLEN – NACHTRAG 5. DEZEMBER 2026: INVENTAR, GESPRÄCHE, LOBBY NEU
+
+- Ein Klick auf einen Gegenstand nimmt ihn in die Hand. Mit der Maus
+  stehen Name und „Schau an“ klein in der Leiste, nichts liegt mehr über
+  dem Bild. Einem Menschen etwas zeigen braucht zwei Klicks oder Tipps
+  statt drei. Auf dem Telefon fragt das Spiel nicht mehr „Welches?“, wenn
+  man mit einem Gegenstand eine Figur direkt trifft.
+- Passt ein Gegenstand nicht, bleibt er in der Hand und wackelt kurz.
+  Man kann es gleich woanders versuchen. Rechtsklick oder Esc legt ihn
+  zurück.
+- Der Satz einer Figur steht direkt neben ihrem Gesicht, so breit wie
+  nötig. Zeigt Marko etwas, sieht man das Ding unter dem Satz, solange
+  die Figur antwortet.
+- Antworten auf dem Telefon: Die Liste ist nur so breit wie nötig und
+  zeigt höchstens viereinhalb Zeilen. Sie deckt ein Viertel des Bildes
+  statt fast zwei Drittel, beide Gesichter bleiben frei. Neue Themen haben
+  einen Punkt, schon gefragte sind gedämpft; „Nach etwas aus dem Notizbuch
+  fragen …“ bekommt einen Pfeil, wenn es Neues zu fragen gibt.
+- Hotel Palma, Lobby: Das Tanzfoto hängt in einem Messingrahmen unter
+  einer eigenen Bilderleuchte und ist auch auf dem Telefon gut zu sehen.
+  Das Bild im Inventar zeigt jetzt dasselbe Foto.
+- Spielstände bleiben gültig, Geschichte und Rätsel sind unverändert.
+- Hintergrund, Vorher-nachher-Bilder und Stilreferenz:
+  design/REDESIGN_KATHY.md.
+
+
 DIE STILLEN – NACHTRAG 5. DEZEMBER 2026: GEGENSTAND IN DER HAND, BEIDE GESICHTER
 
 - Wer mit der Maus einen Gegenstand gewählt hat, sieht ihn jetzt am

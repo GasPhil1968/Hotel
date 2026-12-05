@@ -2,6 +2,8 @@
 (function(M){
 'use strict';
 var P=M.P;
+// Tanzpaar auf dem Foto in der Palma: eine Vorlage für Wandbild und Inventarbild (Wiedererkennen, Redesign 12/2026)
+M.COUPLE_ROWS=["..............","....kk...hh...","...kkpp.hhph..","...kkpp..pph..","....pp...pp...","...kkkk.ssss..","..kkkkkksssSs.","..kkkpkksssss.","..kkkk.kksSss.","...kkk..sssss.","...kkk..sssss.","...kkk.sssssS.","...kkk.ssssssS","...k.k.sssSsss","...k.k.sssssss","...k.k.ssssss.","..kk.kk.......",".............."];
 function art(fn){ return fn; }
 M.defineItems({
   dzezva:{name:'Džezva',icon:function(w){ w.rect(9,9,9,9,P.y2); w.hl(9,17,9,P.y4); w.vl(9,10,17,P.y3); w.rect(10,17,7,1,P.y1); w.line(18,11,28,7,P.w2); w.line(18,12,28,8,P.w1); w.px(8,9,P.y3); },
@@ -54,7 +56,13 @@ M.defineItems({
     look:'Ein Messingring mit zwei Schlüsseln. Ein großer mit einem Schild: SALON. Ein winziger, wie für eine Spieldose.', mala:'Er hat sie jeden Abend in der Hand gehabt.'},
   crank:{name:'Grammofonkurbel',icon:function(w){ w.line(6,18,20,8,P.m3); w.line(6,19,20,9,P.m2); w.rect(20,6,3,6,P.m3); w.rect(22,5,6,3,P.w3); w.rect(4,17,4,4,P.m2); },
     look:'Eine Kurbel für ein Grammofon. Sie lag unter dem Telefonbuch, als hätte sie jemand versteckt.'},
-  photo2:{name:'Tanzfoto',icon:function(w){ w.rect(6,3,20,18,P.y2); w.rect(8,5,16,14,P.s4); w.rect(12,8,3,9,P.k2); w.rect(16,8,3,9,P.s2); w.ellipse(13.5,7,1.6,1.6,P.s1); w.ellipse(17.5,7,1.6,1.6,P.s1); },
+  // Redesign 12/2026: dasselbe Bild wie an der Wand der Palma (rooms/art/palma.js, M.COUPLE_ROWS) – Messingrahmen, Hochformat, Kronleuchter, dunkler Anzug, helles Kleid
+  photo2:{name:'Tanzfoto',icon:function(w){ var R=M.R('m0 m1 m2 m3 m4'), x0=8, y0=2;
+    w.rect(6,0,20,24,P.y1); w.hl(6,25,0,P.y3); w.vl(6,0,23,P.y2); w.hl(6,25,23,P.y0); w.vl(25,0,23,P.y0); w.rect(7,1,18,22,P.y2); w.hl(7,24,1,P.y4);
+    for (var yy=0;yy<20;yy++) for (var xx=0;xx<16;xx++){ var d=Math.hypot(xx-8,(yy-3)*0.8)/16; w.px(x0+xx,y0+yy,M.rampAt(R,0.75-d*0.9+yy/20*0.1,x0+xx,y0+yy)); }
+    w.px(16,3,P.s6); w.px(15,4,P.s5); w.px(17,4,P.s5); w.px(16,5,P.m4);
+    var L={k:P.k1,h:P.k2,p:P.s4,s:P.s5,S:P.s6}; M.COUPLE_ROWS.forEach(function(r,j){ for (var i=0;i<r.length;i++){ var c=L[r[i]]; if (c!==undefined) w.px(x0+1+i,y0+3+j,c); } });
+    w.hl(x0,x0+15,y0+19,P.m1); w.px(x0+1,y0,P.l1); w.px(x0,y0+1,P.l0); },
     look:'Ein Schwarzweißfoto im Messingrahmen: ein Paar, tanzend, in einem Saal mit Kronleuchter. Hinten drauf: „B. i D., nedjelja, 1960.“', mala:'Sie lacht. Er sieht nur sie an.'},
   record:{name:'Schellackplatte',icon:function(w){ w.ellipse(16,12,10,10,P.k2); w.ellipse(16,12,7,7,P.k1); w.ellipse(16,12,3,3,P.r3); w.px(16,12,P.k0); w.px(12,7,P.m2); w.px(21,16,P.m1); },
     look:'Eine Schellackplatte, 78 Umdrehungen. Auf dem roten Etikett: „Večer na Rivi“. Darunter mit Bleistift: „D. i B.“', mala:'Darauf haben sie getanzt.'},

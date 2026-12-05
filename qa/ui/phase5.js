@@ -48,7 +48,9 @@ const LIST = (n) => { window.__ch = undefined; M.E.busy = true; const labs = ['E
     p = await open(cr, 'k1_bruno', DESK); await loadSlot(p); await p.waitForTimeout(200); const o2 = await p.evaluate(MULTI); const c2 = await sceneXY(p, o2.x, o2.y);
     await p.mouse.click(c2.x, c2.y); await p.waitForTimeout(150); T.ck(await p.evaluate(() => !!M.E.pop && !M.E.pop.html && !document.querySelector('#abar.on')), 'Maus: Menü am Zeiger im Canvas, keine HTML-Leiste (K14)');
     await p.keyboard.press('Escape'); const s2 = await p.evaluate(() => { const r = document.getElementById('game').getBoundingClientRect(), s = r.width / 320; return { x: r.left + 71 * s, y: r.top + 179 * s }; }); await p.mouse.click(s2.x, s2.y); await p.waitForTimeout(150);
-    T.ck(await p.evaluate(() => !!(M.E.pop && M.E.pop.item && M.E.pop.opts.some(o => o.pend)) && !M.E.pending), 'Maus: Gegenstand anklicken öffnet das Menü mit „Benutze“ (wie bisher)'); await p.keyboard.press('Escape');
+    // Redesign 12/2026: Ein Klick nimmt den Gegenstand in die Hand; daneben stehen die übrigen Handlungen klein in der Satzzeile (kein „Benutze“-Schritt mehr)
+    T.ck(await p.evaluate(() => !!M.E.pending && !!(M.E.pop && M.E.pop.soft && M.E.pop.item === M.E.pending && !M.E.pop.opts.some(o => o.pend))), 'Maus: Gegenstand anklicken nimmt ihn in die Hand, „Schau an“ klein daneben (Redesign)'); await p.keyboard.press('Escape');
+    T.ck(await p.evaluate(() => !M.E.pending && !M.E.pop), 'Maus: ein Esc legt den Gegenstand zurück und schließt das kleine Menü');
     await p.evaluate(LIST, 4); await p.waitForTimeout(300); T.ck(await p.evaluate(() => !!M.E.dlg && !!M.E.dlg.lay && !document.querySelector('#subs.on')), 'Maus: Antwortliste im Canvas (wie bisher)'); await p.evaluate(() => M.E.chooseDone(3)); await done(p);
 
     T.section('Antwortliste bei Fingereingabe (E4, T04, T05, K3, K5)');

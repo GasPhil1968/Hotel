@@ -50,7 +50,7 @@ function shade(buf,ox,oy,tod,Ls,skip){ if (tod==='day'||!TF[tod]) return; var L=
   for (var y=0;y<buf.h;y++) for (var x=0;x<buf.w;x++){ var k=y*buf.w+x, c=buf.d[k]; if (c===T) continue; var X=x+ox, Y=y+oy; if (skip && skip(X,Y)) continue;
     var f=lightAt(Ls,X,Y)*(n-1), i=Math.floor(f); if (f-i>bayer(X,Y)) i++; if (i>n-1) i=n-1; buf.d[k]=M.tintPx(L[i],c,X,Y); } }
 function lightsFor(tod){
-  if (tod==='night') return [[TAB.x0+14,TAB.top-6,70,44,1.0],[TAB.x0+14,TAB.top+6,34,22,0.4]];
+  if (tod==='night') return [[TAB.x0+14,TAB.top-6,70,44,1.0],[TAB.x0+14,TAB.top+6,34,22,0.4],[16,50,16,20,0.55]];
   return [[SX(PEND[0][0],PEND[0][2]),60,92,82,0.62],[SX(PEND[1][0],PEND[1][2]),60,92,82,0.62],[TAB.x0+14,TAB.top-6,56,36,0.75],
     [133,80,40,26,0.55],[268,84,34,30,0.55],[60,66,34,26,0.85],[148,46,18,14,0.35],[241,46,18,14,0.35]]; }
 
@@ -228,7 +228,10 @@ function paintWallThings(b,S,tod,out,sky){
   var f2=[159,10,36,15]; frameBox(b,f2[0]-2,f2[1]-2,f2[2]+4,f2[3]+4,M.R('w0 w1 w2 w3')); photoStaff(b,f2[0],f2[1],f2[2],f2[3]);
   var f3=[8,42,16,20];
   if (S.photoTaken){ for (var y5=f3[1]-2;y5<f3[1]+f3[3]+2;y5++) for (var x5=f3[0]-2;x5<f3[0]+f3[2]+2;x5++){ var c5=backWall(x5,y5); b.px(x5,y5,(x5===f3[0]-2||y5===f3[1]+f3[3]+1)?c5:M.UP[c5]); } b.px(f3[0]+8,f3[1]-4,P.m4); b.px(f3[0]+8,f3[1]-3,P.m1); }
-  else { b.line(f3[0]+8,f3[1]-6,f3[0]+1,f3[1]-1,P.y1); b.line(f3[0]+8,f3[1]-6,f3[0]+f3[2]-2,f3[1]-1,P.y1); b.px(f3[0]+8,f3[1]-6,P.y3); frameBox(b,f3[0]-2,f3[1]-2,f3[2]+4,f3[3]+4,M.R('k1 k2 m1 m2')); b.rect(f3[0]-1,f3[1]-1,f3[2]+2,f3[3]+2,P.y1); photoDance(b,f3[0],f3[1],f3[2],f3[3]); }
+  else { b.line(f3[0]+8,f3[1]-6,f3[0]+1,f3[1]-1,P.y1); b.line(f3[0]+8,f3[1]-6,f3[0]+f3[2]-2,f3[1]-1,P.y1); b.px(f3[0]+8,f3[1]-6,P.y3); frameBox(b,f3[0]-2,f3[1]-2,f3[2]+4,f3[3]+4); b.rect(f3[0]-1,f3[1]-1,f3[2]+2,f3[3]+2,P.y2); b.hl(f3[0]-1,f3[0]+f3[2],f3[1]-1,P.y3); photoDance(b,f3[0],f3[1],f3[2],f3[3]); }
+  // Redesign 12/2026 (Vergleichsvideo 3:21: die Hotspots stehen in Lichtinseln): eine kleine Bilderleuchte über dem Tanzfoto. Sie brennt auch,
+  // wenn das Foto fehlt – dann beleuchtet sie den helleren Fleck auf der Tapete. Keine Markierung, nur Licht, das zur Halle gehört.
+  b.vl(f3[0]+8,f3[1]-13,f3[1]-11,P.y1); b.hl(f3[0]+2,f3[0]+14,f3[1]-10,P.y2); b.hl(f3[0]+3,f3[0]+13,f3[1]-9,P.y1); b.px(f3[0]+2,f3[1]-9,P.y0); b.px(f3[0]+14,f3[1]-9,P.y0); b.hl(f3[0]+3,f3[0]+13,f3[1]-10,P.y3);
   for (var hxr=5;hxr<27;hxr+=3){ b.rect(hxr,74,2,18,P.m1); b.vl(hxr,74,91,P.m2); b.px(hxr,73,P.m2); b.px(hxr+1,73,P.m1); } b.hl(4,27,92,P.m0); b.hl(4,27,76,P.m0); b.hl(4,27,89,P.m0);
   [148.5,241].forEach(function(cx){ var x=Math.round(cx); b.rect(x-1,47,3,5,P.y1); b.px(x,46,P.y3); b.line(x-1,49,x-4,45,P.y2); b.line(x+1,49,x+4,45,P.y2); b.poly([[x-6,40],[x-2,40],[x-3,45],[x-5,45]],P.s5); b.poly([[x+2,40],[x+6,40],[x+5,45],[x+3,45]],P.s5); b.hl(x-6,x-2,40,P.s6); b.hl(x+2,x+6,40,P.s6); });
 }
@@ -256,25 +259,7 @@ function photoStaff(b,x,y,w,h){ b.fn(x,y,w,h,function(xx,yy){ return M.rampAt(M.
   for (i=0;i<7;i++){ var cx2=x+5+i*4; b.px(cx2,y+7,P.k2); b.px(cx2,y+8,P.s5); b.rect(cx2-1,y+9,3,3,i===3?P.g1:P.m1); b.px(cx2,y+9,P.s5); b.px(cx2-1,y+12,P.k2); b.px(cx2+1,y+12,P.k2); }
   b.px(x+18,y+9,P.y3); }
 // Tanzfoto: Bruno und Danica im Salon, schwarz-weiß (er im dunklen Anzug, sie im hellen Kleid)
-var COUPLE=M.stamp([
-"..............",
-"....kk...hh...",
-"...kkpp.hhph..",
-"...kkpp..pph..",
-"....pp...pp...",
-"...kkkk.ssss..",
-"..kkkkkksssSs.",
-"..kkkpkksssss.",
-"..kkkk.kksSss.",
-"...kkk..sssss.",
-"...kkk..sssss.",
-"...kkk.sssssS.",
-"...kkk.ssssssS",
-"...k.k.sssSsss",
-"...k.k.sssssss",
-"...k.k.ssssss.",
-"..kk.kk.......",
-".............."],{k:P.k1,h:P.k2,p:P.s4,s:P.s5,S:P.s6});
+var COUPLE=M.stamp(M.COUPLE_ROWS,{k:P.k1,h:P.k2,p:P.s4,s:P.s5,S:P.s6});
 function photoDance(b,x,y,w,h){ b.fn(x,y,w,h,function(xx,yy){ var d=Math.hypot(xx-x-w/2,(yy-y-3)*0.8)/w; return M.rampAt(M.R('m0 m1 m2 m3 m4'),0.75-d*0.9+(yy-y)/h*0.1,xx,yy); });
   b.px(x+(w>>1),y+1,P.s6); b.px(x+(w>>1)-1,y+2,P.s5); b.px(x+(w>>1)+1,y+2,P.s5); b.px(x+(w>>1),y+3,P.m4);
   b.blit(COUPLE,x+1,y+3); b.hl(x,x+w-1,y+h-1,P.m1); }
@@ -330,14 +315,15 @@ function paint(S,GS,tod){ var b=new M.Buf(W,144,P.k0), weather=M.scn.weather(GS)
   paintPendants(b);
   var notSky=function(x,y){ return !sky[y*W+x]; };
   var ctc=M.lf.sum(M.lf.pool(96,118,58,4,-1.2),M.lf.pool(50,110,26,3,-1),M.lf.pool(TAB.x0+14,TAB.base+1,40,4,-1.2),M.lf.pool(282,116,42,6,-0.8));
-  if (tod==='night') M.light(b,M.lf.sum(ctc,M.lf.vignette(W,144,1.6),M.lf.pool(TAB.x0+14,112,48,30,0.8),M.lf.pool(TAB.x0+14,128,6,14,0.8),M.lf.pool(225,104,18,30,0.5),M.lf.k(-0.35)),0,0,notSky);
+  if (tod==='night') M.light(b,M.lf.sum(ctc,M.lf.vignette(W,144,1.6),M.lf.pool(TAB.x0+14,112,48,30,0.8),M.lf.pool(TAB.x0+14,128,6,14,0.8),M.lf.pool(225,104,18,30,0.5),M.lf.pool(16,50,12,17,0.6),M.lf.k(-0.35)),0,0,notSky);
   else { var p0=SX(PEND[0][0],PEND[0][2]), p1=SX(PEND[1][0],PEND[1][2]);
-    M.light(b,M.lf.sum(ctc,M.lf.vignette(W,144,1.5),M.lf.pool(p0,60,70,70,0.5),M.lf.pool(p1,60,70,70,0.5),M.lf.pool(p0,124,7,22,0.9),M.lf.pool(p1,124,7,22,0.9),M.lf.pool(TAB.x0+14,112,40,24,0.5),M.lf.pool(133,104,5,14,0.6),M.lf.pool(268,124,5,12,0.6),M.lf.k(-0.1)),0,0,notSky); }
+    M.light(b,M.lf.sum(ctc,M.lf.vignette(W,144,1.5),M.lf.pool(p0,60,70,70,0.5),M.lf.pool(p1,60,70,70,0.5),M.lf.pool(p0,124,7,22,0.9),M.lf.pool(p1,124,7,22,0.9),M.lf.pool(TAB.x0+14,112,40,24,0.5),M.lf.pool(133,104,5,14,0.6),M.lf.pool(268,124,5,12,0.6),M.lf.pool(16,50,13,17,0.35),M.lf.k(-0.1)),0,0,notSky); }
   shade(b,0,0,tod,lightsFor(tod),function(x,y){ return !!sky[y*W+x]; });
   if (tod!=='day') afterLights(b,tod);
   LASTBG=b; return b; }
 function afterLights(b,tod){ var ex=ENT.X0, ew=ENT.X1-ENT.X0, ey=ENT.Y0;
   paintCoat(b,tod);
+  b.hl(11,21,32,P.y3); b.hl(11,21,33,P.y5); b.px(16,33,P.l0); b.px(15,33,P.l0); for (var gx=10;gx<=22;gx++) if (bayer(gx,34)<0.5) b.px(gx,34,M.UP[M.UP[b.get(gx,34)]]);   // Bilderleuchte über dem Tanzfoto
   b.rect(ex+4,ey-10,ew-8,7,P.g4); b.hl(ex+4,ex+ew-5,ey-10,P.g5); b.hl(ex+4,ex+ew-5,ey-4,P.g3); M.microText(b,'IZLAZ',ex+((ew-19)>>1),ey-9,P.s6);
   for (var yy=ey-15;yy<ey+1;yy++) for (var xx=ex-1;xx<ex+ew+1;xx++){ var d=Math.hypot((xx-ex-ew/2)/15,(yy-ey+6.5)/7); if (d<1 && (yy<ey-10||yy>ey-4||xx<ex+4||xx>ex+ew-5) && bayer(xx,yy)<(1-d)*0.55) b.px(xx,yy,tod==='night'?P.g1:M.UP[b.get(xx,yy)]); }
   if (tod==='night') return;

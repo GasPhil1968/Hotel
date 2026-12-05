@@ -233,9 +233,10 @@ function drawUI(){ var bfk=M.trVer+'|'+!!(M.k3bf&&M.k3bf()); if (BTNS.v!==bfk){ 
     var sel=E.pending===id||(E.pop&&E.pop.item===id)||(drag&&drag.id===id), hot=hoverUI==='i:'+idx&&pointer.show;
     if (sel||hot) fb.rect(x+1,y+1,SLOT_W-4,SLOT_H-2,sel?c.sel:P.k2);
     if (E.invNew===id && (M.reduceMotion()||E.gt()%600<300)) fb.rect(x+1,y+1,SLOT_W-4,2,c.hi);
-    if (ic && !(drag&&drag.on&&drag.id===id)) fb.blit(ic,x+Math.floor((SLOT_W-2-ic.w)/2),y+Math.floor((SLOT_H-ic.h)/2)); }
+    if (ic && !(drag&&drag.on&&drag.id===id)) fb.blit(ic,x+Math.floor((SLOT_W-2-ic.w)/2)+missDx(id),y+Math.floor((SLOT_H-ic.h)/2)); }
   if (pages>1) for (var d=0;d<pages;d++) fb.rect(INV_X+INV_N*SLOT_W/2-pages*3+d*6|0,H-2,4,1,d===E.invTop?c.tx:c.dim); }
 var ICON_CACHE={};
+function missDx(id){ if (!missFx||missFx.id!==id) return 0; var t=E.gt()-missFx.at; if (t>420){ missFx=null; return 0; } if (M.reduceMotion&&M.reduceMotion()) return 0; return Math.round(Math.sin(t/26)*2*(1-t/420)); }
 function iconOf(id){ if (ICON_CACHE[id]) return ICON_CACHE[id]; var it=M.ITEMS[id], b=new Buf(32,24,T); if (it.icon) it.icon(M.lw(Object.assign(b,{ox:0,oy:0}))); M.outline(b,P.k1); var tb=trim(b); ICON_CACHE[id]=tb; return tb; }
 M.iconOf=iconOf;
 function trim(b){ var x0=b.w,y0=b.h,x1=-1,y1=-1; for (var y=0;y<b.h;y++) for (var x=0;x<b.w;x++) if (b.d[y*b.w+x]!==T){ if (x<x0)x0=x; if (y<y0)y0=y; if (x>x1)x1=x; if (y>y1)y1=y; } if (x1<0) return b; var o=new Buf(x1-x0+1,y1-y0+1,T); for (y=y0;y<=y1;y++) for (x=x0;x<=x1;x++) o.d[(y-y0)*o.w+(x-x0)]=b.d[y*b.w+x]; return o; }
@@ -275,8 +276,12 @@ E.hsOpts=hsOpts;   // für Tests: was das Menü an einem Hotspot anbietet
 function itemOpts(id){ if (isG()) return [{t:'Schau an',v:'look'}]; var it=M.ITEMS[id], o=[{t:'Benutze',pend:true}]; ['read','open','use2'].forEach(function(v){ if (it[v]!==undefined) o.push({t:v==='read'?'Lies':(v==='open'?'Öffne':it.use2Label||'Benutze'),v:v}); }); o.push({t:'Schau an',v:'look'}); return o; }
 function openPop(p){ p.room=E.room; p.rh=touchUI?15:POP_RH; p.html=!!(pointer.touch && M.barOn && M.barOn());   // Finger: Aktionsleiste (07_bar.js) statt Menü am Finger (T06)
   var w=M.textWidth(p.title); p.opts.forEach(function(o){ w=Math.max(w,M.textWidth(o.t)); }); w=Math.max(66,w+14);
-  var h=(p.opts.length+1)*p.rh+4, x0, y0; if (p.item){ x0=p.x-(w>>1); y0=(WIDE?SH:INV_Y)-h-3; } else { x0=p.x+14; if (x0+w>W-2) x0=p.x-14-w; y0=p.y-(h>>1); }   // ≥ 12 Spielpixel Abstand: das Ziel bleibt sichtbar (UI-Konzept D9)
-  p.bx=Math.max(2,Math.min(W-2-w,x0)); p.by=Math.max(2,Math.min(H-2-h,y0)); p.bw=w; p.bh=h; E.pop=p; }
+  var h=(p.opts.length+(p.soft?0:1))*p.rh+4, x0, y0; if (p.soft) w=Math.max(46,w-6); if (p.item){ x0=p.x-(w>>1); y0=(WIDE?SH:INV_Y)-h-3; } else { x0=p.x+14; if (x0+w>W-2) x0=p.x-14-w; y0=p.y-(h>>1); }   // ≥ 12 Spielpixel Abstand: das Ziel bleibt sichtbar (UI-Konzept D9)
+  p.bx=Math.max(2,Math.min(W-2-w,x0)); p.by=Math.max(2,Math.min(H-2-h,y0)); p.bw=w; p.bh=h;
+  if (p.soft && !WIDE){ var nm=M.ITEMS[p.item]?M.ITEMS[p.item].name:'', z0=BTNS[0].x+BTNS[0].w+10, z1=BTNS[1].x-8, tw=M.textWidth(nm), ws=p.opts.map(function(o){ return M.textWidth(o.t)+10; }), tot=tw+6+ws.reduce(function(a,b){ return a+b+3; },0);
+    if (tot<=z1-z0){ var cx=Math.max(z0,Math.min(z1-tot,Math.round((z0+z1-tot)/2))); p.name=nm; p.nx=cx; var rx=cx+tw+6; p.rects=ws.map(function(wd){ var r=[rx,SH+1,wd,13]; rx+=wd+3; return r; });
+      p.bx=cx; p.by=SH+1; p.bw=tot; p.bh=13; } }
+  E.pop=p; }
 // Rahmen um das erkannte Ding (nur bei Touch): solange der Finger liegt, solange Verb-Menü oder Aktionsleiste offen sind, kurz nach einem Fangradius-Treffer.
 // Er zeigt nur, was berührt wurde – keine Reihenfolge, keine „passenden“ Ziele (Bedienhilfe, keine Lösungshilfe).
 function hsFrame(h,col){ var r=E.hsRect(h); if (!r) return; var cam=Math.round(E.camX), x0=Math.max(0,r[0]-cam-1), y0=Math.max(0,r[1]-1), x1=Math.min(W-1,r[0]-cam+r[2]), y1=Math.min(SH-1,r[1]+r[3]);
@@ -291,10 +296,14 @@ function drawFocus(){ if (!touchUI||E.overlay||E.menu||E.dlg||E.screen!=='game'|
 function drawTapMark(){ if (!tapMark) return; var t=E.gt()-tapMark.at; if (t>300||E.overlay||E.menu||E.screen!=='game'){ tapMark=null; return; } if (tapMark.y>=SH) return;
   var r=3+Math.round(t/75), cx=Math.round(tapMark.x), cy=Math.round(tapMark.y), col=isG()?P.x5:P.l1;
   for (var a=0;a<24;a++){ var px=cx+Math.round(Math.cos(a/24*Math.PI*2)*r), py=cy+Math.round(Math.sin(a/24*Math.PI*2)*r); if (px>=0&&px<W&&py>=0&&py<SH) fb.px(px,py,col); } }
-function popAt(x,y){ var p=E.pop; if (!p||p.html||x<p.bx||x>=p.bx+p.bw||y<p.by||y>=p.by+p.bh) return null; var r=Math.floor((y-p.by-2)/(p.rh||POP_RH))-1; return (r>=0&&r<p.opts.length)?r:-1; }
+function popAt(x,y){ var p=E.pop; if (!p||p.html||x<p.bx||x>=p.bx+p.bw||y<p.by||y>=p.by+p.bh) return null;
+  if (p.rects){ for (var ri=0;ri<p.rects.length;ri++){ var q=p.rects[ri]; if (x>=q[0]&&x<q[0]+q[2]&&y>=q[1]&&y<q[1]+q[3]) return ri; } return -1; } var r=Math.floor((y-p.by-2)/(p.rh||POP_RH))-(p.soft?0:1); return (r>=0&&r<p.opts.length)?r:-1; }
 function popPick(po,opt){ if (opt.pick){ E.pop=null; E.pending=null; pickHs(opt.pick,po); return; } E.pop=null; E.pending=null; if (po.hs){ E.actionTok(); E.doVerb(opt.v,po.hs); return; } if (opt.pend){ E.pending=po.item; return; } E.doItem(opt.v==='use2'?'use2':opt.v,po.item); }
-function drawPop(){ var p=E.pop; if (!p) return; if (p.room!==E.room||E.busy||E.speech||E.dlg||E.overlay||E.menu||E.screen!=='game'){ E.pop=null; return; } if (p.html) return; var c=ui();
+function drawPop(){ var p=E.pop; if (!p) return; if (p.room!==E.room||E.busy||E.speech||E.dlg||E.overlay||E.menu||E.screen!=='game'||(p.soft&&E.pending!==p.item)){ E.pop=null; return; } if (p.html) return; var c=ui();
   var rh=p.rh||POP_RH, tp=(rh-9)>>1;
+  if (p.rects){ M.text(fb,p.name,p.nx,p.by+3,c.hi); p.rects.forEach(function(q,i){ var hot=hoverUI==='p:'+i; fb.rect(q[0]+1,q[1]+1,q[2]-2,q[3]-2,hot?c.sel:P.k1); fb.hl(q[0]+1,q[0]+q[2]-2,q[1],c.fr); fb.hl(q[0]+1,q[0]+q[2]-2,q[1]+q[3]-1,c.fr); fb.vl(q[0],q[1]+1,q[1]+q[3]-2,c.fr); fb.vl(q[0]+q[2]-1,q[1]+1,q[1]+q[3]-2,c.fr); M.text(fb,p.opts[i].t,q[0]+5,q[1]+3,hot?c.hi:c.tx); }); return; }
+  if (p.soft){ fb.rect(p.bx,p.by,p.bw,p.bh,P.k1); fb.hl(p.bx,p.bx+p.bw-1,p.by,c.dim); fb.hl(p.bx,p.bx+p.bw-1,p.by+p.bh-1,c.dim); fb.vl(p.bx,p.by,p.by+p.bh-1,c.dim); fb.vl(p.bx+p.bw-1,p.by,p.by+p.bh-1,c.dim);
+    p.opts.forEach(function(o,i){ var ry=p.by+2+i*rh, hot=hoverUI==='p:'+i; if (hot) fb.rect(p.bx+2,ry,p.bw-4,rh-1,c.sel); M.text(fb,o.t,p.bx+6,ry+tp,hot?c.hi:c.tx); }); return; }
   fb.rect(p.bx,p.by,p.bw,p.bh,P.k1); fb.rect(p.bx+1,p.by+1,p.bw-2,rh,P.k2); fb.hl(p.bx,p.bx+p.bw-1,p.by,c.fr); fb.hl(p.bx,p.bx+p.bw-1,p.by+p.bh-1,c.fr); fb.vl(p.bx,p.by,p.by+p.bh-1,c.fr); fb.vl(p.bx+p.bw-1,p.by,p.by+p.bh-1,c.fr);
   M.text(fb,p.title,p.bx+7,p.by+2+tp,c.hi);
   p.opts.forEach(function(o,i){ var ry=p.by+2+(i+1)*rh, hot=hoverUI==='p:'+i; if (hot) fb.rect(p.bx+2,ry,p.bw-4,rh-1,c.sel); fb.hl(p.bx+4,p.bx+p.bw-5,ry-1,P.k2); M.text(fb,o.t,p.bx+7,ry+tp,hot?c.hi:c.tx); }); }
@@ -322,6 +331,13 @@ function drawBust(ch,x0,y0,variant,mirror){ var pb=portraitFor(ch,variant); if (
   for (var yy=0;yy<pb.h;yy++){ var Y=y0+yy; if (Y<0||Y>=H) continue; for (var xx=0;xx<pb.w;xx++){ var c=pb.d[yy*pb.w+(mirror?pb.w-1-xx:xx)]; if (c!==T) fb.px(x0+xx,Y,c); } }
   return true; }
 function idleVariant(seed){ return ((E.gt()+seed)%4300)<120?'b':'n'; }
+// Redesign 12/2026: Zustand einer Antwortzeile. „asked“ schon gefragt (gedämpft, wie bisher), „new“ noch nicht gefragt, während andere
+// schon gefragt sind (Punkt), „fresh“ beim Fragen nach dem Notizbuch: seit dem letzten Mal sind neue Notizen dazugekommen (Pfeil in Bernstein).
+function optState(o,talk,list){ var g=GS(); if (o.bye) return '';
+  if (o.ask){ var k=g.seen['askN:'+((E.conv&&E.conv.npc)||(E.room&&E.room.id))]; return (k!==undefined && E.shownNotes && E.shownNotes()>k)?'fresh':''; }
+  if (!talk||o.noGray) return ''; if (g.seen['ask:'+o.t]) return 'asked';
+  return list.some(function(q){ return !q.bye&&!q.noGray&&!q.ask&&g.seen['ask:'+q.t]; })?'new':''; }
+M.convSide=function(){ var pa=convPartner(), me=E.ACT[GS().active]; if (!pa) return null; return (!me||pa.x>=me.x)?'R':'L'; };
 function dlgBye(){ if (!E.dlg) return -1; for (var i=E.dlg.opts.length-1;i>=0;i--) if (E.dlg.opts[i].bye) return i; return -1; }
 // während der Auswahl: oben das Gegenüber, unten die Liste der Sätze
 function drawConv(){ if (!convOn()) return; if (!E.dlg) return; var pa=convPartner();
@@ -337,7 +353,7 @@ M.subsFrame=function(){ return SUBW; };
 // dieselben Antworttexte und Zustände wie in drawChoices (Übersetzung mit Sprecher und Gegenüber, schon gefragte Zeilen)
 M.dlgView=function(){ var d=E.dlg; if (!d) return null; var me=GS().active, pa0=convPartner(), to0=(d.to!==undefined&&d.to!==null)?d.to:(pa0?pa0.id:(E.trLast||null));
   return {title:(d.title&&!pa0&&!E.speech)?M.trUI(d.title):'', opts:d.opts.map(function(o){ var t=M.lang==='de'?o.t:M.tr(o.t,{who:me,to:me==='marko'?to0:null,cat:'option',log:true});
-    return {t:M.trUI(t), asked:!!(pa0&&!o.bye&&!o.noGray&&GS().seen['ask:'+o.t]), ask:!!o.ask, bye:!!o.bye}; })}; };
+    var st=optState(o,!!pa0,d.opts); return {t:M.trUI(t), asked:st==='asked', isNew:st==='new', fresh:st==='fresh', ask:!!o.ask, bye:!!o.bye}; })}; };
 function drawChoices(){ var d=E.dlg, o=d.opts, g=isG(), WD=!!WIDE, x0=2, w=W-4, y0=WD?SH-47:SH+1, y1=WD?SH-2:H-1, tx=x0+12, tw=w-34, i;   // Breitbild: Kasten über dem unteren Szenendrittel (UI-Konzept D17)
   if (d.top>=o.length) d.top=Math.max(0,o.length-1);
   if (WD) fb.rect(x0,y0,w,y1-y0+1,P.k0); else fb.rect(0,SH,W,H-SH,P.k0); var fr=g?P.x2:P.s4;
@@ -351,10 +367,12 @@ function drawChoices(){ var d=E.dlg, o=d.opts, g=isG(), WD=!!WIDE, x0=2, w=W-4, 
   d.vis=rows.map(function(r){ return r.k; }); d.visTop=d.top;   // sichtbare Zeilen: Ziffern 1–9 und Pfeiltasten (UI-Konzept D10)
   var kbOn=d.kf!==undefined&&d.kf!==null&&!(pointer.show&&!pointer.touch&&hoverUI&&hoverUI[0]==='c');
   var bye=dlgBye(), lay={rows:[],close:null,up:null,dn:null}, talk=!!convPartner(), fresh=d.atR!==undefined && nowR()-d.atR<150 && !(M.reduceMotion&&M.reduceMotion());   // Liste blendet kurz auf: sie ist bereit, sobald sie hell ist
-  rows.forEach(function(r){ var hot=(pointer.show&&hoverUI==='c:'+r.k)||(kbOn&&d.kf===r.k), asked=talk&&!o[r.k].bye&&!o[r.k].noGray&&GS().seen['ask:'+o[r.k].t];
+  rows.forEach(function(r){ var hot=(pointer.show&&hoverUI==='c:'+r.k)||(kbOn&&d.kf===r.k), st=optState(o[r.k],talk,o), asked=st==='asked';
     var col=g?(hot?P.x6:(asked?P.x3:P.x4)):(hot?P.l1:(asked?P.s3:P.s5)), my=r.y+((r.h-(r.ls.length*NB_LH+1))>>1); if (fresh) col=M.DN[col];   // gewählte Zeilen ≥ 4,5:1 (s3 7,0:1, x3 5,5:1)
     if (hot) fb.rect(x0+3,r.y-1,w-24,r.h,g?P.x0:P.k2);
-    if (o[r.k].ask){ fb.px(tx-6,my+2,col); fb.px(tx-5,my+3,col); fb.px(tx-6,my+4,col); } else { fb.px(tx-6,my+3,g?P.x1:P.s1); fb.px(tx-5,my+3,g?P.x1:P.s1); }
+    if (o[r.k].ask){ var ac=st==='fresh'?(g?P.x6:P.y4):col; fb.px(tx-6,my+2,ac); fb.px(tx-5,my+3,ac); fb.px(tx-6,my+4,ac); if (st==='fresh') fb.px(tx-6,my+3,ac); }
+    else if (st==='new'){ var nc=g?P.x5:P.y4; fb.rect(tx-7,my+2,2,2,nc); }
+    else { fb.px(tx-6,my+3,g?P.x1:P.s1); fb.px(tx-5,my+3,g?P.x1:P.s1); }
     r.ls.forEach(function(l,j){ M.text(fb,l,tx,my+j*NB_LH,col); }); lay.rows.push({k:r.k,r:[x0+3,r.y-1,w-24,r.h]}); });
   // rechts: Schließen und Blättern
   var ax=x0+w-11, upOn=d.top>0, dnOn=more, rest=(more&&rows.length)?o.length-1-rows[rows.length-1].k:0;
@@ -377,18 +395,28 @@ function drawSpeechBust(sp,pr,noText){ var o=sp.opt||{}, a=pr.a, col=o.color!==u
       pick(a.id==='marko'||a.id==='mala'); if (!other) pick(false); }
     right=other?(a.x>other.x):((a.x-E.camX)>W/2); }
   else if (o.phone){ var mk=E.ACT.marko; right=!(mk && E.actorShown(mk) && (mk.x-E.camX)>W/2); }   // am Telefon: gegenüber von Marko
-  var px=right?W-4-PW:4, lh=10, song=!!o.song, tw=W-PW-30-(song?12:0), lines=M.wrap(sp.text,tw), gls=(song&&o.gloss)?M.wrap(o.gloss,tw):[], bx0=right?4:PW+10, bx1=right?W-PW-10:W-4, by0=6, by1=by0+(lines.length+gls.length)*lh+9;
-  var bw=0; lines.concat(gls).forEach(function(l){ bw=Math.max(bw,M.textWidth(l)); }); var boxW=Math.min(bx1-bx0,bw+14+(song?12:0)); if (right) bx1=bx0+boxW; else bx1=bx0+boxW;
+  var px=right?W-4-PW:4, lh=10, song=!!o.song, tw=W-PW-30-(song?12:0), lines=M.wrap(sp.text,tw), gls=(song&&o.gloss)?M.wrap(o.gloss,tw):[], bx0=right?4:PW+8, bx1=right?W-PW-8:W-4, by0=8, by1=by0+(lines.length+gls.length)*lh+9;
+  // Redesign 12/2026 (Vergleichsvideo 5:07/6:20): Der Satz steht direkt am Gesicht des Sprechers – vorher stand ein kurzer Satz am anderen Bildrand
+  var bw=0; lines.concat(gls).forEach(function(l){ bw=Math.max(bw,M.textWidth(l)); }); var boxW=Math.min(bx1-bx0,bw+14+(song?12:0)); if (right) bx0=bx1-boxW; else bx1=bx0+boxW;
   var talking=E.gt()-sp.at<Math.min(4500,sp.text.length*55+250), variant=talking?((Math.floor(E.gt()/140)%2)?'o':'n'):idleVariant(0);
   drawBust(pr.ch,px,4,variant,right); speakerMark(a,col); if (noText) return;
   var gh=M.PORTRAIT_GHOSTS&&M.PORTRAIT_GHOSTS[pr.ch], frame=pr.ch==='mala'?P.x4:(gh?P.v4:P.s6);
-  fb.rect(bx0,by0,bx1-bx0,by1-by0,P.k0); fb.hl(bx0,bx1-1,by0,frame); fb.hl(bx0,bx1-1,by1-1,frame); fb.vl(bx0,by0,by1-1,frame); fb.vl(bx1-1,by0,by1-1,frame);
+  // durchscheinender Streifen (die Szene bleibt dahinter zu ahnen), am Gesicht eine Kante in der Farbe des Sprechers – kein geschlossener Rahmen
+  for (var sy=by0;sy<by1;sy++) for (var sx=bx0;sx<bx1;sx++){ var kk=sy*W+sx, e=Math.min(sx-bx0,bx1-1-sx,sy-by0,by1-1-sy); if (e===0&&((sx+sy)&1)) continue; var cc=M.DN[M.DN[M.DN[fb.d[kk]]]]; fb.d[kk]=(e>1&&((sx+sy)&1))?P.k0:M.DN[cc]; }
+  var ex0=right?bx1-2:bx0; fb.rect(ex0,by0,2,by1-by0,frame);
+  drawEvidence(sp,right,bx0,bx1,by1);
   // gesungene Zeile (97_k3_auftritt.js): zwei kleine Noten wippen am Rand, darunter gedämpft die Übersetzung
-  var tx0=bx0+7+(song?6:0); lines.forEach(function(l,i){ M.text(fb,l,tx0,by0+5+i*lh,col); });
+  var tx0=bx0+(right?6:7)+(song?6:0); lines.forEach(function(l,i){ M.text(fb,l,tx0,by0+5+i*lh,col,P.k0); });
   if (song){ var nb=Math.floor(E.gt()/375)%2; songNote(bx0+3,by0+5+nb,col,0); songNote(bx1-9,by0+6-nb,col,1); gls.forEach(function(l,i){ M.text(fb,l,tx0,by0+5+(lines.length+i)*lh,P.s3); }); }
   if (o.phone) M.text(fb,'☎',right?bx0+2:bx1-10,by1-1,frame);   // Hörer-Zeichen an der Unterkante: die Stimme kommt aus dem Telefon
   if (E.tapText() && E.busy && E.gt()>=sp.until && (Math.floor(E.gt()/400)%2)){ var ix=bx1-6, iy=by1-6; for (var t=0;t<3;t++) fb.hl(ix-2+t,ix+2-t,iy+t,frame); } }
 
+// Beleg im Bild (Redesign 12/2026): Zeigt Marko einer Figur einen Gegenstand, liegt er während ihrer Antwort sichtbar unter dem Satz –
+// man sieht, worauf die Figur reagiert (Abnahmetest: Tanzfoto bei Brunos „Danica.“)
+function drawEvidence(sp,right,bx0,bx1,by1){ var ev=E.evidence; if (!ev||!M.ITEMS[ev.item]) return; var who=String(sp.who||'').replace(/^@/,''); if (who!==ev.npc && who!==GS().active) return;
+  var ic=iconOf(ev.item), cw=ic.w+6, ch=ic.h+6, cx=right?bx1-cw:bx0, cy=by1+3; if (cy+ch>SH-2) return;
+  for (var y=cy;y<cy+ch;y++) for (var x=cx;x<cx+cw;x++){ var k=y*W+x; fb.d[k]=M.DN[M.DN[M.DN[fb.d[k]]]]; }
+  fb.hl(cx,cx+cw-1,cy,P.y2); fb.hl(cx,cx+cw-1,cy+ch-1,P.y0); fb.vl(cx,cy,cy+ch-1,P.y1); fb.vl(cx+cw-1,cy,cy+ch-1,P.y0); fb.blit(ic,cx+3,cy+3); }
 // Sprechermarke (Trailer-Vergleich 12/2026): Im Vergleichstrailer steht der Satz über dem Kopf des Sprechers. Unser Brustbild bleibt oben in der
 // Ecke; damit man trotzdem im Bild sieht, wer spricht, wippt über dem Kopf der sprechenden Figur ein kleiner Winkel in der Farbe ihrer Sätze.
 function speakerMark(a,col){ if (!a || !E.actorShown(a) || !E.room || E.k3close || E.overlay) return; var p=speakerPos(a.id); if (!p) return;
@@ -683,10 +711,10 @@ var REVEAL_MS=4500;
 // Gegenstand in der Hand (Spielvideo-Vergleich 12/2026, 4:17–4:18): Mit der Maus hängt das Bild des gewählten Gegenstands am Zeiger, und über
 // dem Ziel steht der ganze Satz („Benutze … mit …“) direkt dort, wo man hinschaut – nicht nur unten in der Leiste. Das gilt für jede Stelle
 // gleich; passende Ziele werden nicht hervorgehoben (Touch-Konzept K13). Auf Touch bleibt die Szene unverändert.
-function pendingOn(){ return !!(E.pending && M.ITEMS[E.pending] && !drag && !E.busy && !E.dlg && !E.pop && !E.overlay && !E.menu && !E.speech && E.screen==='game' && E.room && !E.room.noVerbs); }
+function pendingOn(){ return !!(E.pending && M.ITEMS[E.pending] && !drag && !E.busy && !E.dlg && (!E.pop||E.pop.soft) && !E.overlay && !E.menu && !E.speech && E.screen==='game' && E.room && !E.room.noVerbs); }
 function drawPending(){ if (!pendingOn()) return;
   if (pointer.touch||!pointer.show||(WIDE&&pointer.y>=1000)) return;
-  var it=M.ITEMS[E.pending], ic=iconOf(E.pending), x=Math.round(pointer.x), y=Math.round(pointer.y);
+  var it=M.ITEMS[E.pending], ic=iconOf(E.pending), x=Math.round(pointer.x)+missDx(E.pending), y=Math.round(pointer.y);
   if (pointer.y<SH){ var ix=Math.min(W-ic.w-1,x+6), iy=Math.min(SH-ic.h-1,y+5); fb.blit(ic,ix,iy);
     if (hover && !hover.item){ var t=E.nameOf(hover); if (t){ var lab='Benutze '+it.name+' mit '+t, lw=M.textWidth(lab), lx=Math.max(2,Math.min(W-2-lw,x-(lw>>1))), ly=y-17; if (ly<2) ly=y+ic.h+8; M.text(fb,lab,lx,ly,P.l0,P.k0); } } } }
 function drawReveal(){ if (!reveal) return; if (E.gt()-reveal.at>REVEAL_MS||E.busy||E.dlg||E.overlay||E.menu||E.screen!=='game'||!E.room||E.room.noVerbs){ reveal=null; return; }
@@ -896,7 +924,7 @@ function drawUIWide(){ var b=HB, L=WIDE; if (!b||!L) return; b.d.fill(P.k0); var
     b.rect(x,y,I.sw-2,I.sh,P.k0); b.hl(x,x+I.sw-3,y,c.dim); b.vl(x,y,y+I.sh-1,c.dim); b.hl(x,x+I.sw-3,y+I.sh-1,P.k2); b.vl(x+I.sw-3,y,y+I.sh-1,P.k2);
     var id=inv[idx]; if (!id) continue; var ic=iconOf(id), sel=E.pending===id||(E.pop&&E.pop.item===id)||(drag&&drag.id===id), hot=hoverUI==='i:'+idx&&pointer.show;
     if (sel||hot) b.rect(x+1,y+1,I.sw-4,I.sh-2,sel?c.sel:P.k2); if (E.invNew===id && (M.reduceMotion()||E.gt()%600<300)) b.rect(x+1,y+1,I.sw-4,2,c.hi);
-    if (ic && !(drag&&drag.on&&drag.id===id)) b.blit(ic,x+Math.floor((I.sw-2-ic.w)/2),y+Math.floor((I.sh-ic.h)/2)); }
+    if (ic && !(drag&&drag.on&&drag.id===id)) b.blit(ic,x+Math.floor((I.sw-2-ic.w)/2)+missDx(id),y+Math.floor((I.sh-ic.h)/2)); }
   // im Gespräch ruht die Leiste (35 %) und nimmt keine Eingaben an; während längerer Szenen eine Stufe dunkler
   var dk=E.dlg?2:0; if (!dk && E.busy && !E.overlay && !E.menu){ if (!busyAt) busyAt=E.gt(); if (E.gt()-busyAt>=900) dk=1; } else if (!E.busy) busyAt=0;
   if (dk) for (var q=0;q<b.d.length;q++){ var cq=b.d[q]; for (var k2=0;k2<dk;k2++) cq=M.DN[cq]; b.d[q]=cq; }
@@ -999,7 +1027,7 @@ async function click(x,y){ var now0=E.gt(), prevTap=lastTapT; lastTapT=now0;
   if (y<SH && M.bfBtnAt && M.bfBtnAt(x,y)){ if (!E.busy) M.bfHint(); return; }
   var uiH=uiAt(x,y);
   if (E.pop && E.pop.hs && lastExit && now0-lastExit.t<=M.DBL_MS && lastExit.key===E.exitKey(E.pop.hs) && !E.busy){ var hp=E.pop.hs; lastExit=null; E.pop=null; E.actionTok(); E.doVerb(isG()&&hp.gexit?'pass':'walk',hp); return; }   // zweiter Tipp eines Doppeltipps auf einen Ausgang mit Menü
-  if (E.pop){ var pr=popAt(x,y); if (pr!==null){ if (pr>=0){ M.sfx('click'); popPick(E.pop,E.pop.opts[pr]); } return; } E.pop=null; if (!uiH || y<SH) { if (y<SH) return; } }
+  if (E.pop){ var pr=popAt(x,y); if (pr!==null){ if (pr>=0){ M.sfx('click'); popPick(E.pop,E.pop.opts[pr]); } return; } var softP=!!E.pop.soft; E.pop=null; if (!softP && (!uiH || y<SH)) { if (y<SH) return; } }
   if (uiH==='notes'){ if (!E.busy) E.openNotes(); return; }
   if (uiH==='reveal'){ reveal={at:E.gt()}; M.sfx('click'); return; }
   if (uiH==='menu'){ E.menu=true; E.paused(true); if (M.shellSync) M.shellSync(); return; }
@@ -1009,12 +1037,16 @@ async function click(x,y){ var now0=E.gt(), prevTap=lastTapT; lastTapT=now0;
   if (uiH==='dn'){ var pages=Math.ceil(invList().length/INV_N); if (E.invTop<pages-1){ E.invTop++; M.sfx('page'); } return; }
   if (E.busy) return;
   if (uiH && uiH[0]==='i'){ var id=invList()[+uiH.slice(2)]; if (!id) return; if (E.invNew===id) E.invNew=null;
-    if (E.pending && E.pending!==id){ var p0=E.pending; E.pending=null; E.doItem('use',p0,id); return; }
+    if (E.pending && E.pending!==id){ var p0=E.pending, pt0=E.pendTouch; E.pending=null; useKeep(function(){ return E.doItem('use',p0,id); },p0,pt0); return; }
     if (E.pending===id){ E.pending=null; return; }
     var opts=itemOpts(id);
     // Finger (T07): ein Tipp wählt den Gegenstand („Benutze … mit …“), Ansehen und die übrigen Handlungen stehen in der Aktionsleiste; nur eine Handlung: gleich ausführen
     if (pointer.touch && M.barOn && M.barOn()){ if (opts[0].pend){ E.pending=id; E.pendTouch=id; M.sfx('click'); return; } if (opts.length===1){ E.doItem(opts[0].v,id); return; } }
     var sx=INV_X+((+uiH.slice(2))%INV_N)*SLOT_W+SLOT_W/2; if (WIDE) sx=Math.round((WIDE.inv.x+WIDE.inv.aw+((+uiH.slice(2))%INV_N)*WIDE.inv.sw+WIDE.inv.sw/2-WIDE.sx)*WIDE.n/WIDE.m);
+    // Redesign 12/2026 (Vergleichsvideo 4:17): Ein Klick nimmt den Gegenstand in die Hand – kein Menü dazwischen, kein Schließen. „Schau an“ und die
+    // übrigen Handlungen stehen klein über dem Feld; das Menü sperrt nichts: Ein Klick in die Szene benutzt den Gegenstand dort und schließt es.
+    if (!pointer.touch && opts[0].pend){ E.pending=id; E.pendTouch=null; M.sfx('click'); var rest=opts.filter(function(o){ return !o.pend; }); if (rest.length) openPop({title:'',opts:rest,item:id,x:sx,y:INV_Y,soft:true}); return; }
+    if (!pointer.touch && opts.length===1){ E.doItem(opts[0].v,id); return; }
     openPop({title:M.ITEMS[id].name,opts:opts,item:id,x:sx,y:INV_Y}); return; }
   if (y>=SH) return;
   if (now0<(E.sceneBlockUntil||0)) return;   // gleich nach einem Ortswechsel: ein nachgereichter Klick wirkt nicht im neuen Raum
@@ -1022,13 +1054,14 @@ async function click(x,y){ var now0=E.gt(), prevTap=lastTapT; lastTapT=now0;
   // Touch-Konzept T01: Ein Fingertipp knapp neben ein Ding gilt diesem Ding (Fangradius ≈ 20 CSS-px); liegen zwei fast gleich nah, fragt das Spiel nach
   if (!hs && fing){ var nr=E.hotspotNear(wx,y,fangR());
     if (nr.length===1 || (nr.length>1 && nr[1].d-nr[0].d>=3)){ hs=nr[0].hs; snapFx={hs:hs,at:E.gt()}; }
-    else if (nr.length>1){ tapMark={x:x,y:y,at:E.gt()}; openPop({title:'Welches?',opts:nr.slice(0,3).map(function(c){ return {t:E.nameOf(c.hs),pick:c.hs}; }),pickFrom:true,x:x,y:y,pend:E.pending}); return; } }
+    else if (nr.length>1){ tapMark={x:x,y:y,at:E.gt()}; openPop({title:'Welches?',opts:nr.slice(0,3).map(function(c){ return {t:E.nameOf(c.hs),pick:c.hs}; }),pickFrom:true,x:x,y:y,pend:E.pending,pendT:E.pendTouch}); return; } }
   // dichte Stellen: Liegt ein viel kleineres Ding im Fangradius des getroffenen, fragt das Spiel nach (sonst verdeckt ein großes Ding die kleinen daneben)
   // schmale Dinge (eine Seite < 8 Spielpixel, etwa gestapelte Schubladen): liegt ein anderes Ding höchstens 3 Spielpixel neben dem Finger, fragt das Spiel ebenfalls
-  if (hs && fing && hsThin(hs)){ var nt=E.hotspotNear(wx,y,3).filter(function(c){ return c.hs!==hs; });
-    if (nt.length){ tapMark={x:x,y:y,at:E.gt()}; openPop({title:'Welches?',opts:[hs].concat(nt.slice(0,2).map(function(c){ return c.hs; })).map(function(h){ return {t:E.nameOf(h),pick:h}; }),pickFrom:true,x:x,y:y,pend:E.pending}); return; } }
-  if (hs && fing){ var aH=hsArea(hs), nb=E.hotspotNear(wx,y,fangR()).filter(function(c){ return c.hs!==hs && c.d>0 && hsArea(c.hs)*4<=aH; });
-    if (nb.length){ tapMark={x:x,y:y,at:E.gt()}; openPop({title:'Welches?',opts:[hs].concat(nb.slice(0,2).map(function(c){ return c.hs; })).map(function(h){ return {t:E.nameOf(h),pick:h}; }),pickFrom:true,x:x,y:y,pend:E.pending}); return; } }
+  var npcHit=!!(hs && E.pending && (hs.npc || hs===E.MALA_HS || hs===E.MARKO_HS));
+  if (hs && fing && hsThin(hs) && !npcHit){ var nt=E.hotspotNear(wx,y,3).filter(function(c){ return c.hs!==hs; });
+    if (nt.length){ tapMark={x:x,y:y,at:E.gt()}; openPop({title:'Welches?',opts:[hs].concat(nt.slice(0,2).map(function(c){ return c.hs; })).map(function(h){ return {t:E.nameOf(h),pick:h}; }),pickFrom:true,x:x,y:y,pend:E.pending,pendT:E.pendTouch}); return; } }
+  if (hs && fing && !npcHit){ var aH=hsArea(hs), nb=E.hotspotNear(wx,y,fangR()).filter(function(c){ return c.hs!==hs && c.d>0 && hsArea(c.hs)*4<=aH; });
+    if (nb.length){ tapMark={x:x,y:y,at:E.gt()}; openPop({title:'Welches?',opts:[hs].concat(nb.slice(0,2).map(function(c){ return c.hs; })).map(function(h){ return {t:E.nameOf(h),pick:h}; }),pickFrom:true,x:x,y:y,pend:E.pending,pendT:E.pendTouch}); return; } }
   if (fing) tapMark={x:x,y:y,at:E.gt()};
   actOnHs(hs,x,y,wx,now0,null); }
 function hsArea(h){ var r=E.hsRect(h); return r?r[2]*r[3]:1e9; }
@@ -1036,9 +1069,16 @@ function hsThin(h){ var r=E.hsRect(h); return !!r && Math.min(r[2],r[3])<8; }
 // Fangradius in Spielpixeln: etwa 20 CSS-px, je nach Maßstab 4–12 Spielpixel
 function fangR(){ var s=(M.sceneScale&&M.sceneScale())||2; return Math.max(4,Math.min(12,20/s)); }
 // Kandidat aus der Nachfrage gewählt: wie ein Tipp auf dieses Ding (mit einer gewählten Gegenstand: benutzen)
-function pickHs(hs,po){ var wx=po.x+Math.round(E.camX); if (po.pend){ E.actionTok(); E.setLastClick([wx,po.y]); E.doVerb('use',hs,po.pend); return; } actOnHs(hs,po.x,po.y,wx,E.gt(),null,true); }
+function pickHs(hs,po){ var wx=po.x+Math.round(E.camX); if (po.pend){ E.actionTok(); E.setLastClick([wx,po.y]); useOn(hs,po.pend,po.pendT); return; } actOnHs(hs,po.x,po.y,wx,E.gt(),null,true); }
+// Redesign 12/2026: Nach einem Fehlversuch (keine Antwort auf genau diesen Gegenstand) liegt er wieder in der Hand, das Feld wackelt kurz.
+// Nach einem Treffer ist die Hand leer. Ob etwas passt, sieht man erst nach dem Versuch – vorher wird nichts markiert (Touch-Konzept K13).
+var missFx=null;
+function useKeep(run,pid,pt){ var r0=E.room; E.lastUse=null; return Promise.resolve(run()).then(function(){ var u=E.lastUse;
+  if (!u || u.item!==pid || u.hit || E.room!==r0 || E.pending || E.dlg || E.overlay || invList().indexOf(pid)<0) return;
+  E.pending=pid; E.pendTouch=pt||null; missFx={id:pid,at:E.gt()}; }); }
+function useOn(hs,pid,pt){ return useKeep(function(){ return E.doVerb('use',hs,pid); },pid,pt); }
 function actOnHs(hs,x,y,wx,now0,unused,picked){
-  if (E.pending){ var pid=E.pending; E.pending=null; if (hs){ E.actionTok(); E.setLastClick([wx,y]); E.doVerb('use',hs,pid); } return; }
+  if (E.pending){ var pid=E.pending, pt=E.pendTouch; E.pending=null; if (hs){ E.actionTok(); E.setLastClick([wx,y]); useOn(hs,pid,pt); } return; }
   if (!hs){ E.actionTok(); E.walkPlayerTo(wx,y); return; }
   E.setLastClick([wx,y]);
   var ex=uiExit(hs);
@@ -1065,7 +1105,7 @@ M.barAct=function(a,k){ if (a==='ovx'){ if (E.overlay) escape(); return; }
   if (a==='item'){ var id=E.pending; if (!id||E.busy) return; var o=itemOpts(id).filter(function(x){ return !x.pend; })[k]; if (!o) return; E.pending=null; M.sfx('click'); E.doItem(o.v==='use2'?'use2':o.v,id); return; }
   if (a==='itemx'){ E.pending=null; return; } };
 // Rechtsklick (UI-Konzept B1-15): hebt Ziehen, Verb-Menü oder Gegenstandswahl auf, sonst „Schau an“ – zusätzlich zum Antippen, nie als einziger Weg
-M.rightClick=function(x,y){ if (M.audioInit) M.audioInit(); if (E.screen!=='game'||E.menu||E.overlay) return; if (drag){ drag=null; return; } if (E.pop){ E.pop=null; return; } if (E.pending){ E.pending=null; return; }
+M.rightClick=function(x,y){ if (M.audioInit) M.audioInit(); if (E.screen!=='game'||E.menu||E.overlay) return; if (drag){ drag=null; return; } if (E.pop){ var sp0=E.pop.soft; E.pop=null; if (sp0) E.pending=null; return; } if (E.pending){ E.pending=null; return; }
   if (E.busy||E.dlg||(E.room&&E.room.noVerbs)) return;
   if (y<SH){ if (now0ok()){ var wx=x+Math.round(E.camX), hs=E.hotspotAt(wx,y); if (hs){ E.actionTok(); E.setLastClick([wx,y]); E.doVerb('look',hs); } } return; }
   var u=uiAt(x,y); if (u&&u[0]==='i'){ var id=invList()[+u.slice(2)]; if (id){ if (E.invNew===id) E.invNew=null; E.doItem('look',id); } } };
@@ -1083,7 +1123,7 @@ function escape(){ if (drag){ drag=null; return; }
   if (E.overlay&&E.overlay.kind==='map'){ if (!E.overlay.data.acting) M.closeMap(); return; }
   if (E.overlay){ E.closeOverlay(null); return; }
   if (E.menu){ E.menu=null; E.paused(false); if (M.shellSync) M.shellSync(); return; }
-  if (E.pop){ E.pop=null; return; }
+  if (E.pop){ var sp1=E.pop.soft; E.pop=null; if (sp1) E.pending=null; return; }
   if (E.pending){ E.pending=null; return; }
   if (E.screen==='game'){ E.menu=true; E.paused(true); if (M.shellSync) M.shellSync(); } }
 M.escape=escape;

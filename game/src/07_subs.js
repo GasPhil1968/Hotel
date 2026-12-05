@@ -55,10 +55,16 @@ M.subsSync=function(){ if (!root) build(); var full=M.subsOn(), F=M.subsFrame?M.
   // Antwortliste: unten im Bild über der (abgedunkelten) Leiste; schon gefragte Zeilen gedämpft, Tastaturauswahl hervorgehoben
   if (d){ var v=M.dlgView(), h='';
     if (v.title) h+='<div class="sb-title">'+esc(v.title)+'</div>';
-    v.opts.forEach(function(o,i){ h+='<button type="button" tabindex="-1" class="sb-o'+(o.asked?' asked':'')+(d.kf===i?' kf':'')+'" data-k="'+i+'"><span class="n">'+(i<9?(i+1):'')+'</span><span class="t">'+esc(o.t)+'</span></button>'; });
-    choEl.innerHTML=h; choEl.style.left=side+'px'; choEl.style.width=w+'px';
-    if (g.below){ choEl.style.top=(g.picB+6)+'px'; choEl.style.bottom=''; choEl.style.maxHeight=(g.below-12)+'px'; }   // unter dem Bild: Szene und Leiste bleiben sichtbar
-    else { choEl.style.top=''; choEl.style.bottom=bot+'px'; choEl.style.maxHeight=(g.picH*(sp?0.5:0.72))+'px'; }
+    v.opts.forEach(function(o,i){ h+='<button type="button" tabindex="-1" class="sb-o'+(o.asked?' asked':'')+(o.isNew?' new':'')+(o.fresh?' fresh':'')+(o.ask?' ask':'')+(d.kf===i?' kf':'')+'" data-k="'+i+'"><span class="n">'+(i<9?(i+1):'')+'</span><span class="t">'+esc(o.t)+'</span></button>'; });
+    choEl.innerHTML=h;
+    if (g.below){ choEl.style.left=side+'px'; choEl.style.right=''; choEl.style.width=w+'px'; choEl.style.top=(g.picB+6)+'px'; choEl.style.bottom=''; choEl.style.maxHeight=(g.below-12)+'px'; }   // unter dem Bild: Szene und Leiste bleiben sichtbar
+    else {
+      // Redesign 12/2026 (Vergleichsvideo 6:20–7:28): kompakter Kasten, so breit wie die längste Antwort (höchstens drei Viertel des Bildes), auf der
+      // Seite gegenüber dem Brustbild des Gegenübers; höchstens viereinhalb Zeilen sichtbar, der Rest blättert. Gesicht und Szene bleiben frei.
+      var cs=M.convSide?M.convSide():null, rowH=Math.max(44,g.u*16), mw=g.cw*0.74;
+      choEl.style.width=''; choEl.style.maxWidth=mw+'px'; choEl.style.minWidth=(g.cw*0.42)+'px';
+      if (cs==='L'){ choEl.style.left=''; choEl.style.right=(g.W-g.cx-g.cw+g.cw*0.02)+'px'; } else { choEl.style.right=''; choEl.style.left=(g.cx+g.cw*0.02)+'px'; }
+      choEl.style.top=''; choEl.style.bottom=bot+'px'; choEl.style.maxHeight=Math.min(g.picH*(sp?0.5:0.62),4.5*rowH+4*g.u)+'px'; }   // die fünfte Zeile schaut halb heraus: Blättern ist sichtbar
     choEl.style.display='flex';
     var kb=d.kf!=null?choEl.querySelector('[data-k="'+d.kf+'"]'):null; if (kb&&kb.scrollIntoView) try{ kb.scrollIntoView({block:'nearest'}); }catch(e){} }
   else { choEl.innerHTML=''; choEl.style.display='none'; }
@@ -73,9 +79,10 @@ var CSS='#subs{position:fixed;left:0;top:0;z-index:11;pointer-events:none;displa
 +'#subs *{box-sizing:border-box}#subs.on{display:block}#subs.sz1{--fs:calc((var(--u) + 1)*10px);--lh:calc((var(--u) + 1)*12px)}#subs.rd{font-family:"Atkinson Hyperlegible Next","MALA Pixel",system-ui,sans-serif;-webkit-font-smoothing:auto;--lh:calc(var(--fs)*1.3)}'
 +'#subs .sb-line{position:absolute;display:none;background:rgba(8,7,13,.88);border:calc(var(--u)*1px) solid #5a5248;padding:calc(var(--u)*3px) calc(var(--u)*6px)}'
 +'#subs .sb-line .voice{font-style:italic}#subs .sb-line .song{font-style:italic}#subs .sb-line .gloss{display:block;color:#a39882}#subs .sb-line .more{color:#f3c75c;animation:sbblink .8s steps(1) infinite}#subs.rm .sb-line .more{animation:none}@keyframes sbblink{50%{opacity:0}}'
-+'#subs .sb-cho{position:absolute;display:none;flex-direction:column;gap:calc(var(--u)*1px);overflow:auto;pointer-events:auto;background:rgba(8,7,13,.96);border:calc(var(--u)*1px) solid #c8bb9f;padding:calc(var(--u)*2px);overscroll-behavior:contain}'
++'#subs .sb-cho{position:absolute;display:none;flex-direction:column;gap:calc(var(--u)*1px);overflow:auto;pointer-events:auto;background:rgba(8,7,13,.9);border:1px solid #6a5f50;border-left:calc(var(--u)*1px) solid #c8bb9f;padding:calc(var(--u)*2px);overscroll-behavior:contain}'
 +'#subs .sb-title{color:#f3c75c;padding:0 calc(var(--u)*3px)}#subs.bl .sb-cho{padding:2px;gap:2px;border-width:2px}#subs.bl .sb-o{min-height:44px}'
 +'#subs .sb-o{appearance:none;border:0;background:transparent;color:#e3d9c0;font:inherit;text-align:left;display:flex;gap:calc(var(--u)*4px);align-items:center;flex:0 0 auto;min-height:max(44px,calc(var(--u)*16px));padding:calc(var(--u)*1px) calc(var(--u)*4px);cursor:pointer}'
++'#subs .sb-o.new .n::after{content:"";display:inline-block;width:calc(var(--u)*2px);height:calc(var(--u)*2px);margin-left:calc(var(--u)*1px);vertical-align:middle;background:#f3c75c}#subs .sb-o.fresh .t::before{content:"▸ ";color:#f3c75c}#subs.g .sb-o.new .n::after{background:#82c1c9}'
 +'#subs .sb-o:hover,#subs .sb-o.kf{background:#1e1b2a;color:#fffdf4}#subs .sb-o.asked{color:#a39882}#subs .sb-o .n{color:#d99a33;min-width:1ch;flex:0 0 auto}#subs .sb-o .t{min-width:0;overflow-wrap:anywhere}'
 // Palette wie die Canvas-Liste: s5/s3/l1 auf k2, Rahmen s4; spielt man Mala, die kalten Töne x4/x3/x6 auf x0, Rahmen x2
 +'#subs.g .sb-cho{border-color:#2c6074}#subs.g .sb-o{color:#82c1c9}#subs.g .sb-o.asked{color:#4b8f9f}#subs.g .sb-o:hover,#subs.g .sb-o.kf{background:#0d202d;color:#eefbfb}#subs.g .sb-o .n{color:#4b8f9f}#subs.g .sb-title{color:#c3ecee}';
