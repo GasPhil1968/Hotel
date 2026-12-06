@@ -4,7 +4,11 @@ Stand: 6. Dezember 2026. Vorbild ist das Gespräch im Lieferwagen aus dem zweite
 („Kathy Rain“, 0:24–3:57). Übertragen auf Marko und Mala, in Kohle und Tusche, ohne große Flächen
 in Ocker. Beispiel im Spiel: Hajra in der Pension in Kovači (Kapitel 2).
 
-Bilder: `design/interview/`.
+Bilder: `design/interview/` – Desktop `desk_01_notizbuch.png` (Ansicht 1), `desk_02_setzdich.png`
+(Inszenierung), `desk_03_fragen.png` (Ansicht 2), `desk_05_marko_fragt.png` und
+`desk_06_hajra_antwortet.png` (Ansicht 3), `desk_07_folgefrage.png` (neue Frage nach der Antwort),
+`desk_08_zurueck_notizbuch.png` („Zurück“); Telefon `tel_01_notizbuch.png`, `tel_03_fragenfeld.png`,
+`tel_07_folgefrage.png`, `tel_09_laengste_frage.png`.
 Aufnahmen aus dem spielbaren Build: `design/interview/aufnahme_desktop.mp4` (Maus) und
 `design/interview/aufnahme_telefon.mp4` (Telefon quer, Fingertipps). Telefon und Tablet sind nur
 im Browser emuliert, nicht auf echten Geräten geprüft.
@@ -94,7 +98,15 @@ Hajra geschrieben; andere Figuren lassen sich auf dieselbe Weise umstellen.
 ## Prüfung
 
 - Durchläufe K1–K5 (VM): alle OK, keine JS-Fehler. Regression 42/42.
-- UI-Phasen 1–6: Ergebnisse im Abschnitt unten.
+- UI-Phasen: 1: 33/33, 2: 90/90, 3: 52/52, 4: 92/92, 5: 32/32, 6: 26/26. (Ein Lauf von Phase 2
+  unter Last parallel zu anderen Tests hatte einmal 89/90 beim Titelmenü; allein wiederholt 90/90.)
 - Eigene Prüfungen: Desktop-Ablauf, Telefon quer (Feld neben den Figuren, Durchtipp-Schutz,
   längste Frage, Scrollen, ganze Zeile tippbar), Speichern und Laden (Folgefrage, gedämpfte Frage,
-  erledigte Bitte, Fokus im Notizbuch).
+  erledigte Bitte, Fokus im Notizbuch). Skripte: `qa/ui/interview_tel.js`, `qa/ui/interview_save.js`,
+  `qa/ui/interview_aufnahme.js` (nimmt die beiden Videos auf).
+- Die Aufnahmen zeigen: Notizbuch → Thema „Großmutter Ruža“ → Hajra holt Marko an den Tisch →
+  Fragenfeld → Marko fragt „Wie war meine Großmutter?“ → Hajra antwortet in drei Abschnitten →
+  „Wie ist sie gestorben?“ ist neu da → „Zurück“ ins Notizbuch, Fokus auf dem Thema. Am Telefon
+  landen die Tipps, die Hajras Sätze weiterschalten, absichtlich dort, wo danach das Feld steht.
+  Das Gespräch zu beginnen ist im Skript ein Befehl (`TA.act`); alle Wahlen danach sind echte
+  Mausklicks oder Fingertipps.
