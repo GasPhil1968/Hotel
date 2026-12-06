@@ -61,14 +61,14 @@ async function whoRelieves(A,H){ await A.m('Wer darf Sie denn ablösen?');
 async function talkHansi(A){ var H=A.npc('hansi');
   if (A.first('hsMk')){ await H.say('Grüß Gott! Sarajewo, Schplit, Sagreb? Der Achte-Uhr-Bus is no ned voll.'); await A.m('Ich bin gerade angekommen. Mit dem Bus.'); await H.say('Ankommen tun’s alle. Wegfahrn, des is des Gschäft.'); }
   await A.menuLoop(function(){ if (!hansiHere(A.G)) return []; return [
-    {t:'Herr Kirchmaier. Sie wissen, dass Sie …',silent:true,once:'hsDead',go:function(A){ return hansiDead(A,H); }},
-    {t:'Worauf warten Sie?',silent:true,if:!F(A,'k4.h.relief'),go:function(A){ return relief(A,H); }},
-    {t:'Feierabend, Herr Kirchmaier.',silent:true,if:F(A,'k4.h.relief')&&!F(A,'k4.h.try1'),go:function(A){ return try1(A,H); }},
-    {t:'Ihre Schicht ist vorbei.',silent:true,if:F(A,'k4.h.relief')&&!F(A,'k4.h.try2'),go:function(A){ return try2(A,H); }},
-    {t:'Wer darf Sie denn ablösen?',silent:true,if:F(A,'k4.h.relief')&&!F(A,'k4.h.local'),go:function(A){ return whoRelieves(A,H); }},
-    {t:'Was kostet eine Fahrkarte nach Sarajevo?',once:'hsFare',go:async function(A){ await H.say('Hundertzwanzig Mark, hin und zruck. Oafach achtzge.'); await H.say('De meisten nehman oafach. Und dann kemman’s doch wieder, jeds Jahr, mit am Kofferraum voller Kaffee.');
+    {t:'Herr Kirchmaier. Sie wissen, dass Sie …',topic:'Hansi',silent:true,once:'hsDead',go:function(A){ return hansiDead(A,H); }},
+    {t:'Worauf warten Sie?',topic:'Das Warten',silent:true,if:!F(A,'k4.h.relief'),go:function(A){ return relief(A,H); }},
+    {t:'Feierabend, Herr Kirchmaier.',topic:'Das Warten',silent:true,if:F(A,'k4.h.relief')&&!F(A,'k4.h.try1'),go:function(A){ return try1(A,H); }},
+    {t:'Ihre Schicht ist vorbei.',topic:'Das Warten',silent:true,if:F(A,'k4.h.relief')&&!F(A,'k4.h.try2'),go:function(A){ return try2(A,H); }},
+    {t:'Wer darf Sie denn ablösen?',topic:'Das Warten',silent:true,if:F(A,'k4.h.relief')&&!F(A,'k4.h.local'),go:function(A){ return whoRelieves(A,H); }},
+    {t:'Was kostet eine Fahrkarte nach Sarajevo?',topic:'Fahrkarten',once:'hsFare',go:async function(A){ await H.say('Hundertzwanzig Mark, hin und zruck. Oafach achtzge.'); await H.say('De meisten nehman oafach. Und dann kemman’s doch wieder, jeds Jahr, mit am Kofferraum voller Kaffee.');
         await A.m('Die Mark gibt es nicht mehr.'); await H.say('Freilich gibt’s d’ Mark. I hab’s doch in der Taschn.'); await A.narrate('Er klopft auf die Ledertasche. Es klimpert. Für ihn.'); }},
-    {t:'Haben Sie viele verkauft? Nach Sarajevo?',once:'hsMany',if:F(A,'k4.h.relief'),go:async function(A){ await H.say('Tausende. Im Sommer san’s glaufn, im Winter san’s gstandn. Mit Kindern, mit Kartons, mit am Fernseher fürn Onkel.');
+    {t:'Haben Sie viele verkauft? Nach Sarajevo?',topic:'Fahrkarten',once:'hsMany',if:F(A,'k4.h.relief'),go:async function(A){ await H.say('Tausende. Im Sommer san’s glaufn, im Winter san’s gstandn. Mit Kindern, mit Kartons, mit am Fernseher fürn Onkel.');
         await H.say('Zweianeunzge san’s dann bloß no kemma. Wegfahrn hod koana mehr woin.'); await A.wait(500); await A.m('Zweiundneunzig sind sie nur noch gekommen.'); if (gHere(A)) await A.g('…'); }},
     {t:'Servus.',bye:true,go:async function(A){ await H.say(A.cycle('hsBye',['Servus.','Pfiat Gott. Und vergessn’S Eana Kartn ned.','I bin do. Wo soll i sonst sei.'])); }}
   ]; }); }
@@ -99,20 +99,20 @@ async function relieve(A,W){ var G=A.G, H=A.npc('hansi'); G.flags['mala.lock']=t
   await M.k4DayCheck(A); }
 async function talkWastl(A){ var W=A.npc('wastl'), G=A.G, p=G.phase;
   await A.menuLoop(function(){ return [
-    {t:'Kannten Sie einen Hansi? Er hat hier Fahrkarten verkauft. Am Pfeiler.',if:F(A,'k4.h.found')&&!F(A,'k4.h.wastl')&&hansiHere(G),go:async function(A){
+    {t:'Kannten Sie einen Hansi? Er hat hier Fahrkarten verkauft. Am Pfeiler.',topic:'Hansi',if:F(A,'k4.h.found')&&!F(A,'k4.h.wastl')&&hansiHere(G),go:async function(A){
         await W.say('Den Hansi?'); await A.wait(400); await W.say('Freilich. Kirchmaier Hansi. Der hat uns allen d’ Kartn verkauft, wenn ma im Sommer runter san. An d’ Adria, mit Kind und Kegel.');
         await W.say('Achtadneunzge is er gstorbn. In seiner Budn, im Dezember. Sei Ablösung hat’n in der Früh gfundn.'); await A.wait(300); await W.say('D’ Kasse hat gstimmt. Auf’n Pfennig.');
         A.setFlag('k4.h.wastl'); if (G.malaOn && A.malaHere()){ await A.wait(300); await A.g('Was sagt er?'); await A.m('Er kannte ihn. Er weiß, wann er gestorben ist. Und dass die Kasse gestimmt hat.'); } }},
-    {t:'Würden Sie etwas für mich sagen? Zu dem Pfeiler da drüben.',silent:true,if:F(A,'k4.h.wastl')&&F(A,'k4.h.local')&&hansiHere(G),go:async function(A){ await relieve(A,W); return 'bye'; }},
-    {t:'Würden Sie etwas für mich sagen? Zu dem Pfeiler da drüben.',silent:true,if:F(A,'k4.h.local')&&!F(A,'k4.h.wastl')&&hansiHere(G),go:async function(A){ await A.m('Würden Sie etwas für mich sagen? Zu dem Pfeiler da drüben.'); await W.say('Zu am Pfeiler? Warum soll i mit am Pfeiler redn?'); await A.wait(300); await W.say('Sie san ned der Erste, der nach zehn Stund Bus komisch wird. Schlafen’S Eana aus.'); }},
-    {t:'Fahren Sie mich ins Westend?',once:'ws1',if:pro(G),go:async function(A){ await W.say('Ins Westend? Über d’ Bruckn san des zehn Minutn z’Fuaß.'); await W.say('Do fahr i Eana ned. Do lacht mi mei Frau aus.'); }},
-    {t:'Viel los an Heiligabend?',once:'ws2',if:pro(G),go:async function(A){ await W.say('Um d’ Zeit? D’ Busse aus’m Süden, dann is a Ruah.'); await W.say('Heit Abend fahr i d’ Leit zu ihre Familien. Und um zehne zu ihre andern Familien. Des is mei Weihnachten.'); }},
-    {t:'Wie war es am alten Busbahnhof?',once:'ws3',go:async function(A){ await W.say('Drüben am Bahnhof, an der Arnulfstraß’. Freitags hundert Busse nach Jugoslawien. Kartons am Dach, Kinder am Fenster, Hendl in Alufolie.');
+    {t:'Würden Sie etwas für mich sagen? Zu dem Pfeiler da drüben.',topic:'Hansi',silent:true,if:F(A,'k4.h.wastl')&&F(A,'k4.h.local')&&hansiHere(G),go:async function(A){ await relieve(A,W); return 'bye'; }},
+    {t:'Würden Sie etwas für mich sagen? Zu dem Pfeiler da drüben.',topic:'Hansi',silent:true,if:F(A,'k4.h.local')&&!F(A,'k4.h.wastl')&&hansiHere(G),go:async function(A){ await A.m('Würden Sie etwas für mich sagen? Zu dem Pfeiler da drüben.'); await W.say('Zu am Pfeiler? Warum soll i mit am Pfeiler redn?'); await A.wait(300); await W.say('Sie san ned der Erste, der nach zehn Stund Bus komisch wird. Schlafen’S Eana aus.'); }},
+    {t:'Fahren Sie mich ins Westend?',topic:'Das Taxi',once:'ws1',if:pro(G),go:async function(A){ await W.say('Ins Westend? Über d’ Bruckn san des zehn Minutn z’Fuaß.'); await W.say('Do fahr i Eana ned. Do lacht mi mei Frau aus.'); }},
+    {t:'Viel los an Heiligabend?',topic:'Weihnachten',once:'ws2',if:pro(G),go:async function(A){ await W.say('Um d’ Zeit? D’ Busse aus’m Süden, dann is a Ruah.'); await W.say('Heit Abend fahr i d’ Leit zu ihre Familien. Und um zehne zu ihre andern Familien. Des is mei Weihnachten.'); }},
+    {t:'Wie war es am alten Busbahnhof?',topic:'Der alte Busbahnhof',once:'ws3',go:async function(A){ await W.say('Drüben am Bahnhof, an der Arnulfstraß’. Freitags hundert Busse nach Jugoslawien. Kartons am Dach, Kinder am Fenster, Hendl in Alufolie.');
         await W.say('D’ Kartn hat’s an oaner Budn gebn. Do drüben, wo jetzt der Fleck is.'); if (G.malaOn && A.malaHere()){ await A.wait(300); await A.g('Er zeigt auf den Pfeiler. Ganz links.'); } }},
-    {t:'Frohe Weihnachten.',once:'ws4',if:p==='k4_d1',go:async function(A){ await W.say('Frohe Weihnacht. Heit fahr i bloß Omas. Zur Familie, von der Familie, und zwischendrin a Wurstsemmel.'); }},
-    {t:'Was für ein Wetter.',once:'ws5',if:p==='k4_d2',go:async function(A){ await W.say('Batzwetter, sagt ma do. Der Schnee is grau, d’ Leit san grau, und mei Taxi is aa grau. Des war amoi weiß.'); }},
-    {t:'Denken Sie noch an Hansi?',once:'ws6',if:F(A,'k4.p.hansi')&&p!=='k4_pro',go:async function(A){ await W.say('Seit Heiligabend schau i jeden Tag zu dem Pfeiler.'); await A.wait(400); await W.say('Bläd, gell? I bin zweiasiebzge. Do derf ma bläd sei.'); }},
-    {t:'Haben Sie ein Mädchen gesehen? Mit grauem Schal.',once:'ws7',if:p==='k4_d5',go:async function(A){ await W.say('A Madl mit Schal?'); await A.wait(300); await W.say('I hab heit an Haufen Madl gsehn. Alle mit Schal. Is Winter.'); await A.wait(400); await W.say('Is Eana oane davo? Dann wartn’S. De kemman wieder. Meistens.'); }},
+    {t:'Frohe Weihnachten.',topic:'Weihnachten',once:'ws4',if:p==='k4_d1',go:async function(A){ await W.say('Frohe Weihnacht. Heit fahr i bloß Omas. Zur Familie, von der Familie, und zwischendrin a Wurstsemmel.'); }},
+    {t:'Was für ein Wetter.',topic:'Das Wetter',once:'ws5',if:p==='k4_d2',go:async function(A){ await W.say('Batzwetter, sagt ma do. Der Schnee is grau, d’ Leit san grau, und mei Taxi is aa grau. Des war amoi weiß.'); }},
+    {t:'Denken Sie noch an Hansi?',topic:'Hansi',once:'ws6',if:F(A,'k4.p.hansi')&&p!=='k4_pro',go:async function(A){ await W.say('Seit Heiligabend schau i jeden Tag zu dem Pfeiler.'); await A.wait(400); await W.say('Bläd, gell? I bin zweiasiebzge. Do derf ma bläd sei.'); }},
+    {t:'Haben Sie ein Mädchen gesehen? Mit grauem Schal.',topic:'Mala',once:'ws7',if:p==='k4_d5',go:async function(A){ await W.say('A Madl mit Schal?'); await A.wait(300); await W.say('I hab heit an Haufen Madl gsehn. Alle mit Schal. Is Winter.'); await A.wait(400); await W.say('Is Eana oane davo? Dann wartn’S. De kemman wieder. Meistens.'); }},
     {t:'Schönen Tag noch.',bye:true,go:async function(A){ await W.say(A.cycle('wsBye',['Eana aa.','Servus. Und ned zu vui mit Pfeilern redn.','Pfiat Gott.'])); }}
   ]; }); }
 // ---------------------------------------------------------------- Hotspots

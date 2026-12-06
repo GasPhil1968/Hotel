@@ -8,14 +8,14 @@ async function talkMira(A){ var Mi=A.npc('mira');
   if (A.first('miHello')){ await Mi.say('Zeitung? Zigaretten? Ein Feuerzeug gegen die Bura?'); }
   await A.menuLoop(function(){ return [
     // Analyse K1-B12 (P24): erst mit dem Radio in der Tasche
-    {t:'Haben Sie Batterien? Mono, für ein altes Radio.',if:A.has('radio')&&!A.has('batteries')&&!A.has('radioB')&&!A.has('radioT'),go:async function(A){ await Mi.say('Mono. Die verlangt keiner mehr. Warten Sie.'); await A.wait(900); A.sfx('coin'); A.give('batteries'); await Mi.say('Vier Stück, die letzten. Ich wickle sie Ihnen ein. Sonst laufen sie aus.'); }},
+    {t:'Haben Sie Batterien? Mono, für ein altes Radio.',topic:'Batterien',if:A.has('radio')&&!A.has('batteries')&&!A.has('radioB')&&!A.has('radioT'),go:async function(A){ await Mi.say('Mono. Die verlangt keiner mehr. Warten Sie.'); await A.wait(900); A.sfx('coin'); A.give('batteries'); await Mi.say('Vier Stück, die letzten. Ich wickle sie Ihnen ein. Sonst laufen sie aus.'); }},
     // Jakovs Fall (92_jakov.js): Zeitung für die Durchreibung, ein Grablicht
-    {t:'Eine Zeitung, bitte.',if:A.G.phase==='cj'&&A.hasNote('cj_moss')&&!A.hasNote('cj_stone')&&!A.has('zeitung'),go:async function(A){ await Mi.say('Slobodna oder Jutarnji?'); await A.m('Die mit dem dünneren Papier.'); await Mi.say('Dann Slobodna. Die nimmt man hier auch zum Fischeinwickeln.'); A.sfx('coin'); A.give('zeitung'); }},
+    {t:'Eine Zeitung, bitte.',topic:'Die Zeitung',if:A.G.phase==='cj'&&A.hasNote('cj_moss')&&!A.hasNote('cj_stone')&&!A.has('zeitung'),go:async function(A){ await Mi.say('Slobodna oder Jutarnji?'); await A.m('Die mit dem dünneren Papier.'); await Mi.say('Dann Slobodna. Die nimmt man hier auch zum Fischeinwickeln.'); A.sfx('coin'); A.give('zeitung'); }},
     // Grablicht
-    {t:'Haben Sie Grablichter?',once:'miGl',if:A.G.phase==='cj'&&A.hasNote('cj_stipe')&&!A.has('grablicht')&&!A.flag('cj.candle'),go:async function(A){ await Mi.say('Für Allerheiligen hatte ich hundert. Drei sind übrig.'); await Mi.say('Für wen ist es denn?');
+    {t:'Haben Sie Grablichter?',topic:'Grablichter',once:'miGl',if:A.G.phase==='cj'&&A.hasNote('cj_stipe')&&!A.has('grablicht')&&!A.flag('cj.candle'),go:async function(A){ await Mi.say('Für Allerheiligen hatte ich hundert. Drei sind übrig.'); await Mi.say('Für wen ist es denn?');
         await A.m('Für ein Mädchen. Sie ist siebenundvierzig gestorben.'); await A.wait(800); await Mi.say('Dann ist es Zeit.'); A.sfx('coin'); A.give('grablicht'); await Mi.say('Streichhölzer sind dabei. Gegen die Bura.'); }},
-    {t:'Sie arbeiten schon lange hier?',once:'mi1',go:async function(A){ await Mi.say('Seit neunzig. Ich habe drei Fährgesellschaften überlebt, zwei Kriege im Fernsehen und einen Mann.'); await Mi.say('Den Mann habe ich nicht überlebt. Er mich.'); }},
-    {t:'Erinnern Sie sich an den August neunundneunzig? An ein Mädchen, das hier gewartet hat?',once:'mi2',if:A.hasNote('c2_meet')||A.hasNote('c2_waited')||A.hasNote('c2_stayed')||A.hasNote('c2_echo'),go:async function(A){ await Mi.say('Neunundneunzig …'); await A.wait(900);
+    {t:'Sie arbeiten schon lange hier?',topic:'Mira',once:'mi1',go:async function(A){ await Mi.say('Seit neunzig. Ich habe drei Fährgesellschaften überlebt, zwei Kriege im Fernsehen und einen Mann.'); await Mi.say('Den Mann habe ich nicht überlebt. Er mich.'); }},
+    {t:'Erinnern Sie sich an den August neunundneunzig? An ein Mädchen, das hier gewartet hat?',topic:'Nina',once:'mi2',if:A.hasNote('c2_meet')||A.hasNote('c2_waited')||A.hasNote('c2_stayed')||A.hasNote('c2_echo'),go:async function(A){ await Mi.say('Neunundneunzig …'); await A.wait(900);
         await Mi.say('Ein Mädchen, ja. Rotes Kleid, eine große Tasche. Sie stand da, bis die Fähre nach Ancona weg war. Dann saß sie auf der Bank, bis die Zeitungen kamen.'); await Mi.say('Ich habe ihr einen Kaffee gegeben. Sie hat kein Wort gesagt. Nicht ein Wort.'); A.note('c2_mira1');
         await Mi.say('Den Jungen hatte ich am Vormittag gesehen. Er hat drüben am Schalter zwei Tickets gekauft und gestrahlt, als hätte er im Lotto gewonnen.'); A.note('c2_mira2');
         await Mi.say('Drei Tage später kam die Polizei und hat mir ein Foto von ihm gezeigt. Da wusste ich es.'); }},
@@ -36,11 +36,11 @@ async function buyTicket(A){ if (A.has('busticket')) return A.m('Ich habe sie. N
   await A.wait(1200); await A.m('…'); await A.g('Du fährst also.'); await A.m('Du warst weg.'); await A.g('Ich war hier.'); A.setFlag('epi.mala'); }
 async function talkMalaEnd(A){
   await A.menuLoop(function(){ return [
-    {t:'Warst du im Hotel Palma? Im Winter dreiundneunzig?',once:'e1',go:async function(A){ await A.wait(900); await A.g('Ich war schon einmal hier. Im Winter. Ich habe auf einen Bus gewartet.'); await A.m('Auf welchen?'); await A.g('Auf einen, der nach Hause fährt.'); await A.wait(1300);
+    {t:'Warst du im Hotel Palma? Im Winter dreiundneunzig?',topic:'Hotel Palma',once:'e1',go:async function(A){ await A.wait(900); await A.g('Ich war schon einmal hier. Im Winter. Ich habe auf einen Bus gewartet.'); await A.m('Auf welchen?'); await A.g('Auf einen, der nach Hause fährt.'); await A.wait(1300);
         await A.g('Er kam nicht. Oder ich war nicht da, als er kam. Ich weiß es nicht mehr.'); }},
-    {t:'Wie heißt du wirklich?',once:'e2',go:async function(A){ await A.g('Mala reicht.'); await A.m('Im Register stand ein L.'); await A.g('Im Register stehen viele Buchstaben.'); }},
-    {t:'Was ist in der Dose?',once:'e3',go:async function(A){ await A.animG('tinF'); await A.g('Irgendwann.'); A.idleG('sit'); }},
-    {t:'Kommst du mit?',once:'e4',go:async function(A){ await A.g('Ich bin an dich gebunden. Weißt du noch?'); await A.m('Das hast du nie gesagt.'); await A.g('Nein. Das hast du gemerkt.'); }},
+    {t:'Wie heißt du wirklich?',topic:'Mala',once:'e2',go:async function(A){ await A.g('Mala reicht.'); await A.m('Im Register stand ein L.'); await A.g('Im Register stehen viele Buchstaben.'); }},
+    {t:'Was ist in der Dose?',topic:'Die Dose',once:'e3',go:async function(A){ await A.animG('tinF'); await A.g('Irgendwann.'); A.idleG('sit'); }},
+    {t:'Kommst du mit?',topic:'Die Reise',once:'e4',go:async function(A){ await A.g('Ich bin an dich gebunden. Weißt du noch?'); await A.m('Das hast du nie gesagt.'); await A.g('Nein. Das hast du gemerkt.'); }},
     {t:'Es ist Zeit.',bye:true}
   ]; });
   await A.g('Du fährst also.'); await A.m('Ich weiß nicht, ob ich fahre. Ich weiß nur, dass ich nicht mehr warten will.'); await A.wait(800);

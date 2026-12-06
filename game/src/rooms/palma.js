@@ -21,13 +21,13 @@ function ready(A){ return A.has('envelope') && A.has('brunoletter') && A.flag('c
 async function talkLjerka(A){ var L=A.npc('ljerka');
   if (A.first('ljHello')){ await L.say('Gospodine Vuković? Ljerka Lalić. Vesna sagt, Sie sind der Beste, den man um diese Uhrzeit noch bekommt.'); await A.m('Vesna übertreibt gern.'); await L.say('Hoffentlich nicht.'); }
   await A.menuLoop(function(){ return [
-    {t:'Was soll ich übersetzen?',if:!A.has('documents')&&!A.flag('c3.read'),go:async function(A){ await L.say('Den Kaufvertrag von achtunddreißig, italienisch. Briefe aus den Siebzigern, deutsch. Und alles andere, was in der Mappe ist.');
+    {t:'Was soll ich übersetzen?',topic:'Die Übersetzung',if:!A.has('documents')&&!A.flag('c3.read'),go:async function(A){ await L.say('Den Kaufvertrag von achtunddreißig, italienisch. Briefe aus den Siebzigern, deutsch. Und alles andere, was in der Mappe ist.');
         await L.say('Die Anwälte des Käufers wollen jedes Wort verstehen, bevor sie das Haus entkernen.'); A.give('documents'); A.note('c3_job'); await L.say('Setzen Sie sich an den Lesetisch. Da ist das beste Licht im Haus. Das einzige.'); }},
-    {t:'Sie verkaufen das Hotel?',once:'lj2',go:async function(A){ await L.say('Am Montag. An eine Kette aus Wien. Sie lassen die Fassade stehen und machen dahinter alles neu.'); await L.say('Mein Vater würde …'); await A.wait(700); await L.say('Egal.'); }},
-    {t:'Ihr Vater?',once:'lj3',go:async function(A){ await L.say('Bruno. Zweiunddreißig Jahre Nachtportier. Er hat praktisch hinter diesem Tresen gewohnt. Nachts hat er nie geschlafen, tagsüber kaum.'); A.note('c3_father');
+    {t:'Sie verkaufen das Hotel?',topic:'Das Hotel',once:'lj2',go:async function(A){ await L.say('Am Montag. An eine Kette aus Wien. Sie lassen die Fassade stehen und machen dahinter alles neu.'); await L.say('Mein Vater würde …'); await A.wait(700); await L.say('Egal.'); }},
+    {t:'Ihr Vater?',topic:'Ljerkas Vater',once:'lj3',go:async function(A){ await L.say('Bruno. Zweiunddreißig Jahre Nachtportier. Er hat praktisch hinter diesem Tresen gewohnt. Nachts hat er nie geschlafen, tagsüber kaum.'); A.note('c3_father');
         await L.say('Nach seinem Schlaganfall, dreiundneunzig, konnte er nicht mehr richtig sprechen. Er hat auf die Decke gezeigt und Wörter gesagt, die nicht zusammenpassten. Ich dachte, er ist verwirrt.'); }},
-    {t:'Was ist oben?',once:'lj4',go:async function(A){ await L.say('Der Salon. Seit dreiundneunzig verschlossen. Im Krieg hatten wir Flüchtlinge oben, aus Bosnien. Zweiundzwanzig Menschen.'); await L.say('Danach habe ich zugemacht. Es regnet durch. Und ich gehe nicht gern hinauf.'); A.note('c3_salon'); }},
-    {t:'Haben Sie Klavier gespielt?',once:'lj5',if:A.hasNote('c3_salon')&&(A.hasNote('c3_dance')||A.flag('c3.read')),go:async function(A){ await L.say('Als Kind. Und dann nicht mehr.'); await A.m('Warum nicht?'); await L.say('Weil man irgendwann aufhört. Ich habe vorgespielt, in Zagreb, an der Akademie. Sie wollten mich nicht. Das war’s.'); }},
+    {t:'Was ist oben?',topic:'Der Salon',once:'lj4',go:async function(A){ await L.say('Der Salon. Seit dreiundneunzig verschlossen. Im Krieg hatten wir Flüchtlinge oben, aus Bosnien. Zweiundzwanzig Menschen.'); await L.say('Danach habe ich zugemacht. Es regnet durch. Und ich gehe nicht gern hinauf.'); A.note('c3_salon'); }},
+    {t:'Haben Sie Klavier gespielt?',topic:'Der Salon',once:'lj5',if:A.hasNote('c3_salon')&&(A.hasNote('c3_dance')||A.flag('c3.read')),go:async function(A){ await L.say('Als Kind. Und dann nicht mehr.'); await A.m('Warum nicht?'); await L.say('Weil man irgendwann aufhört. Ich habe vorgespielt, in Zagreb, an der Akademie. Sie wollten mich nicht. Das war’s.'); }},
     A.askOpt({ c3_dance:'Sonntags? Ja. Meine Eltern haben nach Mitternacht im Salon getanzt, wenn die Gäste schliefen. Ich habe von der Treppe aus zugesehen.', c3_danica:'Meine Mutter. Fünfundsiebzig. Er hatte Nachtdienst. Er hat sich das nie verziehen.', m_register:'Das Register? Das musste man damals führen. Für das Rote Kreuz. Ich habe es nie wieder aufgemacht.' },'Darüber weiß ich nichts.'),
     {t:'Danke. Ich fange an.',bye:true}
   ]; }); }
@@ -64,18 +64,18 @@ async function talkBruno(A){ var B=A.npc('bruno');
   if (A.first('brHello')){ await B.say('Buona sera, signore … Dobra večer … Sie wünschen?'); A.note('c3_bruno'); }
   else await B.say(['Signore … ?','Dobra … Sie … wünschen …','Danica … ne … Ljerka …','Ljerka. Sada. Molim.'][Math.min(3,lvl(A))]);
   await A.menuLoop(function(){ return [
-    {t:'Wer sind Sie?',once:'br1',go:async function(A){ await B.say('Lalić … portir … trideset dvije … godine … Dienst … immer Dienst.'); }},
-    {t:'Gospodine Lalić, Ihr Dienst ist vorbei.',once:'br4',go:async function(A){ await B.say('Ne … ne … Dienst … noć … gosti … dolaze …'); await A.m('„Nein. Dienst. Nacht. Die Gäste kommen.“'); if (A.malaHere()) await A.g('Er hört es nicht. Noch nicht.'); }},
-    {t:'Das Hotel wird am Montag verkauft.',once:'br5',go:async function(A){ await B.say('Palma … uvijek … otvoreno … uvijek.'); await A.m('„Das Palma ist immer offen. Immer.“'); }},
-    {t:'Welches Jahr ist heute?',once:'br6',go:async function(A){ await B.say('Prosinac … devedeset tri … hladno … izbjeglice … gore …'); await A.m('„Dezember dreiundneunzig. Kalt. Flüchtlinge oben.“ Für ihn ist der Krieg noch nicht vorbei.'); }},
-    {t:'Haben Sie den Schlüssel für den Salon?',once:'br2',go:async function(A){ await B.say('Ključ … ne … ne ovdje … trinaest … Mantel … Haken …'); A.note('c3_f13'); await A.m('Dreizehn. Ein Mantel. Ein Haken.'); }},
-    {t:'Was ist oben im Salon?',once:'br3',go:async function(A){ await B.say('Salon … zatvoreno … nema glazbe … nema … ručka …'); A.note('c3_fcrank'); await A.m('„Keine Musik … Kurbel.“'); }},
-    {t:'Was wollen Sie sagen, Gospodine Lalić?',go:async function(A){ var l=lvl(A);
+    {t:'Wer sind Sie?',topic:'Bruno',once:'br1',go:async function(A){ await B.say('Lalić … portir … trideset dvije … godine … Dienst … immer Dienst.'); }},
+    {t:'Gospodine Lalić, Ihr Dienst ist vorbei.',topic:'Der Dienst',once:'br4',go:async function(A){ await B.say('Ne … ne … Dienst … noć … gosti … dolaze …'); await A.m('„Nein. Dienst. Nacht. Die Gäste kommen.“'); if (A.malaHere()) await A.g('Er hört es nicht. Noch nicht.'); }},
+    {t:'Das Hotel wird am Montag verkauft.',topic:'Das Hotel',once:'br5',go:async function(A){ await B.say('Palma … uvijek … otvoreno … uvijek.'); await A.m('„Das Palma ist immer offen. Immer.“'); }},
+    {t:'Welches Jahr ist heute?',topic:'Bruno',once:'br6',go:async function(A){ await B.say('Prosinac … devedeset tri … hladno … izbjeglice … gore …'); await A.m('„Dezember dreiundneunzig. Kalt. Flüchtlinge oben.“ Für ihn ist der Krieg noch nicht vorbei.'); }},
+    {t:'Haben Sie den Schlüssel für den Salon?',topic:'Der Salon',once:'br2',go:async function(A){ await B.say('Ključ … ne … ne ovdje … trinaest … Mantel … Haken …'); A.note('c3_f13'); await A.m('Dreizehn. Ein Mantel. Ein Haken.'); }},
+    {t:'Was ist oben im Salon?',topic:'Der Salon',once:'br3',go:async function(A){ await B.say('Salon … zatvoreno … nema glazbe … nema … ručka …'); A.note('c3_fcrank'); await A.m('„Keine Musik … Kurbel.“'); }},
+    {t:'Was wollen Sie sagen, Gospodine Lalić?',topic:'Brunos Satz',go:async function(A){ var l=lvl(A);
         if (l===0){ await B.say('Ljerka … ona … pismo … ja … ja sam …'); await B.anim('porterTalk'); await B.say('… ne … ne …'); A.note('c3_fletter'); await A.m('Ljerka … Brief … „ich habe …“ Er findet die Wörter nicht.'); }
         else if (l===1){ await B.say('Danica … ples … nedjelja … Ljerka … mala … pismo … Zagreb …'); }
         else if (l===2){ await B.say('Ljerka … Zagreb … pismo … ja … ja sam ga … sakrio … ne … ne mogu …'); }
         else { await B.say('Ljerka … perdonami … ich habe … tvoje pismo … versteckt … weil … paura … sam … sviraj.'); await A.m('Kroatisch, Italienisch, Deutsch. Alles durcheinander. Aber es ist ein Satz.'); } }},
-    {t:'Ich versuche, Ihren Satz zu übersetzen.',if:lvl(A)>=3&&!A.flag('c3.translated'),go:function(A){ return translate(A,B); }},
+    {t:'Ich versuche, Ihren Satz zu übersetzen.',topic:'Brunos Satz',if:lvl(A)>=3&&!A.flag('c3.translated'),go:function(A){ return translate(A,B); }},
     A.askOpt({ c3_dance:async function(A){ await B.say('Nedjelja … ples … Danica …'); await B.anim('porterTalk'); },
       c3_zagreb:async function(A){ B.agitate(2400); await B.say('Ne … ne još … ne još …'); A.shake(250); },
       c3_father:'Ljerka … mala Ljerka … na stubama …', c3_salon:'Salon … zatvoreno … djeca … crtaju … neka crtaju …',
@@ -88,14 +88,14 @@ async function brunoMala(A,B){
   if (A.flag('c3.release')) return B.say('… vrata …');
   if (A.first('brMala')){ await B.say('Mala!'); await B.anim('porterTalk'); await B.say('Trideset i jedan … vratila si se. Čaj?'); await A.wait(1100); await A.g('Du verwechselst mich.'); A.note('m_31'); A.note('c3_bruno',true); await B.say('… mala …'); }
   await A.menuLoop(function(){ return [
-    {t:'Was siehst du, Bruno? Zeig es mir.',go:async function(A){ var g=[];
+    {t:'Was siehst du, Bruno? Zeig es mir.',topic:'Brunos Bilder',go:async function(A){ var g=[];
         if (!A.has('keyring') && !A.hasNote('c3_img_coat')) g.push(['c3_img_coat','Wenn er redet, sehe ich Bilder. Einen Mantel an einem Haken. Eine Dreizehn.']);
         else if (!A.has('crank') && !A.hasNote('c3_img_crank')) g.push(['c3_img_crank','Eine Kurbel. In einer Schublade, unter einem dicken Buch. Ein Telefonbuch.']);
         else if (!A.hasNote('c3_img_hands')) g.push(['c3_img_hands','Kleine Hände auf Klaviertasten. Ein Mädchen. Sie spielt, und er steht an der Tür und hört zu.']);
         else if (!A.hasNote('c3_img_env')) g.push(['c3_img_env','Ein Umschlag mit einem roten Stempel. Zagreb. Er hält ihn sehr lange in der Hand.']);
         if (!g.length){ await A.g('Er zeigt mir immer wieder dasselbe Mädchen am Klavier. Und eine Treppe.'); return; }
         A.sfx('shimmer'); await A.g(g[0][1]); A.note(g[0][0]); }},
-    {t:'Woher kennst du mich?',once:'bm2',go:async function(A){ await B.say('Trideset i jedan … zima … stube … čaj … kutija …'); await A.wait(800); await A.g('Hör auf.'); await A.g('Er ist alt, und ihm fehlen die Wörter. Er verwechselt Gesichter.'); }},
+    {t:'Woher kennst du mich?',topic:'Mala',once:'bm2',go:async function(A){ await B.say('Trideset i jedan … zima … stube … čaj … kutija …'); await A.wait(800); await A.g('Hör auf.'); await A.g('Er ist alt, und ihm fehlen die Wörter. Er verwechselt Gesichter.'); }},
     {t:'(Gehen.)',bye:true}
   ]; }); }
 // die Felder beginnen leer; die richtige Fassung steht nicht immer an derselben Stelle

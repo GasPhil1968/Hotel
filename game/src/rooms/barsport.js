@@ -10,7 +10,7 @@ function rid(A){ return A.room?A.room.id:''; }
 function here(A){ return !!(A.G.malaOn && A.G.pos.mala.room===rid(A)); }
 function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',silent:true,noGray:true,go:async function(A){
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
   var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 // ---------------------------------------------------------------- Peppino (s4_enzo)
 async function enzoDead(A,E){ var G=A.G; if (F(G,'k4.s.enzoKnows')) return; A.setFlag('k4.s.enzoKnows');
@@ -68,21 +68,21 @@ async function talkEnzo(A){ var E=A.npc('enzo'), G=A.G;
     s4_genommen:async function(A){ await E.say('Il nome preso … al binario undici?'); await A.wait(500); await E.say('Sotto c’era l’ufficio. Lì ci hanno messo tutti in fila.'); await A.m('Unter dem Gleis war ein Büro, sagt er. Da standen sie alle in einer Reihe.'); }
   };
   await A.menuLoop(function(){ var know=N(G,'s4_peppino'), sepp=F(G,'k4.s.wimmer'), after=F(G,'k4.s.call')||F(G,'k4.s.wimmerFw')||F(G,'k4.s.crossed'); return [
-    {t:'Un caffè, per favore.',go:function(A){ return coffee(A,E); }},
-    {t:'Haben Sie einen leeren Kaffeesack? Aus Jute.',if:F(G,'k4.v.jute')&&!F(G,'k4.v.wrapped')&&!A.has('jute')&&!A.has('wintermantel'),go:function(A){ return sack(A,E); }},
-    {t:'Kennen Sie einen Peppino? Gepäckträger, Nummer siebzehn.',if:know&&!N(G,'s4_enzo'),go:function(A){ return enzoPeppino(A,E); }},
-    {t:'Kennen Sie einen Sepp? Vom Bahnhof.',once:'en1',if:sepp,go:async function(A){ await E.say('Sepp? Qui non c’è nessun Sepp.'); await A.wait(400); await E.say('Qui ci sono Peppe, Pino, Totò. Sepp no.'); await A.m('Einen Sepp gibt es hier nicht. Hier gibt es Peppe, Pino, Totò.'); }},
-    {t:'Peppino ist tot.',if:N(G,'s4_enzo')&&!F(G,'k4.s.enzoKnows'),go:function(A){ return enzoDead(A,E); }},
-    {t:'Am Donnerstag verabschieden wir ihn.',if:after&&N(G,'s4_enzo')&&!F(G,'k4.s.enzoInv')&&!F(G,'k4.s.farewell')&&G.phase!=='k4_d5',go:async function(A){ if (!F(G,'k4.s.enzoKnows')) await enzoDead(A,E); await enzoInvite(A,E); }},
-    {t:'Am Christtag haben Sie offen?',once:'en2',if:G.phase==='k4_d1',go:async function(A){ await E.say('Natale? A casa mia non c’è nessuno. Qui almeno passa gente.'); await A.m('Bei ihm zu Hause ist keiner mehr. Hier kommen wenigstens Leute vorbei.'); }},
-    {t:'Wie lange haben Sie die Bar schon?',once:'en3',go:async function(A){ await E.say('Dal settantuno. Prima ho fatto il muratore, otto anni. Poi ho detto: basta mattoni. Caffè.'); await A.m('Seit einundsiebzig. Vorher acht Jahre Maurer. Dann: Schluss mit Ziegeln. Kaffee.'); }},
+    {t:'Un caffè, per favore.',topic:'Kaffee',go:function(A){ return coffee(A,E); }},
+    {t:'Haben Sie einen leeren Kaffeesack? Aus Jute.',topic:'Der Kaffeesack',if:F(G,'k4.v.jute')&&!F(G,'k4.v.wrapped')&&!A.has('jute')&&!A.has('wintermantel'),go:function(A){ return sack(A,E); }},
+    {t:'Kennen Sie einen Peppino? Gepäckträger, Nummer siebzehn.',topic:'Peppino',if:know&&!N(G,'s4_enzo'),go:function(A){ return enzoPeppino(A,E); }},
+    {t:'Kennen Sie einen Sepp? Vom Bahnhof.',topic:'Der Sepp',once:'en1',if:sepp,go:async function(A){ await E.say('Sepp? Qui non c’è nessun Sepp.'); await A.wait(400); await E.say('Qui ci sono Peppe, Pino, Totò. Sepp no.'); await A.m('Einen Sepp gibt es hier nicht. Hier gibt es Peppe, Pino, Totò.'); }},
+    {t:'Peppino ist tot.',topic:'Peppino',if:N(G,'s4_enzo')&&!F(G,'k4.s.enzoKnows'),go:function(A){ return enzoDead(A,E); }},
+    {t:'Am Donnerstag verabschieden wir ihn.',topic:'Peppino',if:after&&N(G,'s4_enzo')&&!F(G,'k4.s.enzoInv')&&!F(G,'k4.s.farewell')&&G.phase!=='k4_d5',go:async function(A){ if (!F(G,'k4.s.enzoKnows')) await enzoDead(A,E); await enzoInvite(A,E); }},
+    {t:'Am Christtag haben Sie offen?',topic:'Weihnachten',once:'en2',if:G.phase==='k4_d1',go:async function(A){ await E.say('Natale? A casa mia non c’è nessuno. Qui almeno passa gente.'); await A.m('Bei ihm zu Hause ist keiner mehr. Hier kommen wenigstens Leute vorbei.'); }},
+    {t:'Wie lange haben Sie die Bar schon?',topic:'Signor Enzo',once:'en3',go:async function(A){ await E.say('Dal settantuno. Prima ho fatto il muratore, otto anni. Poi ho detto: basta mattoni. Caffè.'); await A.m('Seit einundsiebzig. Vorher acht Jahre Maurer. Dann: Schluss mit Ziegeln. Kaffee.'); }},
     askOpt('Wonach frage ich ihn?',EN_ALSO,table,async function(A){ await E.say(A.cycle('enNo',['Non lo so. Io faccio il caffè, non le informazioni.','Boh. Chieda a lui.'])); if (A.cycle('enNo2',[0,1])===1) await A.m('„Er“ ist der alte Mann mit der Zeitung. Der sagt nie etwas.'); }),
     {t:'Arrivederci, signor Enzo.',bye:true,go:async function(A){ await E.say(A.cycle('enBye',['Arrivederci. E si copra, fa freddo.','Ciao, ciao. Torni quando vuole.'])); }}
   ]; }); }
 async function talkGast3(A){ var O=A.npc('gast3'), G=A.G;
   await A.menuLoop(function(){ return [
-    {t:'Buongiorno.',once:'g3a',go:async function(A){ await O.say('Mh.'); await A.wait(800); await O.say('Buongiorno.'); }},
-    {t:'Kannten Sie Peppino?',once:'g3b',if:N(G,'s4_enzo'),go:async function(A){ await O.anim('read'); await A.wait(900); await O.say('Peppino portava le valigie come portava la testa.'); await A.wait(500); await O.say('Dritta.'); await A.m('Er hat die Koffer getragen, wie er den Kopf getragen hat. Gerade.'); }},
+    {t:'Buongiorno.',topic:'Mann mit Zeitung',once:'g3a',go:async function(A){ await O.say('Mh.'); await A.wait(800); await O.say('Buongiorno.'); }},
+    {t:'Kannten Sie Peppino?',topic:'Peppino',once:'g3b',if:N(G,'s4_enzo'),go:async function(A){ await O.anim('read'); await A.wait(900); await O.say('Peppino portava le valigie come portava la testa.'); await A.wait(500); await O.say('Dritta.'); await A.m('Er hat die Koffer getragen, wie er den Kopf getragen hat. Gerade.'); }},
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
 async function photo62(A){ var G=A.G;

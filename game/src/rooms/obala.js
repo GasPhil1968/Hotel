@@ -2,33 +2,35 @@
 (function(M){
 'use strict';
 var P=M.P;
+// Themen der Interview-Ansicht für die Zusatzfragen aus 97_k2_talk.js
+var X_TOPIC={xm1:'Die Obala',xm2:'Die Tauben',xa1:'Die Restaurierung',xa2:'Amra',xi1:'Schach',xi2:'Die Nachtwache'};
 function day(G){ return G.phase==='k2_s2'; } function night(G){ return G.phase==='k2_s2_n'; }
 // ---------------------------------------------------------------- Milka
 async function talkMilka(A){ var Mi=A.npc('milka');
   await A.menuLoop(function(){ return [
-    {t:'Wohnen Sie hier?',once:'mk1',go:async function(A){ await Mi.say('Seit neunzehnhundertneunundvierzig. Zweiter Stock, Nummer vierzehn. Ich habe alles gesehen, was man von einem Balkon aus sehen kann.'); await Mi.say('Mehr, als man sehen sollte.'); }},
-    {t:'Kannten Sie Professor Barać?',if:A.hasNote('s2_ledger')||A.hasNote('s2_obit')||A.hasNote('s2_ivan'),once:'mk2',go:async function(A){ await Mi.say('Ivan? Natürlich. Er hat gegenüber gewohnt, auf demselben Stock. Vierzig Jahre haben wir uns auf den Balkonen gegrüßt.');
+    {t:'Wohnen Sie hier?',topic:'Milka',once:'mk1',go:async function(A){ await Mi.say('Seit neunzehnhundertneunundvierzig. Zweiter Stock, Nummer vierzehn. Ich habe alles gesehen, was man von einem Balkon aus sehen kann.'); await Mi.say('Mehr, als man sehen sollte.'); }},
+    {t:'Kannten Sie Professor Barać?',topic:'Der Leser',if:A.hasNote('s2_ledger')||A.hasNote('s2_obit')||A.hasNote('s2_ivan'),once:'mk2',go:async function(A){ await Mi.say('Ivan? Natürlich. Er hat gegenüber gewohnt, auf demselben Stock. Vierzig Jahre haben wir uns auf den Balkonen gegrüßt.');
         await Mi.say('Er hat mir Gedichte vorgelesen, auf Deutsch, über die Straße hinweg. Ich habe kein Wort verstanden. Es war das Schönste.'); }},
-    {t:'Erinnern Sie sich an den August zweiundneunzig?',if:!!A.G.seen['dlg:mk2'],go:async function(A){ if (A.hasNote('s2_ash')){ await Mi.say('Ich habe es Ihnen erzählt. Ich erzähle es nicht noch einmal. Einmal ist genug für ein Leben.'); return; }
+    {t:'Erinnern Sie sich an den August zweiundneunzig?',topic:'Der Leser',if:!!A.G.seen['dlg:mk2'],go:async function(A){ if (A.hasNote('s2_ash')){ await Mi.say('Ich habe es Ihnen erzählt. Ich erzähle es nicht noch einmal. Einmal ist genug für ein Leben.'); return; }
         await Mi.say('Die Nacht, in der die Bibliothek brannte.'); await A.wait(900); await Mi.say('Am Morgen hat es geschneit. Im August. Schwarzer Schnee. Seiten, die noch glühten, mit Buchstaben darauf. Sie sind auf die Balkone gefallen, auf die Straße, in den Fluss.');
         await Mi.say('Ivan stand auf seinem Balkon im Schlafanzug und hat sie gefangen. Mit beiden Händen. Wie ein Kind Schneeflocken.'); await A.wait(800); await Mi.say('Er hat sie in ein Buch gelegt, eine nach der anderen. Ich habe es gesehen. Er hat geweint und gelacht zugleich.'); A.note('s2_ash'); }},
-    {t:'Warum füttern Sie die Tauben?',once:'mk3',go:async function(A){ await Mi.say('Weil sie im Krieg auch gehungert haben. Und keiner hat sie gefragt, auf welcher Seite sie stehen.'); }},
+    {t:'Warum füttern Sie die Tauben?',topic:'Die Tauben',once:'mk3',go:async function(A){ await Mi.say('Weil sie im Krieg auch gehungert haben. Und keiner hat sie gefragt, auf welcher Seite sie stehen.'); }},
     A.askOpt({ s2_relic:'Wie eine Reliquie, ja. Er hat das Buch nie in die Hand genommen, ohne vorher die Hände zu waschen.', s2_stamp:'Leser 2204. Das stand auf seiner Tür. Er hatte die Leserkarte ans Türschild geklebt, wie einen Doktortitel.',
       s2_fire:'Ich habe das Feuer die ganze Nacht gesehen. Es war hell genug zum Lesen. Ich habe nicht gelesen.', s2_fragments:'Dann sind sie noch da. Die Seiten. Ich dachte, er hat sie verbrannt. Er war sehr ordentlich.',
       m2_f_snow:'Ein Mädchen auf der Brücke? Es waren viele Kinder auf der Brücke an dem Morgen. Sie haben die Seiten gefangen, als wäre es ein Spiel. Für sie war es eins.' },'Junger Mann, ich bin fünfundachtzig. Fragen Sie mich, was ich weiß, nicht was ich vergessen habe.'),
-    ...M.k2Extra('milka',A,Mi),
+    ...M.k2Extra('milka',A,Mi).map(function(o){ return Object.assign({},o,{topic:X_TOPIC[o.once]||o.t}); }),
     {t:'Danke, Gospođa Milka.',bye:true,go:async function(A){ await Mi.say('Gehen Sie mit Gott. Oder mit wem Sie wollen. Aber gehen Sie warm.'); }}
   ]; }); }
 // ---------------------------------------------------------------- Amra und die Kurrent-Akte
 async function talkAmra(A){ var Am=A.npc('amra');
   if (A.has('rilke') && A.has('pass')){ await Am.say('Sie haben das Buch? Das Buch aus der Bibliothek?'); await A.m('Es soll heute Abend zurück. Auf die alte Ausleihtheke.'); await Am.say('Dann kommen Sie nach sechs. Ilija lässt Sie mit dem Schein hinein.'); await Am.say('Und morgen bringe ich es der Nationalbibliothek. Mit einem Vermerk. Sie werden es nicht glauben.'); await A.wait(600); return M.k2StartS2Night(A); }
   await A.menuLoop(function(){ return [
-    {t:'Kann ich in die Vijećnica?',once:'am1',go:async function(A){ await Am.say('Hinein? Das ist eine Baustelle. Helm, Schein, Versicherung. Und nachts lässt Ilija nicht einmal den Bürgermeister rein.'); await Am.say('Wir eröffnen sie in zwei, drei Jahren. Vielleicht. Wenn das Geld kommt.'); }},
-    {t:'Was machen Sie hier?',once:'am2',go:async function(A){ await Am.say('Ich restauriere die Ornamente. Jedes Stück Stuck einzeln. Die Hälfte lag im Schutt, die andere Hälfte in Fotos von 1910.'); await Am.say('Und jetzt habe ich eine Bauakte von 1894 gefunden, in einer Kiste im Keller. Auf Deutsch. In dieser Schrift, die keiner mehr lesen kann.'); A.note('s2_kurrent'); A.setFlag('k2.s2.amraAsk'); }},
-    {t:'Ich lese Kurrent. Mit einer Tafel.',if:A.flag('k2.s2.amraAsk')&&!A.flag('k2.s2.pass'),go:function(A){ return kurrentAkte(A,Am); }},
+    {t:'Kann ich in die Vijećnica?',topic:'Die Vijećnica',once:'am1',go:async function(A){ await Am.say('Hinein? Das ist eine Baustelle. Helm, Schein, Versicherung. Und nachts lässt Ilija nicht einmal den Bürgermeister rein.'); await Am.say('Wir eröffnen sie in zwei, drei Jahren. Vielleicht. Wenn das Geld kommt.'); }},
+    {t:'Was machen Sie hier?',topic:'Die Restaurierung',once:'am2',go:async function(A){ await Am.say('Ich restauriere die Ornamente. Jedes Stück Stuck einzeln. Die Hälfte lag im Schutt, die andere Hälfte in Fotos von 1910.'); await Am.say('Und jetzt habe ich eine Bauakte von 1894 gefunden, in einer Kiste im Keller. Auf Deutsch. In dieser Schrift, die keiner mehr lesen kann.'); A.note('s2_kurrent'); A.setFlag('k2.s2.amraAsk'); }},
+    {t:'Ich lese Kurrent. Mit einer Tafel.',topic:'Die Restaurierung',if:A.flag('k2.s2.amraAsk')&&!A.flag('k2.s2.pass'),go:function(A){ return kurrentAkte(A,Am); }},
     A.askOpt({ s2_fire:'Die Nacht zum 26. August. Ich war sieben. Mein Vater hat mich auf den Balkon getragen und gesagt: Sieh hin, damit du es weißt. Ich habe hingesehen.', s2_provenance:'Ein Buch aus der alten Bibliothek? Davon gibt es fast keine. Wenn Sie eins haben, gehört es dem Land.',
       s2_desk:'Die Ausleihtheke? Die Reste stehen noch im Lichthof. Wir haben sie nicht weggeräumt. Keiner hat es fertiggebracht.' },'Das weiß ich nicht. Ich weiß nur Stuck.'),
-    ...M.k2Extra('amra',A,Am),
+    ...M.k2Extra('amra',A,Am).map(function(o){ return Object.assign({},o,{topic:X_TOPIC[o.once]||o.t}); }),
     {t:'Viel Glück mit dem Stuck.',bye:true,go:async function(A){ await Am.say('Danke. Glück brauchen wir. Und Gips.'); }}
   ]; }); }
 async function kurrentAkte(A,Am){ if (!A.has('kurrent')){ await Am.say('Eine Tafel? Haben Sie eine?'); await A.m('Ich weiß, wo eine hängt.'); await Am.say('Dann holen Sie sie. Ich warte hier. Ich warte immer hier.'); return; }
@@ -49,14 +51,14 @@ async function talkIlija(A){ var I=A.npc('ilija');
   if (A.flag('k2.s2.free')) return I.say(A.cycle('ilF',['Fertig? Dann gehen Sie nach Hause. Es regnet.','Ich habe nichts gesehen. Ich sehe nachts nie etwas. Das ist mein Beruf.']));
   if (A.S.gateOpen) return I.say('Zehn Minuten. Ich zähle mit.');
   await A.menuLoop(function(){ return [
-    {t:'Ich möchte hinein.',go:async function(A){ if (!A.has('pass')){ await I.say('Nein.'); await A.m('Nur kurz.'); await I.say('Nein. Kurz ist das, was alle sagen.'); return 'bye'; }
+    {t:'Ich möchte hinein.',topic:'Die Vijećnica',go:async function(A){ if (!A.has('pass')){ await I.say('Nein.'); await A.m('Nur kurz.'); await I.say('Nein. Kurz ist das, was alle sagen.'); return 'bye'; }
         await I.say('Schein.'); await A.animM('give'); await A.wait(700); await I.say('Begović. Nach achtzehn Uhr. In Begleitung.'); await I.say('Wo ist Ihre Begleitung?'); var c=await A.choose([{t:'Sie kommt nach.',id:'later'},{t:'Neben mir.',id:'mala'},{t:'Ehrlich gesagt: Sie kommt nicht.',id:'honest'}],{title:'Ilija'});
         if (c==='mala'){ await I.say('Neben Ihnen ist niemand.'); await A.wait(800); if (A.G.malaOn) await A.g('Doch.'); await I.say('…Ich sehe nachts schlecht.'); }
         else if (c==='honest'){ await I.say('Ehrlich. Das hat mir seit Jahren keiner gesagt.'); await I.say('Ich war Polizist. Ehrliche Leute lasse ich rein. Die anderen auch, aber ungern.'); }
         else await I.say('Natürlich kommt sie nach. Alle kommen nach.');
         A.set('gateOpen',true); A.sfx('gate'); await I.say('Zehn Minuten. Fassen Sie nichts an. Treten Sie auf nichts. Und wenn Sie etwas hören: Das ist die Plane.'); A.rebuild(); return 'bye'; }},
-    {t:'Wie ist die Nachtwache?',once:'il1',go:async function(A){ await I.say('Ruhig. Ich spiele Schach gegen mich selbst. Ich gewinne immer.'); await A.wait(400); await I.say('Manchmal höre ich da drin Schritte. Und eine Glocke, wie in einer Bibliothek. Das ist die Plane.'); }},
-    ...M.k2Extra('ilija',A,I),
+    {t:'Wie ist die Nachtwache?',topic:'Die Nachtwache',once:'il1',go:async function(A){ await I.say('Ruhig. Ich spiele Schach gegen mich selbst. Ich gewinne immer.'); await A.wait(400); await I.say('Manchmal höre ich da drin Schritte. Und eine Glocke, wie in einer Bibliothek. Das ist die Plane.'); }},
+    ...M.k2Extra('ilija',A,I).map(function(o){ return Object.assign({},o,{topic:X_TOPIC[o.once]||o.t}); }),
     {t:'Gute Nacht.',bye:true}
   ]; }); }
 // ---------------------------------------------------------------- Hotspots

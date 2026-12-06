@@ -94,10 +94,10 @@ async function d5Talk(A){ var An=A.npc('ana');
   if (A.first('anD5')){ await An.say('Du siehst aus wie Mama nach dem Nachtdienst.'); await An.say('Tobias ist mit den Kindern rodeln. Er hat gemerkt, dass ich dich allein sprechen will, bevor ich es gesagt habe. Das ist sein Talent.'); }
   if (!F(A,'k4.d2.ana') && N(A,'z4_ana2004') && A.first('anD5conf')){ await An.say('Und du weißt es. Von zweitausendvier. Das sehe ich dir an.'); await confess2004(A,'note'); }
   await A.menuLoop(function(){ return [
-    {t:'Was weißt du noch von der Abfahrt? Zweiundneunzig.',silent:true,if:!F(A,'k4.d5.ana'),go:function(A){ return kurve(A); }},
-    {t:'Ana. Zweitausendvier.',silent:true,if:!F(A,'k4.d2.ana')&&(N(A,'z4_ana2004')||M.k4Variant(A.G)==='no'),go:function(A){ return confess2004(A,N(A,'z4_ana2004')?'note':'kolar'); }},
-    {t:'Ich will es Mama sagen. Bald.',once:'anD5b',if:F(A,'k4.d2.wait'),go:async function(A){ await An.say('Nach Neujahr. Wir haben gesagt, nach Neujahr.'); await A.wait(600); await An.say('Morgen ist Silvester. Lass ihr das. Sie hat getauscht, für dich. Zum ersten Mal seit Jahren feiert sie mit.'); }},
-    {t:'Hast du Mala gesehen?',once:'anD5m',go:async function(A){ await An.say('Wen?'); await A.wait(600); await A.m('Niemanden. Ein Mädchen. Mit grauem Schal.'); await A.wait(500); await An.say('Niko hat heute früh gefragt, wo das Mädchen ist. Er hat am Fenster gewartet.'); await A.wait(500); await An.say('Ihr seid seltsam. Alle beide.'); }},
+    {t:'Was weißt du noch von der Abfahrt? Zweiundneunzig.',topic:'Die Abfahrt',silent:true,if:!F(A,'k4.d5.ana'),go:function(A){ return kurve(A); }},
+    {t:'Ana. Zweitausendvier.',topic:'Die Probe',silent:true,if:!F(A,'k4.d2.ana')&&(N(A,'z4_ana2004')||M.k4Variant(A.G)==='no'),go:function(A){ return confess2004(A,N(A,'z4_ana2004')?'note':'kolar'); }},
+    {t:'Ich will es Mama sagen. Bald.',topic:'Mama',once:'anD5b',if:F(A,'k4.d2.wait'),go:async function(A){ await An.say('Nach Neujahr. Wir haben gesagt, nach Neujahr.'); await A.wait(600); await An.say('Morgen ist Silvester. Lass ihr das. Sie hat getauscht, für dich. Zum ersten Mal seit Jahren feiert sie mit.'); }},
+    {t:'Hast du Mala gesehen?',topic:'Mala',once:'anD5m',go:async function(A){ await An.say('Wen?'); await A.wait(600); await A.m('Niemanden. Ein Mädchen. Mit grauem Schal.'); await A.wait(500); await An.say('Niko hat heute früh gefragt, wo das Mädchen ist. Er hat am Fenster gewartet.'); await A.wait(500); await An.say('Ihr seid seltsam. Alle beide.'); }},
     {t:'Ich gehe.',bye:true,go:async function(A){ await An.say(A.cycle('anD5bye',['Geh. Und schlaf mal.','Morgen um sieben. Raclette. Bring Hunger mit. Und Mama.'])); }}
   ]; }); }
 // ---------------------------------------------------------------- Silvester: Bleigießen, 23 Uhr, Mama ist fort
@@ -163,41 +163,41 @@ M.k4Trail=trail;
 async function talkAna(A){ var An=A.npc('ana'), G=A.G, p=ph(G);
   if (eve(G)){ if (!F(A,'k4.p.anaTalk')) return kitchen(A);
     return A.menuLoop(function(){ return [
-      {t:'Worüber willst du reden?',once:'anE1',go:async function(A){ await An.say('Nicht heute. Heute ist Heiligabend.'); await A.wait(500); await An.say('Ja. Ich weiß, von wem ich das habe.'); }},
-      {t:'Wie geht es Mama? Wirklich?',once:'anE2',go:async function(A){ await An.say('Sie arbeitet. Sie kocht. Sie zahlt ein Dach in Sarajevo. Sie stellt Pantoffeln an die Tür.'); await A.wait(400); await An.say('Es geht ihr so, wie es ihr seit achtzehn Jahren geht. Frag nicht, ob gut.'); }},
-      {t:'Danke für die Einladung.',once:'anE3',go:async function(A){ await An.say('Einladung? Du bist mein Bruder. Brüder werden nicht eingeladen. Brüder kommen. Normalerweise.'); }},
+      {t:'Worüber willst du reden?',topic:'Ana',once:'anE1',go:async function(A){ await An.say('Nicht heute. Heute ist Heiligabend.'); await A.wait(500); await An.say('Ja. Ich weiß, von wem ich das habe.'); }},
+      {t:'Wie geht es Mama? Wirklich?',topic:'Mama',once:'anE2',go:async function(A){ await An.say('Sie arbeitet. Sie kocht. Sie zahlt ein Dach in Sarajevo. Sie stellt Pantoffeln an die Tür.'); await A.wait(400); await An.say('Es geht ihr so, wie es ihr seit achtzehn Jahren geht. Frag nicht, ob gut.'); }},
+      {t:'Danke für die Einladung.',topic:'Heiligabend',once:'anE3',go:async function(A){ await An.say('Einladung? Du bist mein Bruder. Brüder werden nicht eingeladen. Brüder kommen. Normalerweise.'); }},
       {t:'Ich lasse dich spülen.',bye:true,go:async function(A){ await An.say('Lass mich. Das kann ich.'); }}
     ]; }); }
   if (p==='k4_d2') return A.menuLoop(function(){ return [
-      {t:'Ana. Zweitausendvier.',silent:true,if:N(A,'z4_ana2004')&&!F(A,'k4.d2.ana'),go:function(A){ return confess2004(A,'note'); }},
-      {t:'Frau Kolar hat eine Probe aus München. Von zweitausendvier.',silent:true,if:M.k4Variant(G)==='no'&&N(A,'z4_kolar')&&!N(A,'z4_ana2004'),go:function(A){ return confess2004(A,'kolar'); }},
-      {t:'Ich muss dich etwas fragen.',silent:true,go:function(A){ return ask2(A); }},
-      {t:'Die Straßenbahn hängt am Kühlschrank.',once:'anD2t',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie herausgesucht. Gestern Abend. Mia hat gefragt, wer die gemalt hat.'); await A.wait(500); await An.say('Ich habe gesagt: dein Djed. Sie hat gefragt, wo er ist.'); await A.wait(700); await An.say('Ich habe gesagt: nicht zurückgekommen. Ich habe gehört, wie ich es sage.'); if (gHere(A)) await A.g('…'); }},
-      {t:'Wie ist es in der Praxis?',once:'anD2p',go:async function(A){ await An.say('Heute Vormittag ein Junge, der „Schnee“ nicht sagen kann. Er sagt „Nee“.'); await A.wait(300); await An.say('Bei dem Wetter hat er recht.'); }},
+      {t:'Ana. Zweitausendvier.',topic:'Die Probe',silent:true,if:N(A,'z4_ana2004')&&!F(A,'k4.d2.ana'),go:function(A){ return confess2004(A,'note'); }},
+      {t:'Frau Kolar hat eine Probe aus München. Von zweitausendvier.',topic:'Die Probe',silent:true,if:M.k4Variant(G)==='no'&&N(A,'z4_kolar')&&!N(A,'z4_ana2004'),go:function(A){ return confess2004(A,'kolar'); }},
+      {t:'Ich muss dich etwas fragen.',nbRow:true,silent:true,go:function(A){ return ask2(A); }},
+      {t:'Die Straßenbahn hängt am Kühlschrank.',topic:'Die Straßenbahn',once:'anD2t',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie herausgesucht. Gestern Abend. Mia hat gefragt, wer die gemalt hat.'); await A.wait(500); await An.say('Ich habe gesagt: dein Djed. Sie hat gefragt, wo er ist.'); await A.wait(700); await An.say('Ich habe gesagt: nicht zurückgekommen. Ich habe gehört, wie ich es sage.'); if (gHere(A)) await A.g('…'); }},
+      {t:'Wie ist es in der Praxis?',topic:'Die Praxis',once:'anD2p',go:async function(A){ await An.say('Heute Vormittag ein Junge, der „Schnee“ nicht sagen kann. Er sagt „Nee“.'); await A.wait(300); await An.say('Bei dem Wetter hat er recht.'); }},
       {t:'Ich gehe.',bye:true,go:async function(A){ await An.say(F(A,'k4.d2.ana')?'Nach Neujahr. Versprochen?':'Geh. Ich muss um eins wieder Wörter verteilen.'); }}
     ].filter(Boolean); });
   if (p==='k4_d5') return d5Talk(A);
   if (p==='k4_fin_a') return A.menuLoop(function(){ return [
-      {t:'Ich sage es ihr heute.',once:'anS1',if:F(A,'k4.d5.bridge'),go:async function(A){ await An.say('Heute?'); await A.wait(500); await An.say('Bist du verrückt? Heute ist Silvester. Wir haben gesagt …'); await A.wait(700); await A.m('Ich weiß, was wir gesagt haben.');
+      {t:'Ich sage es ihr heute.',topic:'Mama',once:'anS1',if:F(A,'k4.d5.bridge'),go:async function(A){ await An.say('Heute?'); await A.wait(500); await An.say('Bist du verrückt? Heute ist Silvester. Wir haben gesagt …'); await A.wait(700); await A.m('Ich weiß, was wir gesagt haben.');
           await A.wait(900); await An.say('Dann nicht hier. Nicht vor den Kindern.'); await A.wait(500); await An.say('Und sag mir vorher Bescheid. Einmal im Leben will ich vorher Bescheid wissen.'); }},
-      {t:'Wie geht es Mama heute?',once:'anS2',go:async function(A){ await An.say('Sie hat drei Bleche Vanilice gebacken und zwei weggeworfen, weil sie zu dunkel waren. Sie waren nicht zu dunkel.'); }},
+      {t:'Wie geht es Mama heute?',topic:'Mama',once:'anS2',go:async function(A){ await An.say('Sie hat drei Bleche Vanilice gebacken und zwei weggeworfen, weil sie zu dunkel waren. Sie waren nicht zu dunkel.'); }},
       {t:'Danke für den Abend.',bye:true,go:async function(A){ await An.say('Noch ist er nicht vorbei. Um elf gießen wir Blei. Tobias hat ein Buch.'); }}
     ]; });
   if (p==='k4_fin_n') return A.menuLoop(function(){ return [
-      {t:'Wo geht sie hin?',once:'anN1',if:!F(A,'k4.fin.trail'),go:async function(A){ await An.say('Sonst arbeitet sie Silvester. Im Heim. Jedes Jahr.'); await A.wait(600); await An.say('Vielleicht ist sie da. Sie hat dort einen Schlüssel.'); await A.wait(700);
+      {t:'Wo geht sie hin?',topic:'Mama',once:'anN1',if:!F(A,'k4.fin.trail'),go:async function(A){ await An.say('Sonst arbeitet sie Silvester. Im Heim. Jedes Jahr.'); await A.wait(600); await An.say('Vielleicht ist sie da. Sie hat dort einen Schlüssel.'); await A.wait(700);
           await A.m('Und wenn sie nicht dort ist?'); await A.wait(500); await An.say('Dann weiß ich es auch nicht.'); A.setFlag('k4.fin.anaHint'); if (A.G.malaOn && A.malaHere()) await A.g('An der Tür hängt etwas. Ich sehe nach.'); }},
-      {t:'Kommst du mit?',once:'anN2',go:async function(A){ await An.say('Die Kinder schlafen. Tobias hat getrunken, ich nicht.'); await A.wait(400); await An.say('Geh du vor. Ich komme nach. Ich komme immer nach, in dieser Familie.'); }},
+      {t:'Kommst du mit?',topic:'Ana',once:'anN2',go:async function(A){ await An.say('Die Kinder schlafen. Tobias hat getrunken, ich nicht.'); await A.wait(400); await An.say('Geh du vor. Ich komme nach. Ich komme immer nach, in dieser Familie.'); }},
       {t:'Ich gehe.',bye:true,go:async function(A){ await An.say(F(A,'k4.fin.trail')?'Geh. Und ruf an. Nein. Ruf nicht an. Bring sie zurück.':'Wohin denn? Du weißt doch auch nicht, wo sie ist.'); }}
     ]; });
   return An.say('Ich habe gleich wieder Termine.'); }
 async function talkTobias(A){ var T=A.npc('tobias'), G=A.G, p=ph(G);
   await A.menuLoop(function(){ return [
-    {t:'Wie geht es mit dem Bosnisch?',once:'tb1',go:async function(A){ await T.say('Kako ste? Ja sam Tobias. Ja sam učitelj.'); await A.wait(300); await T.say('Moja žena je … ljuta.'); await A.m('„Meine Frau ist wütend.“'); await T.say('Steht so im Buch! Lektion vier, Familie.'); if (gHere(A)) await A.g('Das Buch hat recht.'); }},
-    {t:'Wie habt ihr euch kennengelernt?',once:'tb2',go:async function(A){ await T.say('An der Uni. In der Mensa. Ich habe „das Fakt“ gesagt, und sie hat mich korrigiert.'); await A.wait(300); await T.say('Sie korrigiert mich bis heute. Ich habe es mir angewöhnt, Fehler zu machen. Damit sie redet.'); }},
-    {t:'Ist Ana da?',once:'tb3',if:p==='k4_d1'||p==='k4_d3'||p==='k4_d4',go:async function(A){ await T.say(p==='k4_d1'?'Auf der Wiesn, mit den Kindern. Rodeln. Ich bewache das Raclettegerät. Es ist für Silvester.':'In der Praxis. Bis sechs. Willst du Kaffee? Ich kann keinen bosnischen. Nur Filter.'); }},
-    {t:'Danke für den Wein.',once:'tb4',if:eve(G)&&F(A,'k4.p.eve'),go:async function(A){ await T.say('Der Korken! Tut mir leid. Deine Mutter ist richtig zusammengezuckt.'); await A.wait(500); await T.say('Ana sagt, ich soll das nächste Mal ein Tuch nehmen. Ich nehme jetzt immer ein Tuch.'); }},
-    {t:'Sretna Nova godina, Tobias.',once:'tb5',if:p==='k4_fin_a',go:async function(A){ await T.say('Sretna Nova godina! Heute stimmt es. Ich habe es eine Woche geübt.'); await A.wait(300); await T.say('Deine Mutter hat gelacht, als ich es gesagt habe. Zweimal!'); }},
-    {t:'Wo ist Mama hin? Hast du was gesehen?',once:'tb6',if:p==='k4_fin_n',go:async function(A){ await T.say('Nur, dass sie den Mantel genommen hat. Leise. Sie hat die Tür nicht zugeschlagen, sie hat sie zugezogen.'); await A.wait(300); await T.say('Wie jemand, der nicht stören will.'); }},
+    {t:'Wie geht es mit dem Bosnisch?',topic:'Bosnisch',once:'tb1',go:async function(A){ await T.say('Kako ste? Ja sam Tobias. Ja sam učitelj.'); await A.wait(300); await T.say('Moja žena je … ljuta.'); await A.m('„Meine Frau ist wütend.“'); await T.say('Steht so im Buch! Lektion vier, Familie.'); if (gHere(A)) await A.g('Das Buch hat recht.'); }},
+    {t:'Wie habt ihr euch kennengelernt?',topic:'Tobias',once:'tb2',go:async function(A){ await T.say('An der Uni. In der Mensa. Ich habe „das Fakt“ gesagt, und sie hat mich korrigiert.'); await A.wait(300); await T.say('Sie korrigiert mich bis heute. Ich habe es mir angewöhnt, Fehler zu machen. Damit sie redet.'); }},
+    {t:'Ist Ana da?',topic:'Ana',once:'tb3',if:p==='k4_d1'||p==='k4_d3'||p==='k4_d4',go:async function(A){ await T.say(p==='k4_d1'?'Auf der Wiesn, mit den Kindern. Rodeln. Ich bewache das Raclettegerät. Es ist für Silvester.':'In der Praxis. Bis sechs. Willst du Kaffee? Ich kann keinen bosnischen. Nur Filter.'); }},
+    {t:'Danke für den Wein.',topic:'Der Wein',once:'tb4',if:eve(G)&&F(A,'k4.p.eve'),go:async function(A){ await T.say('Der Korken! Tut mir leid. Deine Mutter ist richtig zusammengezuckt.'); await A.wait(500); await T.say('Ana sagt, ich soll das nächste Mal ein Tuch nehmen. Ich nehme jetzt immer ein Tuch.'); }},
+    {t:'Sretna Nova godina, Tobias.',topic:'Silvester',once:'tb5',if:p==='k4_fin_a',go:async function(A){ await T.say('Sretna Nova godina! Heute stimmt es. Ich habe es eine Woche geübt.'); await A.wait(300); await T.say('Deine Mutter hat gelacht, als ich es gesagt habe. Zweimal!'); }},
+    {t:'Wo ist Mama hin? Hast du was gesehen?',topic:'Mama',once:'tb6',if:p==='k4_fin_n',go:async function(A){ await T.say('Nur, dass sie den Mantel genommen hat. Leise. Sie hat die Tür nicht zugeschlagen, sie hat sie zugezogen.'); await A.wait(300); await T.say('Wie jemand, der nicht stören will.'); }},
     {t:'Bis später.',bye:true,go:async function(A){ await T.say(A.cycle('tbBye',['Do viđenja! Richtig?','Bis später. Oder: Laku noć? Nein, das ist für die Nacht.'])); }}
   ]; }); }
 async function talkMia(A){ var Mi=A.npc('mia'), G=A.G;
@@ -209,10 +209,10 @@ async function talkNiko(A){ var Ni=A.npc('niko'), G=A.G;
   await Ni.say(A.cycle('anNi2',['Wo ist das Mädchen?','Ich hab einen Stern gegessen. Er war nicht gut.'])); }
 async function talkJasna(A){ var J=A.npc('jasna'), G=A.G;
   await A.menuLoop(function(){ return [
-    {t:'Schmeckt es dir?',once:'ajE1',if:eve(G)&&F(A,'k4.p.eve'),go:async function(A){ await J.say('Würstel sind kein Essen. Das ist ein Imbiss mit Kartoffeln.'); await A.wait(300); await J.say('Aber die Kinder mögen es. Ana auch. Ana hat sich alles von hier angewöhnt.'); }},
-    {t:'Mama, wegen der Probe …',once:'ajE2',if:eve(G),go:async function(A){ await J.say('Marko.'); await A.wait(500); await J.say('Iss.'); }},
-    {t:'Du arbeitest heute nicht.',once:'ajS1',if:G.phase==='k4_fin_a',go:async function(A){ await J.say('Nein.'); await A.wait(500); await J.say('Ich habe getauscht. Die Kollegin hat Kinder.'); if (gHere(A)) await A.g('Das hat sie an Heiligabend auch gesagt. Wort für Wort.'); }},
-    {t:'Mama. Ich muss mit dir reden. Heute noch.',once:'ajS2',if:G.phase==='k4_fin_a',go:async function(A){ await A.wait(600); await J.say('Später.'); await A.wait(400); await J.say('Hilf Mia mit dem Käse. Sie verbrennt sich sonst.'); if (gHere(A)){ await A.wait(400); await A.g('Sie weiß, dass etwas kommt.'); await A.m('Ich weiß.'); } }},
+    {t:'Schmeckt es dir?',topic:'Das Essen',once:'ajE1',if:eve(G)&&F(A,'k4.p.eve'),go:async function(A){ await J.say('Würstel sind kein Essen. Das ist ein Imbiss mit Kartoffeln.'); await A.wait(300); await J.say('Aber die Kinder mögen es. Ana auch. Ana hat sich alles von hier angewöhnt.'); }},
+    {t:'Mama, wegen der Probe …',topic:'Die Probe',once:'ajE2',if:eve(G),go:async function(A){ await J.say('Marko.'); await A.wait(500); await J.say('Iss.'); }},
+    {t:'Du arbeitest heute nicht.',topic:'Die Arbeit',once:'ajS1',if:G.phase==='k4_fin_a',go:async function(A){ await J.say('Nein.'); await A.wait(500); await J.say('Ich habe getauscht. Die Kollegin hat Kinder.'); if (gHere(A)) await A.g('Das hat sie an Heiligabend auch gesagt. Wort für Wort.'); }},
+    {t:'Mama. Ich muss mit dir reden. Heute noch.',topic:'Die Probe',once:'ajS2',if:G.phase==='k4_fin_a',go:async function(A){ await A.wait(600); await J.say('Später.'); await A.wait(400); await J.say('Hilf Mia mit dem Käse. Sie verbrennt sich sonst.'); if (gHere(A)){ await A.wait(400); await A.g('Sie weiß, dass etwas kommt.'); await A.m('Ich weiß.'); } }},
     {t:'Bis gleich.',bye:true,go:async function(A){ await J.say(A.cycle('ajBye',['Iss etwas.','Setz dich gerade.'])); }}
   ]; }); }
 // ---------------------------------------------------------------- Hotspots

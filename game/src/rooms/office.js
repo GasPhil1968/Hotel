@@ -5,16 +5,16 @@ var P=M.P;
 async function talkMladen(A){ var Ml=A.npc('mladen');
   if (A.first('mlHello')){ await A.m('Dobra večer.'); await Ml.say('Die letzte Fähre nach Supetar geht um halb zehn. Die nach Šolta ist weg. Und nein, ich weiß nicht, warum der Automat keine Münzen nimmt.'); }
   await A.menuLoop(function(){ return [
-    {t:'Ich habe eine Frage zu einer Fähre. Von 1984.',if:!A.flag('c1.mlOk'),go:async function(A){ await Ml.say('Neunzehnhundertvierundachtzig. Junger Mann, ich weiß nicht einmal, wo meine Brille ist.'); await Ml.say('Wozu brauchen Sie das?');
+    {t:'Ich habe eine Frage zu einer Fähre. Von 1984.',topic:'Das Boot',if:!A.flag('c1.mlOk'),go:async function(A){ await Ml.say('Neunzehnhundertvierundachtzig. Junger Mann, ich weiß nicht einmal, wo meine Brille ist.'); await Ml.say('Wozu brauchen Sie das?');
         var c=await A.choose([{t:'Für einen Text über eine Frau, die letzte Woche gestorben ist.',id:'ok'},{t:'Das ist privat.',id:'priv'},{t:'Für die Zeitung. Glas Rive.',id:'paper'}]);
         if (c==='priv'){ await Ml.say('Dann bleibt das Archiv auch privat.'); return; }
         if (c==='paper') await Ml.say('Die Zeitung. Die schreiben über alles, nur nicht über die Fahrpläne.'); else await Ml.say('…Wer?');
         await A.m('Ivka Perić. Aus Veli Varoš.'); await Ml.say('Die Perić. Die jeden Abend auf der Mole stand.'); await Ml.say('Gut. Welcher Tag?'); A.setFlag('c1.mlOk'); return askDay(A,Ml); }},
-    {t:'Der Tag: der 22. Dezember 1984.',if:A.flag('c1.mlOk')&&!A.flag('c1.searched'),go:function(A){ return askDay(A,Ml); }},
-    {t:'Schauen Sie mal im Regal bei „1948“.',if:A.flag('c1.searched')&&A.hasNote('c1_1948')&&!A.flag('c1.logRead'),go:function(A){ return fetchBook(A,Ml); }},
-    {t:'Können Sie mir den Eintrag noch einmal vorlesen?',if:A.flag('c1.logRead'),go:function(A){ return readLog(A); }},
-    {t:'Wie lange arbeiten Sie schon hier?',once:'ml2',go:async function(A){ await Ml.say('Seit fünfundsiebzig. Drei Staaten, vier Uniformen. Die Fähre nach Supetar fährt immer noch um dieselbe Zeit.'); }},
-    {t:'Kannten Sie Gospođa Perić?',once:'ml3',go:async function(A){ await Ml.say('Jeder hier kannte sie. Jeden Abend, die Mole, der letzte Poller.'); await Ml.say('Das Boot aus Supetar legt seit zwanzig Jahren drüben am Fährhafen an, nicht mehr an der Mole. Ich habe es ihr einmal gesagt.');
+    {t:'Der Tag: der 22. Dezember 1984.',topic:'Das Boot',if:A.flag('c1.mlOk')&&!A.flag('c1.searched'),go:function(A){ return askDay(A,Ml); }},
+    {t:'Schauen Sie mal im Regal bei „1948“.',topic:'Das Boot',if:A.flag('c1.searched')&&A.hasNote('c1_1948')&&!A.flag('c1.logRead'),go:function(A){ return fetchBook(A,Ml); }},
+    {t:'Können Sie mir den Eintrag noch einmal vorlesen?',topic:'Das Boot',if:A.flag('c1.logRead'),go:function(A){ return readLog(A); }},
+    {t:'Wie lange arbeiten Sie schon hier?',topic:'Mladen',once:'ml2',go:async function(A){ await Ml.say('Seit fünfundsiebzig. Drei Staaten, vier Uniformen. Die Fähre nach Supetar fährt immer noch um dieselbe Zeit.'); }},
+    {t:'Kannten Sie Gospođa Perić?',topic:'Ivka',once:'ml3',go:async function(A){ await Ml.say('Jeder hier kannte sie. Jeden Abend, die Mole, der letzte Poller.'); await Ml.say('Das Boot aus Supetar legt seit zwanzig Jahren drüben am Fährhafen an, nicht mehr an der Mole. Ich habe es ihr einmal gesagt.');
         await Ml.say('Sie hat gesagt: „Dann weiß er ja, wo ich bin.“'); }},
     A.askOpt({
       c1_waits:'Die alte Perić? Ja. Jeden Abend. Man gewöhnt sich an so etwas, wie an die Glocken.',

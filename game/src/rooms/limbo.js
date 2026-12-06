@@ -30,10 +30,10 @@ M.limboIntro=async function(A,w){ var G=A.npc(w);
 // ---------------------------------------------------------------- Ivka: hier kann sie die Handschuhe halten
 async function talkIvka(A){ var I=A.npc('ivka'); if (A.S.given) return I.say('Gehen Sie nach Hause, junger Mann. Es ist spät.');
   await A.menuLoop(function(){ return [
-    {t:'Was sehen Sie im Licht?',once:'li1',go:async function(A){ await I.say('Noch nichts. Es ist so hell. Als stünde jemand mit einer Lampe am Ende der Mole.'); }},
-    {t:'Haben Sie Angst?',once:'li2',go:async function(A){ await I.say('Wovor? Ich habe siebenundzwanzig Jahre gewartet. Angst hat man vorher.'); }},
-    {t:'Soll ich Zdenka etwas ausrichten?',once:'li3',go:async function(A){ await I.say('Sagen Sie ihr, sie soll die Gläser für die Gäste behalten. Jetzt kommen ja welche.'); await I.say('Und den Topf für die Fritule. Den hat sie immer gewollt.'); }},
-    {t:'Ihre Hände …',once:'li4',go:async function(A){ await I.say('Ich spüre sie wieder. Sie sind kalt. Ist das nicht komisch? Drüben habe ich nie gefroren.'); }},
+    {t:'Was sehen Sie im Licht?',topic:'Das Licht',once:'li1',go:async function(A){ await I.say('Noch nichts. Es ist so hell. Als stünde jemand mit einer Lampe am Ende der Mole.'); }},
+    {t:'Haben Sie Angst?',topic:'Ivka',once:'li2',go:async function(A){ await I.say('Wovor? Ich habe siebenundzwanzig Jahre gewartet. Angst hat man vorher.'); }},
+    {t:'Soll ich Zdenka etwas ausrichten?',topic:'Zdenka',once:'li3',go:async function(A){ await I.say('Sagen Sie ihr, sie soll die Gläser für die Gäste behalten. Jetzt kommen ja welche.'); await I.say('Und den Topf für die Fritule. Den hat sie immer gewollt.'); }},
+    {t:'Ihre Hände …',topic:'Die Hände',once:'li4',go:async function(A){ await I.say('Ich spüre sie wieder. Sie sind kalt. Ist das nicht komisch? Drüben habe ich nie gefroren.'); }},
     {t:'(Schweigen.)',bye:true}
   ]; }); }
 async function ivkaGloves(A){ var I=A.npc('ivka'); A.S.given=true; await A.animM('give'); A.take('gloves');
@@ -45,10 +45,10 @@ async function ivkaGloves(A){ var I=A.npc('ivka'); A.S.given=true; await A.animM
 // ---------------------------------------------------------------- Luka: ein Ticket nimmt er mit, eins ist für Nina
 async function talkLuka(A){ var L=A.npc('luka'); if (A.S.given) return L.say('Sag ihr, sie soll fahren. Irgendwann.');
   await A.menuLoop(function(){ return [
-    {t:'Hast du Angst?',once:'ll1',go:async function(A){ await L.say('Ich? Ich bin zwanzig. Wir haben vor nichts Angst. Das ist ja das Problem.'); }},
-    {t:'Was siehst du im Licht?',once:'ll2',go:async function(A){ await L.say('Weiß nicht. Sieht aus wie Venedig. Ich habe Venedig nie gesehen. Also könnte es Venedig sein.'); }},
-    {t:'Was soll ich Nina sagen?',once:'ll3',go:async function(A){ await L.say('Dass ich auf dem Weg war. Die ganze Zeit.'); await L.say('Und dass das Lied noch keinen Namen hat. Sie soll ihm einen geben.'); }},
-    {t:'Deine Tickets hat Nina.',if:!A.has('tickets'),go:async function(A){ await lukaWithout(A); return 'bye'; }},
+    {t:'Hast du Angst?',topic:'Luka',once:'ll1',go:async function(A){ await L.say('Ich? Ich bin zwanzig. Wir haben vor nichts Angst. Das ist ja das Problem.'); }},
+    {t:'Was siehst du im Licht?',topic:'Das Licht',once:'ll2',go:async function(A){ await L.say('Weiß nicht. Sieht aus wie Venedig. Ich habe Venedig nie gesehen. Also könnte es Venedig sein.'); }},
+    {t:'Was soll ich Nina sagen?',topic:'Nina',once:'ll3',go:async function(A){ await L.say('Dass ich auf dem Weg war. Die ganze Zeit.'); await L.say('Und dass das Lied noch keinen Namen hat. Sie soll ihm einen geben.'); }},
+    {t:'Deine Tickets hat Nina.',topic:'Die Tickets',if:!A.has('tickets'),go:async function(A){ await lukaWithout(A); return 'bye'; }},
     {t:'(Schweigen.)',bye:true}
   ]; }); }
 async function lukaTickets(A){ var L=A.npc('luka'); A.S.given=true; await A.animM('give'); A.take('tickets');
@@ -63,9 +63,9 @@ async function lukaWithout(A){ var L=A.npc('luka'); A.S.given=true; await L.say(
 // ---------------------------------------------------------------- Bruno: die Glocke um sieben, die Ablösung
 async function talkBruno(A){ var B=A.npc('bruno'); if (A.S.given) return B.say('Hvala … hvala.');
   await A.menuLoop(function(){ return [
-    {t:'Wer löst Sie ab, Gospodine Lalić?',once:'lb1',go:async function(A){ await B.say('Smjena … u sedam … zvono … uvijek … zvono.'); await A.m('„Die Ablösung kommt um sieben. Die Glocke. Immer die Glocke.“'); A.S.talked=true; }},
-    {t:'Ich übernehme, Gospodine Lalić.',once:'lb2',go:async function(A){ await B.say('Vi?'); await A.wait(700); await B.say('… zvono. Molim.'); await A.m('„Die Glocke. Bitte.“'); A.S.talked=true; }},
-    {t:'Danica wartet.',once:'lb3',go:async function(A){ await B.say('Danica … nedjelja … ples …'); await A.wait(900); await B.say('Ne mogu … dok … smjena …'); await A.m('„Ich kann nicht, solange … die Ablösung …“'); }},
+    {t:'Wer löst Sie ab, Gospodine Lalić?',topic:'Die Ablösung',once:'lb1',go:async function(A){ await B.say('Smjena … u sedam … zvono … uvijek … zvono.'); await A.m('„Die Ablösung kommt um sieben. Die Glocke. Immer die Glocke.“'); A.S.talked=true; }},
+    {t:'Ich übernehme, Gospodine Lalić.',topic:'Die Ablösung',once:'lb2',go:async function(A){ await B.say('Vi?'); await A.wait(700); await B.say('… zvono. Molim.'); await A.m('„Die Glocke. Bitte.“'); A.S.talked=true; }},
+    {t:'Danica wartet.',topic:'Danica',once:'lb3',go:async function(A){ await B.say('Danica … nedjelja … ples …'); await A.wait(900); await B.say('Ne mogu … dok … smjena …'); await A.m('„Ich kann nicht, solange … die Ablösung …“'); }},
     {t:'(Schweigen.)',bye:true}
   ]; }); }
 async function brunoBell(A){ var B=A.npc('bruno'); if (A.S.given) return A.m('Die Glocke schweigt jetzt.'); A.S.given=true; await A.reach(); M.sfxBell(A); await A.wait(1200);

@@ -9,17 +9,17 @@ async function talkJakov(A){ var J=A.npc('jakov');
   if (A.isMala()){
     if (A.first('jkMala')){ await J.say('Ti opet, mala?'); await A.g('Du verwechselst mich.'); await J.say('Ich verwechsle keine Gesichter. Nur Jahre.'); A.note('m_jakov'); }
     return A.menuLoop(function(){ return [
-      {t:'Was fegst du hier?',once:'jk1',go:async function(A){ await J.say('Die Wege. Sie haben die Gräber achtundfünfzig weggeräumt. Die Knochen nach Lovrinac, die Steine in die Ufermauer.'); await J.say('Die Namen sind geblieben. Ich fege die Wege für die Namen.'); }},
-      {t:'Kommt jemand an die Tafel?',once:'jk2',if:A.hasNote('c1_plaque')||A.G.phase==='c1'||A.G.phase==='c1_night',go:async function(A){ await J.say('Jedes Jahr am zweiundzwanzigsten Dezember kommt ein Mann und steht vor der Tafel. Er sagt nichts. Er bleibt, bis es hell wird.'); A.note('c1_jakov'); }},
-      {t:'Warum bist du noch hier?',once:'jk3',go:async function(A){ await J.say('Wo soll ich denn hin? Die Wege fegen sich nicht von allein.'); await J.say('Und du, mala? Wo sollst du hin?'); await A.wait(900); await A.g('…'); }},
+      {t:'Was fegst du hier?',topic:'Die Wege',once:'jk1',go:async function(A){ await J.say('Die Wege. Sie haben die Gräber achtundfünfzig weggeräumt. Die Knochen nach Lovrinac, die Steine in die Ufermauer.'); await J.say('Die Namen sind geblieben. Ich fege die Wege für die Namen.'); }},
+      {t:'Kommt jemand an die Tafel?',topic:'Die Tafel',once:'jk2',if:A.hasNote('c1_plaque')||A.G.phase==='c1'||A.G.phase==='c1_night',go:async function(A){ await J.say('Jedes Jahr am zweiundzwanzigsten Dezember kommt ein Mann und steht vor der Tafel. Er sagt nichts. Er bleibt, bis es hell wird.'); A.note('c1_jakov'); }},
+      {t:'Warum bist du noch hier?',topic:'Jakov',once:'jk3',go:async function(A){ await J.say('Wo soll ich denn hin? Die Wege fegen sich nicht von allein.'); await J.say('Und du, mala? Wo sollst du hin?'); await A.wait(900); await A.g('…'); }},
       {t:'Lass gut sein, Jakov.',bye:true,go:async function(A){ await J.say('Ist gut. Ich fege weiter.'); }}
     ]; }); }
   if (A.first('jkMarko')){ await J.say('Dobra večer. Spät für einen Spaziergang. Pass auf, wo du hintrittst.'); await A.m('Hier ist doch nur Kies.'); await J.say('Kies und Namen. Ich halte die Wege sauber. Die Stadt tut es ja nicht.'); }
   await A.menuLoop(function(){ return [
-    {t:'Wer liegt hier begraben?',once:'jm1',go:async function(A){ await J.say('Niemand mehr. Und alle. Fischer, Kapitäne, Kinder, die das Fieber geholt hat. Ein Bischof. Ein Dieb. Die lagen alle nebeneinander. Da war nie Streit.'); }},
-    {t:'Kommt jemand an diese Tafel?',once:'jm4',if:A.hasNote('c1_plaque')&&!A.hasNote('c1_jakov'),go:async function(A){ await J.say('Einmal im Jahr. Am zweiundzwanzigsten Dezember kommt ein Mann und steht davor. Er sagt nichts. Er bleibt, bis es hell wird.'); A.note('c1_jakov'); }},
-    {t:'Kommen die Ertrunkenen auch hierher?',once:'jm2',go:async function(A){ await J.say('Die das Meer behält, kommen nicht her. Die bleiben draußen.'); await J.say('Oder sie kommen nach Hause, wenn einer sie ruft. Nicht hierher. Nach Hause.'); }},
-    {t:'Kennen Sie Mala?',once:'jm3',if:A.malaHere(),go:async function(A){ await J.say('Die Kleine? Die war schon einmal hier. Im Winter. Sie hat auf der Bank gesessen und auf die Fähren geschaut.'); if (A.malaHere()){ await A.g('Jakov.'); await J.say('Ich sage ja nichts.'); } }},
+    {t:'Wer liegt hier begraben?',topic:'Sustipan',once:'jm1',go:async function(A){ await J.say('Niemand mehr. Und alle. Fischer, Kapitäne, Kinder, die das Fieber geholt hat. Ein Bischof. Ein Dieb. Die lagen alle nebeneinander. Da war nie Streit.'); }},
+    {t:'Kommt jemand an diese Tafel?',topic:'Tonći',once:'jm4',if:A.hasNote('c1_plaque')&&!A.hasNote('c1_jakov'),go:async function(A){ await J.say('Einmal im Jahr. Am zweiundzwanzigsten Dezember kommt ein Mann und steht davor. Er sagt nichts. Er bleibt, bis es hell wird.'); A.note('c1_jakov'); }},
+    {t:'Kommen die Ertrunkenen auch hierher?',topic:'Die Ertrunkenen',once:'jm2',go:async function(A){ await J.say('Die das Meer behält, kommen nicht her. Die bleiben draußen.'); await J.say('Oder sie kommen nach Hause, wenn einer sie ruft. Nicht hierher. Nach Hause.'); }},
+    {t:'Kennen Sie Mala?',topic:'Mala',once:'jm3',if:A.malaHere(),go:async function(A){ await J.say('Die Kleine? Die war schon einmal hier. Im Winter. Sie hat auf der Bank gesessen und auf die Fähren geschaut.'); if (A.malaHere()){ await A.g('Jakov.'); await J.say('Ich sage ja nichts.'); } }},
     A.askOpt({ c1_plaque:async function(A){ await J.say('Die Tafel ist neu. Achtzig, neunzig. Neu für mich.'); await J.say('Einmal im Jahr kommt einer und steht davor. Am zweiundzwanzigsten Dezember. Bis es hell wird.'); A.note('c1_jakov'); },
       c1_capsized:'Vor Sustipan, ja. Da unten ist eine Strömung, die kennen nur die Alten. Die Bura drückt dich hinaus, die Strömung zieht dich hinunter.',
       c1_words:'Wer so etwas zuletzt sagt, der ist nicht verloren. Der ist nur woanders.' },'Ich bin nur ein alter Mann mit einem Besen.'),
@@ -31,14 +31,14 @@ M.interlude2=async function(A){ M.E.busy=true;
     await A.narrate('Später. Der Wind hat sich gelegt. Über Sustipan stehen die Sterne, und unten atmet das Meer.');
     await A.g('Du hast heute etwas Gutes getan.'); await A.m('Ich habe eine Kassette abgespielt.'); await A.g('Manchmal ist das dasselbe.');
     await A.menuLoop(function(){ return [
-      {t:'Meine Großmutter hat an der Linie 3 gewohnt.',once:'s1',go:async function(A){ await A.m('In Sarajevo. In der Altstadt. Im Winter bin ich mit der Straßenbahn zu ihr gefahren, Linie 3, bis ganz nach hinten.');
+      {t:'Meine Großmutter hat an der Linie 3 gewohnt.',topic:'Großmutter',once:'s1',go:async function(A){ await A.m('In Sarajevo. In der Altstadt. Im Winter bin ich mit der Straßenbahn zu ihr gefahren, Linie 3, bis ganz nach hinten.');
           await A.m('Sie hat Kaffee in der Džezva gekocht, die jetzt bei mir auf dem Regal steht. „Kaffee kocht man nicht, man wartet auf ihn.“');
           await A.g('Und im Winter haben die Kohleöfen geraucht, dass man den Himmel nicht gesehen hat.'); await A.wait(900);
           await A.m('Woher weißt du das?'); await A.g('Das weiß jeder. Aus dem Fernsehen.'); await A.m('Aus dem Fernsehen weiß man nicht, wie es riecht.'); await A.wait(1400); A.note('m_sarajevo'); }},
-      {t:'Hast du jemanden, der auf dich wartet?',once:'s2',go:async function(A){ await A.wait(900); await A.g('Ich glaube, ich habe auf jemanden gewartet.'); await A.g('Ich weiß nicht mehr, ob er gekommen ist.'); A.note('m_waited');
+      {t:'Hast du jemanden, der auf dich wartet?',topic:'Mala',once:'s2',go:async function(A){ await A.wait(900); await A.g('Ich glaube, ich habe auf jemanden gewartet.'); await A.g('Ich weiß nicht mehr, ob er gekommen ist.'); A.note('m_waited');
           await A.m('Soll ich es herausfinden?'); await A.g('Nein.'); await A.wait(1200); await A.g('Noch nicht.'); }},
-      {t:'Jakov kennt dich.',once:'s3',if:A.hasNote('m_jakov'),go:async function(A){ await A.g('Jakov kennt alle. Er fegt hier seit fünfzig Jahren.'); await A.m('Er sagt, du warst schon einmal hier. Im Winter.'); await A.g('Jakov sagt viel, wenn die Nacht lang ist.'); }},
-      {t:'(Den Sternen zusehen.)',once:'s4',go:async function(A){ await A.wait(2200); A.sfx('horn'); await A.wait(1400); await A.g('Die Fähre nach Ancona. Sie fährt jetzt ohne die beiden.'); await A.m('Sie fahren trotzdem. Irgendwie.'); }},
+      {t:'Jakov kennt dich.',topic:'Jakov',once:'s3',if:A.hasNote('m_jakov'),go:async function(A){ await A.g('Jakov kennt alle. Er fegt hier seit fünfzig Jahren.'); await A.m('Er sagt, du warst schon einmal hier. Im Winter.'); await A.g('Jakov sagt viel, wenn die Nacht lang ist.'); }},
+      {t:'(Den Sternen zusehen.)',topic:'Die Sterne',once:'s4',go:async function(A){ await A.wait(2200); A.sfx('horn'); await A.wait(1400); await A.g('Die Fähre nach Ancona. Sie fährt jetzt ohne die beiden.'); await A.m('Sie fahren trotzdem. Irgendwie.'); }},
       {t:'Gehen wir nach Hause.',bye:true}
     ]; });
     // Jakovs Fall (92_jakov.js): als sie aufstehen, hört das Kratzen auf
