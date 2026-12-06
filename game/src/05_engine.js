@@ -470,19 +470,34 @@ function ivGroups(opts){ var G=[], by={}, bye=[];
     var k=o.topic||o.t; if (!by[k]){ by[k]={label:k,opts:[]}; G.push(by[k]); } by[k].opts.push(o); });
   // das Notizbuch: Themen, dann „Etwas anderes aus dem Notizbuch …“, ganz unten der Abschied
   return G.filter(function(g){ return !g.ask; }).concat(G.filter(function(g){ return g.ask; }),bye); }
+// Notizbuch-Themen, zu denen das Gegenüber etwas sagt (askOpt-Tabelle), stehen als Themen auf der Seite: gruppiert wie im Notizbuch (Person, Ort, Ding),
+// je Notiz eine Frage. Ein Thema mit demselben Namen wie ein geschriebenes Thema wird damit zusammengelegt. „Etwas anderes …“ bleibt für alle übrigen Notizen.
+// Im Notizbuch-Stil „selbst suchen“ (nbStyle 'think') bleibt es beim Suchen im Notizbuch.
+function ivNotes(opts,npc){ var out=[], tail=[];
+  opts.forEach(function(o){ if (!o.ask || !o.table || (E.nbStyle && E.nbStyle()==='think')){ out.push(o); return; }
+    var all=E.nbAll?E.nbAll(true):GS.notes.slice(), tm=o.topics||{};
+    all.forEach(function(id){ var h=o.table[id]; if (h===undefined) return; var n=M.NOTES[id]||{}, fn=typeof h==='function';
+      tail.push({t:topicQ(id)+' – was ist damit?',topic:tm[id]||n.g||topicLabel(id),sk:'topic:'+(npc||room.id)+':'+id,silent:fn,nid:id,go:function(A){ return o.ask(A,id); }}); });
+    out.push(Object.assign({},o,{t:o.t==='Nach etwas aus dem Notizbuch fragen …'?'Etwas anderes aus dem Notizbuch …':o.t})); });
+  // vor der Notizbuch-Zeile und dem Abschied einreihen; ivGroups legt gleiche Namen zusammen
+  var cut=out.findIndex(function(o){ return o.ask||o.bye; }); if (cut<0) cut=out.length;
+  return out.slice(0,cut).concat(tail,out.slice(cut)); }
 function ivName(npc){ var h=room&&room.hotspots.find(function(q){ return q.npc===npc; }); var n=h?nameOf(h):''; return (n && n!==h.uname)?n:''; }
 async function interview(getOpts,moved){
-  var npc=(E.conv&&E.conv.npc)||'', key='ivTop:'+room.id+':'+npc, avail=function(){ return getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]); }); };
+  var npc=(E.conv&&E.conv.npc)||'', key='ivTop:'+room.id+':'+npc, avail=function(){ return ivNotes(getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]); }),npc); };
   E.ivKeep=E.ivKeep||{}; var cur=null, entered={}, shown={}, title=ivName(npc);
-  var all=function(G){ var L=[]; G.forEach(function(g,gi){ g.opts.forEach(function(o,oi){ L.push({t:o.t,g:gi,o:oi}); }); }); return L; };   // für M.TA.choose: Fragen innerhalb der Themen
+  var all=function(G){ var L=[]; G.forEach(function(g,gi){ g.opts.forEach(function(o,oi){ L.push({t:o.t,g:gi,o:oi,nid:o.nid,ask:!!g.ask}); }); }); return L; };   // für M.TA.choose: Fragen innerhalb der Themen
   var run=async function(g,o,spoken){ if (o.once) GS.seen['dlg:'+o.once]=1; if (o.key) GS.seen['dlg:'+o.key]=1;
     if (!spoken){ if (!o.bye && !o.noGray) GS.seen['ask:'+(o.sk||o.t)]=1; if (!o.silent) await say(o.t,GS.active,{to:trTo(GS.active)}); }
     var r=o.go?await o.go(API):undefined; return r; };
   var enter=async function(g){ if (entered[g.label]) return; entered[g.label]=1; for (var i=0;i<g.opts.length;i++) if (g.opts[i].enter){ await g.opts[i].enter(API); break; } };
   for (var guard=0;guard<160;guard++){
     var opts=avail(); if (!opts.length) return; var G=ivGroups(opts);
+    if (M.TEST) opts.forEach(function(o){ if (!o.topic && !o.bye && !o.ask){ M.ivNoTopic=M.ivNoTopic||{}; var kk=room.id+':'+npc+':'+o.t; if (!M.ivNoTopic[kk]){ M.ivNoTopic[kk]=1; console.error('Interview: Frage ohne Thema – '+kk); } } });   // Prüfhilfe: Frage ohne Thema
     // Test-Hilfe (M.TA.choose): eine Frage, die in einem Thema steckt, wird direkt gestellt
     var want=E.__ivWant; E.__ivWant=null;
+    var nbq=E.__ivNb; E.__ivNb=null;   // Test-Hilfe: eine Notiz ohne eigenes Thema → „Etwas anderes aus dem Notizbuch …“
+    if (nbq){ var ga=G.find(function(x){ return x.ask; }); if (ga){ GS.seen['askN:'+(npc||room.id)]=shownNotes(); var rn=await ga.opts[0].ask(API,nbq); if (rn==='bye' || moved()) return; cur=null; continue; } }
     if (want){ var hit=null; G.forEach(function(g){ g.opts.forEach(function(o){ if (!hit && o.t===want) hit={g:g,o:o}; }); });
       if (hit){ if (hit.g.bye){ await run(hit.g,hit.o); return; } await enter(hit.g); if (moved()) return; var rw=await run(hit.g,hit.o); if (rw==='bye' || moved()) return; cur=hit.g.opts.length>1?hit.g.label:null; continue; } }
     if (cur){ var g=G.find(function(x){ return x.label===cur && !x.bye && !x.ask; });
@@ -519,6 +534,9 @@ async function interview(getOpts,moved){
 }
 E.ivWant=function(t){ var d=E.dlg; if (!d||!d.iv) return false; var hit=d.iv.all.find(function(x){ return x.t.indexOf(t)>=0; }); if (!hit) return false;
   E.__ivWant=hit.t; var dd=E.dlg; E.dlg=null; E.lastDlgTop=dd.top||0; dd.res({id:'__want',t:'',silent:true,noGray:true}); return true; };
+// Für Tests (M.TA.status().dlg): sichtbare Zeilen und alle Fragen in den Themen; die Notizbuch-Zeile heißt dort auch wie früher
+function ivStatus(d){ var L=d.opts.map(function(o){ return o.t; }); if (!d.iv) return L;
+  d.iv.all.forEach(function(x){ if (x.ask){ if (L.indexOf('Nach etwas aus dem Notizbuch fragen …')<0) L.push('Nach etwas aus dem Notizbuch fragen …'); return; } if (L.indexOf(x.t)<0) L.push(x.t); }); return L; }
 function topicLabel(id){ var n=M.NOTES[id]; return n?(n.s||n.t):id; }
 function topicQ(id){ var t=topicLabel(id); return /^[„"»]/.test(t)?t:'„'+t+'“'; }   // Zitat-Notizen haben ihre Anführungszeichen schon
 async function askTopics(o){ var npc=(E.conv&&E.conv.npc)||room.id; E.topicKeep=E.topicKeep||{};
@@ -534,7 +552,7 @@ async function askTopics(o){ var npc=(E.conv&&E.conv.npc)||room.id; E.topicKeep=
   return await o.ask(API,nid2); }
 // Standard-"Frag nach"-Option für eine Person: ask-Tabelle {notizId: handler}, sonst askAny
 // Antworten als Text spricht das Gegenüber (vorher sprach sie die gespielte Figur, also mit falschem Porträt)
-API.askOpt=function(table,fallback,label){ return {t:label||'Nach etwas aus dem Notizbuch fragen …',table:table,ask:async function(A,nid){ var h=table[nid]; if (h===undefined) h=fallback; if (typeof h==='function') return await h(A,nid);
+API.askOpt=function(table,fallback,label,topics){ return {t:label||'Nach etwas aus dem Notizbuch fragen …',table:table,topics:topics||null,ask:async function(A,nid){ var h=table[nid]; if (h===undefined) h=fallback; if (typeof h==='function') return await h(A,nid);
   var line=Array.isArray(h)?pick(h):h; if (typeof line!=='string') return; var who=E.conv&&E.conv.npc; if (who && who!==GS.active && ACT[who]) return await say(line,who); return await API.say(line); }}; };
 
 // ---------------------------------------------------------------- Hotspots, Verben
@@ -853,13 +871,20 @@ E.paused=function(v){ if (v!==undefined) paused=v; return paused; };
 
 // ---------------------------------------------------------------- Testzugang (für den automatischen Durchlauf)
 M.TA={
-  status:function(){ var pl=player(); return {trn:!!E.transitioning,map:!!(E.overlay&&E.overlay.kind==='map'),mapActing:!!(E.overlay&&E.overlay.kind==='map'&&E.overlay.data.acting),transitions:E.transitions||0,acting:E.acting||0,walk:!!(pl&&pl.mode==='walk'),screen:E.screen,room:room&&room.id,busy:E.busy,dlg:E.dlg?E.dlg.opts.map(function(o){ return o.t; }):null,overlay:E.overlay?E.overlay.kind:null,speech:!!E.speech,card:!!E.card,active:GS.active,phase:GS.phase,inv:GS.inv.slice(),notes:GS.notes.slice()}; },
+  status:function(){ var pl=player(); return {trn:!!E.transitioning,map:!!(E.overlay&&E.overlay.kind==='map'),mapActing:!!(E.overlay&&E.overlay.kind==='map'&&E.overlay.data.acting),transitions:E.transitions||0,acting:E.acting||0,walk:!!(pl&&pl.mode==='walk'),screen:E.screen,room:room&&room.id,busy:E.busy,dlg:E.dlg?ivStatus(E.dlg):null,overlay:E.overlay?E.overlay.kind:null,speech:!!E.speech,card:!!E.card,active:GS.active,phase:GS.phase,inv:GS.inv.slice(),notes:GS.notes.slice()}; },
   hs:function(id){ return room.byId[id]; },
   act:function(verb,id,item){ if (E.overlay && E.overlay.kind==='map' && /^loc2?_/.test(id)){ M.mapGo(id.replace(/^loc2?_/,'')); return; } var hs=id==='_mala'?MALA_HS:(id==='_marko'?MARKO_HS:room.byId[id]); if (!hs) throw new Error('kein Hotspot '+id+' in '+room.id); E.pop=null; doVerb(verb,hs,item); },
   exit:function(id){ var hs=room.byId[id]; if (!hs) throw new Error('kein Ausgang '+id); E.pop=null; doVerb(hs.gexit&&GS.active==='mala'?'pass':'walk',hs); },
   item:function(verb,id,other){ doItem(verb,id,other); },
-  choose:function(sub){ if (!E.dlg) throw new Error('keine Auswahl offen'); var i=E.dlg.opts.findIndex(function(o){ return o.t.indexOf(sub)>=0; }); if (i<0 && E.ivWant && E.ivWant(sub)) return; if (i<0) throw new Error('Option nicht gefunden: '+sub+' | '+E.dlg.opts.map(function(o){ return o.t; }).join(' / ')); E.chooseDone(i); },
-  pickNote:function(id){ if (E.dlg){ var k=E.dlg.opts.findIndex(function(o){ return o.id===id; }), kn=E.dlg.opts.findIndex(function(o){ return o.id==='__nb'; });
+  choose:function(sub){ if (!E.dlg) throw new Error('keine Auswahl offen'); if (E.dlg.iv && /^Nach etwas aus dem Notizbuch/.test(sub) && E.dlg.iv.all.some(function(x){ return x.ask; })){ E.__ivAskNext=true; return; }   // Interview: die nächste Notiz kommt mit pickNote
+    if (E.dlg.iv && E.ivWant(sub)) return;   // Interview: Tests nennen Fragen, nicht Themen – erst in den Fragen suchen
+    var i=E.dlg.opts.findIndex(function(o){ return o.t.indexOf(sub)>=0; }); if (i<0) throw new Error('Option nicht gefunden: '+sub+' | '+E.dlg.opts.map(function(o){ return o.t; }).join(' / ')); E.chooseDone(i); },
+  pickNote:function(id){ if (E.dlg && E.dlg.iv && !id){ E.__ivAskNext=false; return; }
+    if (E.dlg && E.dlg.iv && id){ var hn=E.dlg.iv.all.find(function(x){ return x.nid===id; }), dd=E.dlg; E.__ivAskNext=false;
+      if (!hn){ var al1=E.nbAll?E.nbAll(true):GS.notes; if (al1.indexOf(id)<0) throw new Error('Notiz steht im Notizbuch nicht zur Wahl: '+id); if (!dd.iv.all.some(function(x){ return x.ask; })) throw new Error('keine Notizbuch-Frage in diesem Gespräch: '+id); E.__ivNb=id; }
+      else E.__ivWant=hn.t;
+      E.dlg=null; E.lastDlgTop=dd.top||0; dd.res({id:'__want',t:'',silent:true,noGray:true}); return; }
+    if (E.dlg){ var k=E.dlg.opts.findIndex(function(o){ return o.id===id; }), kn=E.dlg.opts.findIndex(function(o){ return o.id==='__nb'; });
       if (k<0 && kn>=0 && id){ var al0=E.nbAll?E.nbAll(true):GS.notes; if (al0.indexOf(id)<0) throw new Error('Notiz steht im Notizbuch nicht zur Wahl: '+id); E.__qaPick=id; E.chooseDone(kn); return; }
       if (k<0 && kn>=0 && !id){ E.chooseDone(E.dlg.opts.length-1); return; }
       if (k<0) throw new Error('Gedanke nicht in der Auswahl: '+id); E.chooseDone(k); return; } if (!E.overlay||E.overlay.kind!=='notebook') throw new Error('kein Notizbuch offen');
