@@ -19,6 +19,7 @@ var PT={X0:106,X1:124,Y0:79,Z0:2,Z1:12};                // Telefontischchen
 var BED={X0:206,X1:262,Y0:80,Z0:2,Z1:32};               // Bett
 var WARD={X0:240,X1:262,Y0:28,Z0:46,Z1:84};             // Kleiderschrank vorn rechts
 var TBL={cx:204,top:100,base:124,rx:13};               // rundes Tischchen mit Spitzendecke (Bildschirm)
+var STL={cx:234,top:111,base:123};                      // Šamlica: niedriger Holzschemel rechts vom Tischchen (Interview mit Hajra: Marko sitzt darauf)
 var LAMP=[166,8];                                      // Deckenlampe (Schirm unter der Decke)
 var COP=R('t0 t1 t2 t3 t4 t5');
 function rnd(v){ return Math.round(v); }
@@ -236,7 +237,13 @@ function layers(S,GS,tod){ var L=[], cx=TBL.cx, ty=TBL.top, by=TBL.base, rx=TBL.
     dzezva(w,cx-3,ty-1,COP); cup(w,cx+2,ty); cup(w,cx+6,ty-1); w.rect(cx-8,ty-2,3,2,P.s6); w.px(cx-7,ty-2,P.r4); }
   else { w.ellipse(cx+4,ty-0.5,2.2,1.1,P.g3); w.vl(cx+4,ty-6,ty-1,P.g2); w.px(cx+3,ty-7,P.r3); w.px(cx+5,ty-7,P.y4); w.px(cx+4,ty-8,P.r4); }   // kleine Vase
   if (tod==='day') M.light(lay,M.lf.pool(WIN.x+WIN.w/2,118,120,30,0.5),lay.ox,lay.oy); else shadeTOD(lay,lay.ox,lay.oy,tod);
-  L.push(lay); return L; }
+  L.push(lay);
+  // Šamlica (Nussholz): Sitzbrett mit heller Kante, drei Beine schräg nach außen; Marko sitzt darauf, wenn Hajra von Ruža erzählt
+  var sc=STL.cx, st=STL.top, sb=STL.base, sl=M.layer(sc-9,st-3,19,sb-st+5,sb), u=M.lw(sl);
+  u.line(sc-4,st+3,sc-6,sb,P.w1); u.line(sc+4,st+3,sc+6,sb,P.w0); u.line(sc,st+3,sc+1,sb-2,P.k2); u.hl(sc-5,sc+5,st+8,P.w0);   // Beine, Querholz
+  u.rect(sc-6,st,13,2,P.w2); u.hl(sc-6,sc+6,st,P.w3); u.hl(sc-5,sc+5,st+2,P.w0); u.px(sc-6,st+1,P.w1); u.px(sc+6,st+1,P.w1);
+  if (tod==='day') M.light(sl,M.lf.pool(WIN.x+WIN.w/2,118,120,30,0.5),sl.ox,sl.oy); else shadeTOD(sl,sl.ox,sl.oy,tod);
+  L.push(sl); return L; }
 
 // ---------------------------------------------------------------- jedes Bild: Ofenglut, Regen/Schnee am Fenster, Lichter der Stadt, Rauch, Katze
 function dyn(fb,v,S,GS){ var t=v.t, tod=v.tod, weather=M.scn.weather(GS), i, sd=STOVE_DOOR;
@@ -283,11 +290,12 @@ M.defineArt('pansion',{
     cat:live(4,function(){ return catOf(curS())==='window'?[CAT_WIN[0]-2,CAT_WIN[1]-16,14,17]:[CAT_BED[0]-3,CAT_BED[1]-3,22,11]; }),
     wardrobe:[WR[0],WR[1]+8,W-WR[0],WR[3]-8],
     shelf:[213,32,46,20],
-    rug:[96,112,150,22]
+    rug:[96,112,150,22],
+    stool:[STL.cx-8,STL.top-2,17,STL.base-STL.top+3]
   },
   stands:{
     door:[82,103,'B'], bed:[200,116,'R'], window:[160,106,'B'], stove:[80,122,'L'], table:[186,130,'R'], phone:[112,108,'B'], socket:[114,108,'B'], photos:[108,108,'B'],
-    cat:live(3,function(){ return catOf(curS())==='window'?[182,106,'B']:[232,118,'B']; }), wardrobe:[262,124,'R'], shelf:[210,116,'B'], rug:[150,126,'B']
+    cat:live(3,function(){ return catOf(curS())==='window'?[182,106,'B']:[232,118,'B']; }), wardrobe:[262,124,'R'], shelf:[210,116,'B'], rug:[150,126,'B'], stool:[226,128,'R']
   },
   actorPos:{ hajra:[132,113,'L'] },
   start:[160,106,'B'], entries:{ map:[84,104,'R'] }

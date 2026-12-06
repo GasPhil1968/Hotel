@@ -41,23 +41,41 @@ function speakerName(sp){ var w=String(sp.who||''); if (!w||w==='#'||w==='@') re
 function speakerColor(sp){ var o=sp.opt||{}, w=String(sp.who||''), id=w.replace(/^@/,''), a=E.ACT[w]||E.ACT[id];
   if (o.color!==undefined) return css(o.color); if (o.voice) return css(M.P.x4); if (w==='#') return css(M.P.l0);
   if (a && a.color!==undefined) return css(a.color); if (M.CAST_COLORS[id]!==undefined) return css(M.CAST_COLORS[id]); return css(M.P.l0); }
+// Interview-Ansicht (1:34): Nach der Wahl blendet das Feld in 0,2 s aus, während die Frage oben erscheint; es nimmt dabei keine Tipps mehr an
+var fading=0; function fadeOut(){ if (fading) return; choEl.classList.add('out'); fading=setTimeout(function(){ fading=0; if (!E.dlg){ choEl.innerHTML=''; choEl.style.display='none'; choEl.classList.remove('out'); if (!E.speech) root.className=''; } else choEl.classList.remove('out'); key=''; },200); }
 M.subsSync=function(){ if (!root) build(); var full=M.subsOn(), F=M.subsFrame?M.subsFrame():null, on=!!(F && (full || M.listHtml()) && E.screen==='game' && !E.menu);
   var sp=on&&full&&F.sp===E.speech?F.sp:null, d=on&&F.dlg===E.dlg?F.dlg:null, g=(sp||d)?geo():null; if (!g){ sp=null; d=null; }
   if (d && !d._sid) d._sid=++sidN;
+  if (d && fading){ clearTimeout(fading); fading=0; choEl.classList.remove('out'); }
   var waiting=!!(sp && E.tapText() && E.busy && E.gt()>=sp.until), P=M.uiPrefs(), ghost=M.GS.active==='mala';
   var k=(sp||d)?JSON.stringify([sp?[sp.text,sp.who,sp.at,waiting]:0, d?[d._sid,d.opts.length,d.kf==null?-1:d.kf,!!E.speech,M.lang]:0, [g.rot,g.wide,g.W,g.H,Math.round(g.cx),Math.round(g.cy),Math.round(g.cw),Math.round(g.picB),g.u,Math.round(g.below)], P.font, P.size, P.motion, ghost]):'off';
   if (d){ d.vis=d.opts.map(function(o,i){ return i; }).slice(0,9); d.visTop=d.top; }   // Ziffern 1–9 wählen die ersten neun Zeilen der Liste
   if (k===key) return; key=k;
-  if (!sp&&!d){ root.className=''; lineEl.innerHTML=''; choEl.innerHTML=''; return; }
+  if (!sp&&!d){ if (choEl.innerHTML && choEl.classList.contains('iv') && !(P.motion)) fadeOut(); else { choEl.innerHTML=''; } root.className=fading?root.className:''; lineEl.innerHTML=''; return; }
   root.className='on'+(P.font==='read'?' rd':'')+(P.size===1?' sz1':'')+(P.motion?' rm':'')+(ghost?' g':'')+(g.below&&d?' bl':'');
   root.style.setProperty('--u',g.u); root.style.width=g.W+'px'; root.style.height=g.H+'px'; root.style.left=g.rot?'50%':'0'; root.style.top=g.rot?'50%':'0'; root.style.transform=g.rot?'translate(-50%,-50%) rotate(90deg)':'';
   var side=g.cx+g.cw*0.04, w=g.cw*0.92, bot=g.H-g.picB+Math.max(8,g.u*2);   // ≥ 8 CSS-px über der Unterkante (Safe Area, T05)
   // Antwortliste: unten im Bild über der (abgedunkelten) Leiste; schon gefragte Zeilen gedämpft, Tastaturauswahl hervorgehoben
-  if (d){ var v=M.dlgView(), h='';
-    if (v.title) h+='<div class="sb-title">'+esc(v.title)+'</div>';
-    v.opts.forEach(function(o,i){ h+='<button type="button" tabindex="-1" class="sb-o'+(o.asked?' asked':'')+(o.isNew?' new':'')+(o.fresh?' fresh':'')+(o.ask?' ask':'')+(d.kf===i?' kf':'')+'" data-k="'+i+'"><span class="n">'+(i<9?(i+1):'')+'</span><span class="t">'+esc(o.t)+'</span></button>'; });
-    choEl.innerHTML=h;
+  if (d){ var v=M.dlgView(), h='', iv=v.style;
+    // Interview-Ansicht: „q“ = kompaktes Fragenfeld (Rauten statt Ziffern, „Zurück“ abgesetzt), „topics“ = Notizbuchseite mit kurzen Namen in zwei Spalten
+    if (v.title) h+='<div class="sb-title">'+esc(v.title)+(iv==='topics'?'<span class="tag">'+esc(T('Notizbuch'))+'</span>':'')+'</div>';
+    var body='';
+    v.opts.forEach(function(o,i){ var b='<button type="button" tabindex="-1" class="sb-o'+(o.asked?' asked':'')+(o.isNew?' new':'')+(o.fresh?' fresh':'')+(o.ask?' ask':'')+(o.bye?' bye':'')+(d.kf===i?' kf':'')+'" data-k="'+i+'"><span class="n">'+(iv?'':(i<9?(i+1):''))+'</span><span class="t">'+esc(o.t)+'</span></button>';
+      if (iv==='topics' && !o.bye && !o.ask) body+=b; else h+=(iv==='topics'?'':body)+b, body=iv==='topics'?body:''; });
+    if (iv==='topics') h=h.replace(/^(<div class="sb-title">[\s\S]*?<\/div>)?/,function(m){ return (m||'')+'<div class="sb-grid">'+body+'</div>'; });
+    else h+=body;
+    choEl.innerHTML=h; choEl.className='sb-cho'+(iv?' iv '+iv:'')+(sp?'':' ready');
     if (g.below){ choEl.style.left=side+'px'; choEl.style.right=''; choEl.style.width=w+'px'; choEl.style.top=(g.picB+6)+'px'; choEl.style.bottom=''; choEl.style.maxHeight=(g.below-12)+'px'; }   // unter dem Bild: Szene und Leiste bleiben sichtbar
+    else if (iv){
+      // Interview-Ansicht (Vergleichsclip 1:32): Feld unten, gegenüber den beiden Gesprächsfiguren, so breit wie nötig; reicht der Platz daneben nicht,
+      // unten in der Mitte. Lange Fragen brechen um, jede Zeile ist als Ganzes tippbar (≥ 44 CSS-px), zu lange Listen scrollen im Feld.
+      var span=M.convSpan?M.convSpan():null, k320=g.cw/320, rowH2=Math.max(44,g.u*16), mw2=iv==='topics'?g.cw*0.9:g.cw*0.62, minW=g.cw*(iv==='topics'?0.5:0.4), L=g.cx+g.cw*0.5-mw2/2;
+      choEl.style.width=''; choEl.style.right=''; choEl.style.maxWidth=mw2+'px'; choEl.style.minWidth=minW+'px'; choEl.style.left=''; choEl.style.transform='';
+      if (span && iv==='q'){ var fl=span[0]*k320, fr=(320-span[1])*k320, room=Math.max(fl,fr)-g.cw*0.04;
+        if (room>=minW){ choEl.style.maxWidth=Math.min(mw2,room)+'px'; if (fl>=fr) choEl.style.left=(g.cx+g.cw*0.02)+'px'; else { choEl.style.left=''; choEl.style.right=(g.W-g.cx-g.cw+g.cw*0.02)+'px'; } }
+        else { choEl.style.left=(g.cx+g.cw*0.5)+'px'; choEl.style.transform='translateX(-50%)'; } }
+      else { choEl.style.left=(g.cx+g.cw*0.5)+'px'; choEl.style.transform='translateX(-50%)'; }
+      choEl.style.top=''; choEl.style.bottom=bot+'px'; choEl.style.maxHeight=(iv==='topics'?g.picH*0.86:Math.min(g.picH*0.6,4.5*rowH2+4*g.u))+'px'; }
     else {
       // Redesign 12/2026 (Vergleichsvideo 6:20–7:28): kompakter Kasten, so breit wie die längste Antwort (höchstens drei Viertel des Bildes), auf der
       // Seite gegenüber dem Brustbild des Gegenübers; höchstens viereinhalb Zeilen sichtbar, der Rest blättert. Gesicht und Szene bleiben frei.
@@ -67,7 +85,7 @@ M.subsSync=function(){ if (!root) build(); var full=M.subsOn(), F=M.subsFrame?M.
       choEl.style.top=''; choEl.style.bottom=bot+'px'; choEl.style.maxHeight=Math.min(g.picH*(sp?0.5:0.62),4.5*rowH+4*g.u)+'px'; }   // die fünfte Zeile schaut halb heraus: Blättern ist sichtbar
     choEl.style.display='flex';
     var kb=d.kf!=null?choEl.querySelector('[data-k="'+d.kf+'"]'):null; if (kb&&kb.scrollIntoView) try{ kb.scrollIntoView({block:'nearest'}); }catch(e){} }
-  else { choEl.innerHTML=''; choEl.style.display='none'; }
+  else if (fading){ /* Feld blendet noch aus */ } else if (choEl.classList.contains('iv') && choEl.innerHTML && !P.motion) fadeOut(); else { choEl.innerHTML=''; choEl.style.display='none'; }
   // Satz: unten im Bild, über einer offenen Antwortliste; Tippen geht an den Canvas darunter (überspringt wie gewohnt)
   if (sp){ var nm=speakerName(sp), col=speakerColor(sp), voice=!!(sp.opt&&sp.opt.voice);
     var song=!!(sp.opt&&sp.opt.song), gl=song&&sp.opt.gloss?'<span class="gloss">'+esc(T(sp.opt.gloss))+'</span>':'';   // gesungene Zeile (97_k3_auftritt.js): Noten und darunter die Übersetzung
@@ -85,5 +103,14 @@ var CSS='#subs{position:fixed;left:0;top:0;z-index:11;pointer-events:none;displa
 +'#subs .sb-o.new .n::after{content:"";display:inline-block;width:calc(var(--u)*2px);height:calc(var(--u)*2px);margin-left:calc(var(--u)*1px);vertical-align:middle;background:#f3c75c}#subs .sb-o.fresh .t::before{content:"▸ ";color:#f3c75c}#subs.g .sb-o.new .n::after{background:#82c1c9}'
 +'#subs .sb-o:hover,#subs .sb-o.kf{background:#1e1b2a;color:#fffdf4}#subs .sb-o.asked{color:#a39882}#subs .sb-o .n{color:#d99a33;min-width:1ch;flex:0 0 auto}#subs .sb-o .t{min-width:0;overflow-wrap:anywhere}'
 // Palette wie die Canvas-Liste: s5/s3/l1 auf k2, Rahmen s4; spielt man Mala, die kalten Töne x4/x3/x6 auf x0, Rahmen x2
++'#subs .sb-cho.iv{border:0;border-left:calc(var(--u)*2px) solid #8a7f6c;background:rgba(10,9,14,.86);gap:0;padding:calc(var(--u)*2px) 0;transition:opacity .2s}#subs .sb-cho.out{opacity:0;pointer-events:none}'
++'#subs .sb-cho.iv .sb-o{padding:calc(var(--u)*1px) calc(var(--u)*5px) calc(var(--u)*1px) calc(var(--u)*4px);gap:calc(var(--u)*4px);width:100%}'
++'#subs .sb-cho.q .n{width:calc(var(--u)*4px);height:calc(var(--u)*4px);min-width:0;margin:0 calc(var(--u)*1px);transform:rotate(45deg);background:#a39882;flex:0 0 auto}'
++'#subs .sb-cho.q .asked .n{background:transparent;box-shadow:inset 0 0 0 calc(var(--u)*1px) #6d6455}#subs .sb-cho.q .fresh .n{background:#f3c75c}#subs .sb-cho.q .sb-o.fresh .t::before{content:none}'
++'#subs .sb-cho.q .bye{margin-top:calc(var(--u)*2px);border-top:1px dotted #4a4339;color:#a39882}#subs .sb-cho.q .bye .n{transform:none;background:none;width:auto;height:auto}#subs .sb-cho.q .bye .n::before{content:"‹";color:#8a7f6c}'
++'#subs .sb-cho.topics{background:rgba(22,20,28,.95);border-left-color:#5a2a30}#subs .sb-cho.topics .sb-title{display:flex;justify-content:space-between;gap:1em;border-bottom:1px solid #5a5248;padding:0 calc(var(--u)*5px) calc(var(--u)*1px);color:#e3d9c0}#subs .sb-cho.topics .tag{color:#8a7f6c}'
++'#subs .sb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:0 0 auto}#subs .sb-cho.topics .n{width:calc(var(--u)*3px);height:1px;background:#8a7f6c;min-width:0;flex:0 0 auto}#subs .sb-cho.topics .new .n,#subs .sb-cho.topics .fresh .n{height:calc(var(--u)*2px);width:calc(var(--u)*2px);background:#f3c75c}'
++'#subs .sb-cho.topics .sb-o.new .n::after{content:none}#subs .sb-cho.topics .ask{border-top:1px dotted #4a4339}#subs .sb-cho.topics .bye .n{background:none;height:auto;width:auto}#subs .sb-cho.topics .bye .n::before{content:"‹";color:#8a7f6c}'
++'#subs .sb-cho.iv .sb-o:hover,#subs .sb-cho.iv .sb-o.kf{background:#211e2b}'
 +'#subs.g .sb-cho{border-color:#2c6074}#subs.g .sb-o{color:#82c1c9}#subs.g .sb-o.asked{color:#4b8f9f}#subs.g .sb-o:hover,#subs.g .sb-o.kf{background:#0d202d;color:#eefbfb}#subs.g .sb-o .n{color:#4b8f9f}#subs.g .sb-title{color:#c3ecee}';
 })(M);

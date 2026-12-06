@@ -347,21 +347,103 @@ function optState(o,talk,list){ var g=GS(); if (o.bye) return '';
   return list.some(function(q){ return !q.bye&&!q.noGray&&!q.ask&&g.seen['ask:'+(q.sk||q.t)]; })?'new':''; }
 M.convSide=function(){ var pa=convPartner(), me=E.ACT[GS().active]; if (!pa) return null; return (!me||pa.x>=me.x)?'R':'L'; };
 function dlgBye(){ if (!E.dlg) return -1; for (var i=E.dlg.opts.length-1;i>=0;i--) if (E.dlg.opts[i].bye) return i; return -1; }
-// während der Auswahl: oben das Gegenüber, unten die Liste der Sätze
-function drawConv(){ if (!convOn()) return; if (!E.dlg) return; var pa=convPartner();
-  if (pa && !E.speech){ var right=true, me=E.ACT[GS().active]; if (me) right=pa.x>=me.x; drawBust(pa.ch,right?W-4-PW:4,4,(M.portraitMood?M.portraitMood(pa.ch,pa.mood):'')+idleVariant(1700),right);
-    // Spielvideo-Vergleich 12/2026 (7:28): Während man wählt, stehen beide Gesichter oben – wer fragt und wen man fragt, jeweils auf seiner Seite
-    if (me && me!==pa && E.actorShown(me)) drawBust(me.ch,right?4:W-4-PW,4,idleVariant(300),!right); }
+// während der Auswahl: oben beide Gesichter, unten die Liste der Sätze
+// Interview-Ansicht (Vergleichsclip 1:32): Die Seiten stehen fest, solange das Gespräch läuft – wer gespielt wird oben links, das Gegenüber oben rechts.
+// Vorher richteten sie sich nach den Standorten und konnten mitten im Gespräch wechseln.
+function ivLock(){ return !!(E.conv && E.conv.room===E.room && !E.k3close && E.screen==='game'); }
+function drawConv(){ if (!convOn()) return;
+  if (!E.dlg && !WIDE && E.busy && convPartner()) fb.rect(0,SH,W,H-SH,P.k0);   // Interview: die Leiste bleibt dunkel, solange gesprochen wird – kein Wechsel Inventar/Liste bei jeder Zeile
+  if (!E.dlg){ var go=E.dlgOut; if (go && !LISTH && !E.overlay && ivPanelStyle(go.d)){ var dt=nowR()-go.at; if (dt<200 && !(M.reduceMotion&&M.reduceMotion())) drawPanel(go.d,dt/200); else E.dlgOut=null; } return; }
+  E.dlgOut=null; var pa=convPartner();
+  if (pa && !E.speech){ var me=E.ACT[GS().active]; drawBust(pa.ch,W-4-PW,4,(M.portraitMood?M.portraitMood(pa.ch,pa.mood):'')+idleVariant(1700),true);
+    // Spielvideo-Vergleich 12/2026 (7:28): Während man wählt, stehen beide Gesichter oben – wer fragt und wen man fragt
+    if (me && me!==pa && E.actorShown(me)) drawBust(me.ch,4,4,idleVariant(300),false); }
   if (LISTH){ SUBW.dlg=E.dlg; E.dlg.lay=null; if (!WIDE) fb.rect(0,SH,W,H-SH,P.k0); return; }   // Liste als HTML (07_subs.js): Untertitelschicht oder Fingereingabe (T05); Leiste darunter dunkel
+  if (E.dlg.style==='topics') return drawNotebook(E.dlg);
+  if (ivPanelStyle(E.dlg)) return drawPanel(E.dlg,0);
   drawChoices(); }
+function ivPanelStyle(d){ return !!(d && (d.style==='q' || (!d.style && convPartner() && !d.title))); }
+// Platz für Feld und Notizbuch im Bild: gegenüber den beiden Gesprächsfiguren (Breitbild und Telefon), damit Haltung und Gesten frei bleiben
+M.convSpan=function(){ var pa=convPartner(), me=E.ACT[GS().active], xs=[]; [pa,me].forEach(function(a){ if (a && E.actorShown(a)) xs.push(a.x-E.camX); }); if (!xs.length) return null;
+  return [Math.max(0,Math.min.apply(null,xs)-16), Math.min(W,Math.max.apply(null,xs)+16)]; };
+function shadeRect(x0,y0,w,h,k){ for (var y=Math.max(0,y0);y<Math.min(H,y0+h);y++) for (var x=Math.max(0,x0);x<Math.min(W,x0+w);x++){ var i=y*W+x, c=fb.d[i]; for (var j=0;j<k;j++) c=M.DN[c]; fb.d[i]=c; } }
+function diamond(x,y,c,hollow){ fb.px(x+2,y,c); fb.px(x+1,y+1,c); fb.px(x+3,y+1,c); fb.px(x,y+2,c); fb.px(x+4,y+2,c); fb.px(x+1,y+3,c); fb.px(x+3,y+3,c); fb.px(x+2,y+4,c); if (!hollow){ fb.px(x+2,y+1,c); fb.px(x+1,y+2,c); fb.px(x+2,y+2,c); fb.px(x+3,y+2,c); fb.px(x+2,y+3,c); } }
+function optText(d,o){ var me=GS().active, pa0=convPartner(), to0=(d.to!==undefined&&d.to!==null)?d.to:(pa0?pa0.id:(E.trLast||null)); return M.lang==='de'?o.t:M.tr(o.t,{who:me,to:me==='marko'?to0:null,cat:'option',log:true}); }
+function rowState(d,o){ return o.st!==undefined?o.st:optState(o,!!convPartner(),d.opts); }
+// Ansicht 2 (1:32): ein kompaktes Feld, so groß wie sein Inhalt, unten in der Mitte. Ausgeschriebene Fragen linksbündig, davor eine kleine Raute;
+// „Zurück“ (oder der Abschied) als letzte Zeile, etwas abgesetzt. Kein Kasten pro Antwort; der Fokus ist eine leicht hellere Zeile.
+// Rauten: gefüllt = noch nicht gefragt, hohl und gedämpft = schon gefragt (bleibt wählbar), Bernstein = eben erst dazugekommen (Folgefrage, 2:44).
+function drawPanel(d,fadeK){ var o=d.opts, g=isG(), WD=!!WIDE, LH=NB_LH, tw=Math.min(200,W-70), k, i;
+  if (d.top>=o.length) d.top=Math.max(0,o.length-1);
+  var items=o.map(function(op){ if (op.lang!==M.lang){ op.lang=M.lang; op.lines=null; } var ls=op.lines||(op.lines=M.wrap(optText(d,op),tw)), w=0; ls.forEach(function(l){ w=Math.max(w,M.textWidth(l)); }); return {ls:ls,w:w}; });
+  var mw=0; items.forEach(function(it){ mw=Math.max(mw,it.w); }); var pw=Math.max(96,mw+22), minH=touchUI?14:0, gapB=3;
+  var yB=WD?SH-3:H-3, yTop=WD?Math.max(SH-70,40):SH-30;   // Grundbild: in der Leiste, bei langen Listen ein Stück ins Bild hinauf
+  var rows=[], hh=4, more=false;
+  for (k=d.top;k<o.length;k++){ var rh=Math.max(minH,items[k].ls.length*LH+1)+((o[k].bye&&k>0)?gapB:0); if (yB-hh-rh-3<yTop && rows.length){ more=true; break; } rows.push({k:k,h:rh}); hh+=rh; }
+  var ph=hh+3, py=yB-ph+1, px=(W-pw)>>1;
+  if (WD){ var sp=M.convSpan(); if (sp){ var fl=sp[0], fr=W-sp[1]; if (Math.max(fl,fr)>=pw+8) px=fl>=fr?Math.max(4,(fl-pw)>>1):Math.min(W-4-pw,sp[1]+((fr-pw)>>1)); } }
+  // Grund: Szene dahinter abgedunkelt (gerastert), Leiste schwarz; links eine schmale Kante in der Farbe der fragenden Figur
+  for (var yy=py;yy<py+ph;yy++) for (var xx=px;xx<px+pw;xx++){ if (yy<0||yy>=H||xx<0||xx>=W) continue; var q=yy*W+xx, c=fb.d[q], e=Math.min(xx-px,px+pw-1-xx,yy-py,py+ph-1-yy); c=M.DN[M.DN[M.DN[c]]]; fb.d[q]=(e>1&&((xx+yy)&1))?P.k0:M.DN[c]; }
+  var me=E.ACT[GS().active], ec=g?P.x3:(me&&me.color!==undefined?me.color:(M.CAST_COLORS[GS().active]!==undefined?M.CAST_COLORS[GS().active]:P.s4)); fb.rect(px,py,2,ph,ec);
+  d.vis=rows.map(function(r){ return r.k; }); d.visTop=d.top;
+  var kbOn=d.kf!==undefined&&d.kf!==null&&!(pointer.show&&!pointer.touch&&hoverUI&&hoverUI[0]==='c'), lay={rows:[],close:null,up:null,dn:null}, fresh=d.atR!==undefined && nowR()-d.atR<150 && !(M.reduceMotion&&M.reduceMotion());
+  var y=py+3, tx=px+13;
+  rows.forEach(function(r){ var op=o[r.k], it=items[r.k], st=rowState(d,op), hot=!fadeK&&((pointer.show&&hoverUI==='c:'+r.k)||(kbOn&&d.kf===r.k)), back=!!op.bye, y0=y+((back&&r.k>0)?gapB:0), hgt=r.h-((back&&r.k>0)?gapB:0);
+    if (back && r.k>0){ for (var dx=px+6;dx<px+pw-6;dx+=2) fb.px(dx,y0-2,g?P.x1:P.k3); }   // feine gepunktete Linie über „Zurück“
+    var col=g?(hot?P.x6:(st==='asked'||back?P.x3:P.x4)):(hot?P.l1:(st==='asked'?P.s3:(back?P.s4:P.s5)));
+    if (fresh) col=M.DN[col];
+    if (hot) fb.rect(px+3,y0-1,pw-5,hgt,g?P.x0:P.k2);
+    var my=y0+((hgt-(it.ls.length*LH+1))>>1);
+    if (back){ var bc=hot?col:(g?P.x2:P.s3); fb.px(tx-6,my+3,bc); fb.px(tx-5,my+2,bc); fb.px(tx-5,my+4,bc); fb.px(tx-4,my+1,bc); fb.px(tx-4,my+5,bc); }   // kleiner Winkel nach links
+    else if (op.ask){ var ac=st==='fresh'?(g?P.x6:P.y4):col; fb.px(tx-7,my+1,ac); fb.px(tx-6,my+2,ac); fb.px(tx-5,my+3,ac); fb.px(tx-6,my+4,ac); fb.px(tx-7,my+5,ac); }
+    else diamond(tx-9,my+1,st==='fresh'?(g?P.x6:P.y4):(hot?col:(st==='asked'?(g?P.x2:P.s2):(g?P.x3:P.s4))),st==='asked');
+    it.ls.forEach(function(l,j){ M.text(fb,l,tx,my+j*LH,col); });
+    lay.rows.push({k:r.k,r:[px+2,y0-1,pw-3,hgt]}); y+=r.h; });
+  // Blättern: kleine Pfeile rechts am Rand, nur wenn nötig; „+n“ zeigt, wie viele noch folgen
+  var upOn=d.top>0, dnOn=more;
+  if (upOn||dnOn){ var ax=px+pw-7, tri=function(cy,up,on,hot){ var cc=on?(hot?(g?P.x6:P.l1):(g?P.x4:P.s5)):(g?P.x1:P.s1); for (var t=0;t<3;t++){ var ty=up?cy+t:cy+2-t; fb.hl(ax-t,ax+t,ty,cc); } };
+    tri(py+3,true,upOn,hoverUI==='cu'); tri(py+ph-6,false,dnOn,hoverUI==='cd'); lay.up=upOn?[ax-7,py,14,12]:null; lay.dn=dnOn?[ax-7,py+ph-12,14,12]:null; }
+  var bi=dlgBye(); if (bi>=0){ var br=lay.rows.find(function(r){ return r.k===bi; }); lay.close=br?br.r.slice():null; if (lay.close && lay.close[3]<16){ lay.close[1]-=((16-lay.close[3])>>1); lay.close[3]=16; } }
+  if (fadeK) shadeRect(px,py,pw,ph,1+Math.round(fadeK*3));
+  d.lay=fadeK?null:lay; if (fadeK) d.lay=null; }
+// Ansicht 1 (0:31): das Notizbuch – kurze Namen für Personen, Orte, Dinge und Spuren, in zwei Spalten; darunter „Etwas anderes aus dem Notizbuch …“
+// und der Abschied. Seite in Kohle und Tusche: dunkles Papier, feine Linien, ein dünner Rand; keine Karten, keine großen Flächen in Ocker.
+function drawNotebook(d){ var o=d.opts, g=isG(), WD=!!WIDE, LH=11, k;
+  var main=[], foot=[]; o.forEach(function(op,i){ (op.bye||op.ask?foot:main).push(i); });
+  var lab=o.map(function(op){ return M.lang==='de'?op.t:M.trUI(op.t); }), cw=0; main.forEach(function(i){ cw=Math.max(cw,M.textWidth(lab[i])); }); cw+=16;
+  var cols=main.length>4?2:1, fw=0; foot.forEach(function(i){ fw=Math.max(fw,M.textWidth(lab[i])+16); });
+  var title=d.title?(M.lang==='de'?d.title:M.trUI(d.title)):'', pw=Math.min(W-12,Math.max(cols*cw+14,fw+14,M.textWidth(title)+70,120));
+  if (cols===2 && cols*cw+14>pw) cols=1;
+  var nRows=Math.ceil(main.length/cols), maxRows=WD?4:6, yB=WD?SH-3:H-3;
+  if (d.top%cols) d.top-=d.top%cols; var topRow=Math.floor(d.top/cols); if (topRow>Math.max(0,nRows-maxRows)) topRow=Math.max(0,nRows-maxRows); d.top=topRow*cols;
+  var vr=Math.min(maxRows,nRows-topRow), ph=16+vr*LH+4+foot.length*LH+4, py=yB-ph+1, px=(W-pw)>>1;
+  if (WD){ var sp=M.convSpan(); if (sp){ var fl=sp[0], fr=W-sp[1]; if (Math.max(fl,fr)>=pw+8) px=fl>=fr?Math.max(4,(fl-pw)>>1):Math.min(W-4-pw,sp[1]+((fr-pw)>>1)); } }
+  var paper=g?P.x0:P.k1, rule=g?P.x1:P.k2, ink=g?P.x4:P.s5, inkD=g?P.x3:P.s3;
+  fb.rect(px,py,pw,ph,paper); fb.hl(px,px+pw-1,py,g?P.x2:P.s2); fb.hl(px+1,px+pw-2,py+ph-1,P.k0); fb.vl(px,py,py+ph-1,g?P.x2:P.s2);
+  for (var ry=py+15+LH;ry<py+ph-3;ry+=LH) for (var rx=px+6;rx<px+pw-4;rx+=1) if ((rx&3)!==3) fb.px(rx,ry,rule);   // Linien
+  fb.vl(px+8,py+13,py+ph-3,g?P.x1:P.r1);   // dünner Rand
+  if (title) M.text(fb,title,px+12,py+3,g?P.x5:P.s6);
+  var tag=M.trUI('Notizbuch'); M.text(fb,tag,px+pw-6-M.textWidth(tag),py+3,inkD); fb.hl(px+12,px+pw-6,py+13,g?P.x2:P.s2);
+  var kbOn=d.kf!==undefined&&d.kf!==null&&!(pointer.show&&!pointer.touch&&hoverUI&&hoverUI[0]==='c'), lay={rows:[],close:null,up:null,dn:null}, vis=[], fresh=d.atR!==undefined && nowR()-d.atR<150 && !(M.reduceMotion&&M.reduceMotion());
+  var cell=function(i,x,y,w){ var op=o[i], st=rowState(d,op), hot=(pointer.show&&hoverUI==='c:'+i)||(kbOn&&d.kf===i), col=hot?(g?P.x6:P.l1):(st==='asked'?inkD:(op.bye?(g?P.x3:P.s4):ink)); if (fresh) col=M.DN[col];
+    if (hot) fb.rect(x-2,y-1,w,LH,g?P.x1:P.k2);
+    if (st==='new'||st==='fresh'){ var nc=g?P.x6:P.y4; fb.rect(x+1,y+3,2,2,nc); } else if (op.bye){ fb.px(x+1,y+4,col); fb.px(x+2,y+3,col); fb.px(x+2,y+5,col); } else fb.hl(x,x+3,y+4,st==='asked'?rule:inkD);   // Strich wie mit Bleistift; Punkt = Neues
+    M.text(fb,lab[i],x+7,y+1,col); lay.rows.push({k:i,r:[x-2,y-1,w,LH]}); vis.push(i); };
+  for (var r=0;r<vr;r++) for (var c=0;c<cols;c++){ var idx=(topRow+r)*cols+c; if (idx>=main.length) continue; cell(main[idx],px+12+c*cw,py+16+r*LH,cols===2?cw-2:pw-16); }
+  foot.forEach(function(i,j){ cell(i,px+12,py+16+vr*LH+4+j*LH,pw-16); });
+  var upOn=topRow>0, dnOn=topRow+vr<nRows;
+  if (upOn||dnOn){ var ax=px+pw-8, tri=function(cy,up,on,hot){ var cc=on?(hot?P.l1:ink):rule; for (var t=0;t<3;t++){ var ty=up?cy+t:cy+2-t; fb.hl(ax-t,ax+t,ty,cc); } };
+    tri(py+17,true,upOn,hoverUI==='cu'); tri(py+16+vr*LH-5,false,dnOn,hoverUI==='cd'); lay.up=upOn?[ax-7,py+14,14,12]:null; lay.dn=dnOn?[ax-7,py+16+vr*LH-12,14,12]:null; }
+  var bi=dlgBye(); if (bi>=0){ var br=lay.rows.find(function(q){ return q.k===bi; }); lay.close=br?br.r.slice():null; if (lay.close && lay.close[3]<16){ lay.close[1]-=((16-lay.close[3])>>1); lay.close[3]=16; } }
+  d.vis=vis; d.visTop=d.top; d.cols=cols; d.lay=lay; }
 // Untertitelschicht (UI-Konzept B3-2, 07_subs.js): Mit „Schrift: Lesbar“ oder „Textgröße: groß“ zeichnet der Canvas Sätze und Antwortlisten
 // nicht selbst. Er merkt sich nur, was in diesem Bild zu sehen wäre (SUBW); die HTML-Schicht zeigt genau das. Brustbilder bleiben im Canvas.
 var SUBS=false, LISTH=false, SUBW={sp:null,dlg:null};
 M.subsFrame=function(){ return SUBW; };
 // dieselben Antworttexte und Zustände wie in drawChoices (Übersetzung mit Sprecher und Gegenüber, schon gefragte Zeilen)
 M.dlgView=function(){ var d=E.dlg; if (!d) return null; var me=GS().active, pa0=convPartner(), to0=(d.to!==undefined&&d.to!==null)?d.to:(pa0?pa0.id:(E.trLast||null));
-  return {title:(d.title&&!pa0&&!E.speech)?M.trUI(d.title):'', opts:d.opts.map(function(o){ var t=M.lang==='de'?o.t:M.tr(o.t,{who:me,to:me==='marko'?to0:null,cat:'option',log:true});
-    var st=optState(o,!!pa0,d.opts); return {t:M.trUI(t), asked:st==='asked', isNew:st==='new', fresh:st==='fresh', ask:!!o.ask, bye:!!o.bye}; })}; };
+  return {style:d.style==='topics'?'topics':(ivPanelStyle(d)?'q':''), title:(d.title&&(d.style==='topics'||(!pa0&&!E.speech)))?M.trUI(d.title):'', opts:d.opts.map(function(o){ var t=M.lang==='de'?o.t:M.tr(o.t,{who:me,to:me==='marko'?to0:null,cat:'option',log:true});
+    var st=rowState(d,o); return {t:M.trUI(t), asked:st==='asked', isNew:st==='new', fresh:st==='fresh', ask:!!o.ask, bye:!!o.bye, back:!!o.back}; })}; };
 function drawChoices(){ var d=E.dlg, o=d.opts, g=isG(), WD=!!WIDE, x0=2, w=W-4, y0=WD?SH-47:SH+1, y1=WD?SH-2:H-1, tx=x0+12, tw=w-34, i;   // Breitbild: Kasten über dem unteren Szenendrittel (UI-Konzept D17)
   if (d.top>=o.length) d.top=Math.max(0,o.length-1);
   if (WD) fb.rect(x0,y0,w,y1-y0+1,P.k0); else fb.rect(0,SH,W,H-SH,P.k0); var fr=g?P.x2:P.s4;
@@ -397,14 +479,15 @@ function speechPortrait(sp){ var o=sp.opt||{}; if (!sp.who||sp.who==='#'||o.x!==
 var SONG_NOTE=[['..##.','..#.#','..#..','###..','###..'],['.####','.#..#','.#..#','##.##','##.##']];
 function songNote(x,y,col,k){ SONG_NOTE[k].forEach(function(r,j){ for (var i=0;i<r.length;i++) if (r[i]==='#') fb.px(x+i,y+j,col); }); }
 function drawSpeechBust(sp,pr,noText){ var o=sp.opt||{}, a=pr.a, col=o.color!==undefined?o.color:(a&&a.color!==undefined?a.color:(M.CAST_COLORS[pr.ch]!==undefined?M.CAST_COLORS[pr.ch]:P.s6));
-  var right=false, me=E.ACT[GS().active], pa=convPartner();
-  if (a && E.actorShown(a)){ var other=(a===me)?(pa||null):me;
+  var right=false, me=E.ACT[GS().active], pa=convPartner(), lock=ivLock()&&!o.phone&&(a||sp.who[0]==='@');
+  if (lock){ var wid=a?a.id:String(sp.who).slice(1); right=wid!==GS().active; }   // Interview: wer gespielt wird links, alle anderen rechts – fest für das ganze Gespräch
+  else if (a && E.actorShown(a)){ var other=(a===me)?(pa||null):me;
     if (!other || other===a){ other=null; var best=1e9, pick=function(npcOnly){ Object.keys(E.ACT).forEach(function(k){ var b=E.ACT[k]; if (b===a||!E.actorShown(b)) return; if (npcOnly && (b.id==='marko'||b.id==='mala')) return; var dd=Math.abs(b.x-a.x); if (dd<best){ best=dd; other=b; } }); };
       pick(a.id==='marko'||a.id==='mala'); if (!other) pick(false); }
     right=other?(a.x>other.x):((a.x-E.camX)>W/2); }
   else if (o.phone){ var mk=E.ACT.marko; right=!(mk && E.actorShown(mk) && (mk.x-E.camX)>W/2); }   // am Telefon: gegenüber von Marko
   // Redesign 2: das Brustbild verdeckt nie die Figur, die gerade spricht oder handelt – steht sie am Rand darunter, wechselt es die Seite
-  if (a && E.actorShown(a) && a.y-50<4+PH){ var asx=a.x-E.camX, L0=right?W-4-PW:4; if (asx>L0-10 && asx<L0+PW+10) right=!right; }
+  if (!lock && a && E.actorShown(a) && a.y-50<4+PH){ var asx=a.x-E.camX, L0=right?W-4-PW:4; if (asx>L0-10 && asx<L0+PW+10) right=!right; }
   var px=right?W-4-PW:4, lh=10, song=!!o.song, tw=W-PW-30-(song?12:0), lines=M.wrap(sp.text,tw), gls=(song&&o.gloss)?M.wrap(o.gloss,tw):[], bx0=right?4:PW+8, bx1=right?W-PW-8:W-4, by0=8, by1=by0+(lines.length+gls.length)*lh+9;
   // Redesign 12/2026 (Vergleichsvideo 5:07/6:20): Der Satz steht direkt am Gesicht des Sprechers – vorher stand ein kurzer Satz am anderen Bildrand
   var bw=0; lines.concat(gls).forEach(function(l){ bw=Math.max(bw,M.textWidth(l)); }); var boxW=Math.min(bx1-bx0,bw+14+(song?12:0)); if (right) bx0=bx1-boxW; else bx1=bx0+boxW;

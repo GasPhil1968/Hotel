@@ -2514,10 +2514,21 @@ function trTo(w){ if (w==='marko'||w==='@marko') return (E.conv&&E.conv.npc)||((
 function say(text,who,opt){ if (E.speech){ var prev=E.speech.res; E.speech=null; prev(); }
   var src=text, w0=who||GS.active; if (M.__speechLog) M.__speechLog.push([String(w0||''),String(src)]);   // nur Tests: wer sagt was
   if (M.lang!=='de' && M.tr){ text=M.tr(text,{who:w0,to:(opt&&opt.to!==undefined)?opt.to:trTo(w0),cat:'speech',log:true}); }
-  if (M.__caps && !M.__capNext){ var ck=(w0==='marko'||w0==='@marko')&&trTo(w0)==='mala'?'marko_an_mala':String(w0||'').replace(/^@/,'')||'x'; if (ck==='#') ck='erzaehler'; if (!M.__caps[ck]) M.__capNext=ck; }   // nur Tests: erster Satz je Sprecher als Bild
+  // Interview-Ansicht (Vergleichsclip 1:50–2:30): Lange Antworten laufen in mehreren Abschnitten, getrennt an Satzgrenzen. Das Brustbild bleibt stehen,
+  // nur der Text wechselt; jeder Abschnitt hat höchstens drei Zeilen im Streifen neben dem Gesicht.
+  var parts=passages(text,w0,opt); if (parts.length>1){ var chain=Promise.resolve(); parts.forEach(function(t,i){ chain=chain.then(function(){ return sayOne(t,i?null:src,who,Object.assign({},opt||{},{part:i,parts:parts.length})); }); }); return chain; }
+  return sayOne(text,src,who,opt); }
+var PASS_W=234, PASS_L=3;   // Streifenbreite in 06_ui.js (W − Brustbild − Ränder)
+function passages(text,w0,opt){ var o=opt||{}; if (!M.wrap || !text || w0==='#' || w0==='@' || o.x!==undefined || o.y!==undefined || o.from || o.voice || o.song || o.noSplit) return [text];
+  if (M.wrap(text,PASS_W).length<=PASS_L) return [text];
+  var sn=text.match(/[^.!?…]+(?:[.!?…]+[“”"»«)]*|$)\s*/g); if (!sn || sn.length<2) return [text];
+  var out=[], cur=''; sn.forEach(function(x){ var t=(cur+x); if (cur && M.wrap(t.trim(),PASS_W).length>PASS_L){ out.push(cur.trim()); cur=x; } else cur=t; }); if (cur.trim()) out.push(cur.trim()); return out.length?out:[text]; }
+function sayOne(text,src,who,opt){ var w0=who||GS.active;
+  if (src!==null && M.__caps && !M.__capNext){ var ck=(w0==='marko'||w0==='@marko')&&trTo(w0)==='mala'?'marko_an_mala':String(w0||'').replace(/^@/,'')||'x'; if (ck==='#') ck='erzaehler'; if (!M.__caps[ck]) M.__capNext=ck; }   // nur Tests: erster Satz je Sprecher als Bild
   if (w0 && w0!=='marko' && w0!=='@marko' && w0!=='#' && w0!=='@'){ E.trLast=String(w0).replace(/^@/,''); E.trLastAt=gt; }
-  return new Promise(function(res){ var dur=Math.max(1400,800+text.length*52)*SPEED[textSpeed]; E.speech={text:text,src:src,until:gt+dur,res:res,who:who||GS.active,at:gt,opt:opt||{}};
-    if (M.k3OnSay) try{ M.k3OnSay(E.speech.who,src,dur); }catch(e){}   // Kapitel 3: Gesichtsausdruck zum Satz (21_k3_look.js)
+  if (E.speech){ var prev=E.speech.res; E.speech=null; prev(); }
+  return new Promise(function(res){ var dur=Math.max(1400,800+text.length*52)*SPEED[textSpeed]; E.speech={text:text,src:src===null?text:src,until:gt+dur,res:res,who:who||GS.active,at:gt,opt:opt||{}};
+    if (M.k3OnSay) try{ M.k3OnSay(E.speech.who,src===null?text:src,dur); }catch(e){}   // Kapitel 3: Gesichtsausdruck zum Satz (21_k3_look.js)
     var sa=ACT[E.speech.who]; if (sa && sa.id!==GS.active && E.conv && E.conv.room===room) E.conv.npc=sa.id; }); }
 function endSpeech(){ if (!E.speech) return; var r=E.speech.res; E.speech=null; r(); }
 E.endSpeech=endSpeech;
@@ -2535,8 +2546,8 @@ function choose(opts,o){ o=o||{}; opts=opts.map(function(x,i){ return typeof x==
   var to0=trTo(GS.active);   // Sprachfassung: an wen die Antwort geht, steht fest, wenn die Auswahl aufgeht – nicht erst nach langer Bedenkzeit
   // Redesign 2: Platz merken – o.keep {t, top}: die Liste öffnet an derselben Stelle, die zuletzt gewählte Zeile hat den Fokus
   var top0=0, kf0=null; if (o.keep){ var ki=-1; opts.forEach(function(x,i){ if (ki<0 && x.t===o.keep.t) ki=i; }); if (ki>=0){ kf0=ki; top0=Math.max(0,Math.min(ki,o.keep.top||0)); } }
-  return new Promise(function(res){ E.dlg={opts:opts,res:res,top:top0,kf:kf0,title:o.title||null,free:o.free,to:to0,atR:nowR()}; }).then(async function(op){ if (!op.bye && !op.noGray) GS.seen['ask:'+(op.sk||op.t)]=1; if (!op.silent) await say(op.t,GS.active,{to:to0}); return op.id; }); }
-E.chooseDone=function(i){ var d=E.dlg; if (!d) return; E.dlg=null; E.lastDlgTop=d.top||0; d.res(d.opts[i]); };
+  return new Promise(function(res){ E.dlg={opts:opts,res:res,top:top0,kf:kf0,title:o.title||null,free:o.free,to:to0,atR:nowR(),style:o.style||null,iv:o.iv||null}; }).then(async function(op){ if (!op.bye && !op.noGray) GS.seen['ask:'+(op.sk||op.t)]=1; if (!op.silent) await say(op.t,GS.active,{to:to0}); return op.id; }); }
+E.chooseDone=function(i){ var d=E.dlg; if (!d) return; E.dlg=null; E.lastDlgTop=d.top||0; E.dlgOut={d:d,k:i,at:nowR()}; d.res(d.opts[i]); };   // dlgOut: die Liste blendet aus, während die Frage oben erscheint (06_ui.js)
 // Themenleiste (24_k3bf.js): eine Wahl aus der Leiste beendet die Auswahl ohne Satz
 E.choosePick=function(){ var d=E.dlg; if (!d) return; E.dlg=null; d.res({id:'__bf',t:'',silent:true,noGray:true,bye:false}); };
 function convStart(npc){ if (!E.conv||E.conv.room!==room) E.conv={room:room,npc:null}; if (npc && ACT[npc]) E.conv.npc=npc; }
@@ -2654,13 +2665,14 @@ async function menuLoop(getOpts){
   for (var guard=0;guard<80;guard++){
     var opts=getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]); });
     if (!opts.length) return;
+    if (guard===0 && opts.some(function(o){ return o.topic; }) && !(M.k3bf && M.k3bf())) return await interview(getOpts,moved);   // Interview-Ansicht: Themen → Fragen → Zurück
     // Kapitel 3 „wie bei Baphomet“ (24_k3bf.js): statt „Nach etwas aus dem Notizbuch fragen …“ eine Themenleiste unter den Sätzen
     var bf=M.bfMenuOn?M.bfMenuOn(opts):null; if (bf){ opts=opts.filter(function(o){ return !o.ask; }); bfNpc=bf.npc; E.bfBar={ask:bf.ask,npc:bf.npc,page:0,pick:null,pop:null}; }
     var keepKey=(room&&room.id)+':'+((E.conv&&E.conv.npc)||''), i; E.dlgKeep=E.dlgKeep||{};
     try{ i=await choose(opts.map(function(o,k){ return {t:o.t,id:k,silent:o.silent||!!o.ask,bye:!!o.bye,ask:!!o.ask,noGray:!!(o.ask||o.noGray)}; }),{keep:E.dlgKeep[keepKey]}); }
     finally{ var pk=E.bfBar&&E.bfBar.pick, bar=E.bfBar; E.bfBar=null; }
     if (i==='__bf' && pk){ var rb=await M.bfDoPick(API,pk,bar); if (rb==='bye' || moved()){ if (M.bfMenuEnd) M.bfMenuEnd(bfNpc); return; } continue; }
-    var o=opts[i]; if (!o) return; if (o.once) GS.seen['dlg:'+o.once]=1; if (!o.bye) E.dlgKeep[keepKey]={t:o.t,top:E.lastDlgTop||0};
+    var o=opts[i]; if (!o) return; if (o.once) GS.seen['dlg:'+o.once]=1; if (o.key) GS.seen['dlg:'+o.key]=1; if (!o.bye) E.dlgKeep[keepKey]={t:o.t,top:E.lastDlgTop||0};
     if (o.bye && bfNpc && M.bfMenuEnd) M.bfMenuEnd(bfNpc);
     if (o.ask){ GS.seen['askN:'+((E.conv&&E.conv.npc)||room.id)]=shownNotes();   // Redesign 12/2026: „wieder interessant“, sobald danach neue Notizen dazukommen (06_ui.js)
       // Redesign 2: Notizbuch-Themen, zu denen diese Figur etwas sagt, stehen gleich als Fragen da (ohne Suchen im Notizbuch);
@@ -2670,6 +2682,67 @@ async function menuLoop(getOpts){
     if (o.go){ var r=await o.go(API); if (r==='bye' || moved()) return; }
     if (o.bye) return; }
 }
+// ---------------------------------------------------------------- Interview-Ansicht (Vergleichsclip „Kathy Rain“, Lieferwagen 0:31 / 1:32 / 1:34 / 1:37 / 2:44 / 3:42 / 3:57)
+// Optionen mit topic:'Kurzname' werden zu Themen. Ansicht 1: das Notizbuch zeigt kurze Namen (Personen, Orte, Dinge, Spuren), nur was bekannt ist (if bleibt).
+// Ansicht 2: Hat ein Thema mehr als eine Frage, steht ein kompaktes Feld mit den ausgeschriebenen Fragen und „Zurück“ da. Hat es nur eine, fragt Marko
+// sie gleich (genau dieser Wortlaut). Ansicht 3: Frage oben neben Markos Brustbild, Antwort neben dem des Gegenübers (06_ui.js).
+// key:'x' = Informationsfrage, bleibt wählbar und wird nach dem Fragen gedämpft (GS.seen['dlg:x'], für Folgefragen); once:'x' = einmalige Bitte, verschwindet.
+// enter:fn(A) = Inszenierung beim ersten Öffnen des Themas in diesem Gespräch. Alles, was zählt, steht in GS.seen und übersteht Speichern und Laden.
+function ivAsked(o){ return !!(GS.seen['ask:'+(o.sk||o.t)] || (o.key && GS.seen['dlg:'+o.key])); }
+function ivGroups(opts){ var G=[], by={}, bye=[];
+  opts.forEach(function(o){ if (o.bye){ bye.push({label:o.t,opts:[o],bye:true}); return; } if (o.ask){ G.push({label:o.t,opts:[o],ask:true}); return; }
+    var k=o.topic||o.t; if (!by[k]){ by[k]={label:k,opts:[]}; G.push(by[k]); } by[k].opts.push(o); });
+  // das Notizbuch: Themen, dann „Etwas anderes aus dem Notizbuch …“, ganz unten der Abschied
+  return G.filter(function(g){ return !g.ask; }).concat(G.filter(function(g){ return g.ask; }),bye); }
+function ivName(npc){ var h=room&&room.hotspots.find(function(q){ return q.npc===npc; }); var n=h?nameOf(h):''; return (n && n!==h.uname)?n:''; }
+async function interview(getOpts,moved){
+  var npc=(E.conv&&E.conv.npc)||'', key='ivTop:'+room.id+':'+npc, avail=function(){ return getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]); }); };
+  E.ivKeep=E.ivKeep||{}; var cur=null, entered={}, shown={}, title=ivName(npc);
+  var all=function(G){ var L=[]; G.forEach(function(g,gi){ g.opts.forEach(function(o,oi){ L.push({t:o.t,g:gi,o:oi}); }); }); return L; };   // für M.TA.choose: Fragen innerhalb der Themen
+  var run=async function(g,o,spoken){ if (o.once) GS.seen['dlg:'+o.once]=1; if (o.key) GS.seen['dlg:'+o.key]=1;
+    if (!spoken){ if (!o.bye && !o.noGray) GS.seen['ask:'+(o.sk||o.t)]=1; if (!o.silent) await say(o.t,GS.active,{to:trTo(GS.active)}); }
+    var r=o.go?await o.go(API):undefined; return r; };
+  var enter=async function(g){ if (entered[g.label]) return; entered[g.label]=1; for (var i=0;i<g.opts.length;i++) if (g.opts[i].enter){ await g.opts[i].enter(API); break; } };
+  for (var guard=0;guard<160;guard++){
+    var opts=avail(); if (!opts.length) return; var G=ivGroups(opts);
+    // Test-Hilfe (M.TA.choose): eine Frage, die in einem Thema steckt, wird direkt gestellt
+    var want=E.__ivWant; E.__ivWant=null;
+    if (want){ var hit=null; G.forEach(function(g){ g.opts.forEach(function(o){ if (!hit && o.t===want) hit={g:g,o:o}; }); });
+      if (hit){ if (hit.g.bye){ await run(hit.g,hit.o); return; } await enter(hit.g); if (moved()) return; var rw=await run(hit.g,hit.o); if (rw==='bye' || moved()) return; cur=hit.g.opts.length>1?hit.g.label:null; continue; } }
+    if (cur){ var g=G.find(function(x){ return x.label===cur && !x.bye && !x.ask; });
+      if (!g){ cur=null; continue; }
+      var prev=shown[cur]; shown[cur]=g.opts.map(function(o){ return o.t; });
+      var rows=g.opts.map(function(o,k){ var st=ivAsked(o)?'asked':((prev && prev.indexOf(o.t)<0)?'fresh':''); return {t:o.t,id:k,sk:o.sk,noGray:o.noGray,silent:o.silent,st:st}; });
+      rows.push({t:'Zurück',id:'__back',silent:true,noGray:true,bye:true,back:true,st:''});
+      var kq=E.ivKeep[npc+'|'+cur], pick=await choose(rows,{style:'q',keep:kq,iv:{all:all(G),G:G}});
+      if (pick==='__want') continue;
+      if (pick==='__back'){ cur=null; continue; }   // zurück auf die Notizbuchseite, das Thema hat dort den Fokus (3:57)
+      var o=g.opts[pick]; if (!o) return; E.ivKeep[npc+'|'+cur]={t:o.t,top:E.lastDlgTop||0};
+      var r=await run(g,o,true); if (r==='bye' || moved()) return; if (o.bye) return; continue; }
+    // Ansicht 1: Notizbuchseite
+    var trows=G.map(function(g,k){ var st='';
+      if (!g.bye && !g.ask){ var na=g.opts.filter(ivAsked).length; st=na===g.opts.length?'asked':(na?'new':''); }
+      if (g.ask){ var kk=GS.seen['askN:'+(npc||room.id)]; st=(kk!==undefined && shownNotes()>kk)?'fresh':''; }
+      return {t:g.label,id:g.ask?'__nb':k,silent:!g.bye,noGray:true,bye:!!g.bye,ask:!!g.ask,st:st,n:g.opts.length}; });
+    var keep=E.ivKeep[npc]||(GS.seen[key]?{t:GS.seen[key],top:0}:null);
+    var k=await choose(trows,{style:'topics',title:title,keep:keep,iv:{all:all(G),G:G}});
+    if (k==='__want') continue;
+    var gi=k==='__nb'?G.findIndex(function(x){ return x.ask; }):k, gg=G[gi]; if (!gg) return;
+    E.ivKeep[npc]={t:gg.label,top:E.lastDlgTop||0}; if (!gg.bye) GS.seen[key]=gg.label;
+    if (gg.bye){ var ob=gg.opts[0]; if (ob.go) await ob.go(API); return; }
+    if (gg.ask){ var oa=gg.opts[0]; GS.seen['askN:'+(npc||room.id)]=shownNotes(); var nid;
+      if (E.__qaPick){ nid=E.__qaPick; E.__qaPick=null; } else nid=await pickNote(oa.askTitle);
+      if (nid){ var ra=await oa.ask(API,nid); if (ra==='bye' || moved()) return; } continue; }
+    await enter(gg); if (moved()) return;
+    if (gg.opts.length===1){   // nur eine Frage: keine Liste, Marko fragt gleich – danach Liste nur, wenn eine neue Frage dazugekommen ist
+      var r1=await run(gg,gg.opts[0]); if (r1==='bye' || moved()) return;
+      var g2=ivGroups(avail()).find(function(x){ return x.label===gg.label && !x.bye; });
+      if (g2 && g2.opts.some(function(o){ return !ivAsked(o); })){ shown[gg.label]=[gg.opts[0].t]; cur=gg.label; }
+      continue; }
+    cur=gg.label; }
+}
+E.ivWant=function(t){ var d=E.dlg; if (!d||!d.iv) return false; var hit=d.iv.all.find(function(x){ return x.t.indexOf(t)>=0; }); if (!hit) return false;
+  E.__ivWant=hit.t; var dd=E.dlg; E.dlg=null; E.lastDlgTop=dd.top||0; dd.res({id:'__want',t:'',silent:true,noGray:true}); return true; };
 function topicLabel(id){ var n=M.NOTES[id]; return n?(n.s||n.t):id; }
 function topicQ(id){ var t=topicLabel(id); return /^[„"»]/.test(t)?t:'„'+t+'“'; }   // Zitat-Notizen haben ihre Anführungszeichen schon
 async function askTopics(o){ var npc=(E.conv&&E.conv.npc)||room.id; E.topicKeep=E.topicKeep||{};
@@ -2677,7 +2750,7 @@ async function askTopics(o){ var npc=(E.conv&&E.conv.npc)||room.id; E.topicKeep=
   if (!topics.length){ var nid=await pickNote(o.askTitle); return nid?await o.ask(API,nid):undefined; }
   var rows=topics.map(function(id){ return {t:topicQ(id),id:id,silent:true,sk:'topic:'+npc+':'+id}; });
   rows.push({t:'Etwas anderes aus dem Notizbuch …',id:'__nb',silent:true,noGray:true}); rows.push({t:'Zurück',id:null,silent:true,bye:true,noGray:true});
-  var nid2=await choose(rows,{title:'Wonach fragen?',keep:E.topicKeep[npc]}); if (nid2===null || nid2===undefined) return;
+  var nid2=await choose(rows,{title:ivName(npc)||'Wonach fragen?',style:'topics',keep:E.topicKeep[npc]}); if (nid2===null || nid2===undefined) return;   // Notizbuchseite wie im Interview (06_ui.js drawNotebook)
   var k=rows.findIndex(function(x){ return x.id===nid2; }); E.topicKeep[npc]={t:rows[k].t,top:E.lastDlgTop||0};
   if (nid2==='__nb'){ if (E.__qaPick){ nid2=E.__qaPick; E.__qaPick=null; } else { nid2=await pickNote(o.askTitle); if (!nid2) return; } }
   // ausgeschriebene Frage: nur wenn die Antwort ein fertiger Satz ist (Antwort-Funktionen stellen ihre Frage selbst)
@@ -3009,7 +3082,7 @@ M.TA={
   act:function(verb,id,item){ if (E.overlay && E.overlay.kind==='map' && /^loc2?_/.test(id)){ M.mapGo(id.replace(/^loc2?_/,'')); return; } var hs=id==='_mala'?MALA_HS:(id==='_marko'?MARKO_HS:room.byId[id]); if (!hs) throw new Error('kein Hotspot '+id+' in '+room.id); E.pop=null; doVerb(verb,hs,item); },
   exit:function(id){ var hs=room.byId[id]; if (!hs) throw new Error('kein Ausgang '+id); E.pop=null; doVerb(hs.gexit&&GS.active==='mala'?'pass':'walk',hs); },
   item:function(verb,id,other){ doItem(verb,id,other); },
-  choose:function(sub){ if (!E.dlg) throw new Error('keine Auswahl offen'); var i=E.dlg.opts.findIndex(function(o){ return o.t.indexOf(sub)>=0; }); if (i<0) throw new Error('Option nicht gefunden: '+sub+' | '+E.dlg.opts.map(function(o){ return o.t; }).join(' / ')); E.chooseDone(i); },
+  choose:function(sub){ if (!E.dlg) throw new Error('keine Auswahl offen'); var i=E.dlg.opts.findIndex(function(o){ return o.t.indexOf(sub)>=0; }); if (i<0 && E.ivWant && E.ivWant(sub)) return; if (i<0) throw new Error('Option nicht gefunden: '+sub+' | '+E.dlg.opts.map(function(o){ return o.t; }).join(' / ')); E.chooseDone(i); },
   pickNote:function(id){ if (E.dlg){ var k=E.dlg.opts.findIndex(function(o){ return o.id===id; }), kn=E.dlg.opts.findIndex(function(o){ return o.id==='__nb'; });
       if (k<0 && kn>=0 && id){ var al0=E.nbAll?E.nbAll(true):GS.notes; if (al0.indexOf(id)<0) throw new Error('Notiz steht im Notizbuch nicht zur Wahl: '+id); E.__qaPick=id; E.chooseDone(kn); return; }
       if (k<0 && kn>=0 && !id){ E.chooseDone(E.dlg.opts.length-1); return; }
@@ -3400,21 +3473,103 @@ function optState(o,talk,list){ var g=GS(); if (o.bye) return '';
   return list.some(function(q){ return !q.bye&&!q.noGray&&!q.ask&&g.seen['ask:'+(q.sk||q.t)]; })?'new':''; }
 M.convSide=function(){ var pa=convPartner(), me=E.ACT[GS().active]; if (!pa) return null; return (!me||pa.x>=me.x)?'R':'L'; };
 function dlgBye(){ if (!E.dlg) return -1; for (var i=E.dlg.opts.length-1;i>=0;i--) if (E.dlg.opts[i].bye) return i; return -1; }
-// während der Auswahl: oben das Gegenüber, unten die Liste der Sätze
-function drawConv(){ if (!convOn()) return; if (!E.dlg) return; var pa=convPartner();
-  if (pa && !E.speech){ var right=true, me=E.ACT[GS().active]; if (me) right=pa.x>=me.x; drawBust(pa.ch,right?W-4-PW:4,4,(M.portraitMood?M.portraitMood(pa.ch,pa.mood):'')+idleVariant(1700),right);
-    // Spielvideo-Vergleich 12/2026 (7:28): Während man wählt, stehen beide Gesichter oben – wer fragt und wen man fragt, jeweils auf seiner Seite
-    if (me && me!==pa && E.actorShown(me)) drawBust(me.ch,right?4:W-4-PW,4,idleVariant(300),!right); }
+// während der Auswahl: oben beide Gesichter, unten die Liste der Sätze
+// Interview-Ansicht (Vergleichsclip 1:32): Die Seiten stehen fest, solange das Gespräch läuft – wer gespielt wird oben links, das Gegenüber oben rechts.
+// Vorher richteten sie sich nach den Standorten und konnten mitten im Gespräch wechseln.
+function ivLock(){ return !!(E.conv && E.conv.room===E.room && !E.k3close && E.screen==='game'); }
+function drawConv(){ if (!convOn()) return;
+  if (!E.dlg && !WIDE && E.busy && convPartner()) fb.rect(0,SH,W,H-SH,P.k0);   // Interview: die Leiste bleibt dunkel, solange gesprochen wird – kein Wechsel Inventar/Liste bei jeder Zeile
+  if (!E.dlg){ var go=E.dlgOut; if (go && !LISTH && !E.overlay && ivPanelStyle(go.d)){ var dt=nowR()-go.at; if (dt<200 && !(M.reduceMotion&&M.reduceMotion())) drawPanel(go.d,dt/200); else E.dlgOut=null; } return; }
+  E.dlgOut=null; var pa=convPartner();
+  if (pa && !E.speech){ var me=E.ACT[GS().active]; drawBust(pa.ch,W-4-PW,4,(M.portraitMood?M.portraitMood(pa.ch,pa.mood):'')+idleVariant(1700),true);
+    // Spielvideo-Vergleich 12/2026 (7:28): Während man wählt, stehen beide Gesichter oben – wer fragt und wen man fragt
+    if (me && me!==pa && E.actorShown(me)) drawBust(me.ch,4,4,idleVariant(300),false); }
   if (LISTH){ SUBW.dlg=E.dlg; E.dlg.lay=null; if (!WIDE) fb.rect(0,SH,W,H-SH,P.k0); return; }   // Liste als HTML (07_subs.js): Untertitelschicht oder Fingereingabe (T05); Leiste darunter dunkel
+  if (E.dlg.style==='topics') return drawNotebook(E.dlg);
+  if (ivPanelStyle(E.dlg)) return drawPanel(E.dlg,0);
   drawChoices(); }
+function ivPanelStyle(d){ return !!(d && (d.style==='q' || (!d.style && convPartner() && !d.title))); }
+// Platz für Feld und Notizbuch im Bild: gegenüber den beiden Gesprächsfiguren (Breitbild und Telefon), damit Haltung und Gesten frei bleiben
+M.convSpan=function(){ var pa=convPartner(), me=E.ACT[GS().active], xs=[]; [pa,me].forEach(function(a){ if (a && E.actorShown(a)) xs.push(a.x-E.camX); }); if (!xs.length) return null;
+  return [Math.max(0,Math.min.apply(null,xs)-16), Math.min(W,Math.max.apply(null,xs)+16)]; };
+function shadeRect(x0,y0,w,h,k){ for (var y=Math.max(0,y0);y<Math.min(H,y0+h);y++) for (var x=Math.max(0,x0);x<Math.min(W,x0+w);x++){ var i=y*W+x, c=fb.d[i]; for (var j=0;j<k;j++) c=M.DN[c]; fb.d[i]=c; } }
+function diamond(x,y,c,hollow){ fb.px(x+2,y,c); fb.px(x+1,y+1,c); fb.px(x+3,y+1,c); fb.px(x,y+2,c); fb.px(x+4,y+2,c); fb.px(x+1,y+3,c); fb.px(x+3,y+3,c); fb.px(x+2,y+4,c); if (!hollow){ fb.px(x+2,y+1,c); fb.px(x+1,y+2,c); fb.px(x+2,y+2,c); fb.px(x+3,y+2,c); fb.px(x+2,y+3,c); } }
+function optText(d,o){ var me=GS().active, pa0=convPartner(), to0=(d.to!==undefined&&d.to!==null)?d.to:(pa0?pa0.id:(E.trLast||null)); return M.lang==='de'?o.t:M.tr(o.t,{who:me,to:me==='marko'?to0:null,cat:'option',log:true}); }
+function rowState(d,o){ return o.st!==undefined?o.st:optState(o,!!convPartner(),d.opts); }
+// Ansicht 2 (1:32): ein kompaktes Feld, so groß wie sein Inhalt, unten in der Mitte. Ausgeschriebene Fragen linksbündig, davor eine kleine Raute;
+// „Zurück“ (oder der Abschied) als letzte Zeile, etwas abgesetzt. Kein Kasten pro Antwort; der Fokus ist eine leicht hellere Zeile.
+// Rauten: gefüllt = noch nicht gefragt, hohl und gedämpft = schon gefragt (bleibt wählbar), Bernstein = eben erst dazugekommen (Folgefrage, 2:44).
+function drawPanel(d,fadeK){ var o=d.opts, g=isG(), WD=!!WIDE, LH=NB_LH, tw=Math.min(200,W-70), k, i;
+  if (d.top>=o.length) d.top=Math.max(0,o.length-1);
+  var items=o.map(function(op){ if (op.lang!==M.lang){ op.lang=M.lang; op.lines=null; } var ls=op.lines||(op.lines=M.wrap(optText(d,op),tw)), w=0; ls.forEach(function(l){ w=Math.max(w,M.textWidth(l)); }); return {ls:ls,w:w}; });
+  var mw=0; items.forEach(function(it){ mw=Math.max(mw,it.w); }); var pw=Math.max(96,mw+22), minH=touchUI?14:0, gapB=3;
+  var yB=WD?SH-3:H-3, yTop=WD?Math.max(SH-70,40):SH-30;   // Grundbild: in der Leiste, bei langen Listen ein Stück ins Bild hinauf
+  var rows=[], hh=4, more=false;
+  for (k=d.top;k<o.length;k++){ var rh=Math.max(minH,items[k].ls.length*LH+1)+((o[k].bye&&k>0)?gapB:0); if (yB-hh-rh-3<yTop && rows.length){ more=true; break; } rows.push({k:k,h:rh}); hh+=rh; }
+  var ph=hh+3, py=yB-ph+1, px=(W-pw)>>1;
+  if (WD){ var sp=M.convSpan(); if (sp){ var fl=sp[0], fr=W-sp[1]; if (Math.max(fl,fr)>=pw+8) px=fl>=fr?Math.max(4,(fl-pw)>>1):Math.min(W-4-pw,sp[1]+((fr-pw)>>1)); } }
+  // Grund: Szene dahinter abgedunkelt (gerastert), Leiste schwarz; links eine schmale Kante in der Farbe der fragenden Figur
+  for (var yy=py;yy<py+ph;yy++) for (var xx=px;xx<px+pw;xx++){ if (yy<0||yy>=H||xx<0||xx>=W) continue; var q=yy*W+xx, c=fb.d[q], e=Math.min(xx-px,px+pw-1-xx,yy-py,py+ph-1-yy); c=M.DN[M.DN[M.DN[c]]]; fb.d[q]=(e>1&&((xx+yy)&1))?P.k0:M.DN[c]; }
+  var me=E.ACT[GS().active], ec=g?P.x3:(me&&me.color!==undefined?me.color:(M.CAST_COLORS[GS().active]!==undefined?M.CAST_COLORS[GS().active]:P.s4)); fb.rect(px,py,2,ph,ec);
+  d.vis=rows.map(function(r){ return r.k; }); d.visTop=d.top;
+  var kbOn=d.kf!==undefined&&d.kf!==null&&!(pointer.show&&!pointer.touch&&hoverUI&&hoverUI[0]==='c'), lay={rows:[],close:null,up:null,dn:null}, fresh=d.atR!==undefined && nowR()-d.atR<150 && !(M.reduceMotion&&M.reduceMotion());
+  var y=py+3, tx=px+13;
+  rows.forEach(function(r){ var op=o[r.k], it=items[r.k], st=rowState(d,op), hot=!fadeK&&((pointer.show&&hoverUI==='c:'+r.k)||(kbOn&&d.kf===r.k)), back=!!op.bye, y0=y+((back&&r.k>0)?gapB:0), hgt=r.h-((back&&r.k>0)?gapB:0);
+    if (back && r.k>0){ for (var dx=px+6;dx<px+pw-6;dx+=2) fb.px(dx,y0-2,g?P.x1:P.k3); }   // feine gepunktete Linie über „Zurück“
+    var col=g?(hot?P.x6:(st==='asked'||back?P.x3:P.x4)):(hot?P.l1:(st==='asked'?P.s3:(back?P.s4:P.s5)));
+    if (fresh) col=M.DN[col];
+    if (hot) fb.rect(px+3,y0-1,pw-5,hgt,g?P.x0:P.k2);
+    var my=y0+((hgt-(it.ls.length*LH+1))>>1);
+    if (back){ var bc=hot?col:(g?P.x2:P.s3); fb.px(tx-6,my+3,bc); fb.px(tx-5,my+2,bc); fb.px(tx-5,my+4,bc); fb.px(tx-4,my+1,bc); fb.px(tx-4,my+5,bc); }   // kleiner Winkel nach links
+    else if (op.ask){ var ac=st==='fresh'?(g?P.x6:P.y4):col; fb.px(tx-7,my+1,ac); fb.px(tx-6,my+2,ac); fb.px(tx-5,my+3,ac); fb.px(tx-6,my+4,ac); fb.px(tx-7,my+5,ac); }
+    else diamond(tx-9,my+1,st==='fresh'?(g?P.x6:P.y4):(hot?col:(st==='asked'?(g?P.x2:P.s2):(g?P.x3:P.s4))),st==='asked');
+    it.ls.forEach(function(l,j){ M.text(fb,l,tx,my+j*LH,col); });
+    lay.rows.push({k:r.k,r:[px+2,y0-1,pw-3,hgt]}); y+=r.h; });
+  // Blättern: kleine Pfeile rechts am Rand, nur wenn nötig; „+n“ zeigt, wie viele noch folgen
+  var upOn=d.top>0, dnOn=more;
+  if (upOn||dnOn){ var ax=px+pw-7, tri=function(cy,up,on,hot){ var cc=on?(hot?(g?P.x6:P.l1):(g?P.x4:P.s5)):(g?P.x1:P.s1); for (var t=0;t<3;t++){ var ty=up?cy+t:cy+2-t; fb.hl(ax-t,ax+t,ty,cc); } };
+    tri(py+3,true,upOn,hoverUI==='cu'); tri(py+ph-6,false,dnOn,hoverUI==='cd'); lay.up=upOn?[ax-7,py,14,12]:null; lay.dn=dnOn?[ax-7,py+ph-12,14,12]:null; }
+  var bi=dlgBye(); if (bi>=0){ var br=lay.rows.find(function(r){ return r.k===bi; }); lay.close=br?br.r.slice():null; if (lay.close && lay.close[3]<16){ lay.close[1]-=((16-lay.close[3])>>1); lay.close[3]=16; } }
+  if (fadeK) shadeRect(px,py,pw,ph,1+Math.round(fadeK*3));
+  d.lay=fadeK?null:lay; if (fadeK) d.lay=null; }
+// Ansicht 1 (0:31): das Notizbuch – kurze Namen für Personen, Orte, Dinge und Spuren, in zwei Spalten; darunter „Etwas anderes aus dem Notizbuch …“
+// und der Abschied. Seite in Kohle und Tusche: dunkles Papier, feine Linien, ein dünner Rand; keine Karten, keine großen Flächen in Ocker.
+function drawNotebook(d){ var o=d.opts, g=isG(), WD=!!WIDE, LH=11, k;
+  var main=[], foot=[]; o.forEach(function(op,i){ (op.bye||op.ask?foot:main).push(i); });
+  var lab=o.map(function(op){ return M.lang==='de'?op.t:M.trUI(op.t); }), cw=0; main.forEach(function(i){ cw=Math.max(cw,M.textWidth(lab[i])); }); cw+=16;
+  var cols=main.length>4?2:1, fw=0; foot.forEach(function(i){ fw=Math.max(fw,M.textWidth(lab[i])+16); });
+  var title=d.title?(M.lang==='de'?d.title:M.trUI(d.title)):'', pw=Math.min(W-12,Math.max(cols*cw+14,fw+14,M.textWidth(title)+70,120));
+  if (cols===2 && cols*cw+14>pw) cols=1;
+  var nRows=Math.ceil(main.length/cols), maxRows=WD?4:6, yB=WD?SH-3:H-3;
+  if (d.top%cols) d.top-=d.top%cols; var topRow=Math.floor(d.top/cols); if (topRow>Math.max(0,nRows-maxRows)) topRow=Math.max(0,nRows-maxRows); d.top=topRow*cols;
+  var vr=Math.min(maxRows,nRows-topRow), ph=16+vr*LH+4+foot.length*LH+4, py=yB-ph+1, px=(W-pw)>>1;
+  if (WD){ var sp=M.convSpan(); if (sp){ var fl=sp[0], fr=W-sp[1]; if (Math.max(fl,fr)>=pw+8) px=fl>=fr?Math.max(4,(fl-pw)>>1):Math.min(W-4-pw,sp[1]+((fr-pw)>>1)); } }
+  var paper=g?P.x0:P.k1, rule=g?P.x1:P.k2, ink=g?P.x4:P.s5, inkD=g?P.x3:P.s3;
+  fb.rect(px,py,pw,ph,paper); fb.hl(px,px+pw-1,py,g?P.x2:P.s2); fb.hl(px+1,px+pw-2,py+ph-1,P.k0); fb.vl(px,py,py+ph-1,g?P.x2:P.s2);
+  for (var ry=py+15+LH;ry<py+ph-3;ry+=LH) for (var rx=px+6;rx<px+pw-4;rx+=1) if ((rx&3)!==3) fb.px(rx,ry,rule);   // Linien
+  fb.vl(px+8,py+13,py+ph-3,g?P.x1:P.r1);   // dünner Rand
+  if (title) M.text(fb,title,px+12,py+3,g?P.x5:P.s6);
+  var tag=M.trUI('Notizbuch'); M.text(fb,tag,px+pw-6-M.textWidth(tag),py+3,inkD); fb.hl(px+12,px+pw-6,py+13,g?P.x2:P.s2);
+  var kbOn=d.kf!==undefined&&d.kf!==null&&!(pointer.show&&!pointer.touch&&hoverUI&&hoverUI[0]==='c'), lay={rows:[],close:null,up:null,dn:null}, vis=[], fresh=d.atR!==undefined && nowR()-d.atR<150 && !(M.reduceMotion&&M.reduceMotion());
+  var cell=function(i,x,y,w){ var op=o[i], st=rowState(d,op), hot=(pointer.show&&hoverUI==='c:'+i)||(kbOn&&d.kf===i), col=hot?(g?P.x6:P.l1):(st==='asked'?inkD:(op.bye?(g?P.x3:P.s4):ink)); if (fresh) col=M.DN[col];
+    if (hot) fb.rect(x-2,y-1,w,LH,g?P.x1:P.k2);
+    if (st==='new'||st==='fresh'){ var nc=g?P.x6:P.y4; fb.rect(x+1,y+3,2,2,nc); } else if (op.bye){ fb.px(x+1,y+4,col); fb.px(x+2,y+3,col); fb.px(x+2,y+5,col); } else fb.hl(x,x+3,y+4,st==='asked'?rule:inkD);   // Strich wie mit Bleistift; Punkt = Neues
+    M.text(fb,lab[i],x+7,y+1,col); lay.rows.push({k:i,r:[x-2,y-1,w,LH]}); vis.push(i); };
+  for (var r=0;r<vr;r++) for (var c=0;c<cols;c++){ var idx=(topRow+r)*cols+c; if (idx>=main.length) continue; cell(main[idx],px+12+c*cw,py+16+r*LH,cols===2?cw-2:pw-16); }
+  foot.forEach(function(i,j){ cell(i,px+12,py+16+vr*LH+4+j*LH,pw-16); });
+  var upOn=topRow>0, dnOn=topRow+vr<nRows;
+  if (upOn||dnOn){ var ax=px+pw-8, tri=function(cy,up,on,hot){ var cc=on?(hot?P.l1:ink):rule; for (var t=0;t<3;t++){ var ty=up?cy+t:cy+2-t; fb.hl(ax-t,ax+t,ty,cc); } };
+    tri(py+17,true,upOn,hoverUI==='cu'); tri(py+16+vr*LH-5,false,dnOn,hoverUI==='cd'); lay.up=upOn?[ax-7,py+14,14,12]:null; lay.dn=dnOn?[ax-7,py+16+vr*LH-12,14,12]:null; }
+  var bi=dlgBye(); if (bi>=0){ var br=lay.rows.find(function(q){ return q.k===bi; }); lay.close=br?br.r.slice():null; if (lay.close && lay.close[3]<16){ lay.close[1]-=((16-lay.close[3])>>1); lay.close[3]=16; } }
+  d.vis=vis; d.visTop=d.top; d.cols=cols; d.lay=lay; }
 // Untertitelschicht (UI-Konzept B3-2, 07_subs.js): Mit „Schrift: Lesbar“ oder „Textgröße: groß“ zeichnet der Canvas Sätze und Antwortlisten
 // nicht selbst. Er merkt sich nur, was in diesem Bild zu sehen wäre (SUBW); die HTML-Schicht zeigt genau das. Brustbilder bleiben im Canvas.
 var SUBS=false, LISTH=false, SUBW={sp:null,dlg:null};
 M.subsFrame=function(){ return SUBW; };
 // dieselben Antworttexte und Zustände wie in drawChoices (Übersetzung mit Sprecher und Gegenüber, schon gefragte Zeilen)
 M.dlgView=function(){ var d=E.dlg; if (!d) return null; var me=GS().active, pa0=convPartner(), to0=(d.to!==undefined&&d.to!==null)?d.to:(pa0?pa0.id:(E.trLast||null));
-  return {title:(d.title&&!pa0&&!E.speech)?M.trUI(d.title):'', opts:d.opts.map(function(o){ var t=M.lang==='de'?o.t:M.tr(o.t,{who:me,to:me==='marko'?to0:null,cat:'option',log:true});
-    var st=optState(o,!!pa0,d.opts); return {t:M.trUI(t), asked:st==='asked', isNew:st==='new', fresh:st==='fresh', ask:!!o.ask, bye:!!o.bye}; })}; };
+  return {style:d.style==='topics'?'topics':(ivPanelStyle(d)?'q':''), title:(d.title&&(d.style==='topics'||(!pa0&&!E.speech)))?M.trUI(d.title):'', opts:d.opts.map(function(o){ var t=M.lang==='de'?o.t:M.tr(o.t,{who:me,to:me==='marko'?to0:null,cat:'option',log:true});
+    var st=rowState(d,o); return {t:M.trUI(t), asked:st==='asked', isNew:st==='new', fresh:st==='fresh', ask:!!o.ask, bye:!!o.bye, back:!!o.back}; })}; };
 function drawChoices(){ var d=E.dlg, o=d.opts, g=isG(), WD=!!WIDE, x0=2, w=W-4, y0=WD?SH-47:SH+1, y1=WD?SH-2:H-1, tx=x0+12, tw=w-34, i;   // Breitbild: Kasten über dem unteren Szenendrittel (UI-Konzept D17)
   if (d.top>=o.length) d.top=Math.max(0,o.length-1);
   if (WD) fb.rect(x0,y0,w,y1-y0+1,P.k0); else fb.rect(0,SH,W,H-SH,P.k0); var fr=g?P.x2:P.s4;
@@ -3450,14 +3605,15 @@ function speechPortrait(sp){ var o=sp.opt||{}; if (!sp.who||sp.who==='#'||o.x!==
 var SONG_NOTE=[['..##.','..#.#','..#..','###..','###..'],['.####','.#..#','.#..#','##.##','##.##']];
 function songNote(x,y,col,k){ SONG_NOTE[k].forEach(function(r,j){ for (var i=0;i<r.length;i++) if (r[i]==='#') fb.px(x+i,y+j,col); }); }
 function drawSpeechBust(sp,pr,noText){ var o=sp.opt||{}, a=pr.a, col=o.color!==undefined?o.color:(a&&a.color!==undefined?a.color:(M.CAST_COLORS[pr.ch]!==undefined?M.CAST_COLORS[pr.ch]:P.s6));
-  var right=false, me=E.ACT[GS().active], pa=convPartner();
-  if (a && E.actorShown(a)){ var other=(a===me)?(pa||null):me;
+  var right=false, me=E.ACT[GS().active], pa=convPartner(), lock=ivLock()&&!o.phone&&(a||sp.who[0]==='@');
+  if (lock){ var wid=a?a.id:String(sp.who).slice(1); right=wid!==GS().active; }   // Interview: wer gespielt wird links, alle anderen rechts – fest für das ganze Gespräch
+  else if (a && E.actorShown(a)){ var other=(a===me)?(pa||null):me;
     if (!other || other===a){ other=null; var best=1e9, pick=function(npcOnly){ Object.keys(E.ACT).forEach(function(k){ var b=E.ACT[k]; if (b===a||!E.actorShown(b)) return; if (npcOnly && (b.id==='marko'||b.id==='mala')) return; var dd=Math.abs(b.x-a.x); if (dd<best){ best=dd; other=b; } }); };
       pick(a.id==='marko'||a.id==='mala'); if (!other) pick(false); }
     right=other?(a.x>other.x):((a.x-E.camX)>W/2); }
   else if (o.phone){ var mk=E.ACT.marko; right=!(mk && E.actorShown(mk) && (mk.x-E.camX)>W/2); }   // am Telefon: gegenüber von Marko
   // Redesign 2: das Brustbild verdeckt nie die Figur, die gerade spricht oder handelt – steht sie am Rand darunter, wechselt es die Seite
-  if (a && E.actorShown(a) && a.y-50<4+PH){ var asx=a.x-E.camX, L0=right?W-4-PW:4; if (asx>L0-10 && asx<L0+PW+10) right=!right; }
+  if (!lock && a && E.actorShown(a) && a.y-50<4+PH){ var asx=a.x-E.camX, L0=right?W-4-PW:4; if (asx>L0-10 && asx<L0+PW+10) right=!right; }
   var px=right?W-4-PW:4, lh=10, song=!!o.song, tw=W-PW-30-(song?12:0), lines=M.wrap(sp.text,tw), gls=(song&&o.gloss)?M.wrap(o.gloss,tw):[], bx0=right?4:PW+8, bx1=right?W-PW-8:W-4, by0=8, by1=by0+(lines.length+gls.length)*lh+9;
   // Redesign 12/2026 (Vergleichsvideo 5:07/6:20): Der Satz steht direkt am Gesicht des Sprechers – vorher stand ein kurzer Satz am anderen Bildrand
   var bw=0; lines.concat(gls).forEach(function(l){ bw=Math.max(bw,M.textWidth(l)); }); var boxW=Math.min(bx1-bx0,bw+14+(song?12:0)); if (right) bx0=bx1-boxW; else bx1=bx0+boxW;
@@ -4897,23 +5053,41 @@ function speakerName(sp){ var w=String(sp.who||''); if (!w||w==='#'||w==='@') re
 function speakerColor(sp){ var o=sp.opt||{}, w=String(sp.who||''), id=w.replace(/^@/,''), a=E.ACT[w]||E.ACT[id];
   if (o.color!==undefined) return css(o.color); if (o.voice) return css(M.P.x4); if (w==='#') return css(M.P.l0);
   if (a && a.color!==undefined) return css(a.color); if (M.CAST_COLORS[id]!==undefined) return css(M.CAST_COLORS[id]); return css(M.P.l0); }
+// Interview-Ansicht (1:34): Nach der Wahl blendet das Feld in 0,2 s aus, während die Frage oben erscheint; es nimmt dabei keine Tipps mehr an
+var fading=0; function fadeOut(){ if (fading) return; choEl.classList.add('out'); fading=setTimeout(function(){ fading=0; if (!E.dlg){ choEl.innerHTML=''; choEl.style.display='none'; choEl.classList.remove('out'); if (!E.speech) root.className=''; } else choEl.classList.remove('out'); key=''; },200); }
 M.subsSync=function(){ if (!root) build(); var full=M.subsOn(), F=M.subsFrame?M.subsFrame():null, on=!!(F && (full || M.listHtml()) && E.screen==='game' && !E.menu);
   var sp=on&&full&&F.sp===E.speech?F.sp:null, d=on&&F.dlg===E.dlg?F.dlg:null, g=(sp||d)?geo():null; if (!g){ sp=null; d=null; }
   if (d && !d._sid) d._sid=++sidN;
+  if (d && fading){ clearTimeout(fading); fading=0; choEl.classList.remove('out'); }
   var waiting=!!(sp && E.tapText() && E.busy && E.gt()>=sp.until), P=M.uiPrefs(), ghost=M.GS.active==='mala';
   var k=(sp||d)?JSON.stringify([sp?[sp.text,sp.who,sp.at,waiting]:0, d?[d._sid,d.opts.length,d.kf==null?-1:d.kf,!!E.speech,M.lang]:0, [g.rot,g.wide,g.W,g.H,Math.round(g.cx),Math.round(g.cy),Math.round(g.cw),Math.round(g.picB),g.u,Math.round(g.below)], P.font, P.size, P.motion, ghost]):'off';
   if (d){ d.vis=d.opts.map(function(o,i){ return i; }).slice(0,9); d.visTop=d.top; }   // Ziffern 1–9 wählen die ersten neun Zeilen der Liste
   if (k===key) return; key=k;
-  if (!sp&&!d){ root.className=''; lineEl.innerHTML=''; choEl.innerHTML=''; return; }
+  if (!sp&&!d){ if (choEl.innerHTML && choEl.classList.contains('iv') && !(P.motion)) fadeOut(); else { choEl.innerHTML=''; } root.className=fading?root.className:''; lineEl.innerHTML=''; return; }
   root.className='on'+(P.font==='read'?' rd':'')+(P.size===1?' sz1':'')+(P.motion?' rm':'')+(ghost?' g':'')+(g.below&&d?' bl':'');
   root.style.setProperty('--u',g.u); root.style.width=g.W+'px'; root.style.height=g.H+'px'; root.style.left=g.rot?'50%':'0'; root.style.top=g.rot?'50%':'0'; root.style.transform=g.rot?'translate(-50%,-50%) rotate(90deg)':'';
   var side=g.cx+g.cw*0.04, w=g.cw*0.92, bot=g.H-g.picB+Math.max(8,g.u*2);   // ≥ 8 CSS-px über der Unterkante (Safe Area, T05)
   // Antwortliste: unten im Bild über der (abgedunkelten) Leiste; schon gefragte Zeilen gedämpft, Tastaturauswahl hervorgehoben
-  if (d){ var v=M.dlgView(), h='';
-    if (v.title) h+='<div class="sb-title">'+esc(v.title)+'</div>';
-    v.opts.forEach(function(o,i){ h+='<button type="button" tabindex="-1" class="sb-o'+(o.asked?' asked':'')+(o.isNew?' new':'')+(o.fresh?' fresh':'')+(o.ask?' ask':'')+(d.kf===i?' kf':'')+'" data-k="'+i+'"><span class="n">'+(i<9?(i+1):'')+'</span><span class="t">'+esc(o.t)+'</span></button>'; });
-    choEl.innerHTML=h;
+  if (d){ var v=M.dlgView(), h='', iv=v.style;
+    // Interview-Ansicht: „q“ = kompaktes Fragenfeld (Rauten statt Ziffern, „Zurück“ abgesetzt), „topics“ = Notizbuchseite mit kurzen Namen in zwei Spalten
+    if (v.title) h+='<div class="sb-title">'+esc(v.title)+(iv==='topics'?'<span class="tag">'+esc(T('Notizbuch'))+'</span>':'')+'</div>';
+    var body='';
+    v.opts.forEach(function(o,i){ var b='<button type="button" tabindex="-1" class="sb-o'+(o.asked?' asked':'')+(o.isNew?' new':'')+(o.fresh?' fresh':'')+(o.ask?' ask':'')+(o.bye?' bye':'')+(d.kf===i?' kf':'')+'" data-k="'+i+'"><span class="n">'+(iv?'':(i<9?(i+1):''))+'</span><span class="t">'+esc(o.t)+'</span></button>';
+      if (iv==='topics' && !o.bye && !o.ask) body+=b; else h+=(iv==='topics'?'':body)+b, body=iv==='topics'?body:''; });
+    if (iv==='topics') h=h.replace(/^(<div class="sb-title">[\s\S]*?<\/div>)?/,function(m){ return (m||'')+'<div class="sb-grid">'+body+'</div>'; });
+    else h+=body;
+    choEl.innerHTML=h; choEl.className='sb-cho'+(iv?' iv '+iv:'')+(sp?'':' ready');
     if (g.below){ choEl.style.left=side+'px'; choEl.style.right=''; choEl.style.width=w+'px'; choEl.style.top=(g.picB+6)+'px'; choEl.style.bottom=''; choEl.style.maxHeight=(g.below-12)+'px'; }   // unter dem Bild: Szene und Leiste bleiben sichtbar
+    else if (iv){
+      // Interview-Ansicht (Vergleichsclip 1:32): Feld unten, gegenüber den beiden Gesprächsfiguren, so breit wie nötig; reicht der Platz daneben nicht,
+      // unten in der Mitte. Lange Fragen brechen um, jede Zeile ist als Ganzes tippbar (≥ 44 CSS-px), zu lange Listen scrollen im Feld.
+      var span=M.convSpan?M.convSpan():null, k320=g.cw/320, rowH2=Math.max(44,g.u*16), mw2=iv==='topics'?g.cw*0.9:g.cw*0.62, minW=g.cw*(iv==='topics'?0.5:0.4), L=g.cx+g.cw*0.5-mw2/2;
+      choEl.style.width=''; choEl.style.right=''; choEl.style.maxWidth=mw2+'px'; choEl.style.minWidth=minW+'px'; choEl.style.left=''; choEl.style.transform='';
+      if (span && iv==='q'){ var fl=span[0]*k320, fr=(320-span[1])*k320, room=Math.max(fl,fr)-g.cw*0.04;
+        if (room>=minW){ choEl.style.maxWidth=Math.min(mw2,room)+'px'; if (fl>=fr) choEl.style.left=(g.cx+g.cw*0.02)+'px'; else { choEl.style.left=''; choEl.style.right=(g.W-g.cx-g.cw+g.cw*0.02)+'px'; } }
+        else { choEl.style.left=(g.cx+g.cw*0.5)+'px'; choEl.style.transform='translateX(-50%)'; } }
+      else { choEl.style.left=(g.cx+g.cw*0.5)+'px'; choEl.style.transform='translateX(-50%)'; }
+      choEl.style.top=''; choEl.style.bottom=bot+'px'; choEl.style.maxHeight=(iv==='topics'?g.picH*0.86:Math.min(g.picH*0.6,4.5*rowH2+4*g.u))+'px'; }
     else {
       // Redesign 12/2026 (Vergleichsvideo 6:20–7:28): kompakter Kasten, so breit wie die längste Antwort (höchstens drei Viertel des Bildes), auf der
       // Seite gegenüber dem Brustbild des Gegenübers; höchstens viereinhalb Zeilen sichtbar, der Rest blättert. Gesicht und Szene bleiben frei.
@@ -4923,7 +5097,7 @@ M.subsSync=function(){ if (!root) build(); var full=M.subsOn(), F=M.subsFrame?M.
       choEl.style.top=''; choEl.style.bottom=bot+'px'; choEl.style.maxHeight=Math.min(g.picH*(sp?0.5:0.62),4.5*rowH+4*g.u)+'px'; }   // die fünfte Zeile schaut halb heraus: Blättern ist sichtbar
     choEl.style.display='flex';
     var kb=d.kf!=null?choEl.querySelector('[data-k="'+d.kf+'"]'):null; if (kb&&kb.scrollIntoView) try{ kb.scrollIntoView({block:'nearest'}); }catch(e){} }
-  else { choEl.innerHTML=''; choEl.style.display='none'; }
+  else if (fading){ /* Feld blendet noch aus */ } else if (choEl.classList.contains('iv') && choEl.innerHTML && !P.motion) fadeOut(); else { choEl.innerHTML=''; choEl.style.display='none'; }
   // Satz: unten im Bild, über einer offenen Antwortliste; Tippen geht an den Canvas darunter (überspringt wie gewohnt)
   if (sp){ var nm=speakerName(sp), col=speakerColor(sp), voice=!!(sp.opt&&sp.opt.voice);
     var song=!!(sp.opt&&sp.opt.song), gl=song&&sp.opt.gloss?'<span class="gloss">'+esc(T(sp.opt.gloss))+'</span>':'';   // gesungene Zeile (97_k3_auftritt.js): Noten und darunter die Übersetzung
@@ -4941,6 +5115,15 @@ var CSS='#subs{position:fixed;left:0;top:0;z-index:11;pointer-events:none;displa
 +'#subs .sb-o.new .n::after{content:"";display:inline-block;width:calc(var(--u)*2px);height:calc(var(--u)*2px);margin-left:calc(var(--u)*1px);vertical-align:middle;background:#f3c75c}#subs .sb-o.fresh .t::before{content:"▸ ";color:#f3c75c}#subs.g .sb-o.new .n::after{background:#82c1c9}'
 +'#subs .sb-o:hover,#subs .sb-o.kf{background:#1e1b2a;color:#fffdf4}#subs .sb-o.asked{color:#a39882}#subs .sb-o .n{color:#d99a33;min-width:1ch;flex:0 0 auto}#subs .sb-o .t{min-width:0;overflow-wrap:anywhere}'
 // Palette wie die Canvas-Liste: s5/s3/l1 auf k2, Rahmen s4; spielt man Mala, die kalten Töne x4/x3/x6 auf x0, Rahmen x2
++'#subs .sb-cho.iv{border:0;border-left:calc(var(--u)*2px) solid #8a7f6c;background:rgba(10,9,14,.86);gap:0;padding:calc(var(--u)*2px) 0;transition:opacity .2s}#subs .sb-cho.out{opacity:0;pointer-events:none}'
++'#subs .sb-cho.iv .sb-o{padding:calc(var(--u)*1px) calc(var(--u)*5px) calc(var(--u)*1px) calc(var(--u)*4px);gap:calc(var(--u)*4px);width:100%}'
++'#subs .sb-cho.q .n{width:calc(var(--u)*4px);height:calc(var(--u)*4px);min-width:0;margin:0 calc(var(--u)*1px);transform:rotate(45deg);background:#a39882;flex:0 0 auto}'
++'#subs .sb-cho.q .asked .n{background:transparent;box-shadow:inset 0 0 0 calc(var(--u)*1px) #6d6455}#subs .sb-cho.q .fresh .n{background:#f3c75c}#subs .sb-cho.q .sb-o.fresh .t::before{content:none}'
++'#subs .sb-cho.q .bye{margin-top:calc(var(--u)*2px);border-top:1px dotted #4a4339;color:#a39882}#subs .sb-cho.q .bye .n{transform:none;background:none;width:auto;height:auto}#subs .sb-cho.q .bye .n::before{content:"‹";color:#8a7f6c}'
++'#subs .sb-cho.topics{background:rgba(22,20,28,.95);border-left-color:#5a2a30}#subs .sb-cho.topics .sb-title{display:flex;justify-content:space-between;gap:1em;border-bottom:1px solid #5a5248;padding:0 calc(var(--u)*5px) calc(var(--u)*1px);color:#e3d9c0}#subs .sb-cho.topics .tag{color:#8a7f6c}'
++'#subs .sb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:0 0 auto}#subs .sb-cho.topics .n{width:calc(var(--u)*3px);height:1px;background:#8a7f6c;min-width:0;flex:0 0 auto}#subs .sb-cho.topics .new .n,#subs .sb-cho.topics .fresh .n{height:calc(var(--u)*2px);width:calc(var(--u)*2px);background:#f3c75c}'
++'#subs .sb-cho.topics .sb-o.new .n::after{content:none}#subs .sb-cho.topics .ask{border-top:1px dotted #4a4339}#subs .sb-cho.topics .bye .n{background:none;height:auto;width:auto}#subs .sb-cho.topics .bye .n::before{content:"‹";color:#8a7f6c}'
++'#subs .sb-cho.iv .sb-o:hover,#subs .sb-cho.iv .sb-o.kf{background:#211e2b}'
 +'#subs.g .sb-cho{border-color:#2c6074}#subs.g .sb-o{color:#82c1c9}#subs.g .sb-o.asked{color:#4b8f9f}#subs.g .sb-o:hover,#subs.g .sb-o.kf{background:#0d202d;color:#eefbfb}#subs.g .sb-o .n{color:#4b8f9f}#subs.g .sb-title{color:#c3ecee}';
 })(M);
 
@@ -41265,6 +41448,7 @@ var PT={X0:106,X1:124,Y0:79,Z0:2,Z1:12};                // Telefontischchen
 var BED={X0:206,X1:262,Y0:80,Z0:2,Z1:32};               // Bett
 var WARD={X0:240,X1:262,Y0:28,Z0:46,Z1:84};             // Kleiderschrank vorn rechts
 var TBL={cx:204,top:100,base:124,rx:13};               // rundes Tischchen mit Spitzendecke (Bildschirm)
+var STL={cx:234,top:111,base:123};                      // Šamlica: niedriger Holzschemel rechts vom Tischchen (Interview mit Hajra: Marko sitzt darauf)
 var LAMP=[166,8];                                      // Deckenlampe (Schirm unter der Decke)
 var COP=R('t0 t1 t2 t3 t4 t5');
 function rnd(v){ return Math.round(v); }
@@ -41482,7 +41666,13 @@ function layers(S,GS,tod){ var L=[], cx=TBL.cx, ty=TBL.top, by=TBL.base, rx=TBL.
     dzezva(w,cx-3,ty-1,COP); cup(w,cx+2,ty); cup(w,cx+6,ty-1); w.rect(cx-8,ty-2,3,2,P.s6); w.px(cx-7,ty-2,P.r4); }
   else { w.ellipse(cx+4,ty-0.5,2.2,1.1,P.g3); w.vl(cx+4,ty-6,ty-1,P.g2); w.px(cx+3,ty-7,P.r3); w.px(cx+5,ty-7,P.y4); w.px(cx+4,ty-8,P.r4); }   // kleine Vase
   if (tod==='day') M.light(lay,M.lf.pool(WIN.x+WIN.w/2,118,120,30,0.5),lay.ox,lay.oy); else shadeTOD(lay,lay.ox,lay.oy,tod);
-  L.push(lay); return L; }
+  L.push(lay);
+  // Šamlica (Nussholz): Sitzbrett mit heller Kante, drei Beine schräg nach außen; Marko sitzt darauf, wenn Hajra von Ruža erzählt
+  var sc=STL.cx, st=STL.top, sb=STL.base, sl=M.layer(sc-9,st-3,19,sb-st+5,sb), u=M.lw(sl);
+  u.line(sc-4,st+3,sc-6,sb,P.w1); u.line(sc+4,st+3,sc+6,sb,P.w0); u.line(sc,st+3,sc+1,sb-2,P.k2); u.hl(sc-5,sc+5,st+8,P.w0);   // Beine, Querholz
+  u.rect(sc-6,st,13,2,P.w2); u.hl(sc-6,sc+6,st,P.w3); u.hl(sc-5,sc+5,st+2,P.w0); u.px(sc-6,st+1,P.w1); u.px(sc+6,st+1,P.w1);
+  if (tod==='day') M.light(sl,M.lf.pool(WIN.x+WIN.w/2,118,120,30,0.5),sl.ox,sl.oy); else shadeTOD(sl,sl.ox,sl.oy,tod);
+  L.push(sl); return L; }
 
 // ---------------------------------------------------------------- jedes Bild: Ofenglut, Regen/Schnee am Fenster, Lichter der Stadt, Rauch, Katze
 function dyn(fb,v,S,GS){ var t=v.t, tod=v.tod, weather=M.scn.weather(GS), i, sd=STOVE_DOOR;
@@ -41529,11 +41719,12 @@ M.defineArt('pansion',{
     cat:live(4,function(){ return catOf(curS())==='window'?[CAT_WIN[0]-2,CAT_WIN[1]-16,14,17]:[CAT_BED[0]-3,CAT_BED[1]-3,22,11]; }),
     wardrobe:[WR[0],WR[1]+8,W-WR[0],WR[3]-8],
     shelf:[213,32,46,20],
-    rug:[96,112,150,22]
+    rug:[96,112,150,22],
+    stool:[STL.cx-8,STL.top-2,17,STL.base-STL.top+3]
   },
   stands:{
     door:[82,103,'B'], bed:[200,116,'R'], window:[160,106,'B'], stove:[80,122,'L'], table:[186,130,'R'], phone:[112,108,'B'], socket:[114,108,'B'], photos:[108,108,'B'],
-    cat:live(3,function(){ return catOf(curS())==='window'?[182,106,'B']:[232,118,'B']; }), wardrobe:[262,124,'R'], shelf:[210,116,'B'], rug:[150,126,'B']
+    cat:live(3,function(){ return catOf(curS())==='window'?[182,106,'B']:[232,118,'B']; }), wardrobe:[262,124,'R'], shelf:[210,116,'B'], rug:[150,126,'B'], stool:[226,128,'R']
   },
   actorPos:{ hajra:[132,113,'L'] },
   start:[160,106,'B'], entries:{ map:[84,104,'R'] }
@@ -60335,26 +60526,56 @@ M.defineScape('salon',function(o){ return { beds:['rainIn','room'], step:'wood',
 var P=M.P;
 function F(A,k){ return A.flag(k); }
 // ---------------------------------------------------------------- Hajra
-async function talkHajra(A){ var H=A.npc('hajra'), p=A.G.phase;
+// Interview-Ansicht (05_engine.js, interview): kurze Themen im Notizbuch, darunter die ausgeschriebenen Fragen. key = Auskunft, bleibt wählbar und wird
+// gedämpft; once = Bitte, verschwindet, sobald sie erfüllt ist. Die Antworten sind dieselben wie vorher; neu sind nur die Themennamen, Markos Fragen zu den
+// Notizbuch-Themen, die Frage nach Ružas Kaffee und dass Hajra Marko zum Gespräch über Ruža an das Tischchen holt.
+var HJ_TOPIC={xh1:'Hajras Küche',xh2:'Mačak',xh3:'Kovači',xh4:'Bekir Omerović'};
+var HJ_ASK={ p2_rade_ruza:'Rade! Der hat ihr immer die Taschen in die Bahn gehoben. Ruža hat ihm Bonbons gegeben. Er war fünfzig und hat sich gefreut wie ein Kind.',
+  s1_alaturka:'Die Kula geht nach der Sonne. Bei Sonnenuntergang ist zwölf. Jeden Tag ein bisschen anders. Wie ich.', s1_married:'Emina hat geheiratet, ja. Einen guten Mann. Sie hat nie gelacht auf ihrer Hochzeit. Ich war da.',
+  s2_relic:'Professor Barać? Der stand jeden Morgen um sieben in der Bäckerei an der Obala. Immer ein Buch unter dem Arm, nie ein Brot.', m2_marko7:'Die Hochhäuser in Alipašino. Ich war nie dort. Für mich waren das Kästen. Ruža hat gesagt, du hast einen Aufzug gehabt, der nie ging.',
+  s3_zora:'Die Lehrerin im Keller! Davon haben alle gesprochen. In Alipašino haben sie in den Kellern Schule gehalten, damit die Kinder nicht verrückt werden.' };
+async function talkHajra(A){ var H=A.npc('hajra'), p=A.G.phase, R='Großmutter Ruža', sit={enter:function(A){ return hajraSit(A,H); }};
+  var ans=function(id){ return function(){ return H.say(HJ_ASK[id]); }; };
   await A.menuLoop(function(){ return [
-    {t:'Kennen Sie diese Džezva?',if:A.has('dzezva')&&!A.hasNote('p2_hajra'),go:function(A){ return hajraDzezva(A,H); }},
-    {t:'Wie war meine Großmutter?',once:'hj1',if:A.hasNote('p2_hajra'),go:async function(A){ await H.say('Ruža? Stur wie ein Esel und süß wie Tufahija. Sie hat jedem Kaffee gekocht, der an ihrem Tor vorbeiging. Auch den Briefträgern. Vor allem den Briefträgern.');
-        await H.say('Im Krieg hat sie für die halbe Mahala gekocht. Mit nichts. Bohnen und Brennnesseln.'); await A.wait(600); await H.say('Und samstags warst du da. Du und deine Freunde aus dem Hochhaus. Ich weiß die Namen nicht mehr. Ich bin alt.'); }},
-    {t:'Wie ist sie gestorben?',once:'hj2',if:!!A.G.seen['dlg:hj1'],go:async function(A){ await H.say('Im Februar vierundneunzig. Lunge. Sie hatte schon im Herbst gehustet und hat es keinem gesagt.'); await H.say('Du warst bei ihr, die letzten Monate. Du hast Holz geholt, jeden Tag, über die Mauer. Mit fünfzehn.');
-        await A.m('Ich erinnere mich an das Holz.'); await H.say('Mehr nicht?'); await A.m('Nein.'); await H.say('Dann erinnerst du dich an das Richtige.'); }},
-    {t:'Haben Sie ein Telefon für mich?',once:'hj3',go:async function(A){ await H.say('Im Zimmer, neben der Tür. Ruf an, wen du willst, nur nicht Amerika. Amerika ist teuer.'); }},
-    {t:'Was wissen Sie über die Kula?',once:'hj4',if:A.hasNote('s1_tomaz'),go:async function(A){ await H.say('Die Sahat-kula? Die geht, wie sie will. Der Muvekit stellt sie jede Woche. Früher hat mein Mann danach die Gebetszeiten gerechnet. Ich habe danach gekocht.'); await H.say('Frag Emina in der Kafana Kula. Die lebt seit sechzig Jahren unter dieser Uhr.'); }},
-    {t:'Kennen Sie Jakob Kabiljo, den Antiquar?',once:'hj5',if:p==='k2_s1'||p==='k2_s2',go:async function(A){ await H.say('Jakob! Der hat mir mal ein Kochbuch von meiner Mutter verkauft. Meiner eigenen Mutter. Ich habe es ihm nie verziehen und jedes Jahr Baklava gebracht.'); await H.say('An der Ferhadija, in der Passage. Sag ihm, Hajra lässt grüßen. Dann wird er nervös.'); A.unlock('ferhadija'); }},
-    {t:'Haben Sie noch einen Schlüssel zu Großmutters Haus?',if:p==='k2_fin'&&A.hasNote('f2_photo')&&!A.has('key_kuca')&&!F(A,'k2.f2.kuca'),go:function(A){ return hajraKey(A,H); }},
-    {t:'Großmutter hat meine Schülerkarte immer getragen. Wissen Sie, wo sie ist?',once:'hj6',if:A.hasNote('f2_photo')&&!A.has('karta_m')&&!F(A,'k2.f2.karta'),go:async function(A){ await H.say('Deine Karte?'); await A.wait(800); await H.say('Sie hatte sie an einer Schnur um den Hals, den ganzen Winter. Du warst ja nicht mehr in der Schule. Sie hat gesagt: Für später.');
-        await H.say('Was Ruža für später hatte, hat sie in den Herd gelegt. Ins Wärmefach. Brot, Briefe, Zucker. Da war es warm und trocken, und keiner hat nachgesehen.'); }},
-    A.askOpt({ p2_rade_ruza:'Rade! Der hat ihr immer die Taschen in die Bahn gehoben. Ruža hat ihm Bonbons gegeben. Er war fünfzig und hat sich gefreut wie ein Kind.',
-      s1_alaturka:'Die Kula geht nach der Sonne. Bei Sonnenuntergang ist zwölf. Jeden Tag ein bisschen anders. Wie ich.', s1_married:'Emina hat geheiratet, ja. Einen guten Mann. Sie hat nie gelacht auf ihrer Hochzeit. Ich war da.',
-      s2_relic:'Professor Barać? Der stand jeden Morgen um sieben in der Bäckerei an der Obala. Immer ein Buch unter dem Arm, nie ein Brot.', m2_marko7:'Die Hochhäuser in Alipašino. Ich war nie dort. Für mich waren das Kästen. Ruža hat gesagt, du hast einen Aufzug gehabt, der nie ging.',
-      s3_zora:'Die Lehrerin im Keller! Davon haben alle gesprochen. In Alipašino haben sie in den Kellern Schule gehalten, damit die Kinder nicht verrückt werden.' },'Frag mich nach Essen, Kind. Da weiß ich Bescheid.'),
-    ...M.k2Extra('hajra',A,H),
+    {topic:'Die Džezva',t:'Kennen Sie diese Džezva?',if:A.has('dzezva')&&!A.hasNote('p2_hajra'),go:function(A){ return hajraDzezva(A,H); }},
+    Object.assign({topic:R,t:'Wie war meine Großmutter?',key:'hj1',if:A.hasNote('p2_hajra'),go:async function(A){ await H.say('Ruža? Stur wie ein Esel und süß wie Tufahija. Sie hat jedem Kaffee gekocht, der an ihrem Tor vorbeiging. Auch den Briefträgern. Vor allem den Briefträgern.');
+        await H.say('Im Krieg hat sie für die halbe Mahala gekocht. Mit nichts. Bohnen und Brennnesseln.'); await A.wait(600); await H.say('Und samstags warst du da. Du und deine Freunde aus dem Hochhaus. Ich weiß die Namen nicht mehr. Ich bin alt.'); }},sit),
+    // Folgefrage: erst, wenn Hajra von Ruža erzählt hat (alte Spielstände: dlg:hj1 stand schon dort)
+    Object.assign({topic:R,t:'Wie ist sie gestorben?',key:'hj2',if:A.hasNote('p2_hajra')&&!!A.G.seen['dlg:hj1'],go:async function(A){ await H.say('Im Februar vierundneunzig. Lunge. Sie hatte schon im Herbst gehustet und hat es keinem gesagt.'); await H.say('Du warst bei ihr, die letzten Monate. Du hast Holz geholt, jeden Tag, über die Mauer. Mit fünfzehn.');
+        await A.m('Ich erinnere mich an das Holz.'); await H.say('Mehr nicht?'); await A.m('Nein.'); await H.say('Dann erinnerst du dich an das Richtige.'); }},sit),
+    Object.assign({topic:R,t:'Wie hat sie ihren Kaffee gekocht?',key:'hj7',if:A.hasNote('p2_hajra'),go:function(A){ return hajraCoffee(A,H); }},sit),
+    Object.assign({topic:R,t:'Großmutter hat meine Schülerkarte immer getragen. Wissen Sie, wo sie ist?',once:'hj6',if:A.hasNote('f2_photo')&&!A.has('karta_m')&&!F(A,'k2.f2.karta'),go:async function(A){ await H.say('Deine Karte?'); await A.wait(800); await H.say('Sie hatte sie an einer Schnur um den Hals, den ganzen Winter. Du warst ja nicht mehr in der Schule. Sie hat gesagt: Für später.');
+        await H.say('Was Ruža für später hatte, hat sie in den Herd gelegt. Ins Wärmefach. Brot, Briefe, Zucker. Da war es warm und trocken, und keiner hat nachgesehen.'); }},sit),
+    {topic:'Großmutters Haus',t:'Haben Sie noch einen Schlüssel zu Großmutters Haus?',if:p==='k2_fin'&&A.hasNote('f2_photo')&&!A.has('key_kuca')&&!F(A,'k2.f2.kuca'),go:function(A){ return hajraKey(A,H); }},
+    {topic:'Telefon',t:'Haben Sie ein Telefon für mich?',once:'hj3',go:async function(A){ await H.say('Im Zimmer, neben der Tür. Ruf an, wen du willst, nur nicht Amerika. Amerika ist teuer.'); }},
+    {topic:'Rade',t:'Rade sagt, er hat meine Großmutter gekannt.',if:A.hasNote('p2_rade_ruza'),go:ans('p2_rade_ruza')},
+    {topic:'Sahat-kula',t:'Was wissen Sie über die Kula?',key:'hj4',if:A.hasNote('s1_tomaz'),go:async function(A){ await H.say('Die Sahat-kula? Die geht, wie sie will. Der Muvekit stellt sie jede Woche. Früher hat mein Mann danach die Gebetszeiten gerechnet. Ich habe danach gekocht.'); await H.say('Frag Emina in der Kafana Kula. Die lebt seit sechzig Jahren unter dieser Uhr.'); }},
+    {topic:'Sahat-kula',t:'Warum zeigt die Kula eine andere Zeit als meine Uhr?',if:A.hasNote('s1_alaturka'),go:ans('s1_alaturka')},
+    {topic:'Emina',t:'Wissen Sie etwas über Eminas Hochzeit?',if:A.hasNote('s1_married'),go:ans('s1_married')},
+    {topic:'Jakob Kabiljo',t:'Kennen Sie Jakob Kabiljo, den Antiquar?',key:'hj5',if:p==='k2_s1'||p==='k2_s2',go:async function(A){ await H.say('Jakob! Der hat mir mal ein Kochbuch von meiner Mutter verkauft. Meiner eigenen Mutter. Ich habe es ihm nie verziehen und jedes Jahr Baklava gebracht.'); await H.say('An der Ferhadija, in der Passage. Sag ihm, Hajra lässt grüßen. Dann wird er nervös.'); A.unlock('ferhadija'); }},
+    {topic:'Professor Barać',t:'Kannten Sie Professor Barać?',if:A.hasNote('s2_relic'),go:ans('s2_relic')},
+    {topic:'Alipašino',t:'Kennen Sie die Hochhäuser in Alipašino?',if:A.hasNote('m2_marko7'),go:ans('m2_marko7')},
+    {topic:'Alipašino',t:'Haben Sie von der Lehrerin im Keller gehört?',if:A.hasNote('s3_zora'),go:ans('s3_zora')},
+    // Kapitel-2-Zusatzthemen (97_k2_talk.js): Auskünfte, also wählbar mit gedämpfter Zeile statt einmalig
+    ...M.k2Extra('hajra',A,H).map(function(o){ var k=o.once; return Object.assign({},o,{topic:HJ_TOPIC[k]||o.t,key:k,once:undefined}); }),
+    Object.assign(A.askOpt(HJ_ASK,'Frag mich nach Essen, Kind. Da weiß ich Bescheid.','Etwas anderes aus dem Notizbuch …'),{table:null}),
     {t:'Danke, teta Hajra.',bye:true,go:async function(A){ await H.say(A.cycle('hjBye',['Iss etwas. Du bist dünn wie ein Fahrschein.','Mačak, lass ihn in Ruhe.','Zieh dir was an. Der Nebel kriecht in die Lunge.'])); }}
-  ]; }); }
+  ]; });
+  if (A.marko && A.marko.idle==='sit'){ A.idleM(null); } }
+// Inszenierung (Vergleichsclip 0:24–0:33, „Have a seat, love.“): Beim ersten Gespräch über Ruža holt Hajra Marko an das Tischchen. Sie stellt das Tablett ab,
+// er setzt sich auf die Šamlica; beides läuft mit ihrem Satz. Danach stehen beide so, dass die Fragen unten und die Gesichter oben nichts verdecken.
+var STOOL=[233,124], HJ_TABLE=[184,121];
+async function hajraSit(A,H){ var mk=A.marko; if (!mk || A.isMala() || mk.idle==='sit') return; var first=!A.G.seen['hj:sit']; A.G.seen['hj:sit']=1;
+  if (H.routine) H.routine(false);
+  var her=H.walk(HJ_TABLE[0],HJ_TABLE[1]).then(function(){ return H.face('R'); }).then(function(){ H.idle(null); if (!A.S.coffee){ A.sfx('cup'); A.set('coffee',true); } });
+  var him=A.wait(first?900:250).then(function(){ return A.walkM(STOOL[0],STOOL[1]); }).then(function(){ return A.faceM('L'); }).then(function(){ A.idleM('sit'); });
+  await Promise.all([first?H.say('Setz dich hin. Über Ruža redet man nicht im Stehen.'):H.say('Sjedi, sine.'),her,him]);
+  if (first){ await A.wait(250); await H.say('So. Jetzt frag.'); } }
+// Prozess in mehreren Abschnitten (Vergleichsclip 1:50–2:30): Hajra erklärt, das Brustbild bleibt, der Text wechselt
+async function hajraCoffee(A,H){ await H.say('Ruža hat das Wasser am Abend abgefüllt. Es muss eine Nacht stehen, hat sie gesagt, sonst schmeckt es nach Rohr.');
+  await H.say('Der Kaffee war gemahlen wie Mehl. Zwei Löffel in die Džezva, wenn das Wasser kocht, nicht vorher. Dann vom Feuer, umrühren, und wieder hin. Dreimal muss er steigen.');
+  await A.wait(500); await H.say('Den Schaum hat sie zuerst verteilt. Ein Löffel in jede Tasse, bevor der Kaffee kommt. Wer keinen Schaum bekommt, ist nicht willkommen. Bei Ruža hat jeder Schaum bekommen.');
+  await H.say('Zucker nicht hinein. Den Würfel nimmt man in den Mund und trinkt durch. Und man trinkt nicht schnell.'); await A.wait(400); await A.m('So hat sie es mir auch gezeigt. Ich hatte es vergessen.'); await H.say('Die Hände vergessen nichts.'); }
 async function hajraDzezva(A,H){ await A.m('Ich habe eine mitgebracht. Ich weiß nicht, warum.'); await A.wait(500); await H.say('Zeig.'); await A.wait(900);
   await H.say('…'); await H.say('Das ist Ružas Džezva. Die Gravur, siehst du? Die Rose und das R. Das hat ihr Mann gemacht, in Kazandžiluk, zur Hochzeit.'); A.note('p2_hajra'); A.setFlag('k2.p3.hajra');
   await A.m('Sie kannten meine Großmutter?'); await H.say('Kind. Ich habe dreißig Jahre gegenüber gewohnt. In Vratnik. Ich habe dich gewickelt, wenn deine Mutter arbeitete.'); await A.wait(700); await H.say('Und du hast mich angepinkelt.');
@@ -60450,6 +60671,7 @@ var HS=[
    open:'Meine zwei Hemden. Sie sehen einsam aus zwischen den Mänteln. Und unten der blaue Kanister.',
    g:{look:'Im Spiegel bin ich nicht. Das ist in Ordnung.'}},
  {id:'shelf',name:'Wandbord',look:'Ein Wandbord mit Hajras Kaffeegeschirr: Kupfertabletts, Fildžani, eine Zuckerdose, die aussieht wie eine kleine Moschee.',g:{look:'Sie hat alles behalten. Auch die Tassen von ihrem Mann.'}},
+ {id:'stool',name:'Šamlica',look:'Eine niedrige Šamlica aus Nussholz. Auf so einer sitzt man zum Kaffee, nicht zum Ausruhen.',use:'Nicht ohne Kaffee. Und nicht, bevor Hajra es sagt.',g:{look:'Ein Schemel, auf dem schon viele gewartet haben.'}},
  {id:'rug',name:'Teppich',look:'Ein Kelim, rot und blau, mit einem Muster, das sich wiederholt, bis man denkt, es hört nie auf.',g:{look:'Das Muster geht weiter, wenn man nicht hinsieht. Wie hier alles.'}}
 ];
 M.room('pansion',{ name:'Pension in Kovači', scape:'k2_pansion',
@@ -80932,7 +81154,7 @@ if (M.introWanted && M.introWanted() && M.startIntro) M.startIntro(); else M.mus
 requestAnimationFrame(frame);
 })(M);
 
-M.BUILD="05.12.2026 · a09efd";
+M.BUILD="06.12.2026 · d2f4b9";
 
 </script>
 <div id="offline-note" role="status" style="display:none;position:fixed;top:8px;right:8px;z-index:9;max-width:18em;padding:4px 8px;border:1px solid #2c6074;border-radius:2px;background:rgba(8,7,13,.88);color:#82c1c9;font:12px/1.3 var(--mala-read,system-ui,-apple-system,Helvetica,sans-serif);pointer-events:none;transition:opacity .6s"></div>

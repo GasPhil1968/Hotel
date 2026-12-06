@@ -1,3 +1,29 @@
+DIE STILLEN – NACHTRAG 6. DEZEMBER 2026: THEMEN, FRAGEN, FESTE GESICHTER
+
+- Gespräche haben drei Ansichten. Zuerst das Notizbuch mit kurzen
+  Themen (Personen, Orte, Dinge, Spuren), nur was Marko schon kennt.
+  Hat ein Thema mehrere Fragen, steht unten ein kleines Feld mit den
+  ausgeschriebenen Fragen und „Zurück“. Hat es nur eine, fragt Marko sie
+  gleich.
+- Die Gesichter stehen fest: Marko oben links, das Gegenüber oben
+  rechts, das ganze Gespräch lang. Die gewählte Frage erscheint neben
+  Markos Gesicht, die Antwort neben dem des Gegenübers. Das Feld blendet
+  beim Wählen kurz aus.
+- Lange Antworten kommen in Abschnitten, getrennt an Satzgrenzen.
+- Schon gefragte Fragen bleiben wählbar und werden gedämpft. Erledigte
+  Bitten verschwinden. Neue Fragen, die sich aus einer Antwort ergeben,
+  sind kurz in Bernstein markiert. Alles bleibt beim Speichern und Laden
+  erhalten.
+- Hajra in der Pension: Beim ersten Gespräch über Ruža holt sie Marko an
+  das Tischchen; er setzt sich auf eine Šamlica. Neu ist die Frage, wie
+  Ruža ihren Kaffee gekocht hat.
+- Telefon und Tablet: Lange Fragen brechen um, jede Zeile ist als Ganzes
+  tippbar, lange Listen scrollen im Feld. Der Tipp, der den letzten Satz
+  beendet, wählt nie aus Versehen eine Frage.
+- Spielstände bleiben gültig, Geschichte und Rätsel sind unverändert.
+- Hintergrund, Bilder und Aufnahmen: design/INTERVIEW_ANSICHT.md.
+
+
 DIE STILLEN – NACHTRAG 5. DEZEMBER 2026: LICHT, FRAGEN, STIMMEN HINTER TÜREN
 
 - Hotel Palma bei Nacht: Lesetisch, Portierloge und Tanzfoto sind die

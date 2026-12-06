@@ -290,10 +290,21 @@ function trTo(w){ if (w==='marko'||w==='@marko') return (E.conv&&E.conv.npc)||((
 function say(text,who,opt){ if (E.speech){ var prev=E.speech.res; E.speech=null; prev(); }
   var src=text, w0=who||GS.active; if (M.__speechLog) M.__speechLog.push([String(w0||''),String(src)]);   // nur Tests: wer sagt was
   if (M.lang!=='de' && M.tr){ text=M.tr(text,{who:w0,to:(opt&&opt.to!==undefined)?opt.to:trTo(w0),cat:'speech',log:true}); }
-  if (M.__caps && !M.__capNext){ var ck=(w0==='marko'||w0==='@marko')&&trTo(w0)==='mala'?'marko_an_mala':String(w0||'').replace(/^@/,'')||'x'; if (ck==='#') ck='erzaehler'; if (!M.__caps[ck]) M.__capNext=ck; }   // nur Tests: erster Satz je Sprecher als Bild
+  // Interview-Ansicht (Vergleichsclip 1:50–2:30): Lange Antworten laufen in mehreren Abschnitten, getrennt an Satzgrenzen. Das Brustbild bleibt stehen,
+  // nur der Text wechselt; jeder Abschnitt hat höchstens drei Zeilen im Streifen neben dem Gesicht.
+  var parts=passages(text,w0,opt); if (parts.length>1){ var chain=Promise.resolve(); parts.forEach(function(t,i){ chain=chain.then(function(){ return sayOne(t,i?null:src,who,Object.assign({},opt||{},{part:i,parts:parts.length})); }); }); return chain; }
+  return sayOne(text,src,who,opt); }
+var PASS_W=234, PASS_L=3;   // Streifenbreite in 06_ui.js (W − Brustbild − Ränder)
+function passages(text,w0,opt){ var o=opt||{}; if (!M.wrap || !text || w0==='#' || w0==='@' || o.x!==undefined || o.y!==undefined || o.from || o.voice || o.song || o.noSplit) return [text];
+  if (M.wrap(text,PASS_W).length<=PASS_L) return [text];
+  var sn=text.match(/[^.!?…]+(?:[.!?…]+[“”"»«)]*|$)\s*/g); if (!sn || sn.length<2) return [text];
+  var out=[], cur=''; sn.forEach(function(x){ var t=(cur+x); if (cur && M.wrap(t.trim(),PASS_W).length>PASS_L){ out.push(cur.trim()); cur=x; } else cur=t; }); if (cur.trim()) out.push(cur.trim()); return out.length?out:[text]; }
+function sayOne(text,src,who,opt){ var w0=who||GS.active;
+  if (src!==null && M.__caps && !M.__capNext){ var ck=(w0==='marko'||w0==='@marko')&&trTo(w0)==='mala'?'marko_an_mala':String(w0||'').replace(/^@/,'')||'x'; if (ck==='#') ck='erzaehler'; if (!M.__caps[ck]) M.__capNext=ck; }   // nur Tests: erster Satz je Sprecher als Bild
   if (w0 && w0!=='marko' && w0!=='@marko' && w0!=='#' && w0!=='@'){ E.trLast=String(w0).replace(/^@/,''); E.trLastAt=gt; }
-  return new Promise(function(res){ var dur=Math.max(1400,800+text.length*52)*SPEED[textSpeed]; E.speech={text:text,src:src,until:gt+dur,res:res,who:who||GS.active,at:gt,opt:opt||{}};
-    if (M.k3OnSay) try{ M.k3OnSay(E.speech.who,src,dur); }catch(e){}   // Kapitel 3: Gesichtsausdruck zum Satz (21_k3_look.js)
+  if (E.speech){ var prev=E.speech.res; E.speech=null; prev(); }
+  return new Promise(function(res){ var dur=Math.max(1400,800+text.length*52)*SPEED[textSpeed]; E.speech={text:text,src:src===null?text:src,until:gt+dur,res:res,who:who||GS.active,at:gt,opt:opt||{}};
+    if (M.k3OnSay) try{ M.k3OnSay(E.speech.who,src===null?text:src,dur); }catch(e){}   // Kapitel 3: Gesichtsausdruck zum Satz (21_k3_look.js)
     var sa=ACT[E.speech.who]; if (sa && sa.id!==GS.active && E.conv && E.conv.room===room) E.conv.npc=sa.id; }); }
 function endSpeech(){ if (!E.speech) return; var r=E.speech.res; E.speech=null; r(); }
 E.endSpeech=endSpeech;
@@ -311,8 +322,8 @@ function choose(opts,o){ o=o||{}; opts=opts.map(function(x,i){ return typeof x==
   var to0=trTo(GS.active);   // Sprachfassung: an wen die Antwort geht, steht fest, wenn die Auswahl aufgeht – nicht erst nach langer Bedenkzeit
   // Redesign 2: Platz merken – o.keep {t, top}: die Liste öffnet an derselben Stelle, die zuletzt gewählte Zeile hat den Fokus
   var top0=0, kf0=null; if (o.keep){ var ki=-1; opts.forEach(function(x,i){ if (ki<0 && x.t===o.keep.t) ki=i; }); if (ki>=0){ kf0=ki; top0=Math.max(0,Math.min(ki,o.keep.top||0)); } }
-  return new Promise(function(res){ E.dlg={opts:opts,res:res,top:top0,kf:kf0,title:o.title||null,free:o.free,to:to0,atR:nowR()}; }).then(async function(op){ if (!op.bye && !op.noGray) GS.seen['ask:'+(op.sk||op.t)]=1; if (!op.silent) await say(op.t,GS.active,{to:to0}); return op.id; }); }
-E.chooseDone=function(i){ var d=E.dlg; if (!d) return; E.dlg=null; E.lastDlgTop=d.top||0; d.res(d.opts[i]); };
+  return new Promise(function(res){ E.dlg={opts:opts,res:res,top:top0,kf:kf0,title:o.title||null,free:o.free,to:to0,atR:nowR(),style:o.style||null,iv:o.iv||null}; }).then(async function(op){ if (!op.bye && !op.noGray) GS.seen['ask:'+(op.sk||op.t)]=1; if (!op.silent) await say(op.t,GS.active,{to:to0}); return op.id; }); }
+E.chooseDone=function(i){ var d=E.dlg; if (!d) return; E.dlg=null; E.lastDlgTop=d.top||0; E.dlgOut={d:d,k:i,at:nowR()}; d.res(d.opts[i]); };   // dlgOut: die Liste blendet aus, während die Frage oben erscheint (06_ui.js)
 // Themenleiste (24_k3bf.js): eine Wahl aus der Leiste beendet die Auswahl ohne Satz
 E.choosePick=function(){ var d=E.dlg; if (!d) return; E.dlg=null; d.res({id:'__bf',t:'',silent:true,noGray:true,bye:false}); };
 function convStart(npc){ if (!E.conv||E.conv.room!==room) E.conv={room:room,npc:null}; if (npc && ACT[npc]) E.conv.npc=npc; }
@@ -430,13 +441,14 @@ async function menuLoop(getOpts){
   for (var guard=0;guard<80;guard++){
     var opts=getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]); });
     if (!opts.length) return;
+    if (guard===0 && opts.some(function(o){ return o.topic; }) && !(M.k3bf && M.k3bf())) return await interview(getOpts,moved);   // Interview-Ansicht: Themen → Fragen → Zurück
     // Kapitel 3 „wie bei Baphomet“ (24_k3bf.js): statt „Nach etwas aus dem Notizbuch fragen …“ eine Themenleiste unter den Sätzen
     var bf=M.bfMenuOn?M.bfMenuOn(opts):null; if (bf){ opts=opts.filter(function(o){ return !o.ask; }); bfNpc=bf.npc; E.bfBar={ask:bf.ask,npc:bf.npc,page:0,pick:null,pop:null}; }
     var keepKey=(room&&room.id)+':'+((E.conv&&E.conv.npc)||''), i; E.dlgKeep=E.dlgKeep||{};
     try{ i=await choose(opts.map(function(o,k){ return {t:o.t,id:k,silent:o.silent||!!o.ask,bye:!!o.bye,ask:!!o.ask,noGray:!!(o.ask||o.noGray)}; }),{keep:E.dlgKeep[keepKey]}); }
     finally{ var pk=E.bfBar&&E.bfBar.pick, bar=E.bfBar; E.bfBar=null; }
     if (i==='__bf' && pk){ var rb=await M.bfDoPick(API,pk,bar); if (rb==='bye' || moved()){ if (M.bfMenuEnd) M.bfMenuEnd(bfNpc); return; } continue; }
-    var o=opts[i]; if (!o) return; if (o.once) GS.seen['dlg:'+o.once]=1; if (!o.bye) E.dlgKeep[keepKey]={t:o.t,top:E.lastDlgTop||0};
+    var o=opts[i]; if (!o) return; if (o.once) GS.seen['dlg:'+o.once]=1; if (o.key) GS.seen['dlg:'+o.key]=1; if (!o.bye) E.dlgKeep[keepKey]={t:o.t,top:E.lastDlgTop||0};
     if (o.bye && bfNpc && M.bfMenuEnd) M.bfMenuEnd(bfNpc);
     if (o.ask){ GS.seen['askN:'+((E.conv&&E.conv.npc)||room.id)]=shownNotes();   // Redesign 12/2026: „wieder interessant“, sobald danach neue Notizen dazukommen (06_ui.js)
       // Redesign 2: Notizbuch-Themen, zu denen diese Figur etwas sagt, stehen gleich als Fragen da (ohne Suchen im Notizbuch);
@@ -446,6 +458,67 @@ async function menuLoop(getOpts){
     if (o.go){ var r=await o.go(API); if (r==='bye' || moved()) return; }
     if (o.bye) return; }
 }
+// ---------------------------------------------------------------- Interview-Ansicht (Vergleichsclip „Kathy Rain“, Lieferwagen 0:31 / 1:32 / 1:34 / 1:37 / 2:44 / 3:42 / 3:57)
+// Optionen mit topic:'Kurzname' werden zu Themen. Ansicht 1: das Notizbuch zeigt kurze Namen (Personen, Orte, Dinge, Spuren), nur was bekannt ist (if bleibt).
+// Ansicht 2: Hat ein Thema mehr als eine Frage, steht ein kompaktes Feld mit den ausgeschriebenen Fragen und „Zurück“ da. Hat es nur eine, fragt Marko
+// sie gleich (genau dieser Wortlaut). Ansicht 3: Frage oben neben Markos Brustbild, Antwort neben dem des Gegenübers (06_ui.js).
+// key:'x' = Informationsfrage, bleibt wählbar und wird nach dem Fragen gedämpft (GS.seen['dlg:x'], für Folgefragen); once:'x' = einmalige Bitte, verschwindet.
+// enter:fn(A) = Inszenierung beim ersten Öffnen des Themas in diesem Gespräch. Alles, was zählt, steht in GS.seen und übersteht Speichern und Laden.
+function ivAsked(o){ return !!(GS.seen['ask:'+(o.sk||o.t)] || (o.key && GS.seen['dlg:'+o.key])); }
+function ivGroups(opts){ var G=[], by={}, bye=[];
+  opts.forEach(function(o){ if (o.bye){ bye.push({label:o.t,opts:[o],bye:true}); return; } if (o.ask){ G.push({label:o.t,opts:[o],ask:true}); return; }
+    var k=o.topic||o.t; if (!by[k]){ by[k]={label:k,opts:[]}; G.push(by[k]); } by[k].opts.push(o); });
+  // das Notizbuch: Themen, dann „Etwas anderes aus dem Notizbuch …“, ganz unten der Abschied
+  return G.filter(function(g){ return !g.ask; }).concat(G.filter(function(g){ return g.ask; }),bye); }
+function ivName(npc){ var h=room&&room.hotspots.find(function(q){ return q.npc===npc; }); var n=h?nameOf(h):''; return (n && n!==h.uname)?n:''; }
+async function interview(getOpts,moved){
+  var npc=(E.conv&&E.conv.npc)||'', key='ivTop:'+room.id+':'+npc, avail=function(){ return getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]); }); };
+  E.ivKeep=E.ivKeep||{}; var cur=null, entered={}, shown={}, title=ivName(npc);
+  var all=function(G){ var L=[]; G.forEach(function(g,gi){ g.opts.forEach(function(o,oi){ L.push({t:o.t,g:gi,o:oi}); }); }); return L; };   // für M.TA.choose: Fragen innerhalb der Themen
+  var run=async function(g,o,spoken){ if (o.once) GS.seen['dlg:'+o.once]=1; if (o.key) GS.seen['dlg:'+o.key]=1;
+    if (!spoken){ if (!o.bye && !o.noGray) GS.seen['ask:'+(o.sk||o.t)]=1; if (!o.silent) await say(o.t,GS.active,{to:trTo(GS.active)}); }
+    var r=o.go?await o.go(API):undefined; return r; };
+  var enter=async function(g){ if (entered[g.label]) return; entered[g.label]=1; for (var i=0;i<g.opts.length;i++) if (g.opts[i].enter){ await g.opts[i].enter(API); break; } };
+  for (var guard=0;guard<160;guard++){
+    var opts=avail(); if (!opts.length) return; var G=ivGroups(opts);
+    // Test-Hilfe (M.TA.choose): eine Frage, die in einem Thema steckt, wird direkt gestellt
+    var want=E.__ivWant; E.__ivWant=null;
+    if (want){ var hit=null; G.forEach(function(g){ g.opts.forEach(function(o){ if (!hit && o.t===want) hit={g:g,o:o}; }); });
+      if (hit){ if (hit.g.bye){ await run(hit.g,hit.o); return; } await enter(hit.g); if (moved()) return; var rw=await run(hit.g,hit.o); if (rw==='bye' || moved()) return; cur=hit.g.opts.length>1?hit.g.label:null; continue; } }
+    if (cur){ var g=G.find(function(x){ return x.label===cur && !x.bye && !x.ask; });
+      if (!g){ cur=null; continue; }
+      var prev=shown[cur]; shown[cur]=g.opts.map(function(o){ return o.t; });
+      var rows=g.opts.map(function(o,k){ var st=ivAsked(o)?'asked':((prev && prev.indexOf(o.t)<0)?'fresh':''); return {t:o.t,id:k,sk:o.sk,noGray:o.noGray,silent:o.silent,st:st}; });
+      rows.push({t:'Zurück',id:'__back',silent:true,noGray:true,bye:true,back:true,st:''});
+      var kq=E.ivKeep[npc+'|'+cur], pick=await choose(rows,{style:'q',keep:kq,iv:{all:all(G),G:G}});
+      if (pick==='__want') continue;
+      if (pick==='__back'){ cur=null; continue; }   // zurück auf die Notizbuchseite, das Thema hat dort den Fokus (3:57)
+      var o=g.opts[pick]; if (!o) return; E.ivKeep[npc+'|'+cur]={t:o.t,top:E.lastDlgTop||0};
+      var r=await run(g,o,true); if (r==='bye' || moved()) return; if (o.bye) return; continue; }
+    // Ansicht 1: Notizbuchseite
+    var trows=G.map(function(g,k){ var st='';
+      if (!g.bye && !g.ask){ var na=g.opts.filter(ivAsked).length; st=na===g.opts.length?'asked':(na?'new':''); }
+      if (g.ask){ var kk=GS.seen['askN:'+(npc||room.id)]; st=(kk!==undefined && shownNotes()>kk)?'fresh':''; }
+      return {t:g.label,id:g.ask?'__nb':k,silent:!g.bye,noGray:true,bye:!!g.bye,ask:!!g.ask,st:st,n:g.opts.length}; });
+    var keep=E.ivKeep[npc]||(GS.seen[key]?{t:GS.seen[key],top:0}:null);
+    var k=await choose(trows,{style:'topics',title:title,keep:keep,iv:{all:all(G),G:G}});
+    if (k==='__want') continue;
+    var gi=k==='__nb'?G.findIndex(function(x){ return x.ask; }):k, gg=G[gi]; if (!gg) return;
+    E.ivKeep[npc]={t:gg.label,top:E.lastDlgTop||0}; if (!gg.bye) GS.seen[key]=gg.label;
+    if (gg.bye){ var ob=gg.opts[0]; if (ob.go) await ob.go(API); return; }
+    if (gg.ask){ var oa=gg.opts[0]; GS.seen['askN:'+(npc||room.id)]=shownNotes(); var nid;
+      if (E.__qaPick){ nid=E.__qaPick; E.__qaPick=null; } else nid=await pickNote(oa.askTitle);
+      if (nid){ var ra=await oa.ask(API,nid); if (ra==='bye' || moved()) return; } continue; }
+    await enter(gg); if (moved()) return;
+    if (gg.opts.length===1){   // nur eine Frage: keine Liste, Marko fragt gleich – danach Liste nur, wenn eine neue Frage dazugekommen ist
+      var r1=await run(gg,gg.opts[0]); if (r1==='bye' || moved()) return;
+      var g2=ivGroups(avail()).find(function(x){ return x.label===gg.label && !x.bye; });
+      if (g2 && g2.opts.some(function(o){ return !ivAsked(o); })){ shown[gg.label]=[gg.opts[0].t]; cur=gg.label; }
+      continue; }
+    cur=gg.label; }
+}
+E.ivWant=function(t){ var d=E.dlg; if (!d||!d.iv) return false; var hit=d.iv.all.find(function(x){ return x.t.indexOf(t)>=0; }); if (!hit) return false;
+  E.__ivWant=hit.t; var dd=E.dlg; E.dlg=null; E.lastDlgTop=dd.top||0; dd.res({id:'__want',t:'',silent:true,noGray:true}); return true; };
 function topicLabel(id){ var n=M.NOTES[id]; return n?(n.s||n.t):id; }
 function topicQ(id){ var t=topicLabel(id); return /^[„"»]/.test(t)?t:'„'+t+'“'; }   // Zitat-Notizen haben ihre Anführungszeichen schon
 async function askTopics(o){ var npc=(E.conv&&E.conv.npc)||room.id; E.topicKeep=E.topicKeep||{};
@@ -453,7 +526,7 @@ async function askTopics(o){ var npc=(E.conv&&E.conv.npc)||room.id; E.topicKeep=
   if (!topics.length){ var nid=await pickNote(o.askTitle); return nid?await o.ask(API,nid):undefined; }
   var rows=topics.map(function(id){ return {t:topicQ(id),id:id,silent:true,sk:'topic:'+npc+':'+id}; });
   rows.push({t:'Etwas anderes aus dem Notizbuch …',id:'__nb',silent:true,noGray:true}); rows.push({t:'Zurück',id:null,silent:true,bye:true,noGray:true});
-  var nid2=await choose(rows,{title:'Wonach fragen?',keep:E.topicKeep[npc]}); if (nid2===null || nid2===undefined) return;
+  var nid2=await choose(rows,{title:ivName(npc)||'Wonach fragen?',style:'topics',keep:E.topicKeep[npc]}); if (nid2===null || nid2===undefined) return;   // Notizbuchseite wie im Interview (06_ui.js drawNotebook)
   var k=rows.findIndex(function(x){ return x.id===nid2; }); E.topicKeep[npc]={t:rows[k].t,top:E.lastDlgTop||0};
   if (nid2==='__nb'){ if (E.__qaPick){ nid2=E.__qaPick; E.__qaPick=null; } else { nid2=await pickNote(o.askTitle); if (!nid2) return; } }
   // ausgeschriebene Frage: nur wenn die Antwort ein fertiger Satz ist (Antwort-Funktionen stellen ihre Frage selbst)
@@ -785,7 +858,7 @@ M.TA={
   act:function(verb,id,item){ if (E.overlay && E.overlay.kind==='map' && /^loc2?_/.test(id)){ M.mapGo(id.replace(/^loc2?_/,'')); return; } var hs=id==='_mala'?MALA_HS:(id==='_marko'?MARKO_HS:room.byId[id]); if (!hs) throw new Error('kein Hotspot '+id+' in '+room.id); E.pop=null; doVerb(verb,hs,item); },
   exit:function(id){ var hs=room.byId[id]; if (!hs) throw new Error('kein Ausgang '+id); E.pop=null; doVerb(hs.gexit&&GS.active==='mala'?'pass':'walk',hs); },
   item:function(verb,id,other){ doItem(verb,id,other); },
-  choose:function(sub){ if (!E.dlg) throw new Error('keine Auswahl offen'); var i=E.dlg.opts.findIndex(function(o){ return o.t.indexOf(sub)>=0; }); if (i<0) throw new Error('Option nicht gefunden: '+sub+' | '+E.dlg.opts.map(function(o){ return o.t; }).join(' / ')); E.chooseDone(i); },
+  choose:function(sub){ if (!E.dlg) throw new Error('keine Auswahl offen'); var i=E.dlg.opts.findIndex(function(o){ return o.t.indexOf(sub)>=0; }); if (i<0 && E.ivWant && E.ivWant(sub)) return; if (i<0) throw new Error('Option nicht gefunden: '+sub+' | '+E.dlg.opts.map(function(o){ return o.t; }).join(' / ')); E.chooseDone(i); },
   pickNote:function(id){ if (E.dlg){ var k=E.dlg.opts.findIndex(function(o){ return o.id===id; }), kn=E.dlg.opts.findIndex(function(o){ return o.id==='__nb'; });
       if (k<0 && kn>=0 && id){ var al0=E.nbAll?E.nbAll(true):GS.notes; if (al0.indexOf(id)<0) throw new Error('Notiz steht im Notizbuch nicht zur Wahl: '+id); E.__qaPick=id; E.chooseDone(kn); return; }
       if (k<0 && kn>=0 && !id){ E.chooseDone(E.dlg.opts.length-1); return; }

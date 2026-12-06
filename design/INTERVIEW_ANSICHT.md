@@ -1,0 +1,100 @@
+# Interview-Ansicht: Themen, Fragen, Sprechen und Zuhören
+
+Stand: 6. Dezember 2026. Vorbild ist das Gespräch im Lieferwagen aus dem zweiten Vergleichsclip
+(„Kathy Rain“, 0:24–3:57). Übertragen auf Marko und Mala, in Kohle und Tusche, ohne große Flächen
+in Ocker. Beispiel im Spiel: Hajra in der Pension in Kovači (Kapitel 2).
+
+Bilder: `design/interview/`.
+Aufnahmen aus dem spielbaren Build: `design/interview/aufnahme_desktop.mp4` (Maus) und
+`design/interview/aufnahme_telefon.mp4` (Telefon quer, Fingertipps). Telefon und Tablet sind nur
+im Browser emuliert, nicht auf echten Geräten geprüft.
+
+## Was der Clip zeigt (Bild für Bild 1:31–1:38)
+
+| Zeit | Im Clip | Bei uns |
+|---|---|---|
+| 0:31 | Notizbuch mit kurzen Themen (Personen, Orte) | Notizbuchseite mit kurzen Namen in zwei Spalten |
+| 1:32 | beide Gesichter oben in den Ecken, kompaktes Feld unten mit drei Fragen und „Return“ | genauso: Marko oben links, das Gegenüber oben rechts, Feld mit Rauten und „Zurück“ |
+| 1:34 | das Feld blendet aus, die Frage steht oben neben Kathys Gesicht | Feld blendet in 0,2 s aus, Markos Frage steht im Streifen neben seinem Brustbild |
+| 1:37 | die Zeugin antwortet, ihr Gesicht rechts | Hajras Antwort rechts, Markos Gesicht verschwindet solange |
+| 1:50–2:30 | eine lange Erklärung in mehreren Abschnitten, das Gesicht bleibt stehen | lange Antworten werden an Satzgrenzen geteilt, höchstens drei Zeilen je Abschnitt |
+| 2:44 | nach einer Enthüllung steht eine neue Frage in der Liste | „Wie ist sie gestorben?“ erscheint unter „Wie war meine Großmutter?“, Raute in Bernstein |
+| 3:42 | eine erledigte Bitte ist weg | einmalige Bitten (Telefon, Schlüssel, Schülerkarte) verschwinden, die anderen behalten ihre Reihenfolge |
+| 3:57 | „Return“ führt zurück ins Notizbuch | „Zurück“ führt auf die Notizbuchseite, das Thema hat dort den Fokus |
+| 0:24–0:33 | „Have a seat, love.“, Kathy setzt sich | „Setz dich hin. Über Ruža redet man nicht im Stehen.“, Hajra stellt das Tablett ab, Marko setzt sich auf die Šamlica |
+
+## Die drei Ansichten
+
+**1. Thema wählen (Notizbuch).** Kurze deutsche Namen für das, was Marko schon kennt: Personen
+(Großmutter Ruža, Rade, Emina, Jakob Kabiljo, Professor Barać, Mačak), Orte (Sahat-kula, Kovači,
+Alipašino, Großmutters Haus), Dinge (Die Džezva, Telefon) und Spuren. Ein Thema steht erst da, wenn
+seine Bedingung erfüllt ist (dieselben `if` wie vorher: Notiz bekannt, Abschnitt, Gegenstand dabei).
+Darunter „Etwas anderes aus dem Notizbuch …“ und der Abschied. Ein Strich wie mit Bleistift vor jedem
+Namen, gedämpft, wenn alles darin gefragt ist; ein kleiner Punkt, wenn in einem schon besprochenen
+Thema etwas Neues wartet.
+
+**2. Frage wählen.** Hat ein Thema mehr als eine Frage, erscheint ein kompaktes Feld unten in der
+Mitte: so breit wie die längste Frage, linksbündig, vor jeder Zeile eine kleine Raute, „Zurück“ als
+letzte Zeile, etwas abgesetzt. Kein Kasten pro Antwort; der Fokus ist eine leicht hellere Zeile.
+Gefüllte Raute: noch nicht gefragt. Hohle, gedämpfte Raute: schon gefragt, bleibt wählbar.
+Raute in Bernstein: eben erst dazugekommen. Hat ein Thema nur eine Frage, gibt es keine Liste:
+Marko stellt sie sofort. Danach erscheint die Liste nur, wenn dadurch eine neue Frage aufgegangen
+ist, sonst geht es zurück ins Notizbuch.
+
+**3. Sprechen und Zuhören.** Die Seiten stehen für das ganze Gespräch fest: wer gespielt wird oben
+links, das Gegenüber oben rechts. Vorher richteten sie sich nach den Standorten und konnten mitten im
+Gespräch wechseln. Marko sagt genau den Wortlaut der gewählten Frage; ein kurzes Thema wird zu einem
+natürlichen Satz („Rade“ → „Rade sagt, er hat meine Großmutter gekannt.“). Lange Antworten laufen
+in Abschnitten von höchstens drei Zeilen, getrennt an Satzgrenzen; zwischen den Abschnitten steht nie
+eine Liste. Während gesprochen wird, bleibt die Leiste unten dunkel, statt bei jeder Zeile zwischen
+Inventar und Liste zu wechseln.
+
+## Inszenierung im Raum
+
+Beim ersten Gespräch über Ruža holt Hajra Marko an das Tischchen. Ihr Satz „Setz dich hin. Über Ruža
+redet man nicht im Stehen.“ beginnt, sie geht zum Tisch, stellt das Kupfertablett ab (die Džezva
+steht dann auf dem Tisch), Marko geht los und setzt sich auf eine niedrige Šamlica aus Nussholz,
+die neu neben dem Tischchen steht (ansehbar). Danach „So. Jetzt frag.“ und das Fragenfeld. Beide
+Figuren stehen dann rechts in der Bildmitte; das Feld liegt in der Leiste (Desktop) oder links
+daneben (Telefon), die Gesichter oben. Bei späteren Gesprächen reicht ein kurzes „Sjedi, sine.“
+Am Ende steht Marko wieder auf.
+
+## Folgefragen, Reihenfolge, Speichern
+
+- `key:'…'` kennzeichnet eine Auskunft: Sie bleibt wählbar und wird nach dem Fragen gedämpft.
+  `once:'…'` kennzeichnet eine Bitte: Sie verschwindet, sobald sie erfüllt ist.
+- Neue Fragen erscheinen an ihrer festen Stelle; die anderen behalten ihre Reihenfolge.
+- Was zählt, steht in `GS.seen` (gefragt, erledigt, letztes Thema) und übersteht Speichern und
+  Laden. Alte Spielstände: Wer „Wie war meine Großmutter?“ schon gefragt hatte, sieht die Frage
+  gedämpft und „Wie ist sie gestorben?“ direkt.
+- Neu geschrieben sind nur: die Themennamen, Markos Sätze zu den Notizbuch-Themen, die Frage
+  „Wie hat sie ihren Kaffee gekocht?“ (Hajra erklärt in vier Abschnitten, wie Ruža Kaffee kochte)
+  und die Sätze zum Hinsetzen. Alle anderen Antworten sind unverändert.
+
+## Telefon quer
+
+- Die längste vorhandene deutsche Frage (90 Zeichen, K4: „Frau Delić. Ist Lana am neunzehnten
+  April dreiundneunzig ohne Wasser nach Hause gekommen?“) und die längste Antwortzeile (114 Zeichen)
+  brechen um; jede Zeile ist als Ganzes tippbar (ein Tipp in die rechte untere Ecke der
+  zweizeiligen Zeile wählt sie), mindestens 44 CSS-Pixel hoch.
+- Passt die Liste nicht, scrollt sie im Feld; die Szene bleibt stehen.
+- Durchtipp-Schutz: Der Tipp, der Hajras letzten Satz beendet, wählt nie die Frage, die danach
+  unter demselben Finger erscheint. Geprüft, indem genau auf die Stelle der ersten Zeile getippt
+  wurde: Das Feld war offen, nichts gewählt, Marko hat nichts gesagt.
+- Das Feld liegt neben den Gesprächsfiguren, nicht über ihnen (geprüft mit den Bildschirmrechtecken
+  von Marko und Hajra).
+
+## Andere Gespräche
+
+Alle Gespräche mit einem Gegenüber bekommen die festen Seiten, das kompakte Feld mit Rauten, das
+Ausblenden und die Abschnitte bei langen Antworten. „Nach etwas aus dem Notizbuch fragen …“ zeigt
+bei allen Figuren die Notizbuchseite. Die Gliederung in Themen (`topic:'…'`) ist bisher nur bei
+Hajra geschrieben; andere Figuren lassen sich auf dieselbe Weise umstellen.
+
+## Prüfung
+
+- Durchläufe K1–K5 (VM): alle OK, keine JS-Fehler. Regression 42/42.
+- UI-Phasen 1–6: Ergebnisse im Abschnitt unten.
+- Eigene Prüfungen: Desktop-Ablauf, Telefon quer (Feld neben den Figuren, Durchtipp-Schutz,
+  längste Frage, Scrollen, ganze Zeile tippbar), Speichern und Laden (Folgefrage, gedämpfte Frage,
+  erledigte Bitte, Fokus im Notizbuch).
