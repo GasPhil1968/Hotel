@@ -58,9 +58,9 @@ async function sitScene(A){ var G=A.G, Dv=A.npc('davor'), Ln=A.npc('lena');
 async function talkDavorP(A){ var Dv=A.npc('davor'), G=A.G;
   if (F(G,'k3.s.initials')) return sitScene(A);
   await A.menuLoop(function(){ return [
-    {t:'Welcher Stein war es?',once:'pmd1',go:async function(A){ await Dv.say('Ich weiß es nicht mehr. Damals war alles größer. Und die Brücke war die alte.'); await A.wait(600); await Dv.say('Er hat da gestanden, wo man den Turm sieht. Mehr weiß ich nicht. Ich habe auf den Stein geschaut, nicht auf ihn.'); }},
-    {t:'Der flache Stein mit dem Quader darauf?',if:F(G,'k3.s.spot'),go:async function(A){ await Dv.say('Der? Auf dem Foto ist er flach. Und frei. Da liegt ein Brückenstein drauf.'); await A.wait(600); await Dv.say('Den haben die Taucher nach dem Krieg da hingelegt, nehme ich an. Zu kaputt zum Einbauen. Das kann er nicht sein. Oder?'); }},
-    {t:'Haben Sie Ihren Vater hier oft gesehen?',once:'pmd2',go:async function(A){ await Dv.say('Sonntags. Er hat Feigen in einer Tüte mitgebracht, und wir haben die Springer angesehen. Er hat gesagt: Wer springt, muss vorher wissen, wo er wieder hochkommt.'); }},
+    {t:'Welcher Stein war es?',topic:'Der Stein',once:'pmd1',go:async function(A){ await Dv.say('Ich weiß es nicht mehr. Damals war alles größer. Und die Brücke war die alte.'); await A.wait(600); await Dv.say('Er hat da gestanden, wo man den Turm sieht. Mehr weiß ich nicht. Ich habe auf den Stein geschaut, nicht auf ihn.'); }},
+    {t:'Der flache Stein mit dem Quader darauf?',topic:'Der Stein',if:F(G,'k3.s.spot'),go:async function(A){ await Dv.say('Der? Auf dem Foto ist er flach. Und frei. Da liegt ein Brückenstein drauf.'); await A.wait(600); await Dv.say('Den haben die Taucher nach dem Krieg da hingelegt, nehme ich an. Zu kaputt zum Einbauen. Das kann er nicht sein. Oder?'); }},
+    {t:'Haben Sie Ihren Vater hier oft gesehen?',topic:'Mate',once:'pmd2',go:async function(A){ await Dv.say('Sonntags. Er hat Feigen in einer Tüte mitgebracht, und wir haben die Springer angesehen. Er hat gesagt: Wer springt, muss vorher wissen, wo er wieder hochkommt.'); }},
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
 async function talkLenaP(A){ var Ln=A.npc('lena'), G=A.G;

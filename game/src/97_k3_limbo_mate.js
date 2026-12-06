@@ -36,10 +36,10 @@ async function announce(A){ var Mt=A.npc('mate'); if (A.S.given) return Mt.say('
 // ---------------------------------------------------------------- Gespräch in der Zwischenwelt
 async function talkM(A){ var Mt=A.npc('mate'); if (A.S.given) return Mt.say('Ich steige ein.');
   await A.menuLoop(function(){ return [
-    {t:'Was sehen Sie im Licht?',once:'lm1',go:async function(A){ await Mt.say('Einen Bahnsteig. Und einen Bus mit offener Tür. Und drinnen ist es warm, das sieht man an den Scheiben.'); }},
-    {t:'Haben Sie Angst?',once:'lm2',go:async function(A){ await Mt.say('Vor dem Fahren? Nein. Ich bin immer gefahren. Angst hatte ich vor dem Ankommen.'); }},
-    {t:'Soll ich Ihrem Sohn etwas sagen?',once:'lm3',go:async function(A){ await Mt.say('Er hat die Feigen eingepackt. Das reicht. Mehr muss man sich nicht sagen.'); }},
-    {t:'(Die Abfahrt ansagen.)',silent:true,go:async function(A){ await announce(A); if (A.S.given) return 'bye'; }},
+    {t:'Was sehen Sie im Licht?',topic:'Das Licht',once:'lm1',go:async function(A){ await Mt.say('Einen Bahnsteig. Und einen Bus mit offener Tür. Und drinnen ist es warm, das sieht man an den Scheiben.'); }},
+    {t:'Haben Sie Angst?',topic:'Mate',once:'lm2',go:async function(A){ await Mt.say('Vor dem Fahren? Nein. Ich bin immer gefahren. Angst hatte ich vor dem Ankommen.'); }},
+    {t:'Soll ich Ihrem Sohn etwas sagen?',topic:'Davor',once:'lm3',go:async function(A){ await Mt.say('Er hat die Feigen eingepackt. Das reicht. Mehr muss man sich nicht sagen.'); }},
+    {t:'(Die Abfahrt ansagen.)',topic:'Die Durchsage',silent:true,go:async function(A){ await announce(A); if (A.S.given) return 'bye'; }},
     {t:'(Schweigen.)',bye:true}
   ]; }); }
 // ---------------------------------------------------------------- Requisit (Bank mit Feigenkübel) und Geister-Hotspot ergänzen

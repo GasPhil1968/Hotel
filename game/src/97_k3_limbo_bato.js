@@ -38,9 +38,9 @@ async function pullRope(A){ var B=A.npc('bato'); if (A.S.given) return A.m('Das 
   await A.g('Ich bleibe hier. Am Rand.'); await A.wait(800); await A.g('Diesmal, weil ich es so will.'); await A.wait(1000); await A.g('Komm. Durch das Tor.'); }
 // ---------------------------------------------------------------- Gespräch in der Zwischenwelt
 async function talkB(A){ var B=A.npc('bato'); if (A.S.given) return B.say('Gleich bin ich drüben.'); await A.menuLoop(function(){ return [
-  {t:'Haben Sie Angst?',once:'lbt1',go:async function(A){ await B.say('Vor dem Wasser? Vierzig Jahre nicht.'); await A.wait(700); await B.say('Heute ein bisschen.'); }},
-  {t:'Was sehen Sie im Licht?',once:'lbt2',go:async function(A){ await B.say('Einen Anleger. Und niemanden, der läutet.'); await A.wait(600); await B.say('Gut so.'); }},
-  {t:'Soll ich Zlata etwas sagen?',once:'lbt3',go:async function(A){ await B.say('Sagen Sie ihr: Sie hatte recht. Ich hatte einen tiefen Schlaf.'); await A.wait(1000); await B.say('Nur in der einen Nacht nicht.'); }},
+  {t:'Haben Sie Angst?',topic:'Bato',once:'lbt1',go:async function(A){ await B.say('Vor dem Wasser? Vierzig Jahre nicht.'); await A.wait(700); await B.say('Heute ein bisschen.'); }},
+  {t:'Was sehen Sie im Licht?',topic:'Das Licht',once:'lbt2',go:async function(A){ await B.say('Einen Anleger. Und niemanden, der läutet.'); await A.wait(600); await B.say('Gut so.'); }},
+  {t:'Soll ich Zlata etwas sagen?',topic:'Zlata',once:'lbt3',go:async function(A){ await B.say('Sagen Sie ihr: Sie hatte recht. Ich hatte einen tiefen Schlaf.'); await A.wait(1000); await B.say('Nur in der einen Nacht nicht.'); }},
   {t:'(Schweigen.)',bye:true} ]; }); }
 // ---------------------------------------------------------------- Requisit und Geister-Hotspot ergänzen
 var prop=R.byId.prop;

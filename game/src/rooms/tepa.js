@@ -51,13 +51,13 @@ async function talkZlata(A){ var Z=A.npc('zlata'), G=A.G;
     if (G.malaOn){ await A.wait(500); await A.g('Marko.'); await A.wait(300); await A.g('Die Leine. Sie endet hier. An ihr.'); } }
   await A.menuLoop(function(){ return [
     // Kanon 11/2026: Marko kennt keinen Namen außer „Mala“ und dem L. aus dem Register in Split
-    {t:'Ich suche ein Mädchen aus Sarajevo. Im Register stand nur ein L.',once:'zl1',go:async function(A){ asked(A); await A.wait(700); await Z.say('Ne.'); await A.wait(500); await A.m('Nein. Einfach nein. Sie sieht mich dabei an, als wäre die Frage zu leicht.'); if (G.malaOn) await A.g('Sie lügt nicht. Ein L. kennt sie nicht.'); await warnLeaving(A); }},
-    {t:'Ich suche ein Mädchen. Siebzehn. Januar vierundneunzig.',once:'zl2',go:async function(A){ asked(A); await A.wait(900); await Z.say('Svaka majka traži dijete.'); await A.m('„Jede Mutter sucht ein Kind.“'); await A.wait(500); await Z.say('Jaja? Orasi?'); await A.m('Eier oder Walnüsse. Für sie ist das Gespräch zu Ende.');
+    {t:'Ich suche ein Mädchen aus Sarajevo. Im Register stand nur ein L.',topic:'Mala',once:'zl1',go:async function(A){ asked(A); await A.wait(700); await Z.say('Ne.'); await A.wait(500); await A.m('Nein. Einfach nein. Sie sieht mich dabei an, als wäre die Frage zu leicht.'); if (G.malaOn) await A.g('Sie lügt nicht. Ein L. kennt sie nicht.'); await warnLeaving(A); }},
+    {t:'Ich suche ein Mädchen. Siebzehn. Januar vierundneunzig.',topic:'Mala',once:'zl2',go:async function(A){ asked(A); await A.wait(900); await Z.say('Svaka majka traži dijete.'); await A.m('„Jede Mutter sucht ein Kind.“'); await A.wait(500); await Z.say('Jaja? Orasi?'); await A.m('Eier oder Walnüsse. Für sie ist das Gespräch zu Ende.');
         await warnLeaving(A); }},
-    {t:'Kannten Sie eine Mala?',silent:true,if:N(A,'l3_onetrail'),go:function(A){ return zlataMala(A,Z); }},
-    {t:'Was kosten die Eier?',once:'zl3',go:async function(A){ await Z.say('Deset jaja, tri marke. Domaća. Kokoši trče po dvorištu.'); await A.m('„Zehn Eier, drei Mark. Von hier. Die Hühner laufen im Hof herum.“ Als wäre das eine Auskunft über mich.'); }},
-    {t:'Woher kommen Sie?',once:'zl4',go:async function(A){ await Z.say('Odozdo. Niz rijeku.'); await A.m('„Von unten. Den Fluss hinunter.“'); if (G.malaOn){ await A.wait(400); await A.g('Flussab.'); } }},
-    {t:'Hladno, da.',once:'zl5',go:async function(A){ await Z.say('Za vas nije. Vi ste mladi.'); await A.m('„Für Sie nicht. Sie sind jung.“ Ich bin dreiunddreißig. Für sie ist das jung.'); }},
+    {t:'Kannten Sie eine Mala?',topic:'Mala',silent:true,if:N(A,'l3_onetrail'),go:function(A){ return zlataMala(A,Z); }},
+    {t:'Was kosten die Eier?',topic:'Die Eier',once:'zl3',go:async function(A){ await Z.say('Deset jaja, tri marke. Domaća. Kokoši trče po dvorištu.'); await A.m('„Zehn Eier, drei Mark. Von hier. Die Hühner laufen im Hof herum.“ Als wäre das eine Auskunft über mich.'); }},
+    {t:'Woher kommen Sie?',topic:'Die Eierfrau',once:'zl4',go:async function(A){ await Z.say('Odozdo. Niz rijeku.'); await A.m('„Von unten. Den Fluss hinunter.“'); if (G.malaOn){ await A.wait(400); await A.g('Flussab.'); } }},
+    {t:'Hladno, da.',topic:'Die Eierfrau',once:'zl5',go:async function(A){ await Z.say('Za vas nije. Vi ste mladi.'); await A.m('„Für Sie nicht. Sie sind jung.“ Ich bin dreiunddreißig. Für sie ist das jung.'); }},
     A.askOpt({ l3_onetrail:function(A){ return zlataMala(A,Z); },
       v3_mala:async function(A){ if (N(A,'l3_onetrail')) return zlataMala(A,Z); await Z.say('Ne razumijem.'); await A.m('„Ich verstehe nicht.“ Ich verstehe es selbst noch nicht ganz. Mala. Wer hat sie so genannt?'); },
       l3_ljerka_pic:async function(A){ if (N(A,'l3_onetrail')) return zlataMala(A,Z); await Z.say('Ne razumijem.'); await A.m('„Ich verstehe nicht.“ Ein Bild, unterschrieben mit einem Namen. Ich muss erst selbst verstehen, was der Name heißt.'); },
@@ -111,19 +111,19 @@ async function veraLetterStart(A,S){ var ok=await M.K3X.veraLetter(A); if (ok &&
 async function talkSusjeda(A){ var S=A.npc('susjeda'), G=A.G, p=G.phase;
   await A.menuLoop(function(){ var zg=gone(G), vk=veraKnown(A), canLetter=vk && G.flags['k3.x.veraAsked'] && (A.hasNote('v3_who')||A.hasNote('v3_message')) && !G.flags['k3.x.pismo'];
     return [
-    {t:'Wer ist die Frau mit den Eiern?',once:'sj1',if:p==='k3_d2',go:async function(A){ await S.say(zg?'Die mit den Eiern? Weg ist sie. Früher als sonst.':'Die mit den Eiern? Von unten, aus einem Dorf an der Biegung. Seit Jahren jeden Samstag.');
+    {t:'Wer ist die Frau mit den Eiern?',topic:'Die Eierfrau',once:'sj1',if:p==='k3_d2',go:async function(A){ await S.say(zg?'Die mit den Eiern? Weg ist sie. Früher als sonst.':'Die mit den Eiern? Von unten, aus einem Dorf an der Biegung. Seit Jahren jeden Samstag.');
         await S.say('Ihr Name? Den sagt sie selbst, wenn sie will. Sie will nie.'); }},
-    {t:'Wohin ist sie gegangen?',once:'sj2',if:p==='k3_d2'&&zg,go:async function(A){ await S.say('Nach Hause. Zum Bus. Sie hat nicht einmal ihren Kohl gekauft, den sie jeden Samstag bei mir kauft.'); await S.say('Das hat sie noch nie gemacht. In zehn Jahren nicht.');
+    {t:'Wohin ist sie gegangen?',topic:'Die Eierfrau',once:'sj2',if:p==='k3_d2'&&zg,go:async function(A){ await S.say('Nach Hause. Zum Bus. Sie hat nicht einmal ihren Kohl gekauft, den sie jeden Samstag bei mir kauft.'); await S.say('Das hat sie noch nie gemacht. In zehn Jahren nicht.');
         if (!I(A,'vaga') && !G.flags['k3.z.vaga']){ await A.wait(500); await veraScale(A,S); } }},
-    {t:'Die Eierfrau hat ihre Waage vergessen.',if:p==='k3_d2'&&zg&&!I(A,'vaga')&&!G.flags['k3.z.vaga']&&!!G.seen['dlg:sj2'],go:function(A){ return veraScale(A,S); }},
-    {t:'Kennt sie viele hier?',once:'sj3',if:p==='k3_d2'&&!zg,go:async function(A){ await S.say('Sie kennt alle und redet mit keinem. Nur mit mir. Über Hühner und das Wetter.'); await A.wait(300); await S.say('In letzter Zeit vergisst sie Sachen. Das Wechselgeld. Ob sie die Eier schon gezählt hat.'); }},
-    {t:'Sie sind Vera Rajić? Vlados Schwester?',if:!vk&&(A.hasNote('v3_blatt')||A.hasNote('v3_where')||G.flags['k3.v.known']),go:function(A){ return veraIntro(A,S); }},
-    {t:'Ihr Bruder. Im Januar vierundneunzig.',if:vk&&!A.hasNote('v3_bed'),go:function(A){ return veraBed(A,S); }},
-    {t:'Kata braucht das Werkspapier vom Lastwagen.',if:vk&&A.hasNote('v3_blatt')&&!G.flags['k3.x.pismo'],go:function(A){ return veraPaper(A,S); }},
-    canLetter?(function(){ var o=M.k3AskOpt?M.k3AskOpt(A,'vera'):null; if (o) o.silent=true; return o; })():null,
-    {t:'Dann schreiben Sie ihm. Ich übersetze.',if:canLetter,go:async function(A){ var ok=await veraLetterStart(A,S); if (ok) return 'bye'; }},
-    {t:'Was kostet der Kohl?',once:'sj4',go:async function(A){ await S.say('Eine Mark der Kopf. Für Sie zwei, Sie sind nicht von hier.'); await A.m('Ich bin aus Sarajevo.'); await S.say('Sag ich doch.'); }},
-    {t:'Ist morgen auch Markt?',once:'sj5',if:p==='k3_d2',go:async function(A){ await S.say('Morgen ist Sonntag. Da sind nur wir, die nicht wissen, was man sonntags sonst macht.'); }},
+    {t:'Die Eierfrau hat ihre Waage vergessen.',topic:'Die Eierfrau',if:p==='k3_d2'&&zg&&!I(A,'vaga')&&!G.flags['k3.z.vaga']&&!!G.seen['dlg:sj2'],go:function(A){ return veraScale(A,S); }},
+    {t:'Kennt sie viele hier?',topic:'Die Eierfrau',once:'sj3',if:p==='k3_d2'&&!zg,go:async function(A){ await S.say('Sie kennt alle und redet mit keinem. Nur mit mir. Über Hühner und das Wetter.'); await A.wait(300); await S.say('In letzter Zeit vergisst sie Sachen. Das Wechselgeld. Ob sie die Eier schon gezählt hat.'); }},
+    {t:'Sie sind Vera Rajić? Vlados Schwester?',topic:'Vera',if:!vk&&(A.hasNote('v3_blatt')||A.hasNote('v3_where')||G.flags['k3.v.known']),go:function(A){ return veraIntro(A,S); }},
+    {t:'Ihr Bruder. Im Januar vierundneunzig.',topic:'Vlado',if:vk&&!A.hasNote('v3_bed'),go:function(A){ return veraBed(A,S); }},
+    {t:'Kata braucht das Werkspapier vom Lastwagen.',topic:'Der Typenschein',if:vk&&A.hasNote('v3_blatt')&&!G.flags['k3.x.pismo'],go:function(A){ return veraPaper(A,S); }},
+    canLetter?(function(){ var o=M.k3AskOpt?M.k3AskOpt(A,'vera'):null; if (o){ o.silent=true; o.topic='Der Brief'; } return o; })():null,
+    {t:'Dann schreiben Sie ihm. Ich übersetze.',topic:'Der Brief',if:canLetter,go:async function(A){ var ok=await veraLetterStart(A,S); if (ok) return 'bye'; }},
+    {t:'Was kostet der Kohl?',topic:'Der Markt',once:'sj4',go:async function(A){ await S.say('Eine Mark der Kopf. Für Sie zwei, Sie sind nicht von hier.'); await A.m('Ich bin aus Sarajevo.'); await S.say('Sag ich doch.'); }},
+    {t:'Ist morgen auch Markt?',topic:'Der Markt',once:'sj5',if:p==='k3_d2',go:async function(A){ await S.say('Morgen ist Sonntag. Da sind nur wir, die nicht wissen, was man sonntags sonst macht.'); }},
     A.askOpt({ l3_tepa:'Samstags kommen sie aus den Dörfern, ja. Mit Eiern, Käse, Honig. Und mit Neuigkeiten, die schon eine Woche alt sind.', l3_eggwoman:'Ein Ei ist ihr runtergefallen? Ihr fällt nie ein Ei runter. Was haben Sie zu ihr gesagt?',
       l3_person:'Ein Mensch? Hier sind viele Menschen, Herr. Aber nur einer hat Kohl.', p3_munich:'München? Mein Schwiegersohn. Er kommt im August und sagt, hier ist alles zu teuer.',
       v3_blatt:function(A){ return vk?veraPaper(A,S):veraIntro(A,S); }, v3_where:function(A){ return vk?S.say('Rajić, ja. Das ist mein Bruder. War. Ist.'):veraIntro(A,S); },

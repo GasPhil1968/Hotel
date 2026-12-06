@@ -94,17 +94,17 @@ async function sunJela(A){ var G=A.G, J=A.npc('jela'); if (F(G,'k3.b.jela')||F(G
 // ---------------------------------------------------------------- Jela
 async function talkJela(A){ var J=A.npc('jela'), G=A.G;
   await A.menuLoop(function(){ return [
-    {t:'Sie waren lange seine Nachbarin?',once:'je1',go:async function(A){ await J.say('Trideset godina. Ja sam mu kuhala kad je bio bolestan, on mi je popravljao krov.'); await A.m('Dreißig Jahre. Sie hat für ihn gekocht, wenn er krank war. Er hat ihr das Dach geflickt.'); await J.say('Krov još uvik curi.'); await A.m('Das Dach tropft immer noch.'); }},
-    {t:'Wann ist er gestorben?',once:'je2',go:async function(A){ await J.say('U ožujku. Lani.'); await A.wait(600); await J.say('Hladno je bilo za ožujak.'); await A.m('Im März. Letztes Jahr. Es war kalt für März.'); A.setFlag('k3.b.when'); }},
-    {t:'Helfen Sie ihm mit den Feigen?',if:sun(G)&&!A.flag('k3.b.invite'),go:async function(A){ await J.say('Neću.'); await A.wait(500); await J.say('Neka on. Ako ga je briga.'); await A.m('Nein. Er soll. Wenn es ihn kümmert.'); }},
-    {t:'Zeigen Sie ihm, wie man die Feigen einpackt?',if:sun(G)&&A.flag('k3.b.invite')&&!A.flag('k3.b.figs'),go:async function(A){ if (R2(G)){ await figsTarp(A); if (A.flag('k3.b.figs')) return 'bye'; return; } await figs(A); return 'bye'; }},
-    {t:'Lena wollte die Brücke sehen, sagt sie. Davor nicht.',if:sat(G)&&A.flag('k3.b.jela')&&!A.flag('k3.s.trip'),go:async function(A){ await J.say('Mala pita za most. Otac neće.'); await A.m('Die Kleine fragt nach der Brücke. Der Vater will nicht.'); await A.wait(500); await J.say('Šta ti misliš?'); await A.m('Was ich denke, fragt sie.');
+    {t:'Sie waren lange seine Nachbarin?',topic:'Mate',once:'je1',go:async function(A){ await J.say('Trideset godina. Ja sam mu kuhala kad je bio bolestan, on mi je popravljao krov.'); await A.m('Dreißig Jahre. Sie hat für ihn gekocht, wenn er krank war. Er hat ihr das Dach geflickt.'); await J.say('Krov još uvik curi.'); await A.m('Das Dach tropft immer noch.'); }},
+    {t:'Wann ist er gestorben?',topic:'Mate',once:'je2',go:async function(A){ await J.say('U ožujku. Lani.'); await A.wait(600); await J.say('Hladno je bilo za ožujak.'); await A.m('Im März. Letztes Jahr. Es war kalt für März.'); A.setFlag('k3.b.when'); }},
+    {t:'Helfen Sie ihm mit den Feigen?',topic:'Die Feigen',if:sun(G)&&!A.flag('k3.b.invite'),go:async function(A){ await J.say('Neću.'); await A.wait(500); await J.say('Neka on. Ako ga je briga.'); await A.m('Nein. Er soll. Wenn es ihn kümmert.'); }},
+    {t:'Zeigen Sie ihm, wie man die Feigen einpackt?',topic:'Die Feigen',if:sun(G)&&A.flag('k3.b.invite')&&!A.flag('k3.b.figs'),go:async function(A){ if (R2(G)){ await figsTarp(A); if (A.flag('k3.b.figs')) return 'bye'; return; } await figs(A); return 'bye'; }},
+    {t:'Lena wollte die Brücke sehen, sagt sie. Davor nicht.',topic:'Lena',if:sat(G)&&A.flag('k3.b.jela')&&!A.flag('k3.s.trip'),go:async function(A){ await J.say('Mala pita za most. Otac neće.'); await A.m('Die Kleine fragt nach der Brücke. Der Vater will nicht.'); await A.wait(500); await J.say('Šta ti misliš?'); await A.m('Was ich denke, fragt sie.');
         var c=await A.choose([{t:'Das Kind muss die Brücke sehen.',id:'yes'},{t:'Das ist Davors Sache.',id:'no'}],{title:'Jela'});
         if (c==='no'){ await J.say('Sve je njegova stvar. Zato ništa ne biva.'); await A.m('Alles ist seine Sache, sagt sie. Darum wird nichts.'); return; }
         await J.say('Tako i ja.'); await A.wait(500); await J.say('Dijete mora vidjeti most. Idu poslijepodne. Rekla sam mu.'); await A.m('Das Kind muss die Brücke sehen. Sie gehen am Nachmittag. Sie hat es ihm gesagt.');
         await A.wait(600); await A.narrate('Sie sagt es so, wie man sagt, dass es morgen regnet. Davor wird gehen. Das weiß ich jetzt auch.'); A.setFlag('k3.s.trip');
         if (G.malaOn && A.malaHere()){ await A.wait(600); await A.g('Sie schickt ihn. Wie seine Mutter.'); await A.m('Er geht. Wie ein Sohn.'); } }},
-    {t:'Haben Sie Mate noch gesehen? Am Ende?',once:'je3',if:A.flag('k3.b.jela')||A.flag('k3.b.jelaSun'),go:async function(A){ await J.say('Do zadnjeg dana je stajo na kapiji. S termosicom. Govorio je: danas će.'); await A.m('Bis zum letzten Tag stand er am Tor. Mit der Thermoskanne. Er hat gesagt: Heute kommt er.'); }},
+    {t:'Haben Sie Mate noch gesehen? Am Ende?',topic:'Mate',once:'je3',if:A.flag('k3.b.jela')||A.flag('k3.b.jelaSun'),go:async function(A){ await J.say('Do zadnjeg dana je stajo na kapiji. S termosicom. Govorio je: danas će.'); await A.m('Bis zum letzten Tag stand er am Tor. Mit der Thermoskanne. Er hat gesagt: Heute kommt er.'); }},
     A.askOpt({
       b3_invite:async function(A){ await J.say('Pozivnica?'); await A.wait(700); await J.say('Mate nikad nije znao reć: dođi. Znao je reć: smokve su rodile.'); await A.m('Mate konnte nie „komm“ sagen. Er konnte sagen: Die Feigen haben getragen.'); },
       b3_letters:async function(A){ await J.say('Svake godine je pisao. Ja sam mu nosila na poštu.'); await A.m('Jedes Jahr hat er geschrieben. Sie hat die Briefe zur Post gebracht.'); },
@@ -255,11 +255,11 @@ async function talkMate(A){ var Mt=A.npc('mate'), G=A.G;
   if (A.flag('k3.b.keyFree')) return Mt.say(A.cycle('mzF',['Ich bin ganz leicht. Ist das so, wenn man fährt?','Sagen Sie dem Mädchen, sie soll den Schlüssel nicht verlieren. Einen zweiten gibt es nicht.']));
   if (A.flag('k3.b.dead')) return Mt.say(A.cycle('mzD',['Ich bin nicht mehr da. Und trotzdem stehe ich hier.','Die Feigen. Heute Nacht kommt Frost.']));
   await A.menuLoop(function(){ var son=A.flag('k3.b.son'); return [
-    {t:'Auf wen warten Sie?',once:'mz1',if:!son,go:async function(A){ await Mt.say('Auf Davor. Gestern kam er nicht. Der Bus hatte Verspätung, und er war nicht drin.'); await A.wait(500); await Mt.say('Heute bestimmt.'); }},
-    {t:'Ihr Sohn ist im Haus.',once:'mz2',if:!son,go:async function(A){ Mt.agitate(1800); await Mt.say('Im Haus?'); await A.wait(600); await Mt.say('Im Haus ist ein grauer Mann aus München. Der will das Haus sehen. Jela hat ihm aufgemacht. Jela macht jedem auf.'); }},
-    {t:'Die Feigen sind nicht eingepackt.',once:'mz3',if:!A.flag('k3.b.figs'),go:async function(A){ await Mt.say('Das macht Davor. Er hat es als Kind so gern gemacht. Die Jute, die Schnur.'); await A.wait(500); await Mt.say('Ich lasse sie ihm.'); }},
-    {t:'Er ist da. Davor.',once:'mz4',if:son,go:async function(A){ await Mt.say('Davor ist da.'); await A.wait(700); await Mt.say('Und ich stehe am Tor und warte. Wie ein Dummkopf. Auf einen, der schon da ist.'); }},
-    {t:'Herr Zelenika. Sie sind …',go:async function(A){ await Mt.say(A.cycle('mzDead',['Was? Der Hund bellt so laut.','Was? Da kommt ein Bus. Nein. Der fährt vorbei.'])); }},
+    {t:'Auf wen warten Sie?',topic:'Mate',once:'mz1',if:!son,go:async function(A){ await Mt.say('Auf Davor. Gestern kam er nicht. Der Bus hatte Verspätung, und er war nicht drin.'); await A.wait(500); await Mt.say('Heute bestimmt.'); }},
+    {t:'Ihr Sohn ist im Haus.',topic:'Davor',once:'mz2',if:!son,go:async function(A){ Mt.agitate(1800); await Mt.say('Im Haus?'); await A.wait(600); await Mt.say('Im Haus ist ein grauer Mann aus München. Der will das Haus sehen. Jela hat ihm aufgemacht. Jela macht jedem auf.'); }},
+    {t:'Die Feigen sind nicht eingepackt.',topic:'Die Feigen',once:'mz3',if:!A.flag('k3.b.figs'),go:async function(A){ await Mt.say('Das macht Davor. Er hat es als Kind so gern gemacht. Die Jute, die Schnur.'); await A.wait(500); await Mt.say('Ich lasse sie ihm.'); }},
+    {t:'Er ist da. Davor.',topic:'Davor',once:'mz4',if:son,go:async function(A){ await Mt.say('Davor ist da.'); await A.wait(700); await Mt.say('Und ich stehe am Tor und warte. Wie ein Dummkopf. Auf einen, der schon da ist.'); }},
+    {t:'Herr Zelenika. Sie sind …',topic:'Mate',go:async function(A){ await Mt.say(A.cycle('mzDead',['Was? Der Hund bellt so laut.','Was? Da kommt ein Bus. Nein. Der fährt vorbei.'])); }},
     A.askOpt({
       b3_invite:async function(A){ Mt.agitate(1600); await Mt.say('Eine Einladung?'); await A.wait(600); await Mt.say('Ich habe nur gefragt, wann sie kommen. Mehr nicht. Man drängt keinen.'); },
       b3_letters:'Die Briefe. Hat er sie gelesen? Er hat nie geantwortet. Doch. Zweimal.',
@@ -278,8 +278,8 @@ async function talkMateG(A){ var Mt=A.npc('mate');
   if (A.flag('k3.b.keyLena') && !A.flag('k3.b.limbo')) return Mt.say('Fährt jetzt einer, Mädchen?');
   if (A.flag('k3.b.dead')) return Mt.say('Du hast es gewusst, Mädchen. Die ganze Zeit.');
   await A.menuLoop(function(){ return [
-    {t:'Er ist da, Mate. Ihr Sohn.',once:'mzg1',go:async function(A){ await Mt.say('Mädchen. Du redest wie Jela.'); await A.wait(500); await Mt.say('Jela sagt auch immer: Er ist da. Und dann ist er nicht da.'); }},
-    {t:'Woran halten Sie sich fest?',once:'mzg2',go:async function(A){ await Mt.say('An meinem Schlüssel.'); await A.wait(600); await Mt.say('Den bekommt der Kleinste. Wenn er kommt.'); }},
+    {t:'Er ist da, Mate. Ihr Sohn.',topic:'Davor',once:'mzg1',go:async function(A){ await Mt.say('Mädchen. Du redest wie Jela.'); await A.wait(500); await Mt.say('Jela sagt auch immer: Er ist da. Und dann ist er nicht da.'); }},
+    {t:'Woran halten Sie sich fest?',topic:'Der Schlüssel',once:'mzg2',go:async function(A){ await Mt.say('An meinem Schlüssel.'); await A.wait(600); await Mt.say('Den bekommt der Kleinste. Wenn er kommt.'); }},
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
 // ---------------------------------------------------------------- Ausbau N3: Mates Mappe an Davor
@@ -297,14 +297,14 @@ async function folderToDavor(A){ var G=A.G, Dv=A.npc('davor'), J=A.npc('jela'), 
 async function talkLena(A){ var Ln=A.npc('lena'), G=A.G;
   if (sat(G)) return Ln.say('Was ist Pita?');
   await A.menuLoop(function(){ return [
-    {t:'Zeig ihm die beiden Fotos. Das alte und deins.',if:R2(G)&&A.flag('k3.s.photo')&&A.flag('k3.b.invite')&&!A.flag('k3.b.doubt'),go:async function(A){ await photosToMate(A); }},
-    {t:'Du wolltest deinem Großvater etwas sagen.',if:A.flag('k3.b.invite')&&!A.flag('k3.b.son'),go:async function(A){ await lenaSentence(A); if (A.flag('k3.b.son')) return 'bye'; }},
-    {t:'Stell dich ans Tor. Halt die Hand auf.',if:A.flag('k3.b.son')&&!A.flag('k3.b.dead'),go:async function(A){ await keyGate(A); return 'bye'; }},
-    {t:'Zdravkos Café am Westbusbahnhof. Da hat er gewartet. Jeden Samstag.',if:A.flag('k3.b.dead')&&!A.flag('k3.s.lenaCafe')&&!A.flag('k3.b.folder')&&(A.hasNote('b3_dida')||A.hasNote('b3_hum')||A.hasNote('b3_zdravko')||A.hasNote('b3_folder')),go:async function(A){ var Dv=A.npc('davor'); await Ln.say('Im Café? Wo wir angekommen sind?'); await A.wait(500); await Ln.say('Zeigst du es mir? Wo er gesessen hat?');
+    {t:'Zeig ihm die beiden Fotos. Das alte und deins.',topic:'Der Stein',if:R2(G)&&A.flag('k3.s.photo')&&A.flag('k3.b.invite')&&!A.flag('k3.b.doubt'),go:async function(A){ await photosToMate(A); }},
+    {t:'Du wolltest deinem Großvater etwas sagen.',topic:'Mate',if:A.flag('k3.b.invite')&&!A.flag('k3.b.son'),go:async function(A){ await lenaSentence(A); if (A.flag('k3.b.son')) return 'bye'; }},
+    {t:'Stell dich ans Tor. Halt die Hand auf.',topic:'Der Schlüssel',if:A.flag('k3.b.son')&&!A.flag('k3.b.dead'),go:async function(A){ await keyGate(A); return 'bye'; }},
+    {t:'Zdravkos Café am Westbusbahnhof. Da hat er gewartet. Jeden Samstag.',topic:'Zdravkos Café',if:A.flag('k3.b.dead')&&!A.flag('k3.s.lenaCafe')&&!A.flag('k3.b.folder')&&(A.hasNote('b3_dida')||A.hasNote('b3_hum')||A.hasNote('b3_zdravko')||A.hasNote('b3_folder')),go:async function(A){ var Dv=A.npc('davor'); await Ln.say('Im Café? Wo wir angekommen sind?'); await A.wait(500); await Ln.say('Zeigst du es mir? Wo er gesessen hat?');
         await A.wait(700); await Ln.say('Papa! Ich geh mit Marko zum Bahnhof. Zum Café.'); await A.wait(900); await Dv.say('Geh.'); await A.wait(600); await Dv.say('Ich komme nach.'); await A.wait(800); await A.narrate('Er kommt nicht nach. Das wissen wir beide.');
         A.setFlag('k3.s.lenaCafe'); await Ln.say('Ich bin dann da. Beim Fenstertisch. Jela sagt, da hat er gesessen.'); if (Ln.actor){ Ln.idle(null); var ex=M.stand('zelenika','exit')||[20,122,'L']; var w=Ln.walk(ex[0],ex[1]); await A.wait(900); Ln.actor.fadeOut=A.gt; await w; } A.rebuild(); return 'bye'; }},
-    {t:'Wie ist es hier für dich?',once:'ln1',go:async function(A){ await Ln.say('Voll komisch. Aber schön komisch.'); await A.wait(400); await Ln.say('Alle reden so laut. Und keiner ist sauer, obwohl es so klingt.'); }},
-    {t:'Kanntest du deinen Opa?',once:'ln2',go:async function(A){ await Ln.say('Von Postkarten. Ich hab ihm jedes Jahr eine geschrieben. Mit Schulfoto. Papa hat gesagt, das freut ihn.'); await A.wait(600); await Ln.say('Er hat nie zurückgeschrieben. Also, an mich. An Papa schon.'); }},
+    {t:'Wie ist es hier für dich?',topic:'Lena',once:'ln1',go:async function(A){ await Ln.say('Voll komisch. Aber schön komisch.'); await A.wait(400); await Ln.say('Alle reden so laut. Und keiner ist sauer, obwohl es so klingt.'); }},
+    {t:'Kanntest du deinen Opa?',topic:'Mate',once:'ln2',go:async function(A){ await Ln.say('Von Postkarten. Ich hab ihm jedes Jahr eine geschrieben. Mit Schulfoto. Papa hat gesagt, das freut ihn.'); await A.wait(600); await Ln.say('Er hat nie zurückgeschrieben. Also, an mich. An Papa schon.'); }},
     A.askOpt({
       b3_gate:'Den Schlüssel kriegt der Kleinste. Und ich war nie da. Voll unfair, oder?',
       b3_kidsroom:'Das Zimmer oben? Das ist für mich? Mit Ballons? Ich bin vierzehn.',
@@ -319,11 +319,11 @@ async function talkLena(A){ var Ln=A.npc('lena'), G=A.G;
 async function talkDavor(A){ var Dv=A.npc('davor'), G=A.G;
   if (sat(G)) return Dv.say('Morgen, wenn Sie wollen.');
   await A.menuLoop(function(){ return [
-    {t:'Wie war Ihr Vater?',once:'dv1',go:async function(A){ await Dv.say('Streng. Pünktlich. Er war immer zu früh, überall. Am Bahnhof, beim Zahnarzt, bei meiner Hochzeit.'); await A.wait(500); await Dv.say('Er hat mir das Schwimmen beigebracht. In Skela, an der Fähre. Ich bin gesprungen und habe gefroren, und er hat gelacht.'); }},
-    {t:'Und das Haus?',once:'dv2',if:!A.flag('k3.b.done')&&!A.flag('k3.b.noSale'),go:async function(A){ await Dv.say('Montag. Notar. Das war so ausgemacht.'); await A.wait(800); await Dv.say('Ich weiß nicht mehr, mit wem.'); }},
-    {t:'Der Notar morgen?',once:'dv2b',if:A.flag('k3.b.noSale'),go:async function(A){ await Dv.say('Ich rufe ihn an. Er wird fragen, warum. Ich werde sagen: Mein Vater hatte eine Fahrkarte.'); await A.wait(500); await Dv.say('Das versteht kein Notar. Das muss er auch nicht.'); }},
-    {t:'Ihre Hände.',once:'dv3',if:A.flag('k3.b.figs'),go:async function(A){ await Dv.say('Sie riechen nach Jute. Wie früher.'); }},
-    {t:'Im August?',once:'dv4',if:A.flag('k3.b.done'),go:async function(A){ await Dv.say('Im August. Wenn die Feigen reif sind. Jela will, dass wir sie essen, solange sie warm sind von der Sonne.'); }},
+    {t:'Wie war Ihr Vater?',topic:'Mate',once:'dv1',go:async function(A){ await Dv.say('Streng. Pünktlich. Er war immer zu früh, überall. Am Bahnhof, beim Zahnarzt, bei meiner Hochzeit.'); await A.wait(500); await Dv.say('Er hat mir das Schwimmen beigebracht. In Skela, an der Fähre. Ich bin gesprungen und habe gefroren, und er hat gelacht.'); }},
+    {t:'Und das Haus?',topic:'Die Zelenikas',once:'dv2',if:!A.flag('k3.b.done')&&!A.flag('k3.b.noSale'),go:async function(A){ await Dv.say('Montag. Notar. Das war so ausgemacht.'); await A.wait(800); await Dv.say('Ich weiß nicht mehr, mit wem.'); }},
+    {t:'Der Notar morgen?',topic:'Die Zelenikas',once:'dv2b',if:A.flag('k3.b.noSale'),go:async function(A){ await Dv.say('Ich rufe ihn an. Er wird fragen, warum. Ich werde sagen: Mein Vater hatte eine Fahrkarte.'); await A.wait(500); await Dv.say('Das versteht kein Notar. Das muss er auch nicht.'); }},
+    {t:'Ihre Hände.',topic:'Die Feigen',once:'dv3',if:A.flag('k3.b.figs'),go:async function(A){ await Dv.say('Sie riechen nach Jute. Wie früher.'); }},
+    {t:'Im August?',topic:'Die Zelenikas',once:'dv4',if:A.flag('k3.b.done'),go:async function(A){ await Dv.say('Im August. Wenn die Feigen reif sind. Jela will, dass wir sie essen, solange sie warm sind von der Sonne.'); }},
     A.askOpt({
       b3_dida:'Dida. So habe ich ihn genannt, als ich klein war. Später nicht mehr. Später habe ich Vater gesagt. Und dann gar nichts mehr.',
       b3_letters:'Die Briefe liegen drinnen. Ich habe sie alle gelesen. Jetzt anders.',

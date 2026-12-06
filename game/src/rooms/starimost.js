@@ -60,26 +60,26 @@ M.k3UseBridgehead=useBridgehead;
 async function talkDino(A){ var D=A.npc('dino'), G=A.G, p=G.phase;
   if (p==='k3_epi'){ if (A.first('dnEpi')){ await D.say('Training. Im November? Gerade im November. Wer im November springt, springt im Sommer schön.'); return; } return D.say(A.cycle('dnE',['Kalt. Das Wasser ist kälter als die Luft. Das ist gut für die Haut, sagt meine Oma.','Gleich. Ich springe gleich.'])); }
   await A.menuLoop(function(){ return [
-    {t:'(In der Landessprache weiterreden.)',silent:true,once:'dnNas',if:!A.flag('k3.dino.nas'),go:async function(A){ await A.m('Pričaj naški. Razumijem.'); await D.say('A, naš si.'); A.setFlag('k3.dino.nas'); await D.say('Warum sagst du das nicht gleich? Jetzt habe ich dir den Touristenpreis gesagt.'); }},
-    {t:'Erzähl mir von der Brücke.',if:!N(A,'p3_history'),go:async function(A){ await D.say('Die Brücke? Fast vierhundertfünfzig Jahre alt. Im November dreiundneunzig ist sie gefallen. Ins Wasser, Stein für Stein.');
+    {t:'(In der Landessprache weiterreden.)',topic:'Dino',silent:true,once:'dnNas',if:!A.flag('k3.dino.nas'),go:async function(A){ await A.m('Pričaj naški. Razumijem.'); await D.say('A, naš si.'); A.setFlag('k3.dino.nas'); await D.say('Warum sagst du das nicht gleich? Jetzt habe ich dir den Touristenpreis gesagt.'); }},
+    {t:'Erzähl mir von der Brücke.',topic:'Die Brücke',if:!N(A,'p3_history'),go:async function(A){ await D.say('Die Brücke? Fast vierhundertfünfzig Jahre alt. Im November dreiundneunzig ist sie gefallen. Ins Wasser, Stein für Stein.');
         await D.say('Danach hing eine Seilbrücke da, von spanischen Pionieren. Ich war fünf. Ich dachte, die Spanier haben die Brücke geklaut und eine aus Wäscheleinen dagelassen.');
         await D.say('Zweitausendvier haben sie sie wieder aufgebaut. Mit Steinen aus dem Fluss und neuen aus demselben Berg. Sie sieht aus wie vorher. Sagen die Alten. Ich kenne sie nur so.'); A.note('p3_history');
         await A.wait(300); await D.say('Und die Neretva ist im November ein Pferd, das dich nicht mag.'); }},
-    {t:'Stand die Brücke je im Wasser? Auf Pfeilern?',if:(N(A,'l3_mybridge')||A.flag('k3.p.objection'))&&!N(A,'l3_onearch'),go:async function(A){ await D.say('Stari most? Im Wasser?'); await D.say('Nie. Ein Bogen, von Fels zu Fels. Deshalb kann man ja springen.');
+    {t:'Stand die Brücke je im Wasser? Auf Pfeilern?',topic:'Die Brücke',if:(N(A,'l3_mybridge')||A.flag('k3.p.objection'))&&!N(A,'l3_onearch'),go:async function(A){ await D.say('Stari most? Im Wasser?'); await D.say('Nie. Ein Bogen, von Fels zu Fels. Deshalb kann man ja springen.');
         await D.say('Unter einem Pfeiler springt keiner zweimal.'); oneArch(A,'dino'); if (G.malaOn){ await A.wait(400); await A.g('Meine hatte Pfeiler. Drei.'); } }},
-    {t:'Springst du noch mal?',once:'dnJ2',if:!!A.flag('k3.s.dinoJump'),go:async function(A){ await D.say('Einmal am Tag. Sonst glauben die Touristen, das gibt es umsonst.'); await A.wait(300); await D.say('Und ich bin immer noch blau.'); }},
-    {t:'Springst du heute?',once:'dnJ',if:!A.flag('k3.s.dinoJump'),go:async function(A){ if (p==='k3_d1'){ await D.say('Bei Bura? Die drückt dich gegen den Bogen, bevor du unten bist. Heute springt keiner. Heute sitzt man im Café und lügt über den Sommer.'); return; }
+    {t:'Springst du noch mal?',topic:'Das Springen',once:'dnJ2',if:!!A.flag('k3.s.dinoJump'),go:async function(A){ await D.say('Einmal am Tag. Sonst glauben die Touristen, das gibt es umsonst.'); await A.wait(300); await D.say('Und ich bin immer noch blau.'); }},
+    {t:'Springst du heute?',topic:'Das Springen',once:'dnJ',if:!A.flag('k3.s.dinoJump'),go:async function(A){ if (p==='k3_d1'){ await D.say('Bei Bura? Die drückt dich gegen den Bogen, bevor du unten bist. Heute springt keiner. Heute sitzt man im Café und lügt über den Sommer.'); return; }
         await D.say('Bei dem Wasser? Im November? Für zwanzig Euro springe ich. Für zwanzig Touristen. Heute ist keiner da.'); if (!N(A,'p3_history')) await D.say('Die Neretva ist im November ein Pferd, das dich nicht mag.'); }},
-    {t:'Hast du nie Angst?',once:'dnF',go:async function(A){ await D.say('Jedes Mal.'); await A.wait(400); await D.say('Wenn ich keine habe, springe ich nicht. Dann stimmt was nicht. Mit mir oder mit dem Wasser.'); if (G.malaOn) await A.g('Er hat recht. Ich mag ihn.'); }},
-    {t:'Willst du hier weg?',once:'dnW',go:async function(A){ await D.say('Alle wollen weg. Ich auch. Nach Deutschland, Schreiner werden. Mein Cousin ist in Stuttgart und hat ein Auto.');
+    {t:'Hast du nie Angst?',topic:'Das Springen',once:'dnF',go:async function(A){ await D.say('Jedes Mal.'); await A.wait(400); await D.say('Wenn ich keine habe, springe ich nicht. Dann stimmt was nicht. Mit mir oder mit dem Wasser.'); if (G.malaOn) await A.g('Er hat recht. Ich mag ihn.'); }},
+    {t:'Willst du hier weg?',topic:'Dino',once:'dnW',go:async function(A){ await D.say('Alle wollen weg. Ich auch. Nach Deutschland, Schreiner werden. Mein Cousin ist in Stuttgart und hat ein Auto.');
         await D.say('Dann stehe ich im Frühling auf der Brüstung und denke: noch einen Sommer.'); }},
-    {t:'Wo ist im Januar vierundneunzig ein Mädchen ertrunken?',once:'dnD',if:!G.flags['k3.d1.skela'],go:async function(A){ await D.say('Vierundneunzig? Da war ich sechs.'); await A.wait(400); await D.say('Mein Opa sagt, damals hat der Fluss viele genommen. Er sagt nicht, wen. Er sagt nur: Der Fluss vergisst nichts, aber er erzählt auch nichts.'); }},
-    {t:'Kennst du eine alte Karte? Mit den Dörfern südlich der Stadt.',if:N(A,'l3_area')&&!N(A,'l3_oldmap'),go:async function(A){ await D.say('Eine alte? Bei Zdravko. Im Café am Westbusbahnhof.');
+    {t:'Wo ist im Januar vierundneunzig ein Mädchen ertrunken?',topic:'Malas Nacht',once:'dnD',if:!G.flags['k3.d1.skela'],go:async function(A){ await D.say('Vierundneunzig? Da war ich sechs.'); await A.wait(400); await D.say('Mein Opa sagt, damals hat der Fluss viele genommen. Er sagt nicht, wen. Er sagt nur: Der Fluss vergisst nichts, aber er erzählt auch nichts.'); }},
+    {t:'Kennst du eine alte Karte? Mit den Dörfern südlich der Stadt.',topic:'Die Peilung',if:N(A,'l3_area')&&!N(A,'l3_oldmap'),go:async function(A){ await D.say('Eine alte? Bei Zdravko. Im Café am Westbusbahnhof.');
         await D.say('Mein Opa hat da Karten gespielt, unter der Landkarte. Wenn er verloren hat, hat er gesagt, die Karte ist schuld, die hängt schief. Sie hängt wirklich schief.'); A.setFlag('k3.oldmap.told'); }},
-    {t:'Kennst du Skela?',if:!!G.map.skela&&!A.flag('k3.dino.ride'),go:async function(A){ await D.say('Skela? Unten an der Biegung. Da holen sie jedes Jahr Holz aus dem Fluss. Und anderes.');
+    {t:'Kennst du Skela?',topic:'Skela',if:!!G.map.skela&&!A.flag('k3.dino.ride'),go:async function(A){ await D.say('Skela? Unten an der Biegung. Da holen sie jedes Jahr Holz aus dem Fluss. Und anderes.');
         await D.say('Ich fahr dich hin, wenn du willst. Mit dem Roller. Für zehn Mark und eine Geschichte.'); await A.m('Was für eine Geschichte?'); await D.say('Eine wahre. Unterwegs. Ruf mich an, ich bin in zehn Minuten da.'); A.setFlag('k3.dino.ride'); }},
-    {t:'Die Australier wollen am Brückenkopf spielen.',if:aussiesAtBridge(G)&&!G.flags['k3.s.dinoOk'],go:function(A){ return dinoRule(A); }},
-    {t:'Was ist in der Hütte?',once:'dnH',go:async function(A){ await D.say('Der Klub. Handtücher, Fotos von allen, die je gesprungen sind, ein Ofen, der nicht zieht, und der Präsident.'); await D.say('Der Präsident schläft. Er hat dreiundsechzig gesprungen. Jetzt schläft er.'); }},
+    {t:'Die Australier wollen am Brückenkopf spielen.',topic:'Die Australier',if:aussiesAtBridge(G)&&!G.flags['k3.s.dinoOk'],go:function(A){ return dinoRule(A); }},
+    {t:'Was ist in der Hütte?',topic:'Die Hütte',once:'dnH',go:async function(A){ await D.say('Der Klub. Handtücher, Fotos von allen, die je gesprungen sind, ein Ofen, der nicht zieht, und der Präsident.'); await D.say('Der Präsident schläft. Er hat dreiundsechzig gesprungen. Jetzt schläft er.'); }},
     A.askOpt({ l3_mybridge:'Pfeiler im Wasser? Nicht hier. Unten in den Dörfern gab es solche. Holz oder Stein, und im Winter hat das Wasser sie geholt.', l3_onearch:'Sag ich doch. Ein Bogen. Mein Opa sagt, wer hier einen Pfeiler bauen wollte, wäre ausgelacht worden. Von der Neretva.',
       l3_down:'Flussab? Da ist nichts. Pappeln, Kies, Dörfer. Und irgendwann das Meer.', p3_munich:'München! Mein Cousin fährt samstags. Er bringt Bier und nimmt Ajvar mit. Das ist der Handel.',
       l3_skela:'Skela. Die Biegung. Da kommt alles an, was oben hineinfällt. Sagt man.', l3_current:'Hab ich dir doch erzählt. An der Biegung. Da holen sie es raus.' },'Da fragst du den Falschen. Ich weiß, wie man springt. Nicht viel mehr.'),
@@ -125,12 +125,12 @@ async function springerScene(A){ var G=A.G; if (A.flag('k3.p.springerSeen')) ret
   } finally { G.flags['mala.noSwitch']=false; } }
 async function springerTalk(A){ var G=A.G;
   await A.menuLoop(function(){ return [
-    {t:'(Klatschen.)',if:!A.flag('k3.p.springer'),silent:true,go:async function(A){ await A.face('R'); await A.anim('k3clap'); A.setFlag('k3.p.springer');
+    {t:'(Klatschen.)',topic:'Applaus',if:!A.flag('k3.p.springer'),silent:true,go:async function(A){ await A.face('R'); await A.anim('k3clap'); A.setFlag('k3.p.springer');
         await A.narrate('Sie klatscht. Kein Ton. Unten schlägt das Wasser an die Steine, und oben steht der Springer wieder auf der Brüstung, als hätte er es gehört.');
         await A.wait(500); await A.g('Er hat sich nicht umgedreht.'); await A.wait(400); await A.g('Aber er hat es gehört. Glaube ich.'); }},
-    {t:'Du springst schön.',once:'spr1',go:async function(A){ await A.wait(900); await A.g('Er sagt nichts. Er sagt nie etwas. Er sieht nur aufs Wasser, wie einer, der gleich losläuft.'); }},
-    {t:'Warum springst du?',once:'spr2',go:async function(A){ await A.wait(900); await A.g('Keine Antwort.'); await A.wait(400); await A.g('Vielleicht weil die Laternen angehen. Vielleicht ist das genug.'); }},
-    {t:'Hast du Angst?',once:'spr3',go:async function(A){ await A.wait(900); await A.g('Er breitet die Arme aus. Das ist auch eine Antwort.'); }},
+    {t:'Du springst schön.',topic:'Der Springer',once:'spr1',go:async function(A){ await A.wait(900); await A.g('Er sagt nichts. Er sagt nie etwas. Er sieht nur aufs Wasser, wie einer, der gleich losläuft.'); }},
+    {t:'Warum springst du?',topic:'Der Springer',once:'spr2',go:async function(A){ await A.wait(900); await A.g('Keine Antwort.'); await A.wait(400); await A.g('Vielleicht weil die Laternen angehen. Vielleicht ist das genug.'); }},
+    {t:'Hast du Angst?',topic:'Der Springer',once:'spr3',go:async function(A){ await A.wait(900); await A.g('Er breitet die Arme aus. Das ist auch eine Antwort.'); }},
     {t:'(Zusehen.)',bye:true,silent:true,go:async function(A){ await A.wait(1200); }}
   ]; }); }
 // ---------------------------------------------------------------- Dinos Sprung (animiert in rooms/art/starimost.js, M.K3JUMP)
@@ -209,11 +209,11 @@ async function perform(A){ var G=A.G, L=A.npc('aussie3'), Ln=A.npc('lena'), Dv=A
   await dinoJumpForLena(A); }
 async function talkAussiesBridge(A){ var J=A.npc('aussie1'), B=A.npc('aussie2'), L=A.npc('aussie3'), G=A.G;
   await A.menuLoop(function(){ return [
-    {t:'What are you doing here?',once:'ab1',go:async function(A){ await J.say('Busking! Bridge, tourists, hat on the ground. Bec’s idea.'); await B.say('Liam’s idea. I just said it out loud.'); await L.say('The guy in the jacket says we need a story first. We don’t have a story. We have a song.'); }},
-    {t:'Play it.',if:!G.flags['k3.s.perf'],go:async function(A){ await perform(A); }},
-    {t:'Do you want the words?',if:!G.flags['k3.s.words'],go:async function(A){ A.sfx('strum'); await L.say('You know it? The whole thing?'); await B.say('Write it down. Slowly.'); var ok=await M.K3X.songOrder(A); if (!ok) return;
+    {t:'What are you doing here?',topic:'Die Straßenmusik',once:'ab1',go:async function(A){ await J.say('Busking! Bridge, tourists, hat on the ground. Bec’s idea.'); await B.say('Liam’s idea. I just said it out loud.'); await L.say('The guy in the jacket says we need a story first. We don’t have a story. We have a song.'); }},
+    {t:'Play it.',topic:'Das Lied',if:!G.flags['k3.s.perf'],go:async function(A){ await perform(A); }},
+    {t:'Do you want the words?',topic:'Das Lied',if:!G.flags['k3.s.words'],go:async function(A){ A.sfx('strum'); await L.say('You know it? The whole thing?'); await B.say('Write it down. Slowly.'); var ok=await M.K3X.songOrder(A); if (!ok) return;
         await B.say('Water, lamb, gates, window, good evening, come tonight. Got it.'); if (G.flags['k3.s.perf']){ A.setFlag('k3.s.perf',false); await L.say('Let’s do it again. With the end this time.'); } }},
-    {t:'Play it again. With the end.',if:G.flags['k3.s.perf']&&G.flags['k3.s.words']&&!G.flags['k3.s.lenaVerse'],go:async function(A){ A.setFlag('k3.s.perf',false); await perform(A); }},
+    {t:'Play it again. With the end.',topic:'Das Lied',if:G.flags['k3.s.perf']&&G.flags['k3.s.words']&&!G.flags['k3.s.lenaVerse'],go:async function(A){ A.setFlag('k3.s.perf',false); await perform(A); }},
     {t:'See you.',bye:true,go:async function(A){ await J.say(A.cycle('abBye',['See ya!','Cheers, mate.'])); }}
   ]; }); }
 async function talkLenaBridge(A){ var Ln=A.npc('lena'), G=A.G;
@@ -222,10 +222,10 @@ async function talkLenaBridge(A){ var Ln=A.npc('lena'), G=A.G;
   return Ln.say(A.cycle('lb1',['Voll hoch. Springen die da echt runter?','Jela hat gesagt, ich muss die Brücke sehen. Papa wollte nicht. Jetzt steht er da und sagt nichts.'])); }
 async function talkDavorBridge(A){ var Dv=A.npc('davor'), G=A.G;
   await A.menuLoop(function(){ return [
-    {t:'Zeigen Sie mir das Foto. Ich suche mit.',if:R2(G)&&!G.flags['k3.s.photo']&&!A.has('foto_1965'),go:async function(A){ await photoAtBridge(A); return 'bye'; }},
-    {t:'Jela hat Sie hergeschickt.',once:'db1',go:async function(A){ await Dv.say('Jela schickt. Man geht.'); await A.wait(600); await Dv.say('Sie hat uns den Weg erklärt wie in eine andere Stadt. Für sie ist es eine.'); await A.wait(500); await Dv.say('Ich war seit zweiundneunzig nicht hier. Zu Fuß waren es zwanzig Minuten. Heute sind wir mit dem Taxi gefahren.'); }},
-    {t:'Wie ist es, wieder hier zu stehen?',once:'db2',go:async function(A){ await Dv.say('Ich habe sie im Fernsehen fallen sehen. In München, im Wohnheim. Alle haben geschrien.'); await A.wait(800); await Dv.say('Jetzt steht sie da, als wäre nichts. Das ist das Schlimme. Nicht, dass sie weg war.'); }},
-    {t:'Ihr Vater hat gesummt?',if:A.hasNote('b3_hum'),once:'db3',go:async function(A){ await Dv.say('Am Telefon. Einmal im Jahr, zu Weihnachten. Wenn keiner mehr wusste, was er sagen soll, hat er gesummt.'); await A.wait(600); await Dv.say('Bis zu der Stelle. Dann hat er gesagt: Grüß die Kleine. Und aufgelegt.'); }},
+    {t:'Zeigen Sie mir das Foto. Ich suche mit.',topic:'Der Stein',if:R2(G)&&!G.flags['k3.s.photo']&&!A.has('foto_1965'),go:async function(A){ await photoAtBridge(A); return 'bye'; }},
+    {t:'Jela hat Sie hergeschickt.',topic:'Jela',once:'db1',go:async function(A){ await Dv.say('Jela schickt. Man geht.'); await A.wait(600); await Dv.say('Sie hat uns den Weg erklärt wie in eine andere Stadt. Für sie ist es eine.'); await A.wait(500); await Dv.say('Ich war seit zweiundneunzig nicht hier. Zu Fuß waren es zwanzig Minuten. Heute sind wir mit dem Taxi gefahren.'); }},
+    {t:'Wie ist es, wieder hier zu stehen?',topic:'Davor',once:'db2',go:async function(A){ await Dv.say('Ich habe sie im Fernsehen fallen sehen. In München, im Wohnheim. Alle haben geschrien.'); await A.wait(800); await Dv.say('Jetzt steht sie da, als wäre nichts. Das ist das Schlimme. Nicht, dass sie weg war.'); }},
+    {t:'Ihr Vater hat gesummt?',topic:'Das Lied',if:A.hasNote('b3_hum'),once:'db3',go:async function(A){ await Dv.say('Am Telefon. Einmal im Jahr, zu Weihnachten. Wenn keiner mehr wusste, was er sagen soll, hat er gesummt.'); await A.wait(600); await Dv.say('Bis zu der Stelle. Dann hat er gesagt: Grüß die Kleine. Und aufgelegt.'); }},
     A.askOpt({ b3_mate:'Er hat am Bahnhof gewartet? Jeden Samstag? Das hat mir keiner gesagt. Das hätte mir auch keiner sagen müssen.', b3_zdravko:'Zdravko. Den kenne ich. Ich bin an seinem Fenster vorbeigegangen, als wäre es ein Schaufenster.', s3_words:'Sie haben den Australiern den Text aufgeschrieben? Mein Vater hätte Sie dafür eingeladen. Auf einen Tee.' },'Ich weiß es nicht. Ich weiß hier gar nichts mehr.'),
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }

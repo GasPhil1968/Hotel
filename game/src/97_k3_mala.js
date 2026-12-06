@@ -9,7 +9,7 @@ function F(A,k){ return A.flag(k); } function N(A,id){ return A.hasNote(id); }
 function inP(A,l){ return l.indexOf(A.G.phase)>=0; }
 function room(A){ return A.room?A.room.id:''; }
 var PRO=['k3_pro','k3_pro_n'], DAYS=['k3_d1','k3_d2','k3_d3'], NIGHTS=['k3_pro_n','k3_d1_n','k3_d2_n'], EPI=['k3_epi','k3_epi_d'];
-function o(key,t,cond,fn){ return {t:t,once:key,if:cond,go:fn}; }
+function o(key,t,cond,fn,tp){ return {t:t,topic:tp,once:key,if:cond,go:fn}; }   // tp: Thema in der Interview-Ansicht
 function consent(A){ return A.flag('k3.fin.consent')||'b'; }
 function zName(A){ return A.flag('met.zlata')?'Zlata':'die Frau mit den Eiern'; }
 // ---------------------------------------------------------------- Mala ansehen (Marko)
@@ -87,40 +87,40 @@ M.k3TalkToMala=async function(A){ var G=A.G, p=G.phase, r=room(A);
   if (p==='k3_epi' && r==='starimost' && F(A,'k3.e.bridgeOn') && !F(A,'k3.e.bridge') && M.k3EpiBridge) return M.k3EpiBridge(A);
   if (p==='k3_epi' && !F(A,'k3.e.call')) await A.g('Ruf jemanden an. Nicht wegen mir. Wegen meinem Namen.');
   await A.menuLoop(function(){ var crossedB=F(A,'k3.mala.crossed'); return [
-    M.hintTalkOpt(A),
+    Object.assign(M.hintTalkOpt(A),{topic:'Hinweise'}),
     // die Brücke, die alle kennen (Prolog)
-    {t:'Ist sie es? Deine Brücke?',silent:true,if:r==='starimost'&&!N(A,'l3_mybridge'),go:async function(A){ await M.k3BridgeIsIt(A); }},
-    {t:'Im Januar vierundneunzig war die hier auch kaputt.',silent:true,if:r==='starimost'&&N(A,'l3_mybridge')&&!F(A,'k3.p.objection'),go:async function(A){ await M.k3BridgeObjection(A); }},
-    {t:'Wohin zeigt die Leine?',silent:true,if:r==='starimost'&&!N(A,'l3_down'),go:async function(A){ await M.k3BridgeLeash(A); }},
-    {t:'Komm mit auf die Brücke. Nur bis zur Mitte.',silent:true,if:r==='starimost'&&N(A,'l3_mybridge')&&!F(A,'k3.p.nobridge')&&!inP(A,EPI),go:async function(A){ await M.k3PushBridge(A); }},
+    {t:'Ist sie es? Deine Brücke?',topic:'Die Brücke',silent:true,if:r==='starimost'&&!N(A,'l3_mybridge'),go:async function(A){ await M.k3BridgeIsIt(A); }},
+    {t:'Im Januar vierundneunzig war die hier auch kaputt.',topic:'Die Brücke',silent:true,if:r==='starimost'&&N(A,'l3_mybridge')&&!F(A,'k3.p.objection'),go:async function(A){ await M.k3BridgeObjection(A); }},
+    {t:'Wohin zeigt die Leine?',topic:'Die Leine',silent:true,if:r==='starimost'&&!N(A,'l3_down'),go:async function(A){ await M.k3BridgeLeash(A); }},
+    {t:'Komm mit auf die Brücke. Nur bis zur Mitte.',topic:'Die Brücke',silent:true,if:r==='starimost'&&N(A,'l3_mybridge')&&!F(A,'k3.p.nobridge')&&!inP(A,EPI),go:async function(A){ await M.k3PushBridge(A); }},
     // die Peilung
-    {t:'Zeig mir, wohin die Leine zeigt. Ich zeichne.',if:r==='starimost'&&inP(A,DAYS)&&!F(A,'k3.peil.bridgehead'),go:async function(A){ if (M.k3UseBridgehead) await M.k3UseBridgehead(A); return 'bye'; }},
-    {t:'Zeig mir, wohin die Leine von hier oben zeigt.',if:r==='minarett'&&!F(A,'k3.peil.minaret'),go:async function(A){ if (M.k3UseMinaretView) await M.k3UseMinaretView(A); return 'bye'; }},
-    {t:'Komm. Es ist nur eine Straße.',if:r==='strassenbr'&&!crossedB&&!A.S.crossing,go:async function(A){ if (M.k3CrossStart) await M.k3CrossStart(A); return 'bye'; }},
-    {t:'Kommst du mit über den Fluss? Drüben, am Westhang, sieht man weit.',once:'mgW',if:N(A,'l3_flat')&&!crossedB&&r!=='strassenbr',go:async function(A){ await A.g('Über den Fluss.'); await A.wait(600); await A.g('Nicht über eine Brücke.'); await A.wait(500); await A.g('Ich weiß nicht. Vielleicht über etwas, das keine Brücke ist.'); }},
+    {t:'Zeig mir, wohin die Leine zeigt. Ich zeichne.',topic:'Die Peilung',if:r==='starimost'&&inP(A,DAYS)&&!F(A,'k3.peil.bridgehead'),go:async function(A){ if (M.k3UseBridgehead) await M.k3UseBridgehead(A); return 'bye'; }},
+    {t:'Zeig mir, wohin die Leine von hier oben zeigt.',topic:'Die Peilung',if:r==='minarett'&&!F(A,'k3.peil.minaret'),go:async function(A){ if (M.k3UseMinaretView) await M.k3UseMinaretView(A); return 'bye'; }},
+    {t:'Komm. Es ist nur eine Straße.',topic:'Der Fluss',if:r==='strassenbr'&&!crossedB&&!A.S.crossing,go:async function(A){ if (M.k3CrossStart) await M.k3CrossStart(A); return 'bye'; }},
+    {t:'Kommst du mit über den Fluss? Drüben, am Westhang, sieht man weit.',topic:'Der Fluss',once:'mgW',if:N(A,'l3_flat')&&!crossedB&&r!=='strassenbr',go:async function(A){ await A.g('Über den Fluss.'); await A.wait(600); await A.g('Nicht über eine Brücke.'); await A.wait(500); await A.g('Ich weiß nicht. Vielleicht über etwas, das keine Brücke ist.'); }},
     // Vlado, Gespräch 2 (S2), Zlata danach
-    {t:'Er sagt, du hast ihn weggeschickt.',if:N(A,'v3_who')&&!F(A,'k3.d3.talk2'),silent:true,go:vladoQuestion},
-    {t:'Soll ich ihr sagen, dass Bato wach war?',if:F(A,'k3.d3.talk2')&&N(A,'a3_awake')&&!F(A,'k3.z.tellOk')&&p==='k3_d3',silent:true,go:zlataQuestion},
+    {t:'Er sagt, du hast ihn weggeschickt.',topic:'Zwei Fassungen',if:N(A,'v3_who')&&!F(A,'k3.d3.talk2'),silent:true,go:vladoQuestion},
+    {t:'Soll ich ihr sagen, dass Bato wach war?',topic:'Der Fährmann',if:F(A,'k3.d3.talk2')&&N(A,'a3_awake')&&!F(A,'k3.z.tellOk')&&p==='k3_d3',silent:true,go:zlataQuestion},
     // die Leine, der Fluss, die Glocken
-    {t:'Wohin zieht die Leine jetzt?',go:leashTalk},
-    o('mgR'+(F(A,'k3.d3.talk2')?'3':(crossedB?'2':(inP(A,PRO)?'0':'1'))),'Hast du Angst vor dem Fluss?',!F(A,'k3.fin.free'),riverTalk),
-    o('mgB'+(N(A,'l3_bells')?'2':(F(A,'k3.bells1')?'1':'0')),N(A,'l3_bells')?'Die Glocken. Jetzt weißt du es.':(F(A,'k3.bells1')?'Wann sagst du mir, was die Glocken sind?':'Warum zuckst du bei Glocken?'),true,bellTalk),
+    {t:'Wohin zieht die Leine jetzt?',topic:'Die Leine',go:leashTalk},
+    o('mgR'+(F(A,'k3.d3.talk2')?'3':(crossedB?'2':(inP(A,PRO)?'0':'1'))),'Hast du Angst vor dem Fluss?',!F(A,'k3.fin.free'),riverTalk,'Der Fluss'),
+    o('mgB'+(N(A,'l3_bells')?'2':(F(A,'k3.bells1')?'1':'0')),N(A,'l3_bells')?'Die Glocken. Jetzt weißt du es.':(F(A,'k3.bells1')?'Wann sagst du mir, was die Glocken sind?':'Warum zuckst du bei Glocken?'),true,bellTalk,'Die Glocken'),
     // ihre Mutter (ohne Namen, ohne Gesicht)
-    o('mgN'+(inP(A,EPI)?'E':(F(A,'k3.d3.talk2')?'T':(inP(A,PRO)?'P':'1'))),'Denkst du an deine Mutter?',true,motherTalk),
+    o('mgN'+(inP(A,EPI)?'E':(F(A,'k3.d3.talk2')?'T':(inP(A,PRO)?'P':'1'))),'Denkst du an deine Mutter?',true,motherTalk,'Mala'),
     // Marko
-    o('mgM1','Tut es dir weh, wenn ich weggehe?',!F(A,'k3.fin.bond'),markoTalk),
-    o('mgM2','Was willst du in Mostar?',inP(A,PRO),async function(A){ await A.g('Wissen.'); await A.wait(500); await A.g('Dann entscheiden. In dieser Reihenfolge.'); }),
+    o('mgM1','Tut es dir weh, wenn ich weggehe?',!F(A,'k3.fin.bond'),markoTalk,'Mala'),
+    o('mgM2','Was willst du in Mostar?',inP(A,PRO),async function(A){ await A.g('Wissen.'); await A.wait(500); await A.g('Dann entscheiden. In dieser Reihenfolge.'); },'Mala'),
     o('mgM3','Die Nacht mit dem Bus. Denkst du noch daran?',inP(A,PRO.concat(['k3_d1'])),async function(A){ await A.g('Jeden Tag.'); await A.wait(600); await A.g('Ich wollte nicht fahren. Ich habe es einem versprochen, der nicht mehr fragen kann.'); await A.wait(900);
-      await A.g('Und jetzt weiß ich nicht mehr, wem.'); await A.wait(700); await A.g('Das ist schlimmer als das Fahren.'); }),
-    o('mgM4','Wegen gestern Nacht. Mein Vater.',F(A,'k3.d1.father')&&inP(A,['k3_d2','k3_d3']),async function(A){ await A.m('Ich weiß nicht, woher ich es wusste. Dass er tot ist.'); await A.wait(800); await A.g('Das ist eine Antwort.'); await A.wait(400); await A.g('Eine ehrliche. Mehr wollte ich nicht.'); }),
-    o('mgS1','Der Springer. Hast du ihm zugesehen?',F(A,'k3.p.springerSeen'),async function(A){ if (F(A,'k3.p.springer')){ await A.g('Ich habe geklatscht.'); await A.m('Ich habe nichts gehört.'); await A.g('Er schon.'); } else { await A.g('Er springt jedes Mal, wenn die Laternen angehen. Er will nichts.'); await A.wait(400); await A.g('Ich wusste nicht, dass man das kann. Tot sein und nichts wollen.'); } }),
+      await A.g('Und jetzt weiß ich nicht mehr, wem.'); await A.wait(700); await A.g('Das ist schlimmer als das Fahren.'); },'Aus Sarajevo'),
+    o('mgM4','Wegen gestern Nacht. Mein Vater.',F(A,'k3.d1.father')&&inP(A,['k3_d2','k3_d3']),async function(A){ await A.m('Ich weiß nicht, woher ich es wusste. Dass er tot ist.'); await A.wait(800); await A.g('Das ist eine Antwort.'); await A.wait(400); await A.g('Eine ehrliche. Mehr wollte ich nicht.'); },'Der Vater'),
+    o('mgS1','Der Springer. Hast du ihm zugesehen?',F(A,'k3.p.springerSeen'),async function(A){ if (F(A,'k3.p.springer')){ await A.g('Ich habe geklatscht.'); await A.m('Ich habe nichts gehört.'); await A.g('Er schon.'); } else { await A.g('Er springt jedes Mal, wenn die Laternen angehen. Er will nichts.'); await A.wait(400); await A.g('Ich wusste nicht, dass man das kann. Tot sein und nichts wollen.'); } },'Der Springer'),
     // nach Gespräch 1
-    o('mgP','Ich frage dich. Wie versprochen.',F(A,'k3.p.talk1')&&!F(A,'k3.fin.bond'),promiseTalk),
+    o('mgP','Ich frage dich. Wie versprochen.',F(A,'k3.p.talk1')&&!F(A,'k3.fin.bond'),promiseTalk,'Mala'),
     // nach dem Grab (Finale, S3) und im Epilog
-    o('mgE1','Bleibst du?',F(A,'k3.fin.bond'),bondTalk),
-    o('mgE2','Mein Kopf tut weh.',F(A,'k3.fin.bond')&&N(A,'e3_since'),headTalk),
-    o('mgE3','Du warst die ganze Zeit da. Seit vierundneunzig.',N(A,'e3_since'),sinceTalk),
-    o('mgE4','Was machst du, wenn du gehst? Irgendwann.',F(A,'k3.fin.bond')&&inP(A,EPI),async function(A){ await A.g('Ich weiß es nicht.'); await A.wait(500); await A.g('Das ist das Schöne. Zum ersten Mal weiß ich es nicht, und es zieht nicht.'); }),
+    o('mgE1','Bleibst du?',F(A,'k3.fin.bond'),bondTalk,'Mala'),
+    o('mgE2','Mein Kopf tut weh.',F(A,'k3.fin.bond')&&N(A,'e3_since'),headTalk,'Mala'),
+    o('mgE3','Du warst die ganze Zeit da. Seit vierundneunzig.',N(A,'e3_since'),sinceTalk,'Mala'),
+    o('mgE4','Was machst du, wenn du gehst? Irgendwann.',F(A,'k3.fin.bond')&&inP(A,EPI),async function(A){ await A.g('Ich weiß es nicht.'); await A.wait(500); await A.g('Das ist das Schöne. Zum ersten Mal weiß ich es nicht, und es zieht nicht.'); },'Mala'),
     {t:'Komm.',bye:true,go:async function(A){ await A.g(A.cycle('k3gBye',F(A,'k3.fin.bond')?['Ich komme. Weil ich will.','Geh vor.','Ja.']:['Ich komme.','Geh vor.','Ja.'])); }}
   ]; }); };
 // ---------------------------------------------------------------- „Mala fragen“: der Anruf am Samstagabend (Schlüssel nada2 aus der alten Fassung), Vesna

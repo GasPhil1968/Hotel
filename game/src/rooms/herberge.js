@@ -40,21 +40,21 @@ async function tepaLine(A,J){ await J.say('Samstags kommen die Leute aus den Dö
   if (A.G.malaOn){ await A.wait(500); await A.g('Aus den Dörfern.'); if (N(A,'l3_city')){ await A.wait(400); await A.g('Sie zieht in die Stadt, Marko. Genau dahin, glaube ich.'); } } }
 async function talkMaja(A){ var J=A.npc('maja'), G=A.G, p=G.phase;
   await A.menuLoop(function(){ return [
-    {t:'Ich möchte mich eintragen.',silent:true,if:!A.flag('k3.p.checkin'),go:async function(A){ await checkIn(A); }},
-    {t:'Was ist heute los in der Stadt?',once:'mjT',if:p==='k3_d2'&&!N(A,'l3_tepa'),go:async function(A){ await tepaLine(A,J); }},
-    {t:'Kann man hier irgendwo hoch hinauf? Über die Dächer sehen?',if:A.flag('k3.peil.bridgehead')&&!A.flag('k3.peil.minaret'),go:async function(A){ await J.say('Auf das Minarett der Koski-Moschee. Gleich flussab, im Hof gibt es Karten. Fünf Mark.');
+    {t:'Ich möchte mich eintragen.',topic:'Das Zimmer',silent:true,if:!A.flag('k3.p.checkin'),go:async function(A){ await checkIn(A); }},
+    {t:'Was ist heute los in der Stadt?',topic:'Die Stadt',once:'mjT',if:p==='k3_d2'&&!N(A,'l3_tepa'),go:async function(A){ await tepaLine(A,J); }},
+    {t:'Kann man hier irgendwo hoch hinauf? Über die Dächer sehen?',topic:'Die Peilung',if:A.flag('k3.peil.bridgehead')&&!A.flag('k3.peil.minaret'),go:async function(A){ await J.say('Auf das Minarett der Koski-Moschee. Gleich flussab, im Hof gibt es Karten. Fünf Mark.');
         await J.say('Bei Bura sieht man von da oben bis zu den Bergen im Süden. Die Australier waren oben und haben „awesome“ gesagt. Was sonst.'); A.unlock('koski'); }},
-    {t:'Wissen Sie, wo eine alte Karte hängt? Mit den Dörfern südlich der Stadt.',if:N(A,'l3_area')&&!N(A,'l3_oldmap'),go:async function(A){ await J.say('Eine alte Landkarte?'); await A.wait(300);
+    {t:'Wissen Sie, wo eine alte Karte hängt? Mit den Dörfern südlich der Stadt.',topic:'Die Peilung',if:N(A,'l3_area')&&!N(A,'l3_oldmap'),go:async function(A){ await J.say('Eine alte Landkarte?'); await A.wait(300);
         await J.say('Zdravko. Café am Westbusbahnhof, drüben. Da hängt eine an der Wand, so alt wie Zdravko und genauso vergilbt. Die Taxifahrer trinken da Kaffee und streiten, welche Straße es noch gibt.'); A.setFlag('k3.oldmap.told'); }},
-    {t:'Wie lange gibt es die Herberge schon?',once:'mj1',go:async function(A){ await J.say('Zwei Jahre. Vorher war es das Haus meiner Großmutter. Sie hat Zimmer vermietet, an Leute, die keine Zimmer hatten.');
+    {t:'Wie lange gibt es die Herberge schon?',topic:'Die Herberge',once:'mj1',go:async function(A){ await J.say('Zwei Jahre. Vorher war es das Haus meiner Großmutter. Sie hat Zimmer vermietet, an Leute, die keine Zimmer hatten.');
         await J.say('Ich vermiete an Leute, die keine Hotels mögen. Das ist der Fortschritt.'); }},
-    {t:'Kommen viele Gäste im November?',once:'mj2',go:async function(A){ await J.say('Im November kommen drei Australier, die den Sommer verpasst haben. Und Sie.'); await A.wait(300); await J.say('Sie haben keinen Rucksack. Das ist hier verdächtig.'); }},
-    {t:'Ist das Ihre Brücke da unten?',once:'mj3',go:async function(A){ await J.say('Meine? Die gehört allen und jedem Touristen ein bisschen. Auf jedem Foto ist sie. Auf meinen nicht mehr.');
+    {t:'Kommen viele Gäste im November?',topic:'Die Herberge',once:'mj2',go:async function(A){ await J.say('Im November kommen drei Australier, die den Sommer verpasst haben. Und Sie.'); await A.wait(300); await J.say('Sie haben keinen Rucksack. Das ist hier verdächtig.'); }},
+    {t:'Ist das Ihre Brücke da unten?',topic:'Die Brücke',once:'mj3',go:async function(A){ await J.say('Meine? Die gehört allen und jedem Touristen ein bisschen. Auf jedem Foto ist sie. Auf meinen nicht mehr.');
         await A.wait(400); await J.say('Ich war zehn, als sie gefallen ist. Ich habe es gehört, nicht gesehen. Danach war es so still, dass meine Mutter das Radio angemacht hat. Nur damit etwas ist.'); if (G.malaOn) await A.g('…'); }},
-    {t:'Sie sprechen gut Englisch.',once:'mj4',if:aussiesHere(G),go:async function(A){ await J.say('Ich spreche Australisch. Das ist Englisch mit „awesome“ alle drei Wörter.'); }},
-    {t:'Brauchen Sie einen Übersetzer?',once:'mjX',if:A.flag('k3.p.checkin'),go:function(A){ return twoLanguages(A,J); }},
-    {t:'Frost heute Nacht?',once:'mj5',if:p==='k3_d3',go:async function(A){ await J.say('Sagt das Radio. Minus vier. Die Australier wollen trotzdem auf den Velež, mit Turnschuhen.'); await J.say('Ich habe gesagt, sie sind verrückt. Sie haben „awesome“ gesagt.'); }},
-    {t:'Ich fahre heute.',once:'mjE',if:p==='k3_epi_d',go:async function(A){ await J.say('Sie fahren?'); await A.wait(300); await J.say('Dann waren Sie der älteste Gast seit August und der stillste.');
+    {t:'Sie sprechen gut Englisch.',topic:'Maja',once:'mj4',if:aussiesHere(G),go:async function(A){ await J.say('Ich spreche Australisch. Das ist Englisch mit „awesome“ alle drei Wörter.'); }},
+    {t:'Brauchen Sie einen Übersetzer?',topic:'Die Übersetzung',once:'mjX',if:A.flag('k3.p.checkin'),go:function(A){ return twoLanguages(A,J); }},
+    {t:'Frost heute Nacht?',topic:'Das Wetter',once:'mj5',if:p==='k3_d3',go:async function(A){ await J.say('Sagt das Radio. Minus vier. Die Australier wollen trotzdem auf den Velež, mit Turnschuhen.'); await J.say('Ich habe gesagt, sie sind verrückt. Sie haben „awesome“ gesagt.'); }},
+    {t:'Ich fahre heute.',topic:'Die Abreise',once:'mjE',if:p==='k3_epi_d',go:async function(A){ await J.say('Sie fahren?'); await A.wait(300); await J.say('Dann waren Sie der älteste Gast seit August und der stillste.');
         await J.say('Sie haben auf der Terrasse geredet, jeden Abend. Ich habe niemanden gesehen.'); await A.m('Ich übe Sprachen.'); await J.say('Welche?'); await A.m('Eine, die nur zwei sprechen.');
         await A.wait(500); await J.say('Dann kommen Sie wieder und üben weiter. Zimmer drei halte ich Ihnen frei. Mit dem Fenster.'); if (G.malaOn) await A.g('Mit dem Fenster. Nächstes Mal gehe ich hin.'); }},
     A.askOpt({ l3_tepa:'Die Tepa. Hinter der Altstadt, wo die Gasse breiter wird. Samstags mit allem, sonst mit Kohl.', p3_munich:'München, jeden Samstag. Mein Bruder ist mit dem gefahren. Er kommt jetzt an Weihnachten. Mit einem Auto, das größer ist als mein Zimmer.',
@@ -65,19 +65,19 @@ async function talkMaja(A){ var J=A.npc('maja'), G=A.G, p=G.phase;
 // ---------------------------------------------------------------- die Australier
 async function talkAussies(A){ var J=A.npc('aussie1'), B=A.npc('aussie2'), L=A.npc('aussie3'), G=A.G, p=G.phase;
   await A.menuLoop(function(){ return [
-    {t:'Where are you heading?',once:'au1',go:async function(A){ await J.say('Wherever the bus goes. Dubrovnik next, maybe. Or Kotor. Or Sarajevo again, Bec loved the burek.'); await B.say('I didn’t love it. I married it.'); await A.m('Sie fahren dahin, wo der Bus hinfährt. Das kenne ich.'); }},
-    {t:'How do you like Mostar?',once:'au2',go:async function(A){ await B.say('The bridge is awesome. A guy wanted twenty euros to jump. Then it rained, and he said the river doesn’t like him in November.'); await J.say('Awesome, though.'); if (G.malaOn) await A.g('Das war Dino. Er sagt das jedem. Es stimmt trotzdem.'); }},
-    {t:'What’s that song?',if:p!=='k3_pro',once:'au3',go:async function(A){ A.sfx('strum'); await L.say('Some old Yugoslav song. A guy in Sarajevo taught us. In a bar. We don’t know what it means.');
+    {t:'Where are you heading?',topic:'Die Reise',once:'au1',go:async function(A){ await J.say('Wherever the bus goes. Dubrovnik next, maybe. Or Kotor. Or Sarajevo again, Bec loved the burek.'); await B.say('I didn’t love it. I married it.'); await A.m('Sie fahren dahin, wo der Bus hinfährt. Das kenne ich.'); }},
+    {t:'How do you like Mostar?',topic:'Mostar',once:'au2',go:async function(A){ await B.say('The bridge is awesome. A guy wanted twenty euros to jump. Then it rained, and he said the river doesn’t like him in November.'); await J.say('Awesome, though.'); if (G.malaOn) await A.g('Das war Dino. Er sagt das jedem. Es stimmt trotzdem.'); }},
+    {t:'What’s that song?',topic:'Das Lied',if:p!=='k3_pro',once:'au3',go:async function(A){ A.sfx('strum'); await L.say('Some old Yugoslav song. A guy in Sarajevo taught us. In a bar. We don’t know what it means.');
         var c=await A.choose([{t:'(Übersetzen.) It’s about a girl waiting at a window. He doesn’t come.',id:'tr',silent:true},{t:'(Nicht übersetzen.) It’s a happy song.',id:'lie',silent:true}],{title:'Liam'});
         await A.m(c==='tr'?'It’s about a girl waiting at a window. He doesn’t come.':'It’s a happy song.');
         if (c==='tr'){ await L.say('Oh.'); await A.wait(400); await L.say('That’s … sad, man.'); await J.say('Awesome, though.'); if (G.malaOn) await A.g('Sie singen es wie ein Trinklied. Das ist auch eine Art, es auszuhalten.'); }
         else { await L.say('See? I told you, Bec.'); if (G.malaOn) await A.g('Du lügst schlecht auf Englisch.'); } }},
-    {t:'Do you want the words?',if:p!=='k3_pro'&&!A.flag('k3.s.words'),go:async function(A){ A.sfx('strum'); await L.say('You know it? The whole thing? The guy in Sarajevo only sang the first bit. Then he cried, then he bought us a round.');
+    {t:'Do you want the words?',topic:'Das Lied',if:p!=='k3_pro'&&!A.flag('k3.s.words'),go:async function(A){ A.sfx('strum'); await L.say('You know it? The whole thing? The guy in Sarajevo only sang the first bit. Then he cried, then he bought us a round.');
         await B.say('Write it down for us. Slowly. I’ll do the sounds, you do the meaning.'); await A.m('Jeder in Sarajevo kennt es. Ich auch. Die Frage ist nur, in welcher Reihenfolge die Geschichte geht.');
         var ok=await M.K3X.songOrder(A); if (!ok) return;
         await B.say('Got it. Water, lamb, gates, window, good evening, come tonight.'); await L.say('Come tonight. That’s the last line? That’s it?'); await A.m('That’s it. The song stops there.');
         await A.wait(500); await J.say('Awesome, though.'); if (G.malaOn && A.malaHere()){ await A.wait(600); await A.g('Das Lied ist nicht über ein Mädchen, das wartet.'); await A.m('Doch. Am Ende sagt sie: Komm. Und das Lied hört auf.'); await A.wait(500); await A.g('Dann wartet sie danach.'); } }},
-    {t:'Did you climb the minaret?',once:'au4',if:p!=='k3_pro'&&A.flag('k3.peil.bridgehead'),go:async function(A){ await J.say('The one by the river? Yeah! Super narrow stairs. Bec counted. How many?'); await B.say('Eighty-nine. Then I stopped counting and started praying I wouldn’t fall.'); await J.say('The view is awesome.'); }},
+    {t:'Did you climb the minaret?',topic:'Das Minarett',once:'au4',if:p!=='k3_pro'&&A.flag('k3.peil.bridgehead'),go:async function(A){ await J.say('The one by the river? Yeah! Super narrow stairs. Bec counted. How many?'); await B.say('Eighty-nine. Then I stopped counting and started praying I wouldn’t fall.'); await J.say('The view is awesome.'); }},
     {t:'Good night.',bye:true,go:async function(A){ await J.say(A.cycle('auBye',['Night, mate!','See ya. Bring a drink next time.','Cheers.'])); }}
   ]; }); }
 // ---------------------------------------------------------------- Gespräch 1: „Mich hast du nicht gefragt“ (Konzept 8.1; 96_k3_story.js ruft das auf der Terrasse auf)
