@@ -50,24 +50,24 @@ M.talkToMala=async function(A){ var p=A.G.phase; if (p==='epi' && A.flag('epi.ma
     await A.m(A.cycle('mVoiceT',['Ich rede nicht mit Lichtflecken.','Wenn ich antworte, ist es wahr. Also antworte ich nicht.','Nein.']));
     return A.g(A.cycle('mVoiceA',['Du hast trotzdem hingesehen.','Ich warte. Ich kann gut warten.','Das ist auch eine Antwort.'])); }
   if ((p==='c1'||p==='c1_night') && !A.flag('mk.accept')) return A.menuLoop(function(){ return [
-    M.hintTalkOpt(A),   // Hinweise in vier Stufen (15_hints.js)
-    {t:'Was willst du von mir?',once:'dn1',go:async function(A){ await A.g('Nichts. Sie braucht etwas. Nicht ich.'); await A.m('Sie braucht einen Arzt. Und ich auch.'); }},
-    {t:'Du bist eine Einbildung.',once:'dn2',go:async function(A){ await A.g('Vielleicht.'); await A.wait(700); await A.g('Dann eine, die dir nichts tut.'); }},
-    {t:'Woher wusstest du das mit „achtundvierzig“?',once:'dn3',if:A.flag('c1.logRead'),go:async function(A){ await A.g('Ich habe nachgesehen.'); await A.m('Zufall. Ein Praktikant mit einem Zahlendreher.'); await A.g('Ja. Zufall.'); }},
-    {t:'(Leise:) „Dann sieh nach.“',if:!!(A.room&&A.room.id==='office'&&A.flag('c1.searched')&&!A.flag('mk.test')&&M.officeTest),go:async function(A){ await M.officeTest(A); return 'bye'; }},
-    {t:'Woher wusstest du, was Tonći im Wasser gesagt hat?',once:'dn4',if:A.flag('c1.dinkoTold'),go:async function(A){ await A.wait(900); await A.g('Ich habe es gehört. An dem Seesack.'); await A.m('…'); await A.m('Ich will das nicht.'); await A.g('Ich weiß.'); }},
+    Object.assign(M.hintTalkOpt(A),{topic:'Hinweise'}),   // Hinweise in vier Stufen (15_hints.js)
+    {t:'Was willst du von mir?',topic:'Die Stimme',once:'dn1',go:async function(A){ await A.g('Nichts. Sie braucht etwas. Nicht ich.'); await A.m('Sie braucht einen Arzt. Und ich auch.'); }},
+    {t:'Du bist eine Einbildung.',topic:'Die Stimme',once:'dn2',go:async function(A){ await A.g('Vielleicht.'); await A.wait(700); await A.g('Dann eine, die dir nichts tut.'); }},
+    {t:'Woher wusstest du das mit „achtundvierzig“?',topic:'Das Boot',once:'dn3',if:A.flag('c1.logRead'),go:async function(A){ await A.g('Ich habe nachgesehen.'); await A.m('Zufall. Ein Praktikant mit einem Zahlendreher.'); await A.g('Ja. Zufall.'); }},
+    {t:'(Leise:) „Dann sieh nach.“',topic:'Das Boot',if:!!(A.room&&A.room.id==='office'&&A.flag('c1.searched')&&!A.flag('mk.test')&&M.officeTest),go:async function(A){ await M.officeTest(A); return 'bye'; }},
+    {t:'Woher wusstest du, was Tonći im Wasser gesagt hat?',topic:'Dinko',once:'dn4',if:A.flag('c1.dinkoTold'),go:async function(A){ await A.wait(900); await A.g('Ich habe es gehört. An dem Seesack.'); await A.m('…'); await A.m('Ich will das nicht.'); await A.g('Ich weiß.'); }},
     {t:'Geh weg.',bye:true,go:async function(A){ await A.g('Nicht weit.'); }}
   ]; });
   await A.menuLoop(function(){ return [
-    M.hintTalkOpt(A),
-    {t:'Wie lange bist du schon in meiner Nähe?',once:'mt1',if:p!=='epi',go:async function(A){ await A.g('Lange genug, um zu wissen, dass du deinen Kaffee zu stark machst.'); await A.m('Das ist keine Antwort.'); await A.g('Nein.'); }},
-    {t:'Wo bist du, wenn ich dich nicht sehe?',once:'mt2',if:p!=='pro_night',go:async function(A){ await A.g('In der Nähe. Am Wasser, meistens.'); await A.g('Ich mag die Fähren nicht. Ich gehe trotzdem hin.'); A.note('m_horn',true); }},
-    {t:'Warum zuckst du bei den Glocken zusammen?',once:'mt3',if:A.hasNote('m_bells')||A.hasNote('m_horn'),go:async function(A){ await A.wait(900); await A.g('Weil sie laut sind.'); await A.m('Das ist nicht der Grund.'); await A.g('Für heute schon.'); }},
-    {t:'Bist du aus Sarajevo?',once:'mt4',if:A.hasNote('m_sarajevo')||A.hasNote('m_31'),go:async function(A){ await A.g('Frag mich in Sarajevo.'); }},
-    {t:'Die Dose …',once:'mt5',if:A.hasNote('m_tin'),go:async function(A){ await A.g('Nicht.'); }},
-    {t:'Was weißt du über den Karton auf meinem Schrank?',once:'mt8',go:async function(A){ await A.wait(800); await A.g('Nur, dass du ihn nie aufgemacht hast.'); }},
-    {t:'Und du? Woran bist du festgemacht?',once:'mt7',if:A.hasNote('m_leash'),go:async function(A){ await A.wait(1500); await A.g('An etwas, das ich nicht loslassen will.'); await A.m('Was ist es?'); await A.wait(900); await A.g('Wenn ich es wüsste, wäre es leichter.'); }},
-    {t:'Bruno hat dich erkannt.',once:'mt6',if:A.hasNote('m_31'),go:async function(A){ await A.g('Bruno ist alt. Ihm fehlen die Wörter. Er verwechselt Gesichter.'); await A.m('Er hat dir Tee angeboten.'); await A.wait(1200); await A.g('Er hat allen Tee angeboten.'); }},
+    Object.assign(M.hintTalkOpt(A),{topic:'Hinweise'}),
+    {t:'Wie lange bist du schon in meiner Nähe?',topic:'Mala',once:'mt1',if:p!=='epi',go:async function(A){ await A.g('Lange genug, um zu wissen, dass du deinen Kaffee zu stark machst.'); await A.m('Das ist keine Antwort.'); await A.g('Nein.'); }},
+    {t:'Wo bist du, wenn ich dich nicht sehe?',topic:'Mala',once:'mt2',if:p!=='pro_night',go:async function(A){ await A.g('In der Nähe. Am Wasser, meistens.'); await A.g('Ich mag die Fähren nicht. Ich gehe trotzdem hin.'); A.note('m_horn',true); }},
+    {t:'Warum zuckst du bei den Glocken zusammen?',topic:'Mala',once:'mt3',if:A.hasNote('m_bells')||A.hasNote('m_horn'),go:async function(A){ await A.wait(900); await A.g('Weil sie laut sind.'); await A.m('Das ist nicht der Grund.'); await A.g('Für heute schon.'); }},
+    {t:'Bist du aus Sarajevo?',topic:'Mala',once:'mt4',if:A.hasNote('m_sarajevo')||A.hasNote('m_31'),go:async function(A){ await A.g('Frag mich in Sarajevo.'); }},
+    {t:'Die Dose …',topic:'Mala',once:'mt5',if:A.hasNote('m_tin'),go:async function(A){ await A.g('Nicht.'); }},
+    {t:'Was weißt du über den Karton auf meinem Schrank?',topic:'Der Karton',once:'mt8',go:async function(A){ await A.wait(800); await A.g('Nur, dass du ihn nie aufgemacht hast.'); }},
+    {t:'Und du? Woran bist du festgemacht?',topic:'Mala',once:'mt7',if:A.hasNote('m_leash'),go:async function(A){ await A.wait(1500); await A.g('An etwas, das ich nicht loslassen will.'); await A.m('Was ist es?'); await A.wait(900); await A.g('Wenn ich es wüsste, wäre es leichter.'); }},
+    {t:'Bruno hat dich erkannt.',topic:'Mala',once:'mt6',if:A.hasNote('m_31'),go:async function(A){ await A.g('Bruno ist alt. Ihm fehlen die Wörter. Er verwechselt Gesichter.'); await A.m('Er hat dir Tee angeboten.'); await A.wait(1200); await A.g('Er hat allen Tee angeboten.'); }},
     A.askOpt({
       c1_waits:'Sie wartet nicht auf ein Schiff. Sie wartet auf einen Satz.', c1_ferry:'Das Boot kam nicht. Er schon. Nur anders.',
       c1_nobook:'Archive sind die stillsten Orte. Da ist niemand außer dem Papier.', c1_1948:'Ich kann ihn nicht herausziehen. Ich kann gar nichts herausziehen.',

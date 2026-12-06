@@ -313,14 +313,14 @@ M.meetTalk=async function(A){ var G=A.G;
     {t:'(Schweigen.)',silent:true,go:async function(A){ await A.wait(1500); await A.g('Ich warte. Das kann ich gut.'); return 'bye'; }}
   ]; });
   await A.menuLoop(function(){ return [
-    {t:'Wer bist du?',once:'mq1',go:async function(A){ await A.g('Mala.'); delete G.flags['mala.unknown']; A.note('m_name',true); await A.m('Das ist kein Name. So sagt man zu kleinen Mädchen.'); await A.g('Es reicht.'); }},
-    {t:'Kann dich außer mir jemand sehen?',once:'mq2',go:async function(A){ await A.g('Katzen. Manchmal ein Kind, das zu lange hinsieht.'); await A.m('Vesna? Sanja?'); await A.g('Die sehen durch mich durch und ziehen die Schultern hoch, weil es zieht.'); }},
-    {t:'Warum redest du mit mir?',once:'mq3',go:async function(A){ await A.g('Weil du antwortest.'); await A.m('Das tue ich nicht.'); await A.wait(700); await A.g('Jetzt schon.'); }},
-    {t:'Was kannst du? Und was nicht?',once:'mq4',go:async function(A){ await A.g('Ich gehe durch Türen. Ich höre, was an Dingen hängt, wenn sie lange bei jemandem waren.'); await A.g('Anfassen kann ich nichts. Das hast du gesehen.'); await A.g('Und weit weg von dir kann ich nicht. Ein paar Straßen, dann zieht es.'); A.note('m_limits',true); }},
-    {t:'Seit wann bist du hier?',once:'mq5',go:async function(A){ if (A.flag('split.intro.glimpse')){ await A.g('Seit gestern. Seit der Kirchentreppe in Varoš.'); await A.m('Da stand jemand. Ich dachte, ich hätte mich geirrt.'); await A.g('Hast du nicht.'); }
+    {t:'Wer bist du?',topic:'Mala',once:'mq1',go:async function(A){ await A.g('Mala.'); delete G.flags['mala.unknown']; A.note('m_name',true); await A.m('Das ist kein Name. So sagt man zu kleinen Mädchen.'); await A.g('Es reicht.'); }},
+    {t:'Kann dich außer mir jemand sehen?',topic:'Was sie kann',once:'mq2',go:async function(A){ await A.g('Katzen. Manchmal ein Kind, das zu lange hinsieht.'); await A.m('Vesna? Sanja?'); await A.g('Die sehen durch mich durch und ziehen die Schultern hoch, weil es zieht.'); }},
+    {t:'Warum redest du mit mir?',topic:'Mala',once:'mq3',go:async function(A){ await A.g('Weil du antwortest.'); await A.m('Das tue ich nicht.'); await A.wait(700); await A.g('Jetzt schon.'); }},
+    {t:'Was kannst du? Und was nicht?',topic:'Was sie kann',once:'mq4',go:async function(A){ await A.g('Ich gehe durch Türen. Ich höre, was an Dingen hängt, wenn sie lange bei jemandem waren.'); await A.g('Anfassen kann ich nichts. Das hast du gesehen.'); await A.g('Und weit weg von dir kann ich nicht. Ein paar Straßen, dann zieht es.'); A.note('m_limits',true); }},
+    {t:'Seit wann bist du hier?',topic:'Mala',once:'mq5',go:async function(A){ if (A.flag('split.intro.glimpse')){ await A.g('Seit gestern. Seit der Kirchentreppe in Varoš.'); await A.m('Da stand jemand. Ich dachte, ich hätte mich geirrt.'); await A.g('Hast du nicht.'); }
         else await A.g('Seit gestern. Seit du in Ivkas Gasse warst.');
         if (A.flag('split.intro.night')){ await A.m('Und letzte Nacht. Am Fenster.'); await A.g('Ich wollte nicht, dass du erschrickst. Es hat nicht geklappt.'); } }},
-    {t:'Warum fühle ich mich jetzt anders?',once:'mq6',go:async function(A){ await A.g('Vorher hast du an mir vorbeigehört. Ich glaube, davon wird einem schlecht.'); await A.m('Das ist keine Erklärung.'); await A.g('Nein. Es ist das, was ich weiß.'); }},
+    {t:'Warum fühle ich mich jetzt anders?',topic:'Der Schwindel',once:'mq6',go:async function(A){ await A.g('Vorher hast du an mir vorbeigehört. Ich glaube, davon wird einem schlecht.'); await A.m('Das ist keine Erklärung.'); await A.g('Nein. Es ist das, was ich weiß.'); }},
     {t:'Gut. Genug für heute.',if:!!G.seen['dlg:mq1'],bye:true}
   ]; });
   if (!A.flag('split.intro.first')) await askFirstAttack(A);

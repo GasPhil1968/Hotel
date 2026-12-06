@@ -9,11 +9,11 @@ async function talkDinko(A){ var D=A.npc('dinko'), p=A.G.phase;
   if (A.first('diHello')){ await D.say('Što hoćeš?'); await A.m('Marko Vuković. Ich schreibe über Ivka Perić.'); await D.say('Ivka ist tot. Lass sie in Ruhe.'); }
   else await D.say(A.cycle('diAg',['Du schon wieder.','Ich flicke. Siehst du doch.','Was noch?']));
   await A.menuLoop(function(){ return [
-    {t:'Sie kannten ihren Sohn.',once:'di1',go:async function(A){ await D.say('Das ist lange her.'); await D.anim('mend'); }},
-    {t:'Ich habe ein Foto von Ihnen und Tonći.',if:A.has('photo1')&&!A.hasNote('c1_brother'),go:function(A){ return showPhoto(A,D); }},
-    {t:'Brauchen Sie Hilfe mit dem Netz?',once:'di3',go:async function(A){ await D.say('Kannst du flicken?'); await A.m('Nein.'); await D.say('Dann nicht.'); }},
+    {t:'Sie kannten ihren Sohn.',topic:'Tonći',once:'di1',go:async function(A){ await D.say('Das ist lange her.'); await D.anim('mend'); }},
+    {t:'Ich habe ein Foto von Ihnen und Tonći.',topic:'Tonći',if:A.has('photo1')&&!A.hasNote('c1_brother'),go:function(A){ return showPhoto(A,D); }},
+    {t:'Brauchen Sie Hilfe mit dem Netz?',topic:'Dinko',once:'di3',go:async function(A){ await D.say('Kannst du flicken?'); await A.m('Nein.'); await D.say('Dann nicht.'); }},
     // Analyse K1-B08 (P19): Malas Nachhall am Seesack gibt die Worte; dass Dinko sie bis heute murmelt (Lauschen), gibt Marko den Mut, sie ihm zu sagen
-    {t:'Ich weiß, was Tonći im Wasser gesagt hat.',if:A.hasNote('c1_words')&&A.hasNote('c1_drzi'),go:async function(A){ await confession(A,D); return 'bye'; }},
+    {t:'Ich weiß, was Tonći im Wasser gesagt hat.',topic:'Dinko',if:A.hasNote('c1_words')&&A.hasNote('c1_drzi'),go:async function(A){ await confession(A,D); return 'bye'; }},
     A.askOpt({
       c1_rescued:async function(A){ await D.say('Du warst bei Šimić. Ja. Ich war auf der ANKICA. Das steht in eurem Buch. Was willst du noch?'); },
       c1_capsized:async function(A){ await D.say('Vor Sustipan. Der Motor. Mehr gibt es nicht zu sagen.'); },
@@ -55,18 +55,18 @@ async function confession(A,D){ A.music('ghost'); await A.m('„Halt die Tasche.
   A.save(); }
 async function dinkoAfter(A,D){ await D.say(A.cycle('diAf',['Geh. Sie wartet.','Hast du es ihr gebracht?','…']));
   await A.menuLoop(function(){ return [
-    {t:'Haben Sie Tonćis Namen auf die Tafel in Sustipan setzen lassen?',once:'diPl',if:A.hasNote('c1_plaque')||A.hasNote('c1_jakov'),go:async function(A){ await D.say('Zehn Jahre danach. Ich dachte, wenn sein Name irgendwo steht, muss sie nicht mehr suchen.'); await D.say('Sie ist nie hingegangen.'); }},
-    {t:'Warum haben Sie den Sack nie weggeworfen?',once:'diSk',go:async function(A){ await D.say('Weil er nicht mir gehört.'); }},
+    {t:'Haben Sie Tonćis Namen auf die Tafel in Sustipan setzen lassen?',topic:'Tonći',once:'diPl',if:A.hasNote('c1_plaque')||A.hasNote('c1_jakov'),go:async function(A){ await D.say('Zehn Jahre danach. Ich dachte, wenn sein Name irgendwo steht, muss sie nicht mehr suchen.'); await D.say('Sie ist nie hingegangen.'); }},
+    {t:'Warum haben Sie den Sack nie weggeworfen?',topic:'Der Seesack',once:'diSk',go:async function(A){ await D.say('Weil er nicht mir gehört.'); }},
     {t:'Gute Nacht, Dinko.',bye:true,go:async function(A){ await D.say('Laku noć.'); }}
   ]; }); }
 async function dinkoC2(A,D){ if (A.first('diC2')){ await D.say('Du.'); await A.wait(600); await D.say('Ich war heute früh auf dem Friedhof. Bei ihr. Zum ersten Mal.'); await A.m('Das ist gut.'); await D.say('Ich weiß nicht, was gut ist.'); await D.anim('mend'); }
   await A.menuLoop(function(){ return [
-    {t:'Können Sie mir ein Brecheisen leihen?',if:!A.has('crowbar')&&!A.flag('c2.coldOpen'),go:async function(A){ await D.say('Wofür?');
+    {t:'Können Sie mir ein Brecheisen leihen?',topic:'Das Brecheisen',if:!A.has('crowbar')&&!A.flag('c2.coldOpen'),go:async function(A){ await D.say('Wofür?');
         var c=await A.choose([{t:'Für die alte Ledana.',id:'led'},{t:'Frag lieber nicht.',id:'no'}],{title:'Dinko'});
         if (c==='no') await D.say('Ich frage nicht. Ich frage nie.'); else await D.say('Die Eisfabrik. Da wollen sie am Montag ein Hotel draus machen.');
         await D.say('Hier.'); A.sfx('chain'); A.give('crowbar'); await D.say('Pass auf die Treppe auf. Die ist morsch. Da ist schon einer runtergefallen.'); A.note('c2_stairs'); }},
-    {t:'Haben Sie Tonćis Namen auf die Tafel in Sustipan setzen lassen?',once:'diPl',if:A.hasNote('c1_plaque')||A.hasNote('c1_jakov'),go:async function(A){ await D.say('Zehn Jahre danach. Ich dachte, wenn sein Name irgendwo steht, muss sie nicht mehr suchen.'); await D.say('Sie ist nie hingegangen.'); }},
-    {t:'Was wissen Sie über die Ledana?',once:'diL',if:A.hasNote('c2_demolish')||A.hasNote('c2_boy'),go:async function(A){ await D.say('Da haben wir als Kinder das Eis für die Boote geholt. Seit dem Krieg steht sie leer. Die Kinder kriechen durch den Zaun.');
+    {t:'Haben Sie Tonćis Namen auf die Tafel in Sustipan setzen lassen?',topic:'Tonći',once:'diPl',if:A.hasNote('c1_plaque')||A.hasNote('c1_jakov'),go:async function(A){ await D.say('Zehn Jahre danach. Ich dachte, wenn sein Name irgendwo steht, muss sie nicht mehr suchen.'); await D.say('Sie ist nie hingegangen.'); }},
+    {t:'Was wissen Sie über die Ledana?',topic:'Die Ledana',once:'diL',if:A.hasNote('c2_demolish')||A.hasNote('c2_boy'),go:async function(A){ await D.say('Da haben wir als Kinder das Eis für die Boote geholt. Seit dem Krieg steht sie leer. Die Kinder kriechen durch den Zaun.');
         await D.say('Neunundneunzig haben wir da einen Jungen rausgetragen. Drei Tage hat ihn keiner gefunden. Die Treppe.'); A.note('c2_died'); }},
     A.askOpt({ c2_luka:async function(A){ await D.say('Luka hieß er? Kann sein. Der mit der Gitarre an der Riva. Er hat uns manchmal die Netze getragen, für ein paar Fische.'); },
       c2_gap:'Die Kinder. Seit zwanzig Jahren kriechen sie da durch. Gefunden hat sie nie einer, weil keiner sucht.',

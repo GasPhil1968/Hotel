@@ -67,13 +67,13 @@ async function talkIvka(A){ var I=A.npc('ivka');
   if (A.first('ivHello')){ await I.say('Ist das Boot aus Supetar schon durch? Ich sehe es nicht.'); }
   else await I.say(A.cycle('ivAgain',['Sehen Sie es? Das Boot?','Es ist spät heute. Die Bura.','Er kommt. Er hat es versprochen.']));
   await A.menuLoop(function(){ return [
-    {t:'Ich muss Ihnen etwas sagen, Gospođa Perić.',if:ready(A),go:async function(A){ await finale(A); return 'bye'; }},
-    {t:'Welches Boot?',once:'iv1',go:async function(A){ await I.say('Das um sieben. Mein Sohn kommt heute. Tonći. Er arbeitet auf Brač, in Pučišća, im Steinbruch.'); await I.say('Zu Weihnachten kommt er immer. Er hat geschrieben.'); A.note('c1_waits'); }},
-    {t:'Welcher Tag ist heute?',once:'iv2',go:async function(A){ await I.say('Der zweiundzwanzigste. Was für eine Frage. In zwei Tagen ist Badnjak.'); A.note('c1_date'); await A.m('Für sie ist es der zweiundzwanzigste Dezember vierundachtzig.'); }},
-    {t:'Warum wartet niemand mit Ihnen?',once:'iv3',go:async function(A){ await I.say('Die Leute haben zu tun. Ich habe Zeit.'); await I.say('Ich habe immer Zeit gehabt. Das ist das Einzige, wovon ich genug habe.'); }},
-    {t:'Das Boot ist spät.',once:'iv4',go:async function(A){ await I.say('Die Bura. Sie haben sie im Radio angesagt. Die Fenster haben schon gesungen.'); await I.say('Fragen Sie doch im Hafenbüro, warum es so lange dauert. Mich nehmen sie da nicht mehr ernst.'); A.note('c1_askoffice'); }},
-    {t:'Frieren Sie nicht? Ohne Handschuhe, bei dem Wind?',once:'iv5',go:async function(A){ await I.say('Ich friere nie.'); await A.wait(700); await I.say('Heute spüre ich nicht einmal den Wind. Komisch, bei der Bura.'); await I.say('Das macht das Alter. Man wird zäh wie Leder.'); }},
-    {t:'Gospođa Perić … ich habe gestern Ihren Nachruf geschrieben.',once:'ivWrong',go:async function(A){ await I.say('Meinen was?'); await I.face('R'); await I.say('Gehen Sie nach Hause, junger Mann. Sie haben getrunken.');
+    {t:'Ich muss Ihnen etwas sagen, Gospođa Perić.',topic:'Tonći',if:ready(A),go:async function(A){ await finale(A); return 'bye'; }},
+    {t:'Welches Boot?',topic:'Das Boot',once:'iv1',go:async function(A){ await I.say('Das um sieben. Mein Sohn kommt heute. Tonći. Er arbeitet auf Brač, in Pučišća, im Steinbruch.'); await I.say('Zu Weihnachten kommt er immer. Er hat geschrieben.'); A.note('c1_waits'); }},
+    {t:'Welcher Tag ist heute?',topic:'Der 22. Dezember',once:'iv2',go:async function(A){ await I.say('Der zweiundzwanzigste. Was für eine Frage. In zwei Tagen ist Badnjak.'); A.note('c1_date'); await A.m('Für sie ist es der zweiundzwanzigste Dezember vierundachtzig.'); }},
+    {t:'Warum wartet niemand mit Ihnen?',topic:'Ivka',once:'iv3',go:async function(A){ await I.say('Die Leute haben zu tun. Ich habe Zeit.'); await I.say('Ich habe immer Zeit gehabt. Das ist das Einzige, wovon ich genug habe.'); }},
+    {t:'Das Boot ist spät.',topic:'Das Boot',once:'iv4',go:async function(A){ await I.say('Die Bura. Sie haben sie im Radio angesagt. Die Fenster haben schon gesungen.'); await I.say('Fragen Sie doch im Hafenbüro, warum es so lange dauert. Mich nehmen sie da nicht mehr ernst.'); A.note('c1_askoffice'); }},
+    {t:'Frieren Sie nicht? Ohne Handschuhe, bei dem Wind?',topic:'Ivka',once:'iv5',go:async function(A){ await I.say('Ich friere nie.'); await A.wait(700); await I.say('Heute spüre ich nicht einmal den Wind. Komisch, bei der Bura.'); await I.say('Das macht das Alter. Man wird zäh wie Leder.'); }},
+    {t:'Gospođa Perić … ich habe gestern Ihren Nachruf geschrieben.',topic:'Der Nachruf',once:'ivWrong',go:async function(A){ await I.say('Meinen was?'); await I.face('R'); await I.say('Gehen Sie nach Hause, junger Mann. Sie haben getrunken.');
         if (A.malaHere()) await A.g('Sie hört es nicht. Noch nicht.'); A.G.seen['dlg:ivWrong']=0; return 'bye'; }},
     A.askOpt({
       c1_ferry:async function(A){ await I.say('Ausgefallen? Dann kommt er mit dem nächsten. Er hat es versprochen. Er verspricht nie etwas, das er nicht hält.'); },
@@ -195,11 +195,11 @@ M.morningBench=async function(A){ var G=A.G, b=M.stand('riva','bench')||[180,122
     await A.m('Ich war an einem Ort, den es nicht gibt. Ich habe einer alten Frau Handschuhe gegeben, die sie nicht halten konnte. Und dort konnte sie es.'); await A.wait(1300);
     await A.m('Und heute Morgen habe ich versucht, einen Traum daraus zu machen.'); await A.g('Hat es geklappt?'); await A.m('Bis zum Kaffee.');
     await A.menuLoop(function(){ return [
-      {t:'Wie lange machst du das schon? Leute finden, die nicht weiterkommen.',once:'i1a',go:async function(A){ await A.g('Lange. Aber du bist der Erste, der zuhört.'); await A.m('Und die anderen?'); await A.g('Die haben Kopfschmerzen bekommen. Und das Fenster zugemacht.'); }},
-      {t:'Woher kommst du?',once:'i1b',go:async function(A){ await A.g('Von irgendwo, wo es auch Brücken gibt.'); await A.m('Das ist keine Antwort.'); await A.g('Es ist die, die ich habe.'); }},
-      {t:'Was ist in der Dose, die du immer trägst?',once:'i1c',go:async function(A){ await A.animG('tinF'); await A.g('Meins.'); A.note('m_tin'); await A.idleG('sit'); }},
-      {t:'Warum ich?',once:'i1d',go:async function(A){ await A.g('Weil du zuhörst. Auch wenn du so tust, als würdest du es nicht.'); }},
-      {t:'(Schweigen.)',once:'i1e',go:async function(A){ await A.wait(1600); A.sfx('horn'); await A.wait(1500); await A.g('Hörst du das? Die Fähre nach Supetar.'); await A.m('Ich höre sie jeden Morgen.'); await A.g('Ich auch.'); }},
+      {t:'Wie lange machst du das schon? Leute finden, die nicht weiterkommen.',topic:'Mala',once:'i1a',go:async function(A){ await A.g('Lange. Aber du bist der Erste, der zuhört.'); await A.m('Und die anderen?'); await A.g('Die haben Kopfschmerzen bekommen. Und das Fenster zugemacht.'); }},
+      {t:'Woher kommst du?',topic:'Mala',once:'i1b',go:async function(A){ await A.g('Von irgendwo, wo es auch Brücken gibt.'); await A.m('Das ist keine Antwort.'); await A.g('Es ist die, die ich habe.'); }},
+      {t:'Was ist in der Dose, die du immer trägst?',topic:'Die Dose',once:'i1c',go:async function(A){ await A.animG('tinF'); await A.g('Meins.'); A.note('m_tin'); await A.idleG('sit'); }},
+      {t:'Warum ich?',topic:'Mala',once:'i1d',go:async function(A){ await A.g('Weil du zuhörst. Auch wenn du so tust, als würdest du es nicht.'); }},
+      {t:'(Schweigen.)',topic:'Die Stille',once:'i1e',go:async function(A){ await A.wait(1600); A.sfx('horn'); await A.wait(1500); await A.g('Hörst du das? Die Fähre nach Supetar.'); await A.m('Ich höre sie jeden Morgen.'); await A.g('Ich auch.'); }},
       {t:'Gehen wir.',bye:true}
     ]; });
     await A.g('Darf ich dich etwas fragen?'); await A.m('Du fragst sowieso.'); await A.g('Warum bist du in Split geblieben?');

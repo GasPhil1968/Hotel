@@ -85,14 +85,14 @@ async function jkTalkMarko(A){ var J=A.npc('jakov');
   if (A.first('!jkCj')){ await J.say('Nicht jetzt! Siehst du nicht, dass ich zu tun habe?'); await A.m('Gestern Abend hatten Sie mehr Zeit.'); await J.say('Gestern war gestern. Morgen kommen sie.'); }
   if (F(A,'cj.name') && F(A,'cj.candle')) return jkFinale(A);
   return A.menuLoop(function(){ return [
-    {t:'Wer kommt morgen?',once:'jkc1',go:async function(A){ await J.say('Die von der Stadt. Mit Schaufeln und einem Lastwagen. Sie graben alles um.'); await J.say('Die Knochen kommen in Kisten mit Nummern nach Lovrinac. Die Steine in die neue Ufermauer. Achtundfünfzig ist ein schlechtes Jahr für Tote.');
+    {t:'Wer kommt morgen?',topic:'Jakov',once:'jkc1',go:async function(A){ await J.say('Die von der Stadt. Mit Schaufeln und einem Lastwagen. Sie graben alles um.'); await J.say('Die Knochen kommen in Kisten mit Nummern nach Lovrinac. Die Steine in die neue Ufermauer. Achtundfünfzig ist ein schlechtes Jahr für Tote.');
         A.note('cj_1958'); await A.m('Achtundfünfzig.'); if (A.malaHere()) await A.g('Für ihn ist es achtundfünfzig. Der Tag davor.'); }},
-    {t:'Was fegen Sie da so eilig?',once:'jkc2',go:async function(A){ await J.say('Den Weg. Damit sie sehen, dass hier einer aufpasst.'); await J.say('Wo einer aufpasst, graben sie vorsichtiger.'); }},
-    {t:'(Jakov zur Rede stellen.)',if:M.k1neu&&M.k1neu(A.G)&&A.hasNote('cj_stipe')&&!A.hasNote('cj_where'),go:async function(A){ await M.confront(A,M.CX.jakov); }},   // Probe Kapitel 1 (23_k1probe.js)
-    {t:'Wer ist Anka?',once:'jkc3',if:A.hasNote('cj_anka')||A.hasNote('cj_moss'),go:async function(A){ await J.say('Woher hast du den Namen?'); await A.wait(800); await J.say('Geh weg. Ich habe zu tun.'); J.agitate(2600);
+    {t:'Was fegen Sie da so eilig?',topic:'Jakov',once:'jkc2',go:async function(A){ await J.say('Den Weg. Damit sie sehen, dass hier einer aufpasst.'); await J.say('Wo einer aufpasst, graben sie vorsichtiger.'); }},
+    {t:'(Jakov zur Rede stellen.)',topic:'Anka',if:M.k1neu&&M.k1neu(A.G)&&A.hasNote('cj_stipe')&&!A.hasNote('cj_where'),go:async function(A){ await M.confront(A,M.CX.jakov); }},   // Probe Kapitel 1 (23_k1probe.js)
+    {t:'Wer ist Anka?',topic:'Anka',once:'jkc3',if:A.hasNote('cj_anka')||A.hasNote('cj_moss'),go:async function(A){ await J.say('Woher hast du den Namen?'); await A.wait(800); await J.say('Geh weg. Ich habe zu tun.'); J.agitate(2600);
         if (A.malaHere()) await A.g('Dir sagt er nichts. Du bist ein Fremder mit Fragen. Mir würde er es sagen – mich hält er für sie.'); }},
-    {t:'Warum steht ein Stein in der Mauer richtig herum?',once:'jkc4',if:A.hasNote('cj_moss'),go:async function(A){ await J.say('Den lasst ihr in Ruhe! Der steht richtig. Der bleibt so.'); await J.say('Die anderen haben die Maurer gesetzt, wie sie gerade lagen. Den setze ich selbst.'); }},
-    {t:'Ihr Sarg in Lovrinac ist leer, Jakov.',once:'jkc5',if:A.hasNote('cj_stipe')&&!A.hasNote('cj_where'),go:async function(A){ await J.say('Lovrinac? Morgen erst. Morgen bringen sie die Kisten.'); await A.wait(900); await J.say('Und was in einer Kiste ist, geht keinen etwas an.'); }},
+    {t:'Warum steht ein Stein in der Mauer richtig herum?',topic:'Anka',once:'jkc4',if:A.hasNote('cj_moss'),go:async function(A){ await J.say('Den lasst ihr in Ruhe! Der steht richtig. Der bleibt so.'); await J.say('Die anderen haben die Maurer gesetzt, wie sie gerade lagen. Den setze ich selbst.'); }},
+    {t:'Ihr Sarg in Lovrinac ist leer, Jakov.',topic:'Anka',once:'jkc5',if:A.hasNote('cj_stipe')&&!A.hasNote('cj_where'),go:async function(A){ await J.say('Lovrinac? Morgen erst. Morgen bringen sie die Kisten.'); await A.wait(900); await J.say('Und was in einer Kiste ist, geht keinen etwas an.'); }},
     A.askOpt({ cj_fear:'Morgen. Früh um sechs. Ich habe den Brief von der Stadt gelesen.', cj_1958:'Was soll das heißen, welches Jahr? Achtundfünfzig. Was denn sonst.',
       cj_path:async function(A){ await J.say('Bis zur dritten Pinie. Weiter muss ich nicht.'); await A.m('Warum nicht?'); await J.say('Weil da der Weg aufhört.'); },
       cj_stone:'Lies nicht an fremden Steinen herum. Das bringt Unglück.',
@@ -121,10 +121,10 @@ async function jkTalkMala(A){ var J=A.npc('jakov');
     await A.wait(600); await J.say('Setz dich auf die Mauer und zähl die Fähren. Ich bin gleich fertig.'); }
   if (F(A,'cj.name') && F(A,'cj.candle')) return jkFinale(A);
   return A.menuLoop(function(){ return [
-    {t:'Wer ist Anka?',once:'jkg1',go:async function(A){ await J.say('Frag nicht so dumm. Du. Meine Kleine.'); await A.g('…'); }},
-    {t:'Wohin fegst du?',once:'jkg2',go:async function(A){ await J.say('Bis zur Pinie. Nicht weiter. Geh spielen.'); }},
-    {t:'Wovor hast du Angst, Jakov?',once:'jkg3',go:async function(A){ await J.say('Dass sie dich finden. Dass sie dich in eine Kiste mit einer Nummer legen, weit weg vom Meer.'); }},
-    {t:'(Mit ihm reden, als wäre ich Anka.)',if:!A.hasNote('cj_tree'),go:async function(A){ if (!A.hasNote('cj_zdenka')){ await A.g('Ich weiß zu wenig über sie. Er würde es sofort merken.'); await A.g('Jemand müsste mir erzählen, wie sie war. Was sie jeden Abend gemacht hat.'); return; } return playAnka(A,J); }},
+    {t:'Wer ist Anka?',topic:'Anka',once:'jkg1',go:async function(A){ await J.say('Frag nicht so dumm. Du. Meine Kleine.'); await A.g('…'); }},
+    {t:'Wohin fegst du?',topic:'Jakov',once:'jkg2',go:async function(A){ await J.say('Bis zur Pinie. Nicht weiter. Geh spielen.'); }},
+    {t:'Wovor hast du Angst, Jakov?',topic:'Jakov',once:'jkg3',go:async function(A){ await J.say('Dass sie dich finden. Dass sie dich in eine Kiste mit einer Nummer legen, weit weg vom Meer.'); }},
+    {t:'(Mit ihm reden, als wäre ich Anka.)',topic:'Anka',if:!A.hasNote('cj_tree'),go:async function(A){ if (!A.hasNote('cj_zdenka')){ await A.g('Ich weiß zu wenig über sie. Er würde es sofort merken.'); await A.g('Jemand müsste mir erzählen, wie sie war. Was sie jeden Abend gemacht hat.'); return; } return playAnka(A,J); }},
     {t:'Lass gut sein, Jakov.',bye:true,go:async function(A){ await J.say('Bleib vom Wasser weg.'); }}
   ]; }); }
 // Finale: Name und Licht an der Pinie
@@ -226,11 +226,11 @@ M.jkRegulars=async function(A,St,Fr){
   if (A.flag('cj.told')){ await St.say('Mehr weiß ich nicht. Frag die Zdenka. Und spielen will ich mit dir auch nicht mehr.'); await Fr.say('Er ist beleidigt. Ein Jahr wieder, mindestens.'); return; }
   if (!(A.hasNote('cj_1958')||A.hasNote('cj_moss')||A.hasNote('cj_anka'))){ await St.say('Briškula. Wir reden nicht beim Spielen.'); return; }
   return A.menuLoop(function(){ return [
-    {t:'Kannten Sie einen Jakov? Totengräber in Sustipan.',once:'rgJ1',go:async function(A){ await St.say('Den Jakov Matošić? Den kannte jeder.'); await Fr.say('Jeder, der alt genug ist.');
+    {t:'Kannten Sie einen Jakov? Totengräber in Sustipan.',topic:'Jakov',once:'rgJ1',go:async function(A){ await St.say('Den Jakov Matošić? Den kannte jeder.'); await Fr.say('Jeder, der alt genug ist.');
         await St.say('Aber beim Spielen rede ich nicht über Tote. Das bringt Unglück.'); await Fr.say('Er redet nur, wenn er verliert.'); await St.say('Dann redet er nie.');
         await St.say('Weißt du was? Sag mir, was ich in der Hand habe. Alle drei Karten. Dann erzähle ich dir alles. Frane hat das in vierzig Jahren nicht geschafft.'); await Fr.say('Weil ich nicht schummle.'); A.setFlag('cj.bet'); }},
-    {t:'Was ist Trumpf?',once:'rgJ2',if:A.flag('cj.bet'),go:async function(A){ await Fr.say('Münzen. Wie immer, wenn er mischt.'); await St.say('Und gespielt ist schon fast alles. Drei Karten noch, dann zählen wir.'); }},
-    {t:'Ich sage Ihnen, was Sie in der Hand haben.',if:A.flag('cj.bet'),go:async function(A){
+    {t:'Was ist Trumpf?',topic:'Briškula',once:'rgJ2',if:A.flag('cj.bet'),go:async function(A){ await Fr.say('Münzen. Wie immer, wenn er mischt.'); await St.say('Und gespielt ist schon fast alles. Drei Karten noch, dann zählen wir.'); }},
+    {t:'Ich sage Ihnen, was Sie in der Hand haben.',topic:'Briškula',if:A.flag('cj.bet'),go:async function(A){
         if (!A.flag('cj.peek')){ await A.m('Ich sitze ihm gegenüber und sehe nur die Rückseiten. Ich müsste hinter ihm stehen.'); if (A.malaHere()) await A.g('Hinter ihm steht keiner. Für ihn.'); return; }
         var c=await A.choose([{t:'Ass in Münzen, Bube in Kelchen – und den König in Münzen.',id:'k'},{t:'Ass und Drei in Münzen, dazu den Buben in Kelchen.',id:'ok'},{t:'Ass in Münzen, Bube in Kelchen – und die Sieben in Münzen.',id:'s'},{t:'Ass in Münzen, dazu Bube und Drei in Kelchen.',id:'c'}],{title:'Stipes Hand'});
         if (c!=='ok'){ await St.say('Falsch. Wusste ich es doch.'); await Fr.say(c==='c'?'Gelb ist sie, die dritte. Das sieht man sogar von hier.':'Die hab ich doch längst auf dem Stapel, Marko.'); return; }
@@ -247,12 +247,12 @@ M.jkRegulars=async function(A,St,Fr){
 M.jkZdenka=async function(A,Z){
   if (A.first('!zdCj')){ await Z.say('Sie schon wieder. Gestern Ivka, heute was?'); }
   return A.menuLoop(function(){ return [
-    {t:'Kannten Sie Anka Matošić?',once:'zdJ1',if:A.hasNote('cj_stipe'),go:async function(A){ await Z.say('Anka …'); await A.wait(900); await Z.say('Dass mich das noch einer fragt. Siebzig Jahre später.');
+    {t:'Kannten Sie Anka Matošić?',topic:'Anka',once:'zdJ1',if:A.hasNote('cj_stipe'),go:async function(A){ await Z.say('Anka …'); await A.wait(900); await Z.say('Dass mich das noch einer fragt. Siebzig Jahre später.');
         await Z.say('Wir waren gleich alt. Jeden Abend saßen wir auf der Mauer in Sustipan und haben die Fähren gezählt. Laut. Sie war schneller als ich.');
         await Z.say('Bei der siebten ist sie immer eingeschlafen. Immer bei der siebten. Dann hat ihr Vater sie nach Hause getragen, über der Schulter, mit dem Besen in der anderen Hand.');
         await Z.say('Als sie geboren wurde, hat Jakov eine Pinie gepflanzt. Die kleine, schiefe, ganz vorn. Sie hat immer „naš bor“ gesagt. Unser Baum. Da durfte keiner sitzen außer ihr.');
         A.note('cj_zdenka'); await A.wait(700); await Z.say('Und dann kam der Februar. Ich durfte nicht mit zum Begräbnis. Ich habe auf der Mauer gesessen und allein gezählt.'); }},
-    {t:'Wissen Sie, was mit ihrem Grab passiert ist?',once:'zdJ2',if:A.hasNote('cj_zdenka'),go:async function(A){ await Z.say('Lovrinac, sagen sie. Wie alle.'); await A.wait(800); await Z.say('Jakov hat danach nie mehr nach Lovrinac geschaut. Nicht ein einziges Mal. Ich habe mich immer gewundert.'); }},
+    {t:'Wissen Sie, was mit ihrem Grab passiert ist?',topic:'Anka',once:'zdJ2',if:A.hasNote('cj_zdenka'),go:async function(A){ await Z.say('Lovrinac, sagen sie. Wie alle.'); await A.wait(800); await Z.say('Jakov hat danach nie mehr nach Lovrinac geschaut. Nicht ein einziges Mal. Ich habe mich immer gewundert.'); }},
     A.askOpt({ cj_1958:'Achtundfünfzig. Ja. Da haben sie alles umgegraben. Meine Großmutter haben sie in einer Kiste mit einer Nummer weggebracht. Nummer dreihundertzwölf.',
       cj_stone:'„Naša mala.“ Das stand auf ihrem Stein, ja. Das hat ihre Mutter so gewollt.', cj_tree:'Unter dem Baum? Gott im Himmel. Dann ist sie nie weggegangen.' },'Weiß ich nicht, junger Mann.'),
     {t:'Danke, Gospođa Zdenka.',bye:true,go:async function(A){ await Z.say('Wenn Sie da hingehen: Grüßen Sie die Mauer von mir.'); }}

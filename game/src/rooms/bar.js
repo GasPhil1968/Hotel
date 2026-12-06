@@ -13,19 +13,19 @@ async function talkSanja(A){ var S=A.npc('sanja'), p=A.G.phase;
   else if (A.first('saHello')) await S.say('Marko. Wie immer?');
   if (A.S.angry){ await S.say('Trink deinen Kaffee, Marko.'); return; }
   await A.menuLoop(function(){ return [
-    {t:'Was ist mit der alten Ledana?',once:'sa1',if:p==='c2',go:async function(A){ await S.say('Abriss am Montag. Ein Hotel. Hundertzwanzig Zimmer.'); await S.say('Gut so.'); A.note('c2_demolish'); if (A.hasNote('c2_boy')) await A.m('Sie hat „gut so“ gesagt wie jemand, der etwas wegsperrt.'); }},
-    {t:'Kanntest du den Jungen, der dort gestorben ist?',once:'sa2',if:p==='c2'&&A.hasNote('c2_boy')&&!lukaKnown(A),go:async function(A){ await S.say('Warum willst du das wissen?');
+    {t:'Was ist mit der alten Ledana?',topic:'Die Ledana',once:'sa1',if:p==='c2',go:async function(A){ await S.say('Abriss am Montag. Ein Hotel. Hundertzwanzig Zimmer.'); await S.say('Gut so.'); A.note('c2_demolish'); if (A.hasNote('c2_boy')) await A.m('Sie hat „gut so“ gesagt wie jemand, der etwas wegsperrt.'); }},
+    {t:'Kanntest du den Jungen, der dort gestorben ist?',topic:'Die Ledana',once:'sa2',if:p==='c2'&&A.hasNote('c2_boy')&&!lukaKnown(A),go:async function(A){ await S.say('Warum willst du das wissen?');
         var c=await A.choose([{t:'Ich schreibe vielleicht über den Abriss.',id:'job'},{t:'Ich frage nur.',id:'just'}],{title:'Sanja'});
         if (c==='job') await S.say('Dann schreib über Beton, Marko.'); else await S.say('Dann frag nicht.'); }},
-    {t:'Luka. Luka und Nina. Erzähl mir von ihnen.',if:p==='c2'&&lukaKnown(A)&&!A.hasNote('c2_shop'),go:function(A){ return sanjaStory(A,S); }},
-    {t:'Ich glaube, Luka wartet immer noch auf sie.',once:'saWrong',if:p==='c2'&&lukaKnown(A),go:async function(A){ await S.say('…'); await S.say('So redet man nicht über Tote. Nicht in meiner Bar.'); A.S.angry=true; A.G.seen['dlg:saWrong']=0; return 'bye'; }},
-    {t:'Wo finde ich Nina?',if:p==='c2'&&A.hasNote('c2_shop'),once:'sa4',go:async function(A){ await S.say('In der Altstadt, hinter dem Peristil. „Okvir“. Sie rahmt Bilder. Andere Leute ihre Erinnerungen.'); await S.say('Lass sie in Ruhe, Marko. Sie hat zwölf Jahre gebraucht, um wieder an der Riva vorbeigehen zu können.'); }},
-    {t:'Wer war damals noch am Hafen?',once:'sa5',if:p==='c2'&&A.hasNote('c2_shop'),go:async function(A){ await S.say('Mira am Kiosk beim Fährterminal. Die war damals schon da. Die sieht immer alles. Sie hat damals mit der Polizei geredet.'); A.unlock('terminal'); }},
+    {t:'Luka. Luka und Nina. Erzähl mir von ihnen.',topic:'Luka',if:p==='c2'&&lukaKnown(A)&&!A.hasNote('c2_shop'),go:function(A){ return sanjaStory(A,S); }},
+    {t:'Ich glaube, Luka wartet immer noch auf sie.',topic:'Luka',once:'saWrong',if:p==='c2'&&lukaKnown(A),go:async function(A){ await S.say('…'); await S.say('So redet man nicht über Tote. Nicht in meiner Bar.'); A.S.angry=true; A.G.seen['dlg:saWrong']=0; return 'bye'; }},
+    {t:'Wo finde ich Nina?',topic:'Nina',if:p==='c2'&&A.hasNote('c2_shop'),once:'sa4',go:async function(A){ await S.say('In der Altstadt, hinter dem Peristil. „Okvir“. Sie rahmt Bilder. Andere Leute ihre Erinnerungen.'); await S.say('Lass sie in Ruhe, Marko. Sie hat zwölf Jahre gebraucht, um wieder an der Riva vorbeigehen zu können.'); }},
+    {t:'Wer war damals noch am Hafen?',topic:'Nina',once:'sa5',if:p==='c2'&&A.hasNote('c2_shop'),go:async function(A){ await S.say('Mira am Kiosk beim Fährterminal. Die war damals schon da. Die sieht immer alles. Sie hat damals mit der Polizei geredet.'); A.unlock('terminal'); }},
     // Jakovs Fall (92_jakov.js): Kreide von der Tafel
-    {t:'Hast du ein Stück Kreide für mich?',once:'saKr',if:p==='cj'&&(A.hasNote('cj_moss')||A.hasNote('cj_where'))&&!A.has('kreide'),go:async function(A){ await S.say('Kreide? Wofür?'); await A.m(A.hasNote('cj_where')?'Für einen Namen.':'Für einen Stein, den keiner mehr lesen kann.');
+    {t:'Hast du ein Stück Kreide für mich?',topic:'Kreide',once:'saKr',if:p==='cj'&&(A.hasNote('cj_moss')||A.hasNote('cj_where'))&&!A.has('kreide'),go:async function(A){ await S.say('Kreide? Wofür?'); await A.m(A.hasNote('cj_where')?'Für einen Namen.':'Für einen Stein, den keiner mehr lesen kann.');
         await A.wait(700); await S.say('Nimm. Die Tageskarte schreibe ich heute sowieso nicht. Es gibt nur Brodet.'); A.give('kreide'); }},
-    {t:'Kanntest du einen Jakov? Totengräber in Sustipan.',once:'saJk',if:p==='cj'&&(A.hasNote('cj_1958')||A.hasNote('cj_stone')||A.hasNote('cj_anka')),go:async function(A){ await S.say('In Sustipan gibt es seit fünfzig Jahren keine Toten mehr, Marko.'); await S.say('Frag die zwei da. Die kennen jeden Toten von Split persönlich.'); }},
-    {t:'Wie geht’s dir, Sanja?',once:'sa6',go:async function(A){ await S.say('Die Bura treibt mir die Gäste weg und den Staub herein. Wie immer.'); await S.say('Und dir? Du siehst aus, als hättest du nicht geschlafen.'); await A.m('Wie immer.'); }},
+    {t:'Kanntest du einen Jakov? Totengräber in Sustipan.',topic:'Jakov',once:'saJk',if:p==='cj'&&(A.hasNote('cj_1958')||A.hasNote('cj_stone')||A.hasNote('cj_anka')),go:async function(A){ await S.say('In Sustipan gibt es seit fünfzig Jahren keine Toten mehr, Marko.'); await S.say('Frag die zwei da. Die kennen jeden Toten von Split persönlich.'); }},
+    {t:'Wie geht’s dir, Sanja?',topic:'Sanja',once:'sa6',go:async function(A){ await S.say('Die Bura treibt mir die Gäste weg und den Staub herein. Wie immer.'); await S.say('Und dir? Du siehst aus, als hättest du nicht geschlafen.'); await A.m('Wie immer.'); }},
     A.askOpt({ c2_demolish:'Montag. Da kommen die Bagger.', c2_meet:async function(A){ await S.say('Der Kiosk am Fährterminal.'); await A.wait(800); await S.say('Woher weißt du das?'); await A.m('Ich weiß es einfach.'); await S.say('Du machst mir Angst, Marko.'); },
       c2_luka:async function(A){ return sanjaStory(A,S); }, c2_ferry:async function(A){ return sanjaStory(A,S); },
       c2_died:'Drei Tage. Drei Tage haben wir ihn gesucht, und er lag da die ganze Zeit.', c2_stayed:'Sie ist geblieben. Ich weiß nicht, ob aus Trotz oder aus Treue.',
@@ -44,8 +44,8 @@ async function sanjaStory(A,S){ if (A.hasNote('c2_shop')) return S.say('Ich habe
 async function sanjaPro(A,S){ var F=A.G.flags;
   if (!F['split.intro.sanja']){ await S.say(A.cycle('saBusy',['Gleich, Marko. Setz dich. Ich komme.','Ich habe zwei Hände, und beide sind voll. Setz dich.','Setz dich. Ich bringe ihn dir.'])); return; }
   await A.menuLoop(function(){ return [
-    {t:'Hat Triest schon angerufen?',once:'saP1',go:async function(A){ await S.say('Um vier. Ich lese ihm deinen Satz vor. Auf Italienisch.'); await S.say('Er wird weinen. Oder um Prozente feilschen. Bei Triestinern ist das dasselbe.'); }},
-    {t:'Kanntest du Ivka Perić?',once:'saP2',if:A.hasNote('pro_auftrag'),go:async function(A){ await S.say('Die alte Frau von der Mole? Jeder kannte sie. Keiner kannte sie.');
+    {t:'Hat Triest schon angerufen?',topic:'Triest',once:'saP1',go:async function(A){ await S.say('Um vier. Ich lese ihm deinen Satz vor. Auf Italienisch.'); await S.say('Er wird weinen. Oder um Prozente feilschen. Bei Triestinern ist das dasselbe.'); }},
+    {t:'Kanntest du Ivka Perić?',topic:'Ivka',once:'saP2',if:A.hasNote('pro_auftrag'),go:async function(A){ await S.say('Die alte Frau von der Mole? Jeder kannte sie. Keiner kannte sie.');
         await S.say('Herein kam sie nie. Einmal hat sie draußen unter der Markise gewartet, als es geschüttet hat. Ich habe ihr einen Kaffee rausgebracht.'); await S.say('Sie hat ihn getrunken und mir die Tasse gespült zurückgegeben. Gespült.'); }},
     {t:'Ich muss los.',bye:true,go:async function(A){ await S.say('Geh. Und iss etwas. Du siehst aus wie dein eigener Nachruf.'); }}
   ]; }); }
@@ -96,9 +96,9 @@ async function sanjaGreetMorning(A){ var S=A.npc('sanja'), F=A.G.flags, h=F['spl
 async function sanjaMorning(A,S){ var F=A.G.flags;
   if (!F['split.afterIvka.back']){ await S.say(A.cycle('saMo',['Setz dich, Marko. Ich bringe ihn dir.','Dein Tisch ist frei. Wie immer um diese Zeit.'])); return; }
   await A.menuLoop(function(){ return [
-    {t:'Du machst am Montag zu? Inventur?',if:A.hasNote('i1_note')&&!F['split.afterIvka.verified'],go:async function(A){ await verifyNote(A,S); return 'bye'; }},
-    {t:'Wie geht’s dir, Sanja?',once:'saM1',go:async function(A){ await S.say('Die Maschine pfeift. Die Bura kommt. Stipe schuldet mir Geld. Wie immer.'); }},
-    A.askOpt({ i1_note:async function(A){ if (F['split.afterIvka.verified']) return S.say('Ja. Montag zu. Sag es nicht weiter, bevor ich es Stipe gesagt habe.'); await verifyNote(A,S); } },'Weiß ich nicht, Marko.'),
+    {t:'Du machst am Montag zu? Inventur?',topic:'Der Zettel',if:A.hasNote('i1_note')&&!F['split.afterIvka.verified'],go:async function(A){ await verifyNote(A,S); return 'bye'; }},
+    {t:'Wie geht’s dir, Sanja?',topic:'Sanja',once:'saM1',go:async function(A){ await S.say('Die Maschine pfeift. Die Bura kommt. Stipe schuldet mir Geld. Wie immer.'); }},
+    A.askOpt({ i1_note:async function(A){ if (F['split.afterIvka.verified']) return S.say('Ja. Montag zu. Sag es nicht weiter, bevor ich es Stipe gesagt habe.'); await verifyNote(A,S); } },'Weiß ich nicht, Marko.',null,{i1_note:'Der Zettel'}),
     {t:'Danke für den Kaffee.',bye:true,go:async function(A){ await S.say('Zwölf.'); await A.m('Zwölf?'); await S.say('Kaffee. Seit Oktober. Ich führe Buch.'); }}
   ]; }); }
 async function verifyNote(A,S){ var F=A.G.flags; await S.say('…'); await S.say('Woher weißt du das?'); await A.m('Es steht auf deinem Zettel.');
@@ -143,9 +143,9 @@ async function talkRegulars(A){ var St=A.npc('stipe'), Fr=A.npc('frane');
   if (A.G.phase!=='c2'){ await St.say('Briškula. Wir reden nicht beim Spielen.'); return; }
   if (A.first('regC2')){ await St.say('Montag reißen sie die Ledana ab.'); await Fr.say('Gut. Da ist sowieso nur Unglück drin.'); await St.say('Neunundneunzig, der Junge.'); await Fr.say('Spiel, Stipe.'); A.note('c2_demolish'); A.note('c2_boy'); return; }
   await A.menuLoop(function(){ return [
-    {t:'Was für ein Junge war das, neunundneunzig?',once:'rg1',go:async function(A){ await St.say('Einer mit Gitarre. Hat an der Riva gespielt, „Moja mala nima mana“ und so, für die Deutschen.'); await Fr.say('Für die Italiener.'); await St.say('Für alle. Dann ist er in der Ledana die Treppe runtergefallen. Die Treppe war damals schon morsch.'); A.note('c2_boy',true); }},
-    {t:'Wer gewinnt?',once:'rg2',go:async function(A){ await Fr.say('Ich.'); await St.say('Seit vierzig Jahren sagt er das.'); await Fr.say('Seit vierzig Jahren stimmt es.'); }},
-    {t:'Wie geht’s Hajduk?',once:'rg3',go:async function(A){ await St.say('Frag nicht.'); await Fr.say('Frag wirklich nicht.'); }},
+    {t:'Was für ein Junge war das, neunundneunzig?',topic:'Die Ledana',once:'rg1',go:async function(A){ await St.say('Einer mit Gitarre. Hat an der Riva gespielt, „Moja mala nima mana“ und so, für die Deutschen.'); await Fr.say('Für die Italiener.'); await St.say('Für alle. Dann ist er in der Ledana die Treppe runtergefallen. Die Treppe war damals schon morsch.'); A.note('c2_boy',true); }},
+    {t:'Wer gewinnt?',topic:'Briškula',once:'rg2',go:async function(A){ await Fr.say('Ich.'); await St.say('Seit vierzig Jahren sagt er das.'); await Fr.say('Seit vierzig Jahren stimmt es.'); }},
+    {t:'Wie geht’s Hajduk?',topic:'Hajduk',once:'rg3',go:async function(A){ await St.say('Frag nicht.'); await Fr.say('Frag wirklich nicht.'); }},
     {t:'Ich lasse euch spielen.',bye:true}
   ]; }); }
 var HS=[
