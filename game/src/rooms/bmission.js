@@ -14,7 +14,7 @@ function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }
 function noticeDay(G){ return ['k4_d2','k4_d3','k4_d4','k4_d5'].indexOf(G.phase)>=0; }
 function gast2Here(G){ return G.phase==='k4_d2'||G.phase==='k4_d4'; }
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',silent:true,noGray:true,go:async function(A){
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
   var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 
 // ---------------------------------------------------------------- Frau Wimmer erzählt vom Sepp (erst, als Marko sagt, dass er Übersetzer ist)
@@ -200,15 +200,15 @@ async function talkWimmer(A){ var W=A.npc('wimmer'), G=A.G;
     s4_termin:async function(A){ await W.say('Donnerstag. Ohne an Namen auf’m Stein. Des g’hört sich ned.'); }
   };
   await A.menuLoop(function(){ var p=G.phase; return [
-    {t:'Kannten Sie einen alten Gepäckträger? Mütze, Nummer siebzehn.',if:F(G,'k4.s.talk')&&!F(G,'k4.s.wimmer'),go:function(A){ return wimmerSepp(A,W); }},
-    {t:'Kann ich den Koffer sehen?',if:F(G,'k4.s.wimmer')&&!F(G,'k4.s.suitcase'),go:function(A){ return openSuitcase(A,W,false); }},
-    {t:'Darf ich die Briefe lesen?',if:F(G,'k4.s.suitcase')&&!F(G,'k4.s.letters'),go:function(A){ return lettersAsk(A,W); }},
-    {t:'Darf ich die Briefe noch einmal lesen?',if:F(G,'k4.s.letters')&&!F(G,'k4.s.farewell'),go:function(A){ return readLetters(A,W); }},
-    {t:'Darf ich einen Aushang mitnehmen?',if:noticeDay(G)&&!A.has('aushang')&&!F(G,'k4.s.notice'),go:function(A){ return giveNotice(A,W); }},
-    {t:'Ich habe seine Schwester angerufen.',if:p==='k4_d3'&&F(G,'k4.s.call')&&!F(G,'k4.s.wimmerFw'),go:function(A){ return planFarewell(A,W); }},
-    {t:'Wie lange arbeiten Sie schon hier?',once:'wi1',go:async function(A){ await W.say('Elf Jahr. Vorher war i bei der Bahn, im Fundbüro.'); await A.wait(400); await W.say('Da hab i g’lernt: Des Wichtigste vergessen d’Leut ned. Des lassen s’ liegen.'); }},
-    {t:'Wer kommt hierher?',once:'wi2',go:async function(A){ await W.say('Reisende, de ihren Zug verpasst ham. Leut ohne Wohnung. Kinder, de allein fahren.'); await A.wait(400); await W.say('Und manchmal oaner, der bloß a Tasse Tee will und nimmer geht.'); }},
-    {t:'Einen Tee, bitte.',once:'wi3',go:function(A){ return tea(A,W); }},
+    {t:'Kannten Sie einen alten Gepäckträger? Mütze, Nummer siebzehn.',topic:'Der Gepäckträger',if:F(G,'k4.s.talk')&&!F(G,'k4.s.wimmer'),go:function(A){ return wimmerSepp(A,W); }},
+    {t:'Kann ich den Koffer sehen?',topic:'Der Koffer',if:F(G,'k4.s.wimmer')&&!F(G,'k4.s.suitcase'),go:function(A){ return openSuitcase(A,W,false); }},
+    {t:'Darf ich die Briefe lesen?',topic:'Die Briefe',if:F(G,'k4.s.suitcase')&&!F(G,'k4.s.letters'),go:function(A){ return lettersAsk(A,W); }},
+    {t:'Darf ich die Briefe noch einmal lesen?',topic:'Die Briefe',if:F(G,'k4.s.letters')&&!F(G,'k4.s.farewell'),go:function(A){ return readLetters(A,W); }},
+    {t:'Darf ich einen Aushang mitnehmen?',topic:'Der Aushang',if:noticeDay(G)&&!A.has('aushang')&&!F(G,'k4.s.notice'),go:function(A){ return giveNotice(A,W); }},
+    {t:'Ich habe seine Schwester angerufen.',topic:'Carmela',if:p==='k4_d3'&&F(G,'k4.s.call')&&!F(G,'k4.s.wimmerFw'),go:function(A){ return planFarewell(A,W); }},
+    {t:'Wie lange arbeiten Sie schon hier?',topic:'Frau Wimmer',once:'wi1',go:async function(A){ await W.say('Elf Jahr. Vorher war i bei der Bahn, im Fundbüro.'); await A.wait(400); await W.say('Da hab i g’lernt: Des Wichtigste vergessen d’Leut ned. Des lassen s’ liegen.'); }},
+    {t:'Wer kommt hierher?',topic:'Die Bahnhofsmission',once:'wi2',go:async function(A){ await W.say('Reisende, de ihren Zug verpasst ham. Leut ohne Wohnung. Kinder, de allein fahren.'); await A.wait(400); await W.say('Und manchmal oaner, der bloß a Tasse Tee will und nimmer geht.'); }},
+    {t:'Einen Tee, bitte.',topic:'Der Tee',once:'wi3',go:function(A){ return tea(A,W); }},
     askOpt('Wonach frage ich sie?',WIM_ALSO,table,async function(A){ await W.say(A.cycle('wiNo',['Da kann i Eana ned helfen. I mach Tee, ned Auskunft.','Des woaß i ned. Und was i ned woaß, erfind i ned.'])); }),
     {t:'Danke, Frau Wimmer.',bye:true,go:async function(A){ await W.say(A.cycle('wiBye',['Bittschön. Und ziehn S’ Ihnen was G’scheits an.','Pfiat Eana. Die Tür geht schwer, die is ned beleidigt.'])); }}
   ]; }); }
@@ -260,15 +260,15 @@ M.k4DezMala=async function(A){ var G=A.G;
 // ---------------------------------------------------------------- die Gäste
 async function talkGast1(A){ var T=A.npc('gast1'), G=A.G;
   await A.menuLoop(function(){ return [
-    {t:'Kannten Sie den Sepp?',once:'g1a',if:F(G,'k4.s.wimmer'),go:async function(A){ await T.say('Freilich. Der is do g’sessn, wo i jetzt sitz. Oder i, wo er g’sessn is. Je nachdem, wer z’erscht do war.'); await A.wait(400); await T.say('G’redt hat er nia über sich. Bloß über’s Wetter. Und über d’Bahn, dass nix mehr pünktlich is.'); }},
-    {t:'Wie geht es Ihnen?',once:'g1b',go:async function(A){ await T.say('Mir? Warm is. Tee is. Mehr brauch i heut ned.'); }},
-    {t:'Am Donnerstag verabschieden wir ihn. Hier.',once:'g1c',if:F(G,'k4.s.wimmerFw')&&!F(G,'k4.s.farewell'),go:async function(A){ await T.say('Donnerstag. Do bin i do. I bin eh immer do.'); }},
+    {t:'Kannten Sie den Sepp?',topic:'Der Sepp',once:'g1a',if:F(G,'k4.s.wimmer'),go:async function(A){ await T.say('Freilich. Der is do g’sessn, wo i jetzt sitz. Oder i, wo er g’sessn is. Je nachdem, wer z’erscht do war.'); await A.wait(400); await T.say('G’redt hat er nia über sich. Bloß über’s Wetter. Und über d’Bahn, dass nix mehr pünktlich is.'); }},
+    {t:'Wie geht es Ihnen?',topic:'Toni',once:'g1b',go:async function(A){ await T.say('Mir? Warm is. Tee is. Mehr brauch i heut ned.'); }},
+    {t:'Am Donnerstag verabschieden wir ihn. Hier.',topic:'Der Sepp',once:'g1c',if:F(G,'k4.s.wimmerFw')&&!F(G,'k4.s.farewell'),go:async function(A){ await T.say('Donnerstag. Do bin i do. I bin eh immer do.'); }},
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
 async function talkGast2(A){ var J=A.npc('gast2'), G=A.G;
   if (G.phase==='k4_d4') return J.say(F(G,'k4.s.farewell')?'Mein Zug fährt in einer Stunde. Ich bin froh, dass ich geblieben bin.':'Mein Zug fällt aus. Frau Wimmer sagt, heute ist hier ein Abschied. Darf ich bleiben?');
   await A.menuLoop(function(){ return [
-    {t:'Wohin fahren Sie?',once:'g2a',go:async function(A){ await J.say('Hamburg. Nach Hause. Der Zug fährt in sieben Stunden, und Frau Wimmer sagt, ich darf so lange sitzen.'); await A.wait(400); await J.say('Ich habe meiner Mutter geschrieben, dass alles gut ist. Das stimmt sogar. Fast.'); }},
+    {t:'Wohin fahren Sie?',topic:'Reisende',once:'g2a',go:async function(A){ await J.say('Hamburg. Nach Hause. Der Zug fährt in sieben Stunden, und Frau Wimmer sagt, ich darf so lange sitzen.'); await A.wait(400); await J.say('Ich habe meiner Mutter geschrieben, dass alles gut ist. Das stimmt sogar. Fast.'); }},
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
 

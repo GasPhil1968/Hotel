@@ -39,11 +39,11 @@ async function carry(A){ var Sp=A.npc('sepp'); if (A.S.given) return Sp.say('Ava
   await A.wait(800); await A.g('Komm. Durch das Tor.'); }
 async function talkS(A){ var Sp=A.npc('sepp'); if (A.S.given) return Sp.say('Avanti, facchino!');
   await A.menuLoop(function(){ return [
-    {t:'Was sehen Sie im Licht?',once:'ls1',go:async function(A){ await Sp.say('La stazione di Potenza. E mia madre che dice: Giuseppe, scrivi.'); await A.m('Den Bahnhof von Potenza. Und seine Mutter, die sagt: Giuseppe, schreib.'); }},
-    {t:'Haben Sie Angst?',once:'ls2',go:async function(A){ await Sp.say('Paura? Di viaggiare senza valigia. Un facchino senza valigia è solo un uomo.'); await A.m('Angst hat er, ohne Koffer zu reisen. Ein Gepäckträger ohne Koffer ist nur ein Mann.'); }},
-    {t:'Soll ich Carmela etwas ausrichten?',once:'ls3',go:async function(A){ await Sp.say('Che arrivo. In una scatola piccola, ma arrivo.'); await A.m('Dass er kommt. In einer kleinen Schachtel, aber er kommt.'); }},
-    {t:'Steigen Sie doch einfach ein.',once:'ls4',go:async function(A){ await Sp.say('Senza valigia? Un facchino non sale mai a mani vuote.'); await A.m('Ohne Koffer? Ein Gepäckträger steigt nie mit leeren Händen ein.'); }},
-    {t:'(Den Koffer tragen.)',silent:true,go:async function(A){ await carry(A); return 'bye'; }},
+    {t:'Was sehen Sie im Licht?',topic:'Das Licht',once:'ls1',go:async function(A){ await Sp.say('La stazione di Potenza. E mia madre che dice: Giuseppe, scrivi.'); await A.m('Den Bahnhof von Potenza. Und seine Mutter, die sagt: Giuseppe, schreib.'); }},
+    {t:'Haben Sie Angst?',topic:'Giuseppe',once:'ls2',go:async function(A){ await Sp.say('Paura? Di viaggiare senza valigia. Un facchino senza valigia è solo un uomo.'); await A.m('Angst hat er, ohne Koffer zu reisen. Ein Gepäckträger ohne Koffer ist nur ein Mann.'); }},
+    {t:'Soll ich Carmela etwas ausrichten?',topic:'Carmela',once:'ls3',go:async function(A){ await Sp.say('Che arrivo. In una scatola piccola, ma arrivo.'); await A.m('Dass er kommt. In einer kleinen Schachtel, aber er kommt.'); }},
+    {t:'Steigen Sie doch einfach ein.',topic:'Der Zug',once:'ls4',go:async function(A){ await Sp.say('Senza valigia? Un facchino non sale mai a mani vuote.'); await A.m('Ohne Koffer? Ein Gepäckträger steigt nie mit leeren Händen ein.'); }},
+    {t:'(Den Koffer tragen.)',topic:'Der Koffer',silent:true,go:async function(A){ await carry(A); return 'bye'; }},
     {t:'(Schweigen.)',bye:true}
   ]; }); }
 // ---------------------------------------------------------------- Requisit (der Pappkoffer) und Geister-Hotspot ergänzen

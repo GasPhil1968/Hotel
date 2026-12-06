@@ -51,7 +51,7 @@ function clockAnchor(S,G){ if (gone(G)) return null; var s=M.spot('heim_flur','c
 function sync(S,G){ norm(G); S.lamp=F(G,'k4.g.lamp'); S.night=night(G); S.fireworks=night(G); S.three=work(G) && F(G,'k4.g.pmUsed') && !F(G,'k4.g.pmBlunt'); S.gerdaPos=gerdaAt(G); S.chimeOff=F(G,'k4.g.chimeOff'); S.lift=false; return S; }
 function resync(A){ if (A.room && A.room.id==='heim_flur'){ sync(A.S,A.G); } A.rebuild(); }
 // ---------------------------------------------------------------- Ein Fragebaustein: im Gespräch eine Notiz zeigen, immer mit den gültigen Antworten
-H.askOpt=function(npc,title,table,fallback){ return {t:'Nach etwas aus dem Notizbuch fragen …',silent:true,noGray:true,go:async function(A){ var G=A.G;
+H.askOpt=function(npc,title,table,fallback){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){ var G=A.G;
   var also=Object.keys(table).filter(function(k){ return G.notes.indexOf(k)>=0 && !(M.k4NoteHidden && M.k4NoteHidden(k,G)); });
   var n=await A.askNote(title||'Wonach frage ich?',{also:also}); if (!n) return;
   var h=Object.prototype.hasOwnProperty.call(table,n)?table[n]:(typeof fallback==='function'?fallback(n):fallback);
@@ -97,19 +97,19 @@ async function gerdaMala(A){ var G=A.G, Gd=A.npc('gerda');
   if (thu(G) && F(G,'k4.g.decided')) return Gd.say(A.cycle('h4gT',['Heute, Fräulein. Um drei.','Ich bin fertig angezogen. So früh war ich noch nie fertig.']));
   if (F(G,'k4.g.decided')) return gerdaDecided(A);
   await A.menuLoop(function(){ var hall=F(G,'k4.g.hall'); return [
-    {t:'Sie sind doch schon hier oben.',once:'h4g0',go:async function(A){ await Gd.say('Um drei komm ich. Vorher bin ich nur zu früh.'); await A.wait(500); await Gd.say('Ein Besuch fängt an, wenn die Tür aufgeht. Nicht vorher.'); }},
-    {t:'Seit wann kommen Sie?',once:'h4g1',go:async function(A){ await Gd.say('Vier Jahre. Jeden Tag um drei, seit er hier drin ist.'); await A.wait(600); await Gd.say('Und seit September halt weiter.'); }},
-    {t:'Sie wissen, dass Sie tot sind.',once:'h4g2',go:async function(A){ await Gd.say('Freilich, Fräulein. Seit dem dritten September. Ich bin ja nicht deppert.'); await A.wait(700); await Gd.say('Am Herd bin ich umgefallen. Der Tee war noch heiß.'); await A.wait(800); await Gd.say('Aber deswegen lass ich ihn doch nicht allein.'); }},
-    {t:'Was passiert, wenn Sie kommen?',once:'h4g3',go:async function(A){ await Gd.say('Er wird ruhig. Gleich wird er ruhig.'); await A.wait(600); await Gd.say('Nur frieren tut er halt. Der Bub hat immer einen Pullover zu wenig an.'); }},
-    {t:'Er sieht Sie nicht.',once:'h4g4',go:async function(A){ await Gd.say('Sehen.'); await A.wait(500); await Gd.say('Er spürt mich. Das ist mehr.'); }},
-    {t:'Sie haben drüben getanzt. Im Sommer.',once:'h4g5',if:F(G,'k4.g.waltz'),go:async function(A){ await Gd.say('Beim Sommerfest. Er ist mir auf die Füße getreten.'); await A.wait(600); await Gd.say('Vierundsechzig Jahre lang ist er mir auf die Füße getreten.'); await A.wait(700); await Gd.say('Ich hab nie was gesagt.'); }},
-    {t:'Die Pflegerinnen sagen ihm: Sie kommt später.',once:'h4g6',if:N(G,'g4_spaeter'),go:async function(A){ await Gd.say('Später!'); await A.wait(500); await Gd.say('Ich war nie später. Nicht ein einziges Mal.'); await A.wait(700); await Gd.say('Wenn sie wenigstens sagen täten: Sie ist schon da.'); }},
-    {t:'Können Sie heute woanders warten?',if:canPersuade(G)&&!N(G,'g4_depot'),go:async function(A){ await Gd.say('Woanders? Wo denn?'); await A.wait(500); await Gd.say('Um drei bin ich bei ihm. So war das immer.'); await A.wait(500);
+    {t:'Sie sind doch schon hier oben.',topic:'Drei Uhr',once:'h4g0',go:async function(A){ await Gd.say('Um drei komm ich. Vorher bin ich nur zu früh.'); await A.wait(500); await Gd.say('Ein Besuch fängt an, wenn die Tür aufgeht. Nicht vorher.'); }},
+    {t:'Seit wann kommen Sie?',topic:'Drei Uhr',once:'h4g1',go:async function(A){ await Gd.say('Vier Jahre. Jeden Tag um drei, seit er hier drin ist.'); await A.wait(600); await Gd.say('Und seit September halt weiter.'); }},
+    {t:'Sie wissen, dass Sie tot sind.',topic:'Gerda',once:'h4g2',go:async function(A){ await Gd.say('Freilich, Fräulein. Seit dem dritten September. Ich bin ja nicht deppert.'); await A.wait(700); await Gd.say('Am Herd bin ich umgefallen. Der Tee war noch heiß.'); await A.wait(800); await Gd.say('Aber deswegen lass ich ihn doch nicht allein.'); }},
+    {t:'Was passiert, wenn Sie kommen?',topic:'Drei Uhr',once:'h4g3',go:async function(A){ await Gd.say('Er wird ruhig. Gleich wird er ruhig.'); await A.wait(600); await Gd.say('Nur frieren tut er halt. Der Bub hat immer einen Pullover zu wenig an.'); }},
+    {t:'Er sieht Sie nicht.',topic:'Alois',once:'h4g4',go:async function(A){ await Gd.say('Sehen.'); await A.wait(500); await Gd.say('Er spürt mich. Das ist mehr.'); }},
+    {t:'Sie haben drüben getanzt. Im Sommer.',topic:'Der Walzer',once:'h4g5',if:F(G,'k4.g.waltz'),go:async function(A){ await Gd.say('Beim Sommerfest. Er ist mir auf die Füße getreten.'); await A.wait(600); await Gd.say('Vierundsechzig Jahre lang ist er mir auf die Füße getreten.'); await A.wait(700); await Gd.say('Ich hab nie was gesagt.'); }},
+    {t:'Die Pflegerinnen sagen ihm: Sie kommt später.',topic:'Drei Uhr',once:'h4g6',if:N(G,'g4_spaeter'),go:async function(A){ await Gd.say('Später!'); await A.wait(500); await Gd.say('Ich war nie später. Nicht ein einziges Mal.'); await A.wait(700); await Gd.say('Wenn sie wenigstens sagen täten: Sie ist schon da.'); }},
+    {t:'Können Sie heute woanders warten?',topic:'Das Warten',if:canPersuade(G)&&!N(G,'g4_depot'),go:async function(A){ await Gd.say('Woanders? Wo denn?'); await A.wait(500); await Gd.say('Um drei bin ich bei ihm. So war das immer.'); await A.wait(500);
       if (A.G.malaOn && A.malaHere()) await A.g('Immer? Früher hat sie woanders gewartet. Bevor er hier drin war. In seinem Zimmer hängen Fotos. Vor drei sitzt er dort im Sessel.'); else await A.m('So war das immer? Früher war er nicht hier drin. Wo hat sie da gewartet? In seinem Zimmer hängen Fotos.'); }},
-    {t:'Sie haben immer draußen gewartet. Am Depot.',if:canPersuade(G)&&N(G,'g4_depot')&&!(F(G,'k4.g.lampAsk')&&F(G,'k4.g.lamp')),silent:true,go:function(A){ return persuade(A); }},
-    {t:'Am Fenster brennt jetzt ein Licht.',if:canPersuade(G)&&F(G,'k4.g.lampAsk')&&F(G,'k4.g.lamp'),silent:true,go:function(A){ return persuade(A); }},
-    {t:'Sie müssen gehen.',if:!N(G,'g4_beides'),go:async function(A){ await Gd.say('Sie wollen mir meinen Mann wegnehmen?'); await A.wait(800); await A.narrate('Sie rückt auf der Bank ein Stück zur Seite. Dahin, wo um drei sein Platz ist.'); }},
-    {t:'(Ihr sagen, was die Versuche gezeigt haben.)',if:N(G,'g4_beides'),silent:true,go:async function(A){ await hardTalk(A); return 'bye'; }},
+    {t:'Sie haben immer draußen gewartet. Am Depot.',topic:'Das Warten',if:canPersuade(G)&&N(G,'g4_depot')&&!(F(G,'k4.g.lampAsk')&&F(G,'k4.g.lamp')),silent:true,go:function(A){ return persuade(A); }},
+    {t:'Am Fenster brennt jetzt ein Licht.',topic:'Das Warten',if:canPersuade(G)&&F(G,'k4.g.lampAsk')&&F(G,'k4.g.lamp'),silent:true,go:function(A){ return persuade(A); }},
+    {t:'Sie müssen gehen.',topic:'Der Abschied',if:!N(G,'g4_beides'),go:async function(A){ await Gd.say('Sie wollen mir meinen Mann wegnehmen?'); await A.wait(800); await A.narrate('Sie rückt auf der Bank ein Stück zur Seite. Dahin, wo um drei sein Platz ist.'); }},
+    {t:'(Ihr sagen, was die Versuche gezeigt haben.)',topic:'Der Versuch',if:N(G,'g4_beides'),silent:true,go:async function(A){ await hardTalk(A); return 'bye'; }},
     H.askOpt('gerda','Was frage ich sie?',GERDA_ASK,'Das versteh ich nicht, Fräulein. Ich bin eine alte Frau.'),
     {t:'(Gehen.)',bye:true,silent:true,go:async function(A){ await Gd.say(hall?'Am Fenster. Einmal.':'Bis drei, Fräulein.'); }}
   ]; }); }
@@ -164,8 +164,8 @@ async function hardTalk(A){ var G=A.G, Gd=A.npc('gerda'), step=false;
   await M.k4DayCheck(A); }
 async function gerdaDecided(A){ var Gd=A.npc('gerda');
   await A.menuLoop(function(){ return [
-    {t:'Haben Sie Angst?',once:'h4gD1',go:async function(A){ await Gd.say('Vor dem Einsteigen?'); await A.wait(500); await Gd.say('Fünfunddreißig Jahre hab ich es mir angeschaut. Jetzt bin halt ich dran.'); }},
-    {t:'Warum am Donnerstag?',once:'h4gD2',go:async function(A){ await Gd.say('An einem Donnerstag haben wir geheiratet. Neunzehnhundertsiebenundvierzig.'); await A.wait(700); await Gd.say('Da war er auch zu spät.'); }},
+    {t:'Haben Sie Angst?',topic:'Gerda',once:'h4gD1',go:async function(A){ await Gd.say('Vor dem Einsteigen?'); await A.wait(500); await Gd.say('Fünfunddreißig Jahre hab ich es mir angeschaut. Jetzt bin halt ich dran.'); }},
+    {t:'Warum am Donnerstag?',topic:'Der Donnerstag',once:'h4gD2',go:async function(A){ await Gd.say('An einem Donnerstag haben wir geheiratet. Neunzehnhundertsiebenundvierzig.'); await A.wait(700); await Gd.say('Da war er auch zu spät.'); }},
     {t:'(Gehen.)',bye:true,silent:true,go:async function(A){ await Gd.say('Bis Donnerstag, Fräulein.'); }}
   ]; }); }
 // ---------------------------------------------------------------- Gerda und Marko: „der Preiß“
@@ -175,9 +175,9 @@ async function gerdaMarko(A){ var G=A.G, Gd=A.npc('gerda');
     await A.wait(500); await Gd.say('Mit Eahna red i ned viel. Mit dem Fräulein, da red i. Weil’s so jung is.'); return; }
   if (F(G,'k4.g.decided')) return Gd.say(A.cycle('h4gMD',['Am Donnerstag um drei, Herr Preiß. Seien S’ pünktlich.','Des Fräulein woaß Bescheid.']));
   await A.menuLoop(function(){ return [
-    {t:'Ihr Mann wartet auf Sie.',once:'h4gm1',go:async function(A){ await Gd.say('Des woaß i besser als Sie.'); }},
-    {t:'Sie müssen gehen.',go:async function(A){ await Gd.say('Sie wolln mir mein Mann wegnehma?'); await A.wait(600); await Gd.say('A Preiß. Ausgrechnet.'); }},
-    {t:'Warten Sie heute am Fenster.',once:'h4gm3',if:N(G,'g4_depot'),go:async function(A){ await Gd.say('Von Eahna lass i mir gar nix sagn.'); await A.wait(500); await Gd.say('Schicken S’ ma des Fräulein.'); }},
+    {t:'Ihr Mann wartet auf Sie.',topic:'Alois',once:'h4gm1',go:async function(A){ await Gd.say('Des woaß i besser als Sie.'); }},
+    {t:'Sie müssen gehen.',topic:'Der Abschied',go:async function(A){ await Gd.say('Sie wolln mir mein Mann wegnehma?'); await A.wait(600); await Gd.say('A Preiß. Ausgrechnet.'); }},
+    {t:'Warten Sie heute am Fenster.',topic:'Das Warten',once:'h4gm3',if:N(G,'g4_depot'),go:async function(A){ await Gd.say('Von Eahna lass i mir gar nix sagn.'); await A.wait(500); await Gd.say('Schicken S’ ma des Fräulein.'); }},
     H.askOpt('gerda','Was frage ich sie?',{g4_depot:'Des geht Eahna nix o. Des war unser Tor.'},'Fragen S’ des Fräulein. Ned mi.'),
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
@@ -220,13 +220,13 @@ async function talkJasna(A){ var G=A.G, J=A.npc('jasnaW');
   if (F(G,'k4.g.jasnaSaw')) return J.say(A.cycle('h4jSaw',['Geh nach Hause, Marko. Ich habe noch drei Stunden.','Später. Zu Hause.']));
   if (A.first('!h4.j.hi')){ await J.say(G.phase==='k4_d1'?'Am Christtag, im Heim. Und ich habe keine Zeit.':'Du schon wieder.'); }
   await A.menuLoop(function(){ return [
-    {t:'Wie geht es dir hier?',once:'h4j1',go:async function(A){ await J.say('Gut. Müde. Wie immer.'); await A.wait(500); await J.say('Vierzehn Jahre bin ich in diesem Haus. Ich kenne jeden Schrank und jedes Quietschen.'); }},
-    {t:'Wer ist Herr Lechner?',once:'h4j2',if:F(G,'met.alois')||N(G,'g4_gerda'),go:async function(A){ await J.say('Unser Trambahner. Neunundzwanzig Jahre Linie neunzehn.'); await A.wait(500); await J.say('Morgens grüßt er mit einer Klingel, die er nicht mehr hat. Ding-ding.'); await A.wait(400); await J.say('Er ist der Freundlichste auf dem ganzen Gang. Bis drei.'); }},
-    {t:'Wie war seine Frau?',once:'h4j3',if:found(G)||N(G,'g4_drei'),go:async function(A){ await J.say('Frau Lechner? Klein. Pünktlich. Jeden Tag um drei, vier Jahre lang.'); await A.wait(500); await J.say('Mit einer grünen Kanne Pfefferminztee, weil er unseren Kaffee nicht mag.'); await A.wait(900); await J.say('Am dritten September ist sie nicht gekommen.'); await A.wait(700); await J.say('Schlaganfall. Zu Hause.'); }},
-    {t:'Ihr sagt ihm jeden Tag: Sie kommt später.',if:N(G,'g4_spaeter')&&!N(G,'g4_doku'),silent:true,go:function(A){ return doku(A); }},
-    {t:'Sag ihm heute etwas anderes. Nur heute.',once:'h4j5',if:N(G,'g4_spaeter')&&!gone(G),go:function(A){ return refuse(A); }},
-    {t:'Kann man ihn nicht woanders hinsetzen? Weg vom Aufzug.',once:'h4j6',if:N(G,'g4_drei'),go:async function(A){ await J.say('Haben wir. Im Oktober, drei Wochen lang. Im Zimmer, im Garten, beim Fernseher.'); await A.wait(600); await J.say('Er geht trotzdem zum Aufzug.'); }},
-    {t:'(Ihr die Brotdose geben.)',if:A.has('brot'),silent:true,go:function(A){ return bread(A); }},
+    {t:'Wie geht es dir hier?',topic:'Mama',once:'h4j1',go:async function(A){ await J.say('Gut. Müde. Wie immer.'); await A.wait(500); await J.say('Vierzehn Jahre bin ich in diesem Haus. Ich kenne jeden Schrank und jedes Quietschen.'); }},
+    {t:'Wer ist Herr Lechner?',topic:'Alois',once:'h4j2',if:F(G,'met.alois')||N(G,'g4_gerda'),go:async function(A){ await J.say('Unser Trambahner. Neunundzwanzig Jahre Linie neunzehn.'); await A.wait(500); await J.say('Morgens grüßt er mit einer Klingel, die er nicht mehr hat. Ding-ding.'); await A.wait(400); await J.say('Er ist der Freundlichste auf dem ganzen Gang. Bis drei.'); }},
+    {t:'Wie war seine Frau?',topic:'Gerda',once:'h4j3',if:found(G)||N(G,'g4_drei'),go:async function(A){ await J.say('Frau Lechner? Klein. Pünktlich. Jeden Tag um drei, vier Jahre lang.'); await A.wait(500); await J.say('Mit einer grünen Kanne Pfefferminztee, weil er unseren Kaffee nicht mag.'); await A.wait(900); await J.say('Am dritten September ist sie nicht gekommen.'); await A.wait(700); await J.say('Schlaganfall. Zu Hause.'); }},
+    {t:'Ihr sagt ihm jeden Tag: Sie kommt später.',topic:'Drei Uhr',if:N(G,'g4_spaeter')&&!N(G,'g4_doku'),silent:true,go:function(A){ return doku(A); }},
+    {t:'Sag ihm heute etwas anderes. Nur heute.',topic:'Drei Uhr',once:'h4j5',if:N(G,'g4_spaeter')&&!gone(G),go:function(A){ return refuse(A); }},
+    {t:'Kann man ihn nicht woanders hinsetzen? Weg vom Aufzug.',topic:'Drei Uhr',once:'h4j6',if:N(G,'g4_drei'),go:async function(A){ await J.say('Haben wir. Im Oktober, drei Wochen lang. Im Zimmer, im Garten, beim Fernseher.'); await A.wait(600); await J.say('Er geht trotzdem zum Aufzug.'); }},
+    {t:'(Ihr die Brotdose geben.)',topic:'Die Brotdose',if:A.has('brot'),silent:true,go:function(A){ return bread(A); }},
     H.askOpt('jasnaW','Wonach frage ich Mama?',JASNA_ASK,jasnaFallback),
     {t:'Bis heute Abend.',bye:true,go:async function(A){ await J.say(A.cycle('h4jBye',['Iss was. Drüben gibt es Kuchen.','Ja. Bis heute Abend.','Geh, bevor Frau Ertl dich sieht und dir eine Schicht gibt.'])); }}
   ]; }); }
@@ -259,11 +259,11 @@ async function krausAsk(A){ var G=A.G, K=A.npc('kraus'); norm(G);
 async function talkKraus(A){ var G=A.G, K=A.npc('kraus');
   if (A.isMala()) return A.g('Er hört mich nicht. Er hört nur den Aufzug.');
   await A.menuLoop(function(){ return [
-    {t:'Was ist mit dem Aufzug?',once:'h4k1',go:async function(A){ await K.say('D’Anzeig. Zeigt den Dritten an, wenn er im Zweiten is.'); await A.wait(500); await K.say('Fahrn tut er. Gongen tut er. Bloß zählen kann er nimmer.'); }},
-    {t:'Wann hält er hier oben?',once:'h4k2',go:async function(A){ await K.say('Andauernd. Leut, Wäsch, Essen.'); await A.wait(500); await K.say('Um drei kommt der Kuchenwagen aus der Küch rauf. Da gongt’s halt.'); }},
-    {t:'Der Gong …',if:(N(G,'g4_drei')||F(G,'k4.g.obs'))&&!N(G,'g4_gong'),go:async function(A){ await K.say('Vorschrift. Für die, die schlecht sehn.'); await A.wait(600); await K.say('Da laufen manche hin, als hätt einer geklingelt.'); A.note('g4_gong'); }},
-    {t:'Können Sie den Gong abstellen?',if:(N(G,'g4_gong')||N(G,'g4_drei'))&&!F(G,'k4.g.chimeOff')&&!gone(G),go:function(A){ return krausAsk(A); }},
-    {t:'Lassen Sie ihn ganz aus.',once:'h4k5',if:N(G,'g4_versuch1')&&!N(G,'g4_beides'),go:async function(A){ await K.say('Ganz? Brandschutz, hab i gsagt. A halbe Stund, mehr ned.'); if (A.malaHere()){ await A.wait(500); await A.g('Er hat trotzdem gefroren. Ich habe es gesehen.'); } }},
+    {t:'Was ist mit dem Aufzug?',topic:'Der Aufzug',once:'h4k1',go:async function(A){ await K.say('D’Anzeig. Zeigt den Dritten an, wenn er im Zweiten is.'); await A.wait(500); await K.say('Fahrn tut er. Gongen tut er. Bloß zählen kann er nimmer.'); }},
+    {t:'Wann hält er hier oben?',topic:'Der Aufzug',once:'h4k2',go:async function(A){ await K.say('Andauernd. Leut, Wäsch, Essen.'); await A.wait(500); await K.say('Um drei kommt der Kuchenwagen aus der Küch rauf. Da gongt’s halt.'); }},
+    {t:'Der Gong …',topic:'Der Gong',if:(N(G,'g4_drei')||F(G,'k4.g.obs'))&&!N(G,'g4_gong'),go:async function(A){ await K.say('Vorschrift. Für die, die schlecht sehn.'); await A.wait(600); await K.say('Da laufen manche hin, als hätt einer geklingelt.'); A.note('g4_gong'); }},
+    {t:'Können Sie den Gong abstellen?',topic:'Der Gong',if:(N(G,'g4_gong')||N(G,'g4_drei'))&&!F(G,'k4.g.chimeOff')&&!gone(G),go:function(A){ return krausAsk(A); }},
+    {t:'Lassen Sie ihn ganz aus.',topic:'Der Gong',once:'h4k5',if:N(G,'g4_versuch1')&&!N(G,'g4_beides'),go:async function(A){ await K.say('Ganz? Brandschutz, hab i gsagt. A halbe Stund, mehr ned.'); if (A.malaHere()){ await A.wait(500); await A.g('Er hat trotzdem gefroren. Ich habe es gesehen.'); } }},
     H.askOpt('kraus','Wonach frage ich Kraus?',KRAUS_ASK,'Des is ned mei Abteilung.'),
     {t:'Danke.',bye:true,go:async function(A){ await K.say(F(G,'k4.g.chimeOff')?'Um drei. Und ned länger.':A.cycle('h4kBye',['Passt scho.','Ja, ja.','Und fahrn S’ ned mit dem Ding, wenn’s spinnt. Nehmen S’ d’Treppn.'])); }}
   ]; }); }
@@ -273,10 +273,10 @@ async function talkMoni(A){ var G=A.G, Mo=A.npc('pflege1'); if (A.isMala()) retu
   if (fri(G)) return Mo.say(A.cycle('h4moF',['Seit gestern wartet er nicht mehr. Er sitzt in seinem Zimmer, mit der Kanne.','Ihre Mama hat heut frei. Endlich mal.']));
   var raum=A.room && A.room.id==='heim_raum';
   await A.menuLoop(function(){ return [
-    {t:'Wann gibt es Kaffee?',once:'h4mo1',if:raum,go:async function(A){ await Mo.say('Um drei. Wie jeden Tag. Der Kuchen kommt mit dem Aufzug aus der Küche.'); }},
-    {t:'Trinkt Herr Lechner auch einen?',once:'h4mo2',if:raum,go:async function(A){ await Mo.say('Ich stell ihm jeden Tag einen hin. Er trinkt ihn nie.'); await A.wait(500); await Mo.say('Seine Frau hat ihm früher Tee mitgebracht. In einer grünen Kanne.'); }},
-    {t:'Wie geht es Herrn Lechner?',once:'h4mo3',if:!raum,go:async function(A){ await Mo.say(gone(G)?'Ruhig. So ruhig war er seit September nicht.':'Wie jeden Tag um die Zeit. Er läuft. Bis halb fünf.'); }},
-    {t:'Warum sagen Sie ihm „später“?',once:'h4mo4',if:N(G,'g4_spaeter'),go:async function(A){ await Mo.say('Weil es so in der Doku steht.'); await A.wait(500); await Mo.say('Und weil „tot“ nicht hält. Dreimal hat er es im September gehört. Dreimal war es neu.'); }},
+    {t:'Wann gibt es Kaffee?',topic:'Der Kaffee',once:'h4mo1',if:raum,go:async function(A){ await Mo.say('Um drei. Wie jeden Tag. Der Kuchen kommt mit dem Aufzug aus der Küche.'); }},
+    {t:'Trinkt Herr Lechner auch einen?',topic:'Der Kaffee',once:'h4mo2',if:raum,go:async function(A){ await Mo.say('Ich stell ihm jeden Tag einen hin. Er trinkt ihn nie.'); await A.wait(500); await Mo.say('Seine Frau hat ihm früher Tee mitgebracht. In einer grünen Kanne.'); }},
+    {t:'Wie geht es Herrn Lechner?',topic:'Alois',once:'h4mo3',if:!raum,go:async function(A){ await Mo.say(gone(G)?'Ruhig. So ruhig war er seit September nicht.':'Wie jeden Tag um die Zeit. Er läuft. Bis halb fünf.'); }},
+    {t:'Warum sagen Sie ihm „später“?',topic:'Drei Uhr',once:'h4mo4',if:N(G,'g4_spaeter'),go:async function(A){ await Mo.say('Weil es so in der Doku steht.'); await A.wait(500); await Mo.say('Und weil „tot“ nicht hält. Dreimal hat er es im September gehört. Dreimal war es neu.'); }},
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
 H.talkMoni=talkMoni;
@@ -307,13 +307,13 @@ async function talkAlois(A){ var G=A.G, Al=A.npc('alois'), at=aloisAt(G), rid=A.
   if (F(G,'k4.g.thermos')) return aloisAfter(A);
   if (rid==='heim_flur') return aloisPacing(A);
   await A.menuLoop(function(){ return [
-    {t:'Linie neunzehn?',once:'h4a1',go:async function(A){ await Al.say('Neunzehn. Pasing, Hauptbahnhof, Max-Weber-Platz, Sankt-Veit-Straße.'); await A.wait(400); await Al.say('Und wieder zruck. Neunundzwanzig Jahr.');
+    {t:'Linie neunzehn?',topic:'Die Trambahn',once:'h4a1',go:async function(A){ await Al.say('Neunzehn. Pasing, Hauptbahnhof, Max-Weber-Platz, Sankt-Veit-Straße.'); await A.wait(400); await Al.say('Und wieder zruck. Neunundzwanzig Jahr.');
       await A.wait(700); await Al.say('Und an der Endhaltestell hab i allweil gsagt:'); await Al.anim('drive'); await Al.say('Endstation! Alles aussteigen!');
       if (A.malaHere()){ await A.wait(400); await A.m('„Endstation, alle aussteigen.“ Das hat er neunundzwanzig Jahre lang gerufen.'); }
       await A.wait(500); await Al.say('Und dann ins Depot. Feierabend.'); }},
-    {t:'Für wen ist der Stuhl reserviert?',once:'h4a2',go:async function(A){ await Al.say('Für d’Gerda.'); await A.wait(600); await Al.say('Um drei kommt’s. Allweil um drei.'); await A.wait(500); await Al.say('Die is nia z’spät. Nia.'); }},
-    {t:'Die Fotos an der Wand …',if:rid==='heim214',go:function(A){ return depotStory(A); }},
-    {t:'Herr Lechner. Ihre Frau ist gestorben.',if:(N(G,'g4_gerda')||N(G,'g4_doku'))&&!gone(G),go:async function(A){ await blunt(A); return 'bye'; }},
+    {t:'Für wen ist der Stuhl reserviert?',topic:'Der Stuhl',once:'h4a2',go:async function(A){ await Al.say('Für d’Gerda.'); await A.wait(600); await Al.say('Um drei kommt’s. Allweil um drei.'); await A.wait(500); await Al.say('Die is nia z’spät. Nia.'); }},
+    {t:'Die Fotos an der Wand …',topic:'Die Fotos',if:rid==='heim214',go:function(A){ return depotStory(A); }},
+    {t:'Herr Lechner. Ihre Frau ist gestorben.',topic:'Die Wahrheit',if:(N(G,'g4_gerda')||N(G,'g4_doku'))&&!gone(G),go:async function(A){ await blunt(A); return 'bye'; }},
     H.askOpt('alois','Wonach frage ich ihn?',ALOIS_ASK,'Ha? Do miassn S’ an Schaffner fragn.'),
     {t:'Auf Wiedersehen, Herr Lechner.',bye:true,go:async function(A){ await Al.say(A.cycle('h4aBye',['Habe die Ehre. Und schaun S’, dass koa Schwarzfahrer einsteigt.','Habe die Ehre.','Um drei kommt d’Gerda. Bleiben S’ do, dann lernen S’ as kenna.'])); }}
   ]; });
@@ -322,16 +322,16 @@ H.talkAlois=talkAlois;
 async function aloisPacing(A){ var G=A.G, Al=A.npc('alois');
   await Al.say(A.cycle('h4aP',['D’Gerda kommt glei. Die is nia z’spät.','Ham S’ d’Gerda gsehn? A kloane Frau. Kopftuch. A grüne Kanne.','Mi friert’s. Warum friert’s mi?']));
   await A.menuLoop(function(){ return [
-    {t:'„Sie ist hier, Herr Lechner.“',once:'h4aP1',if:found(G)&&gerdaAt(G)==='bench',go:async function(A){ await A.narrate('Er dreht sich zur Bank. Dort sitzt sie, die Kanne auf dem Schoß. Er sieht durch sie hindurch.'); await A.wait(900); await Al.say('Do sitzt koana.'); await A.wait(700); await Al.say('Sie wolln mi narrisch macha.'); if (A.malaHere()){ await A.wait(500); await A.g('Er spürt sie. Sehen kann er sie nicht.'); } }},
-    {t:'Herr Lechner. Ihre Frau ist gestorben.',if:(N(G,'g4_gerda')||N(G,'g4_doku'))&&!gone(G),go:async function(A){ await blunt(A); return 'bye'; }},
+    {t:'„Sie ist hier, Herr Lechner.“',topic:'Gerda',once:'h4aP1',if:found(G)&&gerdaAt(G)==='bench',go:async function(A){ await A.narrate('Er dreht sich zur Bank. Dort sitzt sie, die Kanne auf dem Schoß. Er sieht durch sie hindurch.'); await A.wait(900); await Al.say('Do sitzt koana.'); await A.wait(700); await Al.say('Sie wolln mi narrisch macha.'); if (A.malaHere()){ await A.wait(500); await A.g('Er spürt sie. Sehen kann er sie nicht.'); } }},
+    {t:'Herr Lechner. Ihre Frau ist gestorben.',topic:'Die Wahrheit',if:(N(G,'g4_gerda')||N(G,'g4_doku'))&&!gone(G),go:async function(A){ await blunt(A); return 'bye'; }},
     {t:'(Ihn laufen lassen.)',bye:true,silent:true}
   ]; });
   await jasnaAnswer(A); }
 async function aloisAfter(A){ var Al=A.npc('alois');
   await A.menuLoop(function(){ return [
-    {t:'Wie geht es Ihnen?',once:'h4aA1',go:async function(A){ await Al.say('Guat. Mögn S’ an Tee? Pfefferminz.'); await A.wait(600); await Al.say('Vo da Gerda.'); }},
-    {t:'Wo ist Ihre Frau?',once:'h4aA2',go:async function(A){ await Al.say('D’Gerda is vorausgfahrn.'); await A.wait(800); await Al.say('I komm nach.'); await A.wait(900); await Al.say('Später. Pressiert ned.'); }},
-    {t:'Warten Sie noch auf sie?',once:'h4aA3',go:async function(A){ await Al.say('Warten?'); await A.wait(700); await Al.say('Na. Jetz wart sie. Am Depot.'); }},
+    {t:'Wie geht es Ihnen?',topic:'Herr Lechner',once:'h4aA1',go:async function(A){ await Al.say('Guat. Mögn S’ an Tee? Pfefferminz.'); await A.wait(600); await Al.say('Vo da Gerda.'); }},
+    {t:'Wo ist Ihre Frau?',topic:'Gerda',once:'h4aA2',go:async function(A){ await Al.say('D’Gerda is vorausgfahrn.'); await A.wait(800); await Al.say('I komm nach.'); await A.wait(900); await Al.say('Später. Pressiert ned.'); }},
+    {t:'Warten Sie noch auf sie?',topic:'Gerda',once:'h4aA3',go:async function(A){ await Al.say('Warten?'); await A.wait(700); await Al.say('Na. Jetz wart sie. Am Depot.'); }},
     {t:'Auf Wiedersehen, Herr Lechner.',bye:true,go:async function(A){ await Al.say('Habe die Ehre.'); }}
   ]; }); }
 // ---------------------------------------------------------------- Fehlweg: Alois direkt die Wahrheit sagen (Konzept 7.2)

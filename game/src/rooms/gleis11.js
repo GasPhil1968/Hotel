@@ -18,7 +18,7 @@ function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }                    // Mala allein: Marko ist woanders
 function seppName(S,G){ if (N(G,'s4_name')) return 'Giuseppe'; if (N(G,'s4_peppino')) return 'Peppino'; return '???'; }
 // eine Frage mit dem Notizbuch (K4: die gültigen Antworten stehen in also)
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',silent:true,noGray:true,go:async function(A){
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
   var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 
 // ---------------------------------------------------------------- Mala findet Sepp
@@ -225,19 +225,19 @@ async function talkSepp(A){ var Sp=A.npc('sepp'), G=A.G;
     s4_wusste:async function(A){ await Sp.say('Sapeva? No. Carmela non sa niente. Per lei io sto bene.'); await A.wait(500); await A.m('Er glaubt es nicht. Nicht von mir.'); }
   };
   await A.menuLoop(function(){ var nm=N(G,'s4_name'), bt=N(G,'s4_bitte'); return [
-    {t:'Giuseppe Ruggiero.',if:nm&&!bt,silent:true,go:function(A){ return nameReturn(A); }},
-    {t:'Wie heißen Sie weiter? Il cognome?',once:'sp1',if:!nm,go:async function(A){ await Sp.anim('turn'); await A.wait(600); await Sp.anim('point');
+    {t:'Giuseppe Ruggiero.',topic:'Der Name',if:nm&&!bt,silent:true,go:function(A){ return nameReturn(A); }},
+    {t:'Wie heißen Sie weiter? Il cognome?',topic:'Der Name',once:'sp1',if:!nm,go:async function(A){ await Sp.anim('turn'); await A.wait(600); await Sp.anim('point');
       await Sp.say('Il cognome?'); await A.wait(500); await Sp.say('Me l’hanno preso qui. Al binario undici.'); A.note('s4_genommen');
       if (here(A)){ await A.g('Was hat er gesagt?'); await A.m('Seinen Nachnamen haben sie ihm hier genommen. An Gleis elf.'); await A.g('Wer nimmt einem den Namen?'); await A.m('Meistens jemand mit einem Stempel.'); }
       else await A.m('Seinen Nachnamen haben sie ihm hier genommen. An Gleis elf.'); }},
-    {t:'Woher kommen Sie?',once:'sp2',go:async function(A){ await Sp.anim('turn'); await Sp.say('Non ne parlo.'); await A.wait(500); await Sp.say('Scriva la lettera.'); await A.m('Darüber redet er nicht. Ich soll den Brief schreiben.'); }},
-    {t:'An wen geht der Brief?',once:'sp3',if:!bt,go:async function(A){ await Sp.say('A casa.'); await A.wait(500); await Sp.say('Se a gennaio non arriva niente, a casa capiscono.'); await A.m('Nach Hause. Wenn im Januar nichts kommt, wissen sie zu Hause Bescheid.'); }},
-    {t:'Soll ich bei Ihnen zu Hause anrufen?',once:'sp4',if:!F(G,'k4.s.letters'),go:async function(A){ Sp.agitate(1400); await Sp.say('No! Nessuno deve telefonare.'); await A.wait(400); await Sp.say('Lassen S’ as, junger Mann. Lassen S’ as.'); await A.m('Nein. Keiner soll anrufen. Zur Sicherheit sagt er es noch einmal auf Bairisch.'); }},
-    {t:'Wissen Sie, dass Sie nicht mehr …?',once:'sp5',go:async function(A){ await Sp.say('Morto? Sì, lo so.'); await A.wait(700); await Sp.say('Il sedici. Faceva freddo, e io dormivo in un portone. Mi sono svegliato qui. Al lavoro.'); await A.m('Er weiß es. Am Sechzehnten. Es war kalt, er hat in einem Hauseingang geschlafen und ist hier aufgewacht. Bei der Arbeit.'); }},
-    {t:'Warum tragen Sie noch Koffer?',once:'sp6',go:async function(A){ await Sp.say('Perché è il mio lavoro.'); await A.wait(400); await Sp.anim('cap'); await Sp.say('Diciassette. Il numero me l’hanno dato qui, il primo giorno. Il nome me l’hanno preso, il numero me l’hanno dato.'); await A.m('Weil es seine Arbeit ist. Die Nummer haben sie ihm hier gegeben, am ersten Tag. Den Namen genommen, die Nummer gegeben.'); }},
-    {t:'Sie wollen, dass sie weiter glaubt, es gehe Ihnen gut.',once:'sp7',if:bt,go:async function(A){ await Sp.say('Sì. Quarantanove anni sto bene. Non smetto adesso.'); await A.m('Neunundvierzig Jahre geht es ihm gut. Er hört jetzt nicht damit auf.'); }},
-    {t:'(Den Brief schreiben.)',silent:true,if:bt&&!F(G,'k4.s.fake'),go:function(A){ return fakeLetter(A); }},
-    {t:'Ich rufe Carmela an. Hier. Hören Sie zu.',if:bt&&F(G,'k4.s.letters'),go:async function(A){ await M.K4PHONE.carmela(A); if (A.flag('k4.s.call')) return 'bye'; }},
+    {t:'Woher kommen Sie?',topic:'Peppino',once:'sp2',go:async function(A){ await Sp.anim('turn'); await Sp.say('Non ne parlo.'); await A.wait(500); await Sp.say('Scriva la lettera.'); await A.m('Darüber redet er nicht. Ich soll den Brief schreiben.'); }},
+    {t:'An wen geht der Brief?',topic:'Der Brief',once:'sp3',if:!bt,go:async function(A){ await Sp.say('A casa.'); await A.wait(500); await Sp.say('Se a gennaio non arriva niente, a casa capiscono.'); await A.m('Nach Hause. Wenn im Januar nichts kommt, wissen sie zu Hause Bescheid.'); }},
+    {t:'Soll ich bei Ihnen zu Hause anrufen?',topic:'Der Brief',once:'sp4',if:!F(G,'k4.s.letters'),go:async function(A){ Sp.agitate(1400); await Sp.say('No! Nessuno deve telefonare.'); await A.wait(400); await Sp.say('Lassen S’ as, junger Mann. Lassen S’ as.'); await A.m('Nein. Keiner soll anrufen. Zur Sicherheit sagt er es noch einmal auf Bairisch.'); }},
+    {t:'Wissen Sie, dass Sie nicht mehr …?',topic:'Peppino',once:'sp5',go:async function(A){ await Sp.say('Morto? Sì, lo so.'); await A.wait(700); await Sp.say('Il sedici. Faceva freddo, e io dormivo in un portone. Mi sono svegliato qui. Al lavoro.'); await A.m('Er weiß es. Am Sechzehnten. Es war kalt, er hat in einem Hauseingang geschlafen und ist hier aufgewacht. Bei der Arbeit.'); }},
+    {t:'Warum tragen Sie noch Koffer?',topic:'Die Koffer',once:'sp6',go:async function(A){ await Sp.say('Perché è il mio lavoro.'); await A.wait(400); await Sp.anim('cap'); await Sp.say('Diciassette. Il numero me l’hanno dato qui, il primo giorno. Il nome me l’hanno preso, il numero me l’hanno dato.'); await A.m('Weil es seine Arbeit ist. Die Nummer haben sie ihm hier gegeben, am ersten Tag. Den Namen genommen, die Nummer gegeben.'); }},
+    {t:'Sie wollen, dass sie weiter glaubt, es gehe Ihnen gut.',topic:'Carmela',once:'sp7',if:bt,go:async function(A){ await Sp.say('Sì. Quarantanove anni sto bene. Non smetto adesso.'); await A.m('Neunundvierzig Jahre geht es ihm gut. Er hört jetzt nicht damit auf.'); }},
+    {t:'(Den Brief schreiben.)',topic:'Der Brief',silent:true,if:bt&&!F(G,'k4.s.fake'),go:function(A){ return fakeLetter(A); }},
+    {t:'Ich rufe Carmela an. Hier. Hören Sie zu.',topic:'Carmela',if:bt&&F(G,'k4.s.letters'),go:async function(A){ await M.K4PHONE.carmela(A); if (A.flag('k4.s.call')) return 'bye'; }},
     askOpt('Was sage ich ihm?',SEPP_ALSO,table,async function(A){ await Sp.say(A.cycle('spNo',['Non capisco. Scriva la lettera.','Des woaß i ned.','Mh. La lettera, signore. La lettera.'])); }),
     {t:'Arrivederci.',bye:true,go:async function(A){ await Sp.say(A.cycle('spBye',['Arrivederci. Se vede una valigia, me la porti.','Pfiat di. Und schaun S’ auf die Koffer.'])); }}
   ]; }); }
@@ -247,10 +247,10 @@ async function talkSeppG(A){ var Sp=A.npc('sepp'), G=A.G;
   if (!A.isFound('sepp')) return seppFind(A);
   if (F(G,'k4.s.call')){ await A.g('Ich kann dich hinüberbringen, Peppino.'); await Sp.say('Wenn’s recht is, Madl.'); return; }
   await A.menuLoop(function(){ return [
-    {t:'Warum trägst du Koffer?',once:'sg1',go:async function(A){ await Sp.say('Weil’s mei Arbat is, Madl. Siebzehn. Des hams ma do drunt geb’n.'); await A.wait(500); await A.g('Das war fast Deutsch. Fast.'); }},
-    {t:'Weißt du, dass sie dich nicht sehen?',once:'sg2',go:async function(A){ await Sp.say('Lo so, lo so.'); await A.wait(600); await Sp.say('Ma una valigia è una valigia. Qualcuno la deve portare.'); await A.g('„Valigia.“ Er sagt es, als wäre es etwas Schönes.'); }},
-    {t:'Ich bin auch nicht von hier.',once:'sg3',go:async function(A){ await Sp.say('Ned vo do? Na, wer is scho vo do.'); await A.wait(500); await Sp.say('I bin vo do. Seit zweiasechzg.'); await A.g('Kein Wort. Aber er hat gelacht, als er es gesagt hat.'); }},
-    {t:'Wartest du auf jemanden?',once:'sg4',if:!N(G,'s4_peppino'),go:async function(A){ await Sp.say('Auf an Brief. La lettera. Lettera di gennaio.'); await A.g('„Lettera.“ Das kenne ich. Das heißt Brief.'); }},
+    {t:'Warum trägst du Koffer?',topic:'Die Koffer',once:'sg1',go:async function(A){ await Sp.say('Weil’s mei Arbat is, Madl. Siebzehn. Des hams ma do drunt geb’n.'); await A.wait(500); await A.g('Das war fast Deutsch. Fast.'); }},
+    {t:'Weißt du, dass sie dich nicht sehen?',topic:'Der Gepäckträger',once:'sg2',go:async function(A){ await Sp.say('Lo so, lo so.'); await A.wait(600); await Sp.say('Ma una valigia è una valigia. Qualcuno la deve portare.'); await A.g('„Valigia.“ Er sagt es, als wäre es etwas Schönes.'); }},
+    {t:'Ich bin auch nicht von hier.',topic:'Der Gepäckträger',once:'sg3',go:async function(A){ await Sp.say('Ned vo do? Na, wer is scho vo do.'); await A.wait(500); await Sp.say('I bin vo do. Seit zweiasechzg.'); await A.g('Kein Wort. Aber er hat gelacht, als er es gesagt hat.'); }},
+    {t:'Wartest du auf jemanden?',topic:'Der Gepäckträger',once:'sg4',if:!N(G,'s4_peppino'),go:async function(A){ await Sp.say('Auf an Brief. La lettera. Lettera di gennaio.'); await A.g('„Lettera.“ Das kenne ich. Das heißt Brief.'); }},
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
 async function senseSepp(A){ if (!A.isFound('sepp')) return seppFind(A);
@@ -304,14 +304,14 @@ async function talkKiosk(A){ var K=A.npc('kioskg'), G=A.G;
     s4_tarnung:async function(A){ await K.say('Dass der a Italiener war? Mei.'); await A.wait(400); await K.say('G’redt hod er wia mia. Mehr woaß ma ja von koam.'); }
   };
   await A.menuLoop(function(){ var know=F(G,'k4.s.wimmer')||N(G,'s4_fluch'); return [
-    {t:'Kannten Sie einen alten Gepäckträger? Mütze, Nummer siebzehn.',if:F(G,'k4.s.talk')&&!N(G,'s4_bairisch'),go:function(A){ return kioskSepp(A,K,'cap'); }},
-    {t:'Der Sepp, der in der Bahnhofsmission Tee getrunken hat. Kannten Sie ihn?',if:know&&!N(G,'s4_bairisch'),go:function(A){ return kioskSepp(A,K,'sepp'); }},
-    {t:'Kennen Sie einen Peppino?',if:N(G,'s4_peppino')&&!A.unlocked('bhfviertel'),go:function(A){ return kioskPeppino(A,K); }},
-    {t:'Was war früher unter dem Gleis?',if:N(G,'s4_genommen')&&!F(G,'k4.s.bunkerKnown'),go:function(A){ return kioskBunker(A,K); }},
-    {t:'Darf ich einen von den Zetteln mitnehmen?',if:aushangHere(G)&&!A.has('aushang')&&!F(G,'k4.s.notice'),go:function(A){ return kioskNotice(A,K); }},
-    {t:'Die Schnur von den Zeitungsbündeln …',if:F(G,'k4.v.jute')&&!F(G,'k4.v.wrapped')&&!A.has('schnur')&&!A.has('wintermantel'),go:function(A){ return kioskString(A,K); }},
-    {t:'Eine Abendzeitung, bitte.',once:'ki1',go:async function(A){ await K.anim('sell'); await K.say('Bittschön. Heit is’s dünn, is ja Feiertag. Mehr Werbung als Zeitung.'); await A.m('Auf Seite drei ein Foto vom Christkindlmarkt, der schon abgebaut wird. Ich lese es nicht.'); }},
-    {t:'Wie lange stehen Sie schon hier?',once:'ki2',go:async function(A){ await K.say('Am Gleis? Neunzehn Johr. Im Kiosk a. Davor bei da Post.'); await A.wait(400); await K.say('I kenn jeden, der zwoamal kimmt. Und de, de bloß oamal kemma, de vergiss i glei.'); }},
+    {t:'Kannten Sie einen alten Gepäckträger? Mütze, Nummer siebzehn.',topic:'Der Gepäckträger',if:F(G,'k4.s.talk')&&!N(G,'s4_bairisch'),go:function(A){ return kioskSepp(A,K,'cap'); }},
+    {t:'Der Sepp, der in der Bahnhofsmission Tee getrunken hat. Kannten Sie ihn?',topic:'Der Gepäckträger',if:know&&!N(G,'s4_bairisch'),go:function(A){ return kioskSepp(A,K,'sepp'); }},
+    {t:'Kennen Sie einen Peppino?',topic:'Peppino',if:N(G,'s4_peppino')&&!A.unlocked('bhfviertel'),go:function(A){ return kioskPeppino(A,K); }},
+    {t:'Was war früher unter dem Gleis?',topic:'Unter dem Gleis',if:N(G,'s4_genommen')&&!F(G,'k4.s.bunkerKnown'),go:function(A){ return kioskBunker(A,K); }},
+    {t:'Darf ich einen von den Zetteln mitnehmen?',topic:'Der Aushang',if:aushangHere(G)&&!A.has('aushang')&&!F(G,'k4.s.notice'),go:function(A){ return kioskNotice(A,K); }},
+    {t:'Die Schnur von den Zeitungsbündeln …',topic:'Die Schnur',if:F(G,'k4.v.jute')&&!F(G,'k4.v.wrapped')&&!A.has('schnur')&&!A.has('wintermantel'),go:function(A){ return kioskString(A,K); }},
+    {t:'Eine Abendzeitung, bitte.',topic:'Die Zeitung',once:'ki1',go:async function(A){ await K.anim('sell'); await K.say('Bittschön. Heit is’s dünn, is ja Feiertag. Mehr Werbung als Zeitung.'); await A.m('Auf Seite drei ein Foto vom Christkindlmarkt, der schon abgebaut wird. Ich lese es nicht.'); }},
+    {t:'Wie lange stehen Sie schon hier?',topic:'Kioskfrau',once:'ki2',go:async function(A){ await K.say('Am Gleis? Neunzehn Johr. Im Kiosk a. Davor bei da Post.'); await A.wait(400); await K.say('I kenn jeden, der zwoamal kimmt. Und de, de bloß oamal kemma, de vergiss i glei.'); }},
     askOpt('Wonach frage ich sie?',KIOSK_ALSO,table,async function(A){ await K.say(A.cycle('kiNo',['Des woaß i ned. I verkauf Zeitungen, koa Auskünfte.','Fragen S’ d’Frau Wimmer. De woaß mehr als d’Polizei.'])); }),
     {t:'Wiederschauen.',bye:true,go:async function(A){ await K.say(A.cycle('kiBye',['Pfiat Eana.','Servus. Und frieren S’ ned.'])); }}
   ]; }); }

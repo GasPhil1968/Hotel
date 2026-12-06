@@ -116,12 +116,12 @@ async function probe(A){ var J=A.npc('jasna'), G=A.G, yes=M.k4Variant(G)==='yes'
   if (gHere(A)){ await A.wait(900); await A.g('…'); } }
 async function talkJasnaPro(A){ var J=A.npc('jasna');
   await A.menuLoop(function(){ var p=F(A,'k4.p.jasna'); return [
-    {t:'(Dragicas Dose geben.)',silent:true,if:A.has('vanilice')&&!F(A,'k4.p.vanilice'),go:function(A){ return giveVanilice(A); }},
-    {t:'Ich muss dir etwas erzählen. Von Mostar.',silent:true,if:!F(A,'k4.p.mostar'),go:function(A){ return askMostar(A); }},
-    {t:'Mama. Wegen der Probe.',silent:true,if:!p,go:function(A){ return probe(A); }},
-    {t:'Wie war die Arbeit?',once:'jpW',go:async function(A){ await J.say('Wie immer. Frau Obermüller hat mich für ihre Tochter gehalten.'); await A.wait(300); await J.say('Ich habe nicht widersprochen. An Heiligabend widerspricht man nicht.'); }},
-    {t:'Arbeitest du an Silvester?',once:'jpS',if:F(A,'k4.p.silvester'),go:async function(A){ await J.say('Dieses Jahr nicht.'); await A.wait(700); await J.say('Ich habe getauscht.'); await A.m('Wegen mir?'); await J.say('Wegen einer Kollegin. Sie hat Kinder.'); if (gHere(A)){ await A.wait(400); await A.g('Sie lügt wie du. Kurz.'); } }},
-    {t:'Die Pantoffeln an der Tür …',once:'jpP',if:N(A,'u4_pantoffeln'),go:async function(A){ await A.wait(600); await J.say('Was ist mit ihnen?'); await A.wait(900); await A.m('Nichts.'); await J.say('Dann lass sie stehen.'); }},
+    {t:'(Dragicas Dose geben.)',topic:'Dragicas Dose',silent:true,if:A.has('vanilice')&&!F(A,'k4.p.vanilice'),go:function(A){ return giveVanilice(A); }},
+    {t:'Ich muss dir etwas erzählen. Von Mostar.',topic:'Mostar',silent:true,if:!F(A,'k4.p.mostar'),go:function(A){ return askMostar(A); }},
+    {t:'Mama. Wegen der Probe.',topic:'Die Probe',silent:true,if:!p,go:function(A){ return probe(A); }},
+    {t:'Wie war die Arbeit?',topic:'Mama',once:'jpW',go:async function(A){ await J.say('Wie immer. Frau Obermüller hat mich für ihre Tochter gehalten.'); await A.wait(300); await J.say('Ich habe nicht widersprochen. An Heiligabend widerspricht man nicht.'); }},
+    {t:'Arbeitest du an Silvester?',topic:'Silvester',once:'jpS',if:F(A,'k4.p.silvester'),go:async function(A){ await J.say('Dieses Jahr nicht.'); await A.wait(700); await J.say('Ich habe getauscht.'); await A.m('Wegen mir?'); await J.say('Wegen einer Kollegin. Sie hat Kinder.'); if (gHere(A)){ await A.wait(400); await A.g('Sie lügt wie du. Kurz.'); } }},
+    {t:'Die Pantoffeln an der Tür …',topic:'Die Pantoffeln',once:'jpP',if:N(A,'u4_pantoffeln'),go:async function(A){ await A.wait(600); await J.say('Was ist mit ihnen?'); await A.wait(900); await A.m('Nichts.'); await J.say('Dann lass sie stehen.'); }},
     {t:(p&&F(A,'k4.p.mostar'))?'(Ein Hemd anziehen.)':'(Später.)',silent:true,bye:true,go:async function(A){ if (p&&F(A,'k4.p.mostar')){ await A.m('Ein Hemd.'); await A.wait(300); await J.say('Das blaue. Ich habe es dir gebügelt. Es liegt auf dem Sofa.'); if (gHere(A)) await A.g('Sie hat dir ein Hemd gebügelt, bevor du da warst.'); } else await J.say('Ich laufe nicht weg. Ich wohne hier.'); }}
   ]; });
   // Analyse K4-B04 (P14), Kanon 11/2026: ohne Mostar (das Grab ohne Namen) endet der Prolog nicht; Marko sagt, was fehlt

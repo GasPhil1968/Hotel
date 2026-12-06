@@ -8,7 +8,7 @@
 function F(A,k){ return !!A.flag(k); } function N(A,id){ return A.hasNote(id); }
 function ph(A){ return A.G.phase; } function inP(A,l){ return l.indexOf(A.G.phase)>=0; }
 function rid(A){ return A.room?A.room.id:''; }
-function o(key,t,cond,fn){ return {t:t,once:key,if:cond,go:fn}; }
+function o(key,t,cond,fn,topic){ return {t:t,topic:topic,once:key,if:cond,go:fn}; }
 var NIGHTS=['k4_pro_n','k4_d1_n','k4_d2_n','k4_d4_n','k4_d5_n'];
 function secret(A){ return F(A,'k4.d1.box') && !F(A,'k4.r.shared'); }
 function consent(){ return (M.k4Carry&&M.k4Carry.consent)||'b'; }
@@ -71,20 +71,20 @@ M.k4TalkToMala=async function(A){ var G=A.G, p=G.phase, r=rid(A);
   if (p==='k4_fin_n' && r==='ana' && !F(A,'k4.fin.trail')) return A.g('An der Tür hängt etwas. Lass mich gehen. Ich finde sie.');
   if (r==='heim214' && p==='k4_fin_n' && !F(A,'k4.fin.done')) return A.g('Nicht mit mir. Mit ihr.');
   await A.menuLoop(function(){ var both=A.isFound('sepp')&&A.isFound('gerda'); return [
-    M.hintTalkOpt(A),
-    o('mgA','Wie ist es, allein unterwegs zu sein?',F(A,'k4.m.alone1'),aloneTalk),
-    {t:'Mein Kopf. Am Bahnhof und im Heim hat es aufgehört.',silent:true,if:both&&!N(A,'r4_ursache'),go:causeTalk},
-    o('mgN'+(p==='k4_epi'?'E':(inP(A,['k4_pro','k4_pro_n','k4_d1','k4_d1_n'])?'W':'2')),'Hast du eine Mutter gehabt?',true,nadaTalk),
-    o('mgNi','Niko sieht dich.',F(A,'k4.p.niko'),nikoTalk),
-    o('mgAn','Ana.',F(A,'k4.d1.walk'),anaTalk),
-    o('mgHa','Hansi.',F(A,'k4.p.hansi'),hansiTalk),
-    o('mgJu','Wie wickelt man einen Feigenzweig ein?',F(A,'k4.v.jute')&&!F(A,'k4.v.wrapped')&&!F(A,'k4.v.sack'),juteTalk),
-    o('mgKn','Weißt du etwas, das ich wissen sollte?',secret(A)&&F(A,'k4.d2.kolar'),knowTalk),
-    o('mgSe','Sepp ist zu Hause.',F(A,'k4.s.crossed'),seppTalk),
-    o('mgGe','Gerda ist gegangen.',F(A,'k4.g.decided'),gerdaTalk),
-    o('mgTi','Was ist in deiner Dose?',F(A,'k4.g.thermos'),tinTalk),
-    o('mgBo','Wie ist es mit uns? Seit Mostar.',!F(A,'k4.d4.fight'),bondTalk),
-    o('mgBr','Und jetzt?',F(A,'k4.d5.bridge')&&p==='k4_fin_a',afterBridge),
+    Object.assign(M.hintTalkOpt(A),{topic:'Hinweise'}),
+    o('mgA','Wie ist es, allein unterwegs zu sein?',F(A,'k4.m.alone1'),aloneTalk,'Mala'),
+    {t:'Mein Kopf. Am Bahnhof und im Heim hat es aufgehört.',topic:'Markos Kopf',silent:true,if:both&&!N(A,'r4_ursache'),go:causeTalk},
+    o('mgN'+(p==='k4_epi'?'E':(inP(A,['k4_pro','k4_pro_n','k4_d1','k4_d1_n'])?'W':'2')),'Hast du eine Mutter gehabt?',true,nadaTalk,'Malas Mutter'),
+    o('mgNi','Niko sieht dich.',F(A,'k4.p.niko'),nikoTalk,'Niko'),
+    o('mgAn','Ana.',F(A,'k4.d1.walk'),anaTalk,'Ana'),
+    o('mgHa','Hansi.',F(A,'k4.p.hansi'),hansiTalk,'Hansi'),
+    o('mgJu','Wie wickelt man einen Feigenzweig ein?',F(A,'k4.v.jute')&&!F(A,'k4.v.wrapped')&&!F(A,'k4.v.sack'),juteTalk,'Der Feigenzweig'),
+    o('mgKn','Weißt du etwas, das ich wissen sollte?',secret(A)&&F(A,'k4.d2.kolar'),knowTalk,'Mala'),
+    o('mgSe','Sepp ist zu Hause.',F(A,'k4.s.crossed'),seppTalk,'Der Sepp'),
+    o('mgGe','Gerda ist gegangen.',F(A,'k4.g.decided'),gerdaTalk,'Gerda'),
+    o('mgTi','Was ist in deiner Dose?',F(A,'k4.g.thermos'),tinTalk,'Die Dose'),
+    o('mgBo','Wie ist es mit uns? Seit Mostar.',!F(A,'k4.d4.fight'),bondTalk,'Wir beide'),
+    o('mgBr','Und jetzt?',F(A,'k4.d5.bridge')&&p==='k4_fin_a',afterBridge,'Wir beide'),
     {t:'Komm.',bye:true,go:async function(A){ await A.g(A.cycle('k4gBye',['Ich komme.','Geh vor.','Ja.'])); }}
   ].filter(Boolean); }); };
 // ---------------------------------------------------------------- „Mala fragen“: ihr Grab in Mostar (96_k4_story.js zeigt die Option; rooms/jwohnung.js, Prolog)

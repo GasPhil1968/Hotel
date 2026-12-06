@@ -19,9 +19,9 @@ async function sample(A){ var B=A.npc('beamtin'), G=A.G;
   await M.k4DayCheck(A); }
 async function talkB(A){ var B=A.npc('beamtin');
   await A.menuLoop(function(){ return [
-    {t:'Ich komme wegen der Karte vom Institut.',silent:true,if:!F(A,'k4.e.sample2'),go:async function(A){ await A.m('Ich komme wegen der Karte vom Institut.'); await sample(A); if (F(A,'k4.e.sample2')) return 'bye'; }},
-    {t:'Ist heute viel los?',once:'ks1',go:async function(A){ await B.say('Zwischen den Jahren? Einer wollte einen Pass für Silvester. Einer wollte wissen, ob man im Konsulat heiraten kann.'); await A.wait(300); await B.say('Und Sie. Sie sind der Interessanteste. Das sage ich nicht oft.'); }},
-    {t:'Machen Sie das oft? Proben?',once:'ks2',go:async function(A){ await B.say('Zwei, drei im Monat. Seit Jahren. Leute, die nach dem Krieg hierhergekommen sind und dachten, das ist vorbei.'); await A.wait(400); await B.say('Es ist erst vorbei, wenn einer einen Namen hat.'); }},
+    {t:'Ich komme wegen der Karte vom Institut.',topic:'Die Karte',silent:true,if:!F(A,'k4.e.sample2'),go:async function(A){ await A.m('Ich komme wegen der Karte vom Institut.'); await sample(A); if (F(A,'k4.e.sample2')) return 'bye'; }},
+    {t:'Ist heute viel los?',topic:'Frau am Schalter',once:'ks1',go:async function(A){ await B.say('Zwischen den Jahren? Einer wollte einen Pass für Silvester. Einer wollte wissen, ob man im Konsulat heiraten kann.'); await A.wait(300); await B.say('Und Sie. Sie sind der Interessanteste. Das sage ich nicht oft.'); }},
+    {t:'Machen Sie das oft? Proben?',topic:'Die Probe',once:'ks2',go:async function(A){ await B.say('Zwei, drei im Monat. Seit Jahren. Leute, die nach dem Krieg hierhergekommen sind und dachten, das ist vorbei.'); await A.wait(400); await B.say('Es ist erst vorbei, wenn einer einen Namen hat.'); }},
     {t:'Auf Wiedersehen.',bye:true,go:async function(A){ await B.say(A.cycle('ksBye',['Doviđenja. Ziehen Sie keine Nummer, wenn Sie wiederkommen. Ich weiß, wer Sie sind.','Doviđenja.'])); }}
   ]; }); }
 var HS=[

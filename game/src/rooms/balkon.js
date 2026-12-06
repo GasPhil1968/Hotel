@@ -104,23 +104,23 @@ async function wrap(A){ var G=A.G, Dv=A.npc('davor'), Ln=A.npc('lena'); if (F(G,
 // ---------------------------------------------------------------- Lena und Davor
 async function talkLena(A){ var Ln=A.npc('lena'), G=A.G;
   await A.menuLoop(function(){ return [
-    {t:'Was hast du alles versucht?',once:'lb1',go:async function(A){ await Ln.say('Gießen. Licht. Dünger. Ich hab ihm vorgelesen. Echt jetzt. Bio-Hausaufgaben.'); await A.wait(400); await Ln.say('Er wird trotzdem gelb.'); }},
-    {t:'Er schläft nur.',once:'lb2',if:!F(G,'k4.v.jela'),go:async function(A){ await Ln.say('Woher wollen Sie das wissen? Sie sind Übersetzer. Kein Gärtner.'); await A.wait(400); await A.m('Stimmt.');
+    {t:'Was hast du alles versucht?',topic:'Der Feigenzweig',once:'lb1',go:async function(A){ await Ln.say('Gießen. Licht. Dünger. Ich hab ihm vorgelesen. Echt jetzt. Bio-Hausaufgaben.'); await A.wait(400); await Ln.say('Er wird trotzdem gelb.'); }},
+    {t:'Er schläft nur.',topic:'Der Feigenzweig',once:'lb2',if:!F(G,'k4.v.jela'),go:async function(A){ await Ln.say('Woher wollen Sie das wissen? Sie sind Übersetzer. Kein Gärtner.'); await A.wait(400); await A.m('Stimmt.');
       if (here(A)){ await A.wait(300); await A.g('Sie glaubt dir nicht. Sie glaubt der, die gesagt hat, dass er ertrinken kann.'); } }},
-    {t:'Wir rufen Jela an.',if:!F(G,'k4.v.jela'),go:function(A){ return jelaCall(A); }},
-    {t:'Wie ist es in der Schule?',once:'lb3',go:async function(A){ await Ln.say('Geht so. In Erdkunde hatten wir den Balkan. Ich hab ein Referat über Feigen gehalten.'); await A.wait(400); await Ln.say('Eins minus. Wegen der Aussprache von „smokva“.'); }},
-    {t:'Hast du den Schlüssel noch?',once:'lb4',go:async function(A){ await Ln.say('Klar. Der hängt an meinem Rucksack. Alle in der Klasse fragen, wofür der ist.'); await A.wait(400); await Ln.say('Ich sag: für ein Haus mit Feigen. Dann fragt keiner mehr.'); }},
+    {t:'Wir rufen Jela an.',topic:'Jela',if:!F(G,'k4.v.jela'),go:function(A){ return jelaCall(A); }},
+    {t:'Wie ist es in der Schule?',topic:'Lena',once:'lb3',go:async function(A){ await Ln.say('Geht so. In Erdkunde hatten wir den Balkan. Ich hab ein Referat über Feigen gehalten.'); await A.wait(400); await Ln.say('Eins minus. Wegen der Aussprache von „smokva“.'); }},
+    {t:'Hast du den Schlüssel noch?',topic:'Der Schlüssel',once:'lb4',go:async function(A){ await Ln.say('Klar. Der hängt an meinem Rucksack. Alle in der Klasse fragen, wofür der ist.'); await A.wait(400); await Ln.say('Ich sag: für ein Haus mit Feigen. Dann fragt keiner mehr.'); }},
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
 async function talkDavor(A){ var Dv=A.npc('davor'), G=A.G;
   await A.menuLoop(function(){ return [
-    {t:'Wie geht es Ihnen? Mit allem?',once:'dv1',go:async function(A){ await Dv.say('Mit allem.'); await A.wait(500); await Dv.say('Ich arbeite. Lena wohnt seit Mostar die Woche über bei mir. Das war ihre Idee. Ihre Mutter hat ja gesagt, bevor ich etwas sagen konnte.'); }},
-    {t:'Ihr Vater …',once:'dv2',go:async function(A){ await Dv.say('Er hat dreißig Jahre „Bitte einsteigen“ gehört und nie gesagt, dass er es hasst.');
+    {t:'Wie geht es Ihnen? Mit allem?',topic:'Davor',once:'dv1',go:async function(A){ await Dv.say('Mit allem.'); await A.wait(500); await Dv.say('Ich arbeite. Lena wohnt seit Mostar die Woche über bei mir. Das war ihre Idee. Ihre Mutter hat ja gesagt, bevor ich etwas sagen konnte.'); }},
+    {t:'Ihr Vater …',topic:'Davors Vater',once:'dv2',go:async function(A){ await Dv.say('Er hat dreißig Jahre „Bitte einsteigen“ gehört und nie gesagt, dass er es hasst.');
       var c=await A.choose([{t:'„Er hat es gehasst. Und dann vermisst.“',id:'miss'},{t:'(Nichts sagen.)',id:'no',silent:true}],{title:'Davor'});
       if (c==='miss'){ await A.wait(600); await Dv.say('Woher …'); await A.wait(800); await A.m('Das hat er einmal gesagt. Zu jemandem, der zugehört hat.');
         await A.wait(800); await Dv.say('Sie haben eine komische Art, Dinge zu wissen, Herr Vuković.'); await A.wait(400); await Dv.say('Ich frage nicht. Er hätte auch nicht gefragt.'); }
       else { await A.wait(900); await Dv.say('Er hätte jetzt etwas Kluges gesagt. Oder nichts. Meistens nichts.'); } }},
-    {t:'Und das Haus in Mostar?',once:'dv3',go:async function(A){ await Dv.say('Steht. Jela hat einen Schlüssel, Lena den anderen. Der Notar hat dreimal angerufen. Ich bin nicht rangegangen.'); await A.wait(400); await Dv.say('Im August fahren wir hin.'); }},
+    {t:'Und das Haus in Mostar?',topic:'Das Haus in Mostar',once:'dv3',go:async function(A){ await Dv.say('Steht. Jela hat einen Schlüssel, Lena den anderen. Der Notar hat dreimal angerufen. Ich bin nicht rangegangen.'); await A.wait(400); await Dv.say('Im August fahren wir hin.'); }},
     {t:'Ich muss los.',bye:true,go:async function(A){ await carOffer(A); await Dv.say(A.cycle('dvBye',['Kommen Sie gut heim.','Grüßen Sie Ihre Mutter. Unbekannterweise.'])); }}
   ]; }); }
 var HS=[

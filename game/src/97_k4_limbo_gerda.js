@@ -37,10 +37,10 @@ async function helpStep(A){ var Gd=A.npc('gerda'); if (A.S.given) return A.m('Di
 // ---------------------------------------------------------------- Gespräch in der Zwischenwelt
 async function talkGd(A){ var Gd=A.npc('gerda'); if (A.S.given) return Gd.say('Gleich fahr ich.');
   await A.menuLoop(function(){ return [
-    {t:'Haben Sie Angst?',once:'h4lg1',go:async function(A){ await Gd.say('Vor einer Trambahn? Ich war vierundsechzig Jahre mit einem Trambahner verheiratet.'); await A.wait(500); await Gd.say('Ein bisschen. Vor der Stufe.'); }},
-    {t:'Was sehen Sie im Licht?',once:'h4lg2',go:async function(A){ await Gd.say('Eine Endhaltestelle. Mit einem Häusl, und drin brennt Licht.'); await A.wait(600); await Gd.say('Diesmal wart ich dort. Und er kommt nach. Er war nie pünktlich nach Feierabend.'); }},
-    {t:'Soll ich ihm etwas ausrichten?',once:'h4lg3',go:async function(A){ await Gd.say('Dass er sich einen Pullover mehr anziehen soll.'); await A.wait(700); await Gd.say('Nein. Jetzt braucht er keinen mehr.'); }},
-    {t:'(Ihr die Stufe hinaufhelfen.)',silent:true,go:async function(A){ await helpStep(A); return 'bye'; }},
+    {t:'Haben Sie Angst?',topic:'Gerda',once:'h4lg1',go:async function(A){ await Gd.say('Vor einer Trambahn? Ich war vierundsechzig Jahre mit einem Trambahner verheiratet.'); await A.wait(500); await Gd.say('Ein bisschen. Vor der Stufe.'); }},
+    {t:'Was sehen Sie im Licht?',topic:'Das Licht',once:'h4lg2',go:async function(A){ await Gd.say('Eine Endhaltestelle. Mit einem Häusl, und drin brennt Licht.'); await A.wait(600); await Gd.say('Diesmal wart ich dort. Und er kommt nach. Er war nie pünktlich nach Feierabend.'); }},
+    {t:'Soll ich ihm etwas ausrichten?',topic:'Alois',once:'h4lg3',go:async function(A){ await Gd.say('Dass er sich einen Pullover mehr anziehen soll.'); await A.wait(700); await Gd.say('Nein. Jetzt braucht er keinen mehr.'); }},
+    {t:'(Ihr die Stufe hinaufhelfen.)',topic:'Die Stufe',silent:true,go:async function(A){ await helpStep(A); return 'bye'; }},
     {t:'(Schweigen.)',bye:true}
   ]; }); }
 // ---------------------------------------------------------------- Requisit (die hohe Einstiegsstufe) und Geister-Hotspot ergänzen

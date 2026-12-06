@@ -466,7 +466,7 @@ async function menuLoop(getOpts){
 // enter:fn(A) = Inszenierung beim ersten Öffnen des Themas in diesem Gespräch. Alles, was zählt, steht in GS.seen und übersteht Speichern und Laden.
 function ivAsked(o){ return !!(GS.seen['ask:'+(o.sk||o.t)] || (o.key && GS.seen['dlg:'+o.key])); }
 function ivGroups(opts){ var G=[], by={}, bye=[];
-  opts.forEach(function(o){ if (o.bye){ bye.push({label:o.t,opts:[o],bye:true}); return; } if (o.ask){ G.push({label:o.t,opts:[o],ask:true}); return; }
+  opts.forEach(function(o){ if (o.bye){ bye.push({label:o.t,opts:[o],bye:true}); return; } if (o.ask || o.nbRow){ G.push({label:o.t,opts:[o],ask:true}); return; }   // nbRow: eigene Notizbuch-Zeile (K4), steht unten wie „Etwas anderes …“
     var k=o.topic||o.ivTopic||o.t; if (!by[k]){ by[k]={label:k,opts:[]}; G.push(by[k]); } by[k].opts.push(o); });
   // das Notizbuch: Themen, dann „Etwas anderes aus dem Notizbuch …“, ganz unten der Abschied
   return G.filter(function(g){ return !g.ask; }).concat(G.filter(function(g){ return g.ask; }),bye); }
@@ -486,14 +486,14 @@ function ivName(npc){ var h=room&&room.hotspots.find(function(q){ return q.npc==
 async function interview(getOpts,moved){
   var npc=(E.conv&&E.conv.npc)||'', key='ivTop:'+room.id+':'+npc, avail=function(){ return ivNotes(getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]); }),npc); };
   E.ivKeep=E.ivKeep||{}; var cur=null, entered={}, shown={}, title=ivName(npc);
-  var all=function(G){ var L=[]; G.forEach(function(g,gi){ g.opts.forEach(function(o,oi){ L.push({t:o.t,g:gi,o:oi,nid:o.nid,ask:!!g.ask}); }); }); return L; };   // für M.TA.choose: Fragen innerhalb der Themen
+  var all=function(G){ var L=[]; G.forEach(function(g,gi){ g.opts.forEach(function(o,oi){ L.push({t:o.t,g:gi,o:oi,nid:o.nid,ask:!!(g.ask&&o.ask)}); }); }); return L; };   // für M.TA.choose: Fragen innerhalb der Themen
   var run=async function(g,o,spoken){ if (o.once) GS.seen['dlg:'+o.once]=1; if (o.key) GS.seen['dlg:'+o.key]=1;
     if (!spoken){ if (!o.bye && !o.noGray) GS.seen['ask:'+(o.sk||o.t)]=1; if (!o.silent) await say(o.t,GS.active,{to:trTo(GS.active)}); }
     var r=o.go?await o.go(API):undefined; return r; };
   var enter=async function(g){ if (entered[g.label]) return; entered[g.label]=1; for (var i=0;i<g.opts.length;i++) if (g.opts[i].enter){ await g.opts[i].enter(API); break; } };
   for (var guard=0;guard<160;guard++){
     var opts=avail(); if (!opts.length) return; var G=ivGroups(opts);
-    if (M.TEST) opts.forEach(function(o){ if (!o.topic && !o.ivTopic && !o.bye && !o.ask){ M.ivNoTopic=M.ivNoTopic||{}; var kk=room.id+':'+npc+':'+o.t; if (!M.ivNoTopic[kk]){ M.ivNoTopic[kk]=1; console.error('Interview: Frage ohne Thema – '+kk); } } });   // Prüfhilfe: Frage ohne Thema
+    if (M.TEST) opts.forEach(function(o){ if (!o.topic && !o.ivTopic && !o.bye && !o.ask && !o.nbRow){ M.ivNoTopic=M.ivNoTopic||{}; var kk=room.id+':'+npc+':'+o.t; if (!M.ivNoTopic[kk]){ M.ivNoTopic[kk]=1; console.error('Interview: Frage ohne Thema – '+kk); } } });   // Prüfhilfe: Frage ohne Thema
     // Test-Hilfe (M.TA.choose): eine Frage, die in einem Thema steckt, wird direkt gestellt
     var want=E.__ivWant; E.__ivWant=null;
     var nbq=E.__ivNb; E.__ivNb=null;   // Test-Hilfe: eine Notiz ohne eigenes Thema → „Etwas anderes aus dem Notizbuch …“
@@ -521,6 +521,7 @@ async function interview(getOpts,moved){
     var gi=k==='__nb'?G.findIndex(function(x){ return x.ask; }):k, gg=G[gi]; if (!gg) return;
     E.ivKeep[npc]={t:gg.label,top:E.lastDlgTop||0}; if (!gg.bye) GS.seen[key]=gg.label;
     if (gg.bye){ var ob=gg.opts[0]; if (ob.go) await ob.go(API); return; }
+    if (gg.ask && !gg.opts[0].ask){ var rg=await run(gg,gg.opts[0]); if (rg==='bye' || moved()) return; continue; }
     if (gg.ask){ var oa=gg.opts[0]; GS.seen['askN:'+(npc||room.id)]=shownNotes(); var nid;
       if (E.__qaPick){ nid=E.__qaPick; E.__qaPick=null; } else nid=await pickNote(oa.askTitle);
       if (nid){ var ra=await oa.ask(API,nid); if (ra==='bye' || moved()) return; } continue; }

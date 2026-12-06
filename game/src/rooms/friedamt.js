@@ -13,7 +13,7 @@ function rid(A){ return A.room?A.room.id:''; }
 function here(A){ return !!(A.G.malaOn && A.G.pos.mala.room===rid(A)); }
 function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',silent:true,noGray:true,go:async function(A){
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
   var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 // ---------------------------------------------------------------- Die Akte (s4_ausweis, s4_termin)
 async function file(A,O){ var G=A.G; if (N(G,'s4_ausweis')) return O.say('Josef Rugiero, Nummer siebzehn. Sonst haben wir nichts. Und Rugiero gibt es nicht.');
@@ -81,13 +81,13 @@ async function talkOber(A){ var O=A.npc('obermaier'), G=A.G;
     s4_wusste:async function(A){ if (F(G,'k4.s.call')) return cancel(A,O); await O.say('Eine Schwester, die etwas gewusst hat. Hat sie angerufen? Bei mir nicht.'); }
   };
   await A.menuLoop(function(){ var call=F(G,'k4.s.call'); return [
-    {t:'Es geht um den Gepäckträger. Den Sepp, von der Bahnhofsmission.',if:!N(G,'s4_ausweis'),go:function(A){ return file(A,O); }},
-    {t:'Was passiert jetzt mit ihm?',if:N(G,'s4_ausweis')&&!N(G,'s4_termin'),go:function(A){ return termin(A,O); }},
-    {t:'Seine Schwester will ihn heimholen.',if:call&&!F(G,'k4.s.amtOff'),go:function(A){ return cancel(A,O); }},
-    {t:'Das Kuvert aus seiner Manteltasche …',if:N(G,'s4_ausweis')&&!F(G,'k4.s.kuvert'),go:function(A){ return kuvert(A,O); }},
-    {t:'Kann ich die Akte sehen?',once:'ob1',go:async function(A){ await O.say('Nein.'); await A.wait(600); await O.say('Was ich Ihnen zeigen darf, habe ich Ihnen gezeigt. Der Rest ist Amtsgeheimnis. Auch für Übersetzer.'); }},
-    {t:'Ich bin … ein Verwandter.',once:'ob2',go:async function(A){ await O.anim('file'); await A.wait(500); await O.say('Herr Vuković. Sie heißen Vuković.'); await A.wait(400); await O.say('Und Frau Wimmer hat Sie mir als Übersetzer angekündigt. Zweimal. Verwandte kündigt sie nicht an. Die kommen nicht.'); }},
-    {t:'Wie oft kommt das vor? Dass keiner kommt?',once:'ob3',go:async function(A){ await O.say('Jede Woche. Im Winter öfter.'); await A.wait(500); await O.say('Ich schreibe jeden Namen zweimal. Damit wenigstens einer ihn richtig geschrieben hat.'); }},
+    {t:'Es geht um den Gepäckträger. Den Sepp, von der Bahnhofsmission.',topic:'Der Gepäckträger',if:!N(G,'s4_ausweis'),go:function(A){ return file(A,O); }},
+    {t:'Was passiert jetzt mit ihm?',topic:'Der Gepäckträger',if:N(G,'s4_ausweis')&&!N(G,'s4_termin'),go:function(A){ return termin(A,O); }},
+    {t:'Seine Schwester will ihn heimholen.',topic:'Carmela',if:call&&!F(G,'k4.s.amtOff'),go:function(A){ return cancel(A,O); }},
+    {t:'Das Kuvert aus seiner Manteltasche …',topic:'Das Kuvert',if:N(G,'s4_ausweis')&&!F(G,'k4.s.kuvert'),go:function(A){ return kuvert(A,O); }},
+    {t:'Kann ich die Akte sehen?',topic:'Die Akte',once:'ob1',go:async function(A){ await O.say('Nein.'); await A.wait(600); await O.say('Was ich Ihnen zeigen darf, habe ich Ihnen gezeigt. Der Rest ist Amtsgeheimnis. Auch für Übersetzer.'); }},
+    {t:'Ich bin … ein Verwandter.',topic:'Die Akte',once:'ob2',go:async function(A){ await O.anim('file'); await A.wait(500); await O.say('Herr Vuković. Sie heißen Vuković.'); await A.wait(400); await O.say('Und Frau Wimmer hat Sie mir als Übersetzer angekündigt. Zweimal. Verwandte kündigt sie nicht an. Die kommen nicht.'); }},
+    {t:'Wie oft kommt das vor? Dass keiner kommt?',topic:'Herr Obermaier',once:'ob3',go:async function(A){ await O.say('Jede Woche. Im Winter öfter.'); await A.wait(500); await O.say('Ich schreibe jeden Namen zweimal. Damit wenigstens einer ihn richtig geschrieben hat.'); }},
     askOpt('Was sage ich ihm?',OB_ALSO,table,async function(A){ await O.say(A.cycle('obNo',['Dazu habe ich nichts in der Akte.','Herr Vuković. Ich brauche Papier. Nicht Vermutungen.'])); }),
     {t:'Auf Wiedersehen.',bye:true,go:async function(A){ await O.say(A.cycle('obBye',['Wiedersehen. Die Tür bitte zu, es zieht.','Auf Wiedersehen. Und fragen Sie sich nicht zu viel. Davon wird man so wie ich.'])); }}
   ]; }); }

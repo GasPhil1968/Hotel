@@ -22,17 +22,17 @@ async function kevinNight(A){ var G=A.G; if (F(G,'k4.g.kevin')) return; A.setFla
   if (A.malaHere()){ await A.wait(500); await A.g('Sie ist hier.'); } }
 async function talkKevin(A){ var K=A.npc('kevin'), G=A.G; if (A.isMala()) return A.g('Er hört mich nicht. Er hört das Feuerwerk.');
   await A.menuLoop(function(){ return [
-    {t:'Wie jedes Jahr?',once:'h4kv1',go:async function(A){ await K.say('Silvester macht sie immer Nachtdienst. Freiwillig.'); await A.wait(500); await K.say('Um Mitternacht sitzt sie bei ihm. Sie sagt, er mag das Knallen ned.'); await A.wait(800); await K.say('Er schlaft aber jedes Jahr durch.'); }},
-    {t:'Wie geht es Herrn Lechner?',once:'h4kv2',go:async function(A){ await K.say(F(G,'k4.g.thermos')?'Seit Donnerstag schlaft er wie a Bär. Mit so am grünen Teekannl im Arm. Keiner woaß, wo des herkommt.':'Er schlaft.'); }},
-    {t:'Wann ist sie gekommen?',once:'h4kv3',go:async function(A){ await K.say('Vorhin. „Gutes Neues“, hat’s gsagt, und is rauf. Im Mantel.'); }},
+    {t:'Wie jedes Jahr?',topic:'Mama',once:'h4kv1',go:async function(A){ await K.say('Silvester macht sie immer Nachtdienst. Freiwillig.'); await A.wait(500); await K.say('Um Mitternacht sitzt sie bei ihm. Sie sagt, er mag das Knallen ned.'); await A.wait(800); await K.say('Er schlaft aber jedes Jahr durch.'); }},
+    {t:'Wie geht es Herrn Lechner?',topic:'Alois',once:'h4kv2',go:async function(A){ await K.say(F(G,'k4.g.thermos')?'Seit Donnerstag schlaft er wie a Bär. Mit so am grünen Teekannl im Arm. Keiner woaß, wo des herkommt.':'Er schlaft.'); }},
+    {t:'Wann ist sie gekommen?',topic:'Mama',once:'h4kv3',go:async function(A){ await K.say('Vorhin. „Gutes Neues“, hat’s gsagt, und is rauf. Im Mantel.'); }},
     {t:'Danke, Kevin.',bye:true,go:async function(A){ await K.say('Passt. Und a guads Neues, falls i Sie nimmer seh.'); }}
   ]; }); }
 // ---------------------------------------------------------------- Tags: der Empfang
 async function talkEmpfang(A){ var E=A.npc('empfang'), G=A.G; if (A.isMala()) return A.g('Er hört mich nicht. Er trägt Namen in ein Buch ein.');
   await A.menuLoop(function(){ return [
-    {t:'Wo finde ich Jasna Vuković?',once:'h4e1',go:async function(A){ await E.say('Wohnbereich zwei, im zweiten Stock. Aufzug oder Treppe.'); await A.wait(400); await E.say('Der Aufzug zeigt seit Weihnachten an Schmarrn an. Aber er fährt.'); }},
-    {t:'Kennen Sie Herrn Lechner?',once:'h4e2',if:F(G,'met.alois')||N(G,'g4_drei'),go:async function(A){ await E.say('Den Trambahner? Freilich.'); await A.wait(400); await E.say('Der grüßt mich jeden Morgen: „Nächster Halt, Empfang.“'); }},
-    {t:'Und seine Frau?',once:'h4e3',if:N(G,'g4_gerda'),go:async function(A){ await E.say('Frau Lechner. Die kam jeden Tag kurz vor drei. Eingetragen hat sie sich nie. „Mich kennen Sie doch.“'); await A.wait(800); await E.say('Stimmt ja. Seit September fehlt mir das.'); }},
+    {t:'Wo finde ich Jasna Vuković?',topic:'Mama',once:'h4e1',go:async function(A){ await E.say('Wohnbereich zwei, im zweiten Stock. Aufzug oder Treppe.'); await A.wait(400); await E.say('Der Aufzug zeigt seit Weihnachten an Schmarrn an. Aber er fährt.'); }},
+    {t:'Kennen Sie Herrn Lechner?',topic:'Alois',once:'h4e2',if:F(G,'met.alois')||N(G,'g4_drei'),go:async function(A){ await E.say('Den Trambahner? Freilich.'); await A.wait(400); await E.say('Der grüßt mich jeden Morgen: „Nächster Halt, Empfang.“'); }},
+    {t:'Und seine Frau?',topic:'Gerda',once:'h4e3',if:N(G,'g4_gerda'),go:async function(A){ await E.say('Frau Lechner. Die kam jeden Tag kurz vor drei. Eingetragen hat sie sich nie. „Mich kennen Sie doch.“'); await A.wait(800); await E.say('Stimmt ja. Seit September fehlt mir das.'); }},
     {t:'Auf Wiedersehen.',bye:true,go:async function(A){ await E.say(H().fri&&H().fri(G)?'Wiederschaun. Ihre Mama hat heut übrigens frei.':'Wiederschaun. Und tragen S’ Ihnen aus, wenn S’ gehen.'); }}
   ]; }); }
 async function book(A){ var G=A.G; var d={k4_d1:'25.12.',k4_d2:'27.12.',k4_d3:'28.12.',k4_d4:'29.12.',k4_d5:'30.12.'}[G.phase]||'';
