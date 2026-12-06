@@ -135,3 +135,12 @@ Bilder je Kapitel: `design/interview/alle/` (Themenseite und Fragenfeld, aufgeno
   landen die Tipps, die Hajras Sätze weiterschalten, absichtlich dort, wo danach das Feld steht.
   Das Gespräch zu beginnen ist im Skript ein Befehl (`TA.act`); alle Wahlen danach sind echte
   Mausklicks oder Fingertipps.
+
+### Prüfung nach dem Nachtrag „ganzes Spiel“
+
+- Musterlösungen K1–K5 (VM) zweimal: durch die Themenseiten (`MALA_IV=1`) und über die flache Liste. Alle zehn Läufe OK,
+  keine JS-Fehler, keine Frage ohne Thema (das Spiel meldet so eine Frage in Testläufen als Fehler).
+- Die Prüfwerkzeuge lesen die Antwortliste sonst als flache Liste (`M.ivFlat` in `qa/vmdriver.js`); `k4play.js` kann beides.
+- Regression 42/42. UI-Phasen 1: 33/33, 2: 90/90, 3: 52/52, 4: 92/92, 5: 32/32, 6: 26/26 (Phase 6 prüft jetzt das gedämpfte
+  Thema auf der Notizbuchseite statt der gedämpften Zeile in der alten Liste). Telefon quer, Speichern und Laden: OK.
+- Bilder je Kapitel: `qa/ui/interview_alle.js` → `design/interview/alle/`.

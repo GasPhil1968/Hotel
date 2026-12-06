@@ -78,9 +78,12 @@ async function shot(p, n) { if (SHOTS) await p.screenshot({ path: path.join(SHOT
     await p.evaluate(() => { for (let i = 0; i < 30 && M.E.speech; i++) M.E.endSpeech(); }); await p.waitForFunction(() => M.E.dlg && !M.E.speech, null, { timeout: 30000 });
     await p.mouse.move(5, 5); await p.waitForTimeout(400); await shot(p, 'p6_desk_themen');
     const v = await p.evaluate(() => M.dlgView().opts);
-    T.ck(v.some(o => o.asked && /Jahr/.test(o.t)), 'schon gefragte Zeile gedämpft');
-    T.ck(v.filter(o => !o.asked && !o.ask && !o.bye).every(o => o.isNew), 'noch nicht gefragte Zeilen als neu markiert, sobald etwas gefragt ist');
+    // Interview-Ansicht: zuerst die Notizbuchseite mit Themen; das Thema mit einer gefragten und einer offenen Frage trägt den Punkt
     T.ck(v.some(o => o.ask && o.fresh), '„Nach etwas aus dem Notizbuch fragen …“ als wieder interessant markiert (neue Notizen seit dem letzten Mal)');
+    // Bruno: „Welches Jahr ist heute?“ ist die einzige Frage im Thema „Bruno“ – das Thema ist gedämpft, die anderen nicht
+    T.ck(v.some(o => o.asked && o.t === 'Bruno'), 'Thema mit schon gestellter Frage gedämpft („Bruno“: „Welches Jahr ist heute?“)');
+    const rest = v.filter(o => !o.ask && !o.bye && o.t !== 'Bruno');
+    T.ck(rest.length > 0 && rest.every(o => !o.asked), 'Themen mit offenen Fragen nicht gedämpft (' + rest.map(o => o.t).join(', ') + ')');
     await done(p);
 
     T.section('Telefon quer (Touch-Emulation): zwei Tipps zum Benutzen, kompakte Antwortliste');
