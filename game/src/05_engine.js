@@ -441,7 +441,7 @@ async function menuLoop(getOpts){
   for (var guard=0;guard<80;guard++){
     var opts=getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]); });
     if (!opts.length) return;
-    if (guard===0 && opts.some(function(o){ return o.topic; }) && !(M.k3bf && M.k3bf())) return await interview(getOpts,moved);   // Interview-Ansicht: Themen → Fragen → Zurück
+    if (guard===0 && opts.some(function(o){ return o.topic; }) && !(M.k3bf && M.k3bf()) && !M.ivFlat) return await interview(getOpts,moved);   // M.ivFlat: Prüfwerkzeuge, die die flache Liste lesen (qa/vmdriver.js)   // Interview-Ansicht: Themen → Fragen → Zurück
     // Kapitel 3 „wie bei Baphomet“ (24_k3bf.js): statt „Nach etwas aus dem Notizbuch fragen …“ eine Themenleiste unter den Sätzen
     var bf=M.bfMenuOn?M.bfMenuOn(opts):null; if (bf){ opts=opts.filter(function(o){ return !o.ask; }); bfNpc=bf.npc; E.bfBar={ask:bf.ask,npc:bf.npc,page:0,pick:null,pop:null}; }
     var keepKey=(room&&room.id)+':'+((E.conv&&E.conv.npc)||''), i; E.dlgKeep=E.dlgKeep||{};
@@ -533,8 +533,13 @@ async function interview(getOpts,moved){
       continue; }
     cur=gg.label; }
 }
-E.ivWant=function(t){ var d=E.dlg; if (!d||!d.iv) return false; var hit=d.iv.all.find(function(x){ return x.t.indexOf(t)>=0; }); if (!hit) return false;
+E.ivWant=function(t){ var d=E.dlg; if (!d||!d.iv) return false; var hit=d.iv.all.find(function(x){ return x.t===t; })||d.iv.all.find(function(x){ return x.t.indexOf(t)>=0; }); if (!hit) return false;
   E.__ivWant=hit.t; var dd=E.dlg; E.dlg=null; E.lastDlgTop=dd.top||0; dd.res({id:'__want',t:'',silent:true,noGray:true}); return true; };
+// Für Prüfwerkzeuge: alle wählbaren Zeilen eines Interviews flach (Fragen mit Notiz-ID, Abschied); außerhalb die sichtbare Liste
+M.ivFlatOpts=function(){ var d=E.dlg; if (!d) return null; if (!d.iv) return d.opts.map(function(o){ return {t:o.t,id:o.id}; });
+  return d.iv.all.map(function(x){ return {t:x.ask?'Nach etwas aus dem Notizbuch fragen …':x.t,id:x.nid||null,iv:true}; }); };
+M.ivPickFlat=function(t,id){ var d=E.dlg; if (!d) throw new Error('keine Auswahl offen'); if (!d.iv){ var k=d.opts.findIndex(function(o){ return o.t===t; }); if (k<0) throw new Error('Zeile fehlt: '+t); E.chooseDone(k); return; }
+  if (id) return M.TA.pickNote(id); if (/^Nach etwas aus dem Notizbuch/.test(t)) return M.TA.choose(t); if (!E.ivWant(t)) throw new Error('Frage fehlt: '+t); };
 // Für Tests (M.TA.status().dlg): sichtbare Zeilen und alle Fragen in den Themen; die Notizbuch-Zeile heißt dort auch wie früher
 function ivStatus(d){ var L=d.opts.map(function(o){ return o.t; }); if (!d.iv) return L;
   d.iv.all.forEach(function(x){ if (x.ask){ if (L.indexOf('Nach etwas aus dem Notizbuch fragen …')<0) L.push('Nach etwas aus dem Notizbuch fragen …'); return; } if (L.indexOf(x.t)<0) L.push(x.t); }); return L; }

@@ -60,7 +60,8 @@ function play(D, opts = {}) {
   // Ohne passende Zeile bricht der Lauf ab (strict, Vorgabe) oder nimmt die erste Zeile, die kein Hinweis ist (strict:false). Jede Wahl landet in P.trace.
   P.trace = [];
   P.BYE = /^(Servus|Auf Wiedersehen|Bis später|Bis heute Abend|Ich gehe|Später|Schönen Tag|Komm\.|\(Warten\.\)|\(Gehen\.\)|Ich lasse dich|Danke|Arrivederci|Wiederschauen|Pfiat|Ich muss los|Gute Nacht|Bis morgen|\(Doch nichts\.\))/;
-  P.dlgOpts = () => D.ev(() => M.E.dlg ? M.E.dlg.opts.map(o => ({ t: o.t, id: o.id })) : null);
+  P.dlgOpts = () => D.ev(() => M.ivFlatOpts ? M.ivFlatOpts() : (M.E.dlg ? M.E.dlg.opts.map(o => ({ t: o.t, id: o.id })) : null));
+  P.pickOpt = (o) => D.ev((x) => (x.iv && M.ivPickFlat) ? M.ivPickFlat(x.t, x.id) : M.E.chooseDone(x.k), o);   // Interview-Ansicht: über den Wortlaut wählen
   P.drive = async (prefs, until, o = {}) => { const notes = (o.notes || []).slice(), max = o.max || 120, strict = o.strict !== false, used = [];
     for (let i = 0; i < max; i++) {
       // Kapitelende: Abspann oder Titelbild (danach ist M.GS schon ein neuer Stand)
@@ -68,17 +69,20 @@ function play(D, opts = {}) {
       let e0 = await endNow(); if (e0) return e0;
       let s; try { s = await P.calm(); } catch (err) { e0 = await endNow(); if (e0) return e0; throw err; }
       const done = await until(Object.assign({}, s));
-      if (done) { if (!s.dlg) return s; const k = s.dlg.findIndex(t => P.BYE.test(t)); if (k < 0) return s; await D.ev((x) => M.E.chooseDone(x), k); P.trace.push('  > ' + s.dlg[k]); await D.page.waitForTimeout(40); continue; }
+      if (done) { if (!s.dlg) return s; const ob = await P.dlgOpts(), k = ob ? ob.findIndex(x => P.BYE.test(x.t)) : -1; if (k < 0) return s; await P.pickOpt(Object.assign({ k }, ob[k])); P.trace.push('  > ' + ob[k].t); await D.page.waitForTimeout(40); continue; }
       if (s.dlg) { const opts = await P.dlgOpts(); if (!opts) continue;
         const nk = opts.findIndex(x => notes.indexOf(x.id) >= 0);
-        if (nk >= 0) { notes.splice(notes.indexOf(opts[nk].id), 1); P.trace.push('  > [Notiz] ' + opts[nk].t); await D.ev((x) => M.E.chooseDone(x), nk); await D.page.waitForTimeout(40); continue; }
+        if (nk >= 0) { notes.splice(notes.indexOf(opts[nk].id), 1); P.trace.push('  > [Notiz] ' + opts[nk].t); await P.pickOpt(Object.assign({ k: nk }, opts[nk])); await D.page.waitForTimeout(40); continue; }
         // Zeilen, die in diesem Gespräch schon gewählt wurden, kommen zuletzt dran (Menüs, die sich wiederholen)
         let pick = -1; for (const p of prefs) { pick = opts.findIndex(x => x.t.indexOf(p) >= 0 && used.indexOf(x.t) < 0); if (pick >= 0) break; }
         if (pick < 0) for (const p of prefs) { pick = opts.findIndex(x => x.t.indexOf(p) >= 0 && (!o.once || used.indexOf(x.t) < 0)); if (pick >= 0) break; }
         if (pick >= 0) used.push(opts[pick].t);
         if (pick < 0) { if (strict && opts.length > 1) await P.fail('drive' + (o.label ? ' (' + o.label + ')' : '') + ': keine passende Zeile in ' + JSON.stringify(opts.map(x => x.t)));
           pick = opts.findIndex(x => !/hintTalk|nicht weiter|^Komm\.$/.test(x.t)); if (pick < 0) pick = 0; }
-        P.trace.push('  > ' + opts[pick].t); await D.ev((k) => M.E.chooseDone(k), pick); await D.page.waitForTimeout(40); continue; }
+        P.trace.push('  > ' + opts[pick].t); await P.pickOpt(Object.assign({ k: pick }, opts[pick]));
+        if (opts[pick].iv && /^Nach etwas aus dem Notizbuch/.test(opts[pick].t)) {   // Interview: die Notiz gleich nennen (es öffnet sich kein Notizbuch)
+          const avail = await D.ev(() => M.E.nbAll(true)); const id = notes.find(n => avail.indexOf(n) >= 0);
+          if (id) { notes.splice(notes.indexOf(id), 1); P.trace.push('  > [Notiz] ' + id); await D.ev((x) => M.TA.pickNote(x), id); } } await D.page.waitForTimeout(40); continue; }
       if (s.overlay === 'notebook') { const avail = await D.ev(() => M.E.nbOpen(true, M.E.overlay.data && M.E.overlay.data.also));
         const id = notes.find(n => avail.indexOf(n) >= 0); if (id) notes.splice(notes.indexOf(id), 1); else if (strict) await P.fail('drive' + (o.label ? ' (' + o.label + ')' : '') + ': keine passende Notiz in ' + JSON.stringify(avail));
         P.trace.push('  > [Notiz] ' + (id || '(nichts)')); await D.ev((x) => M.TA.pickNote(x || null), id || null); await D.page.waitForTimeout(40); continue; }

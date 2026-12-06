@@ -88,12 +88,33 @@ Am Ende steht Marko wieder auf.
 - Das Feld liegt neben den Gesprächsfiguren, nicht über ihnen (geprüft mit den Bildschirmrechtecken
   von Marko und Hajra).
 
-## Andere Gespräche
+## Andere Gespräche (ganzes Spiel)
 
-Alle Gespräche mit einem Gegenüber bekommen die festen Seiten, das kompakte Feld mit Rauten, das
-Ausblenden und die Abschnitte bei langen Antworten. „Nach etwas aus dem Notizbuch fragen …“ zeigt
-bei allen Figuren die Notizbuchseite. Die Gliederung in Themen (`topic:'…'`) ist bisher nur bei
-Hajra geschrieben; andere Figuren lassen sich auf dieselbe Weise umstellen.
+Seit dem Nachtrag gilt die Ansicht in allen fünf Kapiteln. Rund 150 Gesprächsmenüs mit etwa 900 Fragen haben
+kurze Themennamen bekommen (`topic:'…'`); nur `topic` ist dazugekommen, Fragetexte, Bedingungen und Antworten sind
+unverändert. Die Namen folgen, wo es passt, den Gruppen im Notizbuch (Personen, Orte, Dinge), damit Fragen und Notizen im
+selben Thema landen.
+
+- **Notizbuch-Themen von selbst:** Weiß eine Figur etwas zu einer bekannten Notiz (`askOpt`-Tabelle), steht die Notiz als
+  Frage „„…“ – was ist damit?“ im Thema ihrer Notizbuch-Gruppe, z. B. bei Nina „Abriss am Montag“ unter „Die Ledana“ neben
+  „Ich war in der Ledana.“. Für alle anderen Notizen bleibt „Etwas anderes aus dem Notizbuch …“ unten auf der Seite. Im
+  Notizbuch-Stil „selbst suchen“ bleibt es beim Suchen. Eine Tabelle kann einzelne Notizen einem anderen Thema zuordnen
+  (4. Argument von `askOpt`, z. B. Sanjas Zettel unter „Der Zettel“).
+- **Eigene Notizbuch-Zeilen** (Kapitel 4, Bar Sport, Ana) stehen mit `nbRow:true` ebenfalls unten auf der Seite.
+- **Malas „Ich komme gerade nicht weiter.“** hat das Ersatzthema „Hinweise“ (`ivTopic`, gilt nur in dieser Ansicht).
+- **Nicht umgestellt** sind Entscheidungen und Antworten auf eine Frage des Gegenübers (z. B. Malas Einsteigen in Skela,
+  das Grab, „Erzählen Sie …“ bei Frau Kolar, Telefonate), Menüs aus Handlungen in Klammern (Briefe lesen, Formular,
+  Botschaft an Vlado), Geräte ohne Gegenüber und Unterauswahlen innerhalb einer Frage. Ebenso das Kreuzverhör der Probe
+  in Kapitel 1 und die Themenleiste „wie bei Baphomet“ in Kapitel 3 – die haben eigene Systeme.
+- **Bewusste Zuordnungen:** Folgenschwere Sätze stehen nie allein in einem Thema, weil ein Thema mit nur einer Frage sofort
+  gestellt wird („Herr Lechner. Ihre Frau ist gestorben.“ liegt unter „Die Wahrheit“). Themen verraten keine Namen, bevor
+  Marko sie kennt („Die Eierfrau“, „Der Gepäckträger“).
+- **Übersetzung:** Kapitel 1 hat eine bosnisch/kroatische Fassung; die neuen Themennamen dort sind übersetzt
+  (`game/src/lang/bhs_topics_1.js`, `bhs_topics_2.js`). Die anderen Kapitel sind ohnehin nur deutsch.
+- **Nebenbei behoben:** In Kapitel 2 teilten sich „(Zur Vijećnica hinuntersehen.)“ und Malas „Wie war Split für dich,
+  damals?“ denselben Schlüssel; wer das eine wählte, verlor das andere.
+
+Bilder je Kapitel: `design/interview/alle/` (Themenseite und Fragenfeld, aufgenommen mit `qa/ui/interview_alle.js`).
 
 ## Prüfung
 
