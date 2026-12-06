@@ -100,6 +100,10 @@ Hajra geschrieben; andere Figuren lassen sich auf dieselbe Weise umstellen.
 - Durchläufe K1–K5 (VM): alle OK, keine JS-Fehler. Regression 42/42.
 - UI-Phasen: 1: 33/33, 2: 90/90, 3: 52/52, 4: 92/92, 5: 32/32, 6: 26/26. (Ein Lauf von Phase 2
   unter Last parallel zu anderen Tests hatte einmal 89/90 beim Titelmenü; allein wiederholt 90/90.)
+- Spielstand-Verträglichkeit (`qa/ui/savecompat.js`): 13/33, genau wie vor dieser Änderung. Die
+  Fehlschläge betreffen alte K4-Stände, bei denen die Kanon-Migration Notizen entfernt; geladener
+  und erwarteter Inhalt stimmen überein, der Test meldet sie trotzdem. Mit den Gesprächen hat das
+  nichts zu tun, ist aber noch offen.
 - Eigene Prüfungen: Desktop-Ablauf, Telefon quer (Feld neben den Figuren, Durchtipp-Schutz,
   längste Frage, Scrollen, ganze Zeile tippbar), Speichern und Laden (Folgefrage, gedämpfte Frage,
   erledigte Bitte, Fokus im Notizbuch). Skripte: `qa/ui/interview_tel.js`, `qa/ui/interview_save.js`,
