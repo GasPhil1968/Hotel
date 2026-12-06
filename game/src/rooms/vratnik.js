@@ -19,12 +19,12 @@ async function interlude(A){ if (A.flag('k2.i.done')) return A.g('Wir können ge
   else { await A.g('Und als ich fragte, warum du nicht zurückgehst, hast du nichts gesagt.'); await A.m('Ich sage es heute auch nicht.'); await A.g('Ist gut.'); }
   await A.wait(900);
   await A.menuLoop(function(){ return [
-    {t:'Was siehst du da unten?',once:'ia1',go:async function(A){ await A.g('Die Drei. Da fährt sie, siehst du? Ein Licht, das sich bewegt, ganz unten, am Fluss.'); await A.g('Ich habe einmal von hier aus die Drei gesucht. Damals, als keine fuhr. Ich habe trotzdem gesucht.'); }},
-    {t:'Erinnerst du dich an deinen Namen?',once:'ia2',go:async function(A){ await A.g('Nein.'); await A.wait(900); await A.g('Ich erinnere mich, dass ich einen hatte. Dass jemand ihn gerufen hat, jeden Abend, zum Essen, aus einem Fenster.'); await A.wait(700); await A.g('Den Namen höre ich nicht. Nur, dass er zweimal gerufen wurde.'); await A.m('…'); }},
-    {t:'Ich erzähle dir von meinem Vater.',once:'ia3',go:async function(A){ A.setFlag('k2.i.father'); await A.m('Er war Ingenieur. Er hat Brücken berechnet. Im Frühjahr dreiundneunzig ist er Wasser holen gegangen, an der Brauerei, wie alle.'); await A.wait(800); await A.m('Er ist nicht zurückgekommen. Mama und Ana waren schon in Deutschland. Ich bin zu Großmutter gezogen. Hierher.');
+    {t:'Was siehst du da unten?',topic:'Die Drei',once:'ia1',go:async function(A){ await A.g('Die Drei. Da fährt sie, siehst du? Ein Licht, das sich bewegt, ganz unten, am Fluss.'); await A.g('Ich habe einmal von hier aus die Drei gesucht. Damals, als keine fuhr. Ich habe trotzdem gesucht.'); }},
+    {t:'Erinnerst du dich an deinen Namen?',topic:'Malas Name',once:'ia2',go:async function(A){ await A.g('Nein.'); await A.wait(900); await A.g('Ich erinnere mich, dass ich einen hatte. Dass jemand ihn gerufen hat, jeden Abend, zum Essen, aus einem Fenster.'); await A.wait(700); await A.g('Den Namen höre ich nicht. Nur, dass er zweimal gerufen wurde.'); await A.m('…'); }},
+    {t:'Ich erzähle dir von meinem Vater.',topic:'Mein Vater',once:'ia3',go:async function(A){ A.setFlag('k2.i.father'); await A.m('Er war Ingenieur. Er hat Brücken berechnet. Im Frühjahr dreiundneunzig ist er Wasser holen gegangen, an der Brauerei, wie alle.'); await A.wait(800); await A.m('Er ist nicht zurückgekommen. Mama und Ana waren schon in Deutschland. Ich bin zu Großmutter gezogen. Hierher.');
         await A.wait(900); await A.g('Das hast du noch nie gesagt.'); await A.m('Nein.'); await A.g('Danke.'); }},
-    {t:'(Zur Vijećnica hinuntersehen.)',once:'ia5',silent:true,if:!A.flag('k2.mem.ash'),go:function(A){ return M.k2MemAsh(A); }},
-    {t:'(Schweigen und auf die Stadt sehen.)',once:'ia4',silent:true,go:async function(A){ await A.wait(2200); A.sfx('dogFar'); await A.wait(1200); await A.g('Ein Hund. Irgendwo ist immer ein Hund.'); await A.m('Großmutter hatte einen. Er hieß Žućo und hatte vor allem Angst, außer vor Granaten.'); }},
+    {t:'(Zur Vijećnica hinuntersehen.)',topic:'Die Vijećnica',once:'iaAsh',silent:true,if:!A.flag('k2.mem.ash'),go:function(A){ return M.k2MemAsh(A); }},
+    {t:'(Schweigen und auf die Stadt sehen.)',topic:'Schweigen',once:'ia4',silent:true,go:async function(A){ await A.wait(2200); A.sfx('dogFar'); await A.wait(1200); await A.g('Ein Hund. Irgendwo ist immer ein Hund.'); await A.m('Großmutter hatte einen. Er hieß Žućo und hatte vor allem Angst, außer vor Granaten.'); }},
     ...(M.K2_INTER_EXTRA?M.K2_INTER_EXTRA(A):[]),
     {t:'Gehen wir weiter.',bye:true}
   ]; });

@@ -9,10 +9,10 @@ async function talkFikret(A){ var F=A.npc('fikret');
   if (!pro(A.G)) return fikretLater(A,F);
   if (A.flag('k2.p1.km')){ await F.say(A.cycle('fkAfter',['Burek ist nur mit Fleisch. Sagen Sie das den Grazern.','Montag um halb acht. Ich stehe um vier auf. Für Österreicher!','Wenn Sie wieder einen Brief haben, kommen Sie zu Fikret. Ich zahle in Burek.'])); return; }
   await A.menuLoop(function(){ return [
-    {t:'Was ist das für ein Brief?',if:!A.flag('k2.p1.letterRead'),go:function(A){ return fikretLetter(A,F); }},
-    {t:'Ich lese ihn Ihnen noch einmal vor.',if:A.flag('k2.p1.letterRead'),go:function(A){ return fikretLetter(A,F); }},
-    {t:'Wo kann ich hier Geld wechseln?',once:'fk1',go:async function(A){ await F.say('Samstag? Die Wechselstube macht um zwei zu. Der Automat ist seit Donnerstag kaputt. Willkommen in Sarajevo.'); await F.say('Am Montag ist alles wieder offen. Am Montag.'); }},
-    {t:'Wie komme ich in die Baščaršija?',once:'fk2',go:async function(A){ await F.say('Mit der Eins. Da vorne, vor dem Bahnhof. Oder zu Fuß, eine Stunde, im Nebel. Wenn Sie Ihre Lunge nicht mögen.'); }},
+    {t:'Was ist das für ein Brief?',topic:'Der Brief',if:!A.flag('k2.p1.letterRead'),go:function(A){ return fikretLetter(A,F); }},
+    {t:'Ich lese ihn Ihnen noch einmal vor.',topic:'Der Brief',if:A.flag('k2.p1.letterRead'),go:function(A){ return fikretLetter(A,F); }},
+    {t:'Wo kann ich hier Geld wechseln?',topic:'Geld',once:'fk1',go:async function(A){ await F.say('Samstag? Die Wechselstube macht um zwei zu. Der Automat ist seit Donnerstag kaputt. Willkommen in Sarajevo.'); await F.say('Am Montag ist alles wieder offen. Am Montag.'); }},
+    {t:'Wie komme ich in die Baščaršija?',topic:'Die Baščaršija',once:'fk2',go:async function(A){ await F.say('Mit der Eins. Da vorne, vor dem Bahnhof. Oder zu Fuß, eine Stunde, im Nebel. Wenn Sie Ihre Lunge nicht mögen.'); }},
     ...M.k2Extra('fikret',A,F),
     {t:'Gute Geschäfte.',bye:true,go:async function(A){ await F.say('Gute Geschäfte gibt es nicht. Es gibt Burek.'); }}
   ]; }); }
@@ -46,20 +46,20 @@ async function talkSenada(A){ var S=A.npc('senada');
   if (!pro(A.G)) return S.say(A.cycle('snL',['Novine? Zeitung?','Oslobođenje, Avaz, Dani. Sonst nichts.']));
   if (A.has('tramkarta')||A.has('tramkarta_v')) return S.say('Sie haben Ihre Karte. Entwerten nicht vergessen. Die Kontrolleure sind schneller als die Bahn.');
   await A.menuLoop(function(){ return [
-    {t:'Einen Fahrschein, bitte.',go:async function(A){ if (!A.has('km')){ await S.say('Eins sechzig.'); await A.m('Ich habe nur Kuna.'); await S.say('Kune? Ne.'); await A.wait(400); await S.say('Hier ist Bosnien. Hier nimmt man Mark.'); A.note('p2_km'); A.setFlag('k2.p1.noKm'); return 'bye'; }
+    {t:'Einen Fahrschein, bitte.',topic:'Der Fahrschein',go:async function(A){ if (!A.has('km')){ await S.say('Eins sechzig.'); await A.m('Ich habe nur Kuna.'); await S.say('Kune? Ne.'); await A.wait(400); await S.say('Hier ist Bosnien. Hier nimmt man Mark.'); A.note('p2_km'); A.setFlag('k2.p1.noKm'); return 'bye'; }
         await S.say('Eins sechzig.'); A.sfx('coin'); A.give('tramkarta'); A.setFlag('k2.p1.ticket'); await S.say('Im Wagen entwerten. Der Entwerter ist orange.'); await A.m('Danke.'); return 'bye'; }},
-    {t:'Fährt die Eins in die Baščaršija?',once:'sn1',go:async function(A){ await S.say('Die Eins fährt immer in die Baščaršija. Seit hundert Jahren. Fast immer.'); }},
+    {t:'Fährt die Eins in die Baščaršija?',topic:'Die Eins',once:'sn1',go:async function(A){ await S.say('Die Eins fährt immer in die Baščaršija. Seit hundert Jahren. Fast immer.'); }},
     ...M.k2Extra('senada',A,S),
     {t:'Danke.',bye:true}
   ]; }); }
 async function talkFadila(A){ var Fa=A.npc('fadila'), p=A.G.phase;
   if (p==='k2_fin'){ if ((A.has('karton')||A.flag('k2.f2.opened')) && !(A.hasNote('f2_log')&&!A.has('knjiga')&&!A.flag('k2.f2.bookBack')) && !(A.has('knjiga')&&A.flag('k2.f2.bekirAsk')&&!A.flag('k2.f2.entered'))) return Fa.say(A.flag('k2.f2.entered')?'Primljeno. Mehr gibt es nicht zu stempeln.':'Sie haben Ihr Paket. Mehr habe ich nicht.');
     await A.menuLoop(function(){ return [
-      {t:'Ich möchte ein Paket abholen. Aus Split.',if:!A.has('karton')&&!A.flag('k2.f2.opened'),go:async function(A){ await Fa.say('Nummer?'); if (!A.hasNote('f2_parcel')){ await A.m('Die Nummer … kommt per SMS. Mein Handy ist leer.'); await Fa.say('Ohne Nummer kein Paket. Ohne Ausweis auch nicht.'); return 'bye'; }
+      {t:'Ich möchte ein Paket abholen. Aus Split.',topic:'Das Paket',if:!A.has('karton')&&!A.flag('k2.f2.opened'),go:async function(A){ await Fa.say('Nummer?'); if (!A.hasNote('f2_parcel')){ await A.m('Die Nummer … kommt per SMS. Mein Handy ist leer.'); await Fa.say('Ohne Nummer kein Paket. Ohne Ausweis auch nicht.'); return 'bye'; }
           await A.m('Viertausendvierhunderteinundsiebzig.'); await Fa.anim('stamp'); await Fa.say('Ausweis.'); await A.narrate('Sie sieht lange auf meinen Ausweis. Dann auf mich. Dann wieder auf den Ausweis.'); await Fa.say('Vuković, Marko. Geboren in Sarajevo.'); await A.m('Ja.');
           await Fa.say('Dann ist es ja nach Hause gekommen.'); A.sfx('thud'); A.give('karton'); A.setFlag('k2.f2.parcel'); await A.m('…'); await A.m('Ein Karton, in Packpapier, mit Paketband. Darunter, in meiner Schrift: SARAJEVO.'); A.save(); return 'bye'; }},
-      {t:'Haben Sie noch die alten Bücher? Von dreiundneunzig.',if:A.hasNote('f2_log')&&!A.has('knjiga')&&!A.flag('k2.f2.bookBack'),go:function(A){ return fadilaBook(A,Fa); }},
-      {t:'Ich möchte etwas in Ihr Buch eintragen.',if:A.has('knjiga')&&A.flag('k2.f2.bekirAsk')&&!A.flag('k2.f2.entered'),go:async function(A){ await M.k2BekirEntry(A); return 'bye'; }},
+      {t:'Haben Sie noch die alten Bücher? Von dreiundneunzig.',topic:'Das Buch von 1993',if:A.hasNote('f2_log')&&!A.has('knjiga')&&!A.flag('k2.f2.bookBack'),go:function(A){ return fadilaBook(A,Fa); }},
+      {t:'Ich möchte etwas in Ihr Buch eintragen.',topic:'Das Buch von 1993',if:A.has('knjiga')&&A.flag('k2.f2.bekirAsk')&&!A.flag('k2.f2.entered'),go:async function(A){ await M.k2BekirEntry(A); return 'bye'; }},
       ...M.k2Extra('fadila',A,Fa),
       {t:'Danke.',bye:true}
     ]; }); return; }
@@ -74,11 +74,11 @@ async function talkBekir(A){ var Bk=A.npc('bekir'); A.found('bekir');
     await Bk.say('Ist das schon Sarajevo?'); await A.g('Ja.'); await Bk.say('Nein. Das sagen sie an jeder Kontrolle.'); await A.wait(600); await Bk.say('Ich fahre, bis ich meinen Busbahnhof sehe. Mit Plastikfolie in den Fenstern und einem Mann hinter der Scheibe, der jede Ankunft einträgt.');
     await A.g('Das hier ist der Busbahnhof.'); await Bk.say('Der hat Glas in den Fenstern. Unserer nicht.'); A.note('f2_bekir'); }
   await A.menuLoop(function(){ return [
-    {t:'Wer sind Sie?',once:'bk1',go:async function(A){ await Bk.say('Bekir. Omerović. Centrotrans, seit einundsiebzig. Achtzehn Jahre ohne Unfall.'); await A.wait(500); await Bk.say('Ich habe sie nach Split gebracht. Alle. Jetzt fahre ich heim. Die Strecke ist lang.'); }},
-    {t:'Darf ich Ihr Fahrtenbuch sehen?',if:!A.hasNote('f2_log'),go:async function(A){ await Bk.say('Lesen kannst du? Dann lies. Anfassen nicht, es ist schon nass genug.');
+    {t:'Wer sind Sie?',topic:'Bekir',once:'bk1',go:async function(A){ await Bk.say('Bekir. Omerović. Centrotrans, seit einundsiebzig. Achtzehn Jahre ohne Unfall.'); await A.wait(500); await Bk.say('Ich habe sie nach Split gebracht. Alle. Jetzt fahre ich heim. Die Strecke ist lang.'); }},
+    {t:'Darf ich Ihr Fahrtenbuch sehen?',topic:'Das Fahrtenbuch',if:!A.hasNote('f2_log'),go:async function(A){ await Bk.say('Lesen kannst du? Dann lies. Anfassen nicht, es ist schon nass genug.');
         await A.doc({style:'ghost',title:'PUTNI LIST · Bekir O. · 27./28.11.1993',lines:['Sarajevo, polazak: 0:00','kontrola: 11','Split, dolazak: 28.11., 19:40','putnika: 47 (po spisku)','','Split, polazak: 29.11., 6:00','Sarajevo, dolazak: —']});
         await A.g('Bei Sarajevo, Ankunft, steht nichts.'); await Bk.say('Weil ich noch nicht da bin. Was man nicht ist, schreibt man nicht hin.'); A.note('f2_log'); }},
-    {t:'Wer war in Ihrem Bus?',once:'bk2',if:A.hasNote('f2_log'),go:async function(A){ await Bk.say('Siebenundvierzig auf der Liste. Ich zähle immer zweimal.'); await A.wait(600); await Bk.say('Achtundvierzig im Bus.'); await A.wait(900);
+    {t:'Wer war in Ihrem Bus?',topic:'Das Fahrtenbuch',once:'bk2',if:A.hasNote('f2_log'),go:async function(A){ await Bk.say('Siebenundvierzig auf der Liste. Ich zähle immer zweimal.'); await A.wait(600); await Bk.say('Achtundvierzig im Bus.'); await A.wait(900);
         await Bk.say('Eine stand auf keiner Liste. Eine Frau hat sie in letzter Minute die Stufen hinaufgeschoben. Die Mutter, nehme ich an. Ich habe nicht gefragt.');
         await Bk.say('Sie wollte nicht fahren. Sie hat an der Tür gestanden und gesagt: Ich kann nicht. Ich habe es einem versprochen, der nicht mehr fragen kann.'); await A.wait(800);
         await Bk.say('Die Frau hat gesagt: Versprechen halten die, die leben. Und ich habe die Tür zugemacht.'); await A.wait(900); await Bk.say('Letzte Reihe. Die ganze Fahrt hat sie aus dem hinteren Fenster gesehen. Bis Split.');
@@ -211,11 +211,11 @@ M.k2Departure=async function(A){ if (A.flag('k2.epi.done')) return; A.setFlag('k
   var b=M.stand('stanica','bench')||[300,124,'B']; await A.walk(b[0]+18,b[1]); await A.face('L'); var mp=M.apos('stanica','mala',[b[0]-6,b[1]-2,'R']); A.placeG(mp[0],mp[1],'R'); A.idleG('sit');
   await A.wait(700); await A.g('Hin und zurück.'); await A.m('Hin und zurück.'); await A.wait(800);
   await A.menuLoop(function(){ return [
-    {t:'Hast du Angst vor Mostar?',once:'de1',go:async function(A){ await A.g('Ja.'); await A.wait(700); await A.g('Vor dem Fluss. Er war so laut.'); await A.m('Ich bin da.'); await A.g('Ich weiß. Diesmal bist du da.'); }},
-    {t:'Was machst du mit dem zweiten Fahrschein?',once:'de2',go:async function(A){ await A.g('Ich behalte ihn. Bis ich weiß, wem er gehört.'); await A.m('Und wenn du es nie weißt?'); await A.wait(700); await A.g('Dann weiß es der Fahrschein. Er wartet. Das kann er.'); }},
-    {t:'Danke, dass du mir von der Busnacht erzählt hast.',once:'de3',go:async function(A){ await A.g('Danke, dass du nicht gesagt hast, es war nicht schlimm.'); await A.wait(600); await A.g('Es war schlimm. Und jetzt weiß es noch einer.'); }},
-    {t:'Wo willst du sitzen?',once:'de5',go:async function(A){ await A.g('Vorn.'); await A.wait(600); await A.g('Diesmal will ich sehen, wohin wir fahren.'); }},
-    {t:'(Schweigen und in den Schnee sehen.)',once:'de4',silent:true,go:async function(A){ await A.wait(2400); A.sfx('tramBellFar'); await A.wait(1000); await A.g('Die Eins.'); await A.m('Die fährt in die Altstadt.'); await A.g('Ich weiß. Wir fahren woandershin.'); }},
+    {t:'Hast du Angst vor Mostar?',topic:'Mostar',once:'de1',go:async function(A){ await A.g('Ja.'); await A.wait(700); await A.g('Vor dem Fluss. Er war so laut.'); await A.m('Ich bin da.'); await A.g('Ich weiß. Diesmal bist du da.'); }},
+    {t:'Was machst du mit dem zweiten Fahrschein?',topic:'Der Fahrschein',once:'de2',go:async function(A){ await A.g('Ich behalte ihn. Bis ich weiß, wem er gehört.'); await A.m('Und wenn du es nie weißt?'); await A.wait(700); await A.g('Dann weiß es der Fahrschein. Er wartet. Das kann er.'); }},
+    {t:'Danke, dass du mir von der Busnacht erzählt hast.',topic:'Die Busnacht',once:'de3',go:async function(A){ await A.g('Danke, dass du nicht gesagt hast, es war nicht schlimm.'); await A.wait(600); await A.g('Es war schlimm. Und jetzt weiß es noch einer.'); }},
+    {t:'Wo willst du sitzen?',topic:'Der Bus',once:'de5',go:async function(A){ await A.g('Vorn.'); await A.wait(600); await A.g('Diesmal will ich sehen, wohin wir fahren.'); }},
+    {t:'(Schweigen und in den Schnee sehen.)',topic:'Schweigen',once:'de4',silent:true,go:async function(A){ await A.wait(2400); A.sfx('tramBellFar'); await A.wait(1000); await A.g('Die Eins.'); await A.m('Die fährt in die Altstadt.'); await A.g('Ich weiß. Wir fahren woandershin.'); }},
     {t:'Steigen wir ein.',bye:true}
   ]; });
   // Kanon 11/2026: der Aufbruch kommt aus Malas eigenem Satz (die erste Hälfte, „Sagt es keinem“, und wem sie es gesagt hat, bleiben für das Finale in Skela)

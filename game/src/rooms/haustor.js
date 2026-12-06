@@ -9,12 +9,12 @@ async function talkDragica(A){ var D=A.npc('dragica'), p=A.G.phase;
   if (p==='k2_epi') return dragicaEpi(A,D);
   if (p==='k2_fin') return D.say(A.cycle('drF',['Selma hat ihr Zeugnis eingerahmt. Mit Glas! Für ein Zeugnis aus einem Keller.','Der Keller ist wieder zu. Šehić hat aber das Schloss geölt. Das sagt alles.']));
   await A.menuLoop(function(){ return [
-    {t:'Wer wohnt hier noch von früher?',once:'dr1',go:async function(A){ await D.say('Früher? Ich. Šehić, unser Hausrat, Gott schütze uns. Die Begić vom Dritten, die nur noch zu zweit sind. Und ein paar Kinder von damals, die jetzt selbst Kinder haben.');
+    {t:'Wer wohnt hier noch von früher?',topic:'Haus 7',once:'dr1',go:async function(A){ await D.say('Früher? Ich. Šehić, unser Hausrat, Gott schütze uns. Die Begić vom Dritten, die nur noch zu zweit sind. Und ein paar Kinder von damals, die jetzt selbst Kinder haben.');
         await D.say('Die anderen sind in Schweden, in Amerika, auf dem Friedhof. Wie überall.'); }},
-    {t:'Was war im Keller?',once:'dr2',go:async function(A){ await D.say('Im Schutzraum? Schule!'); await D.say('Die Lehrerin Zora, vom Vierten, hat da unten drei Jahre lang Schule gehalten. Bei Kerzenlicht, mit einem Ofen aus einem Ölfass. Alle Kinder aus dem Haus. Und aus den Nachbarhäusern.'); A.note('s3_zora');
+    {t:'Was war im Keller?',topic:'Der Keller',once:'dr2',go:async function(A){ await D.say('Im Schutzraum? Schule!'); await D.say('Die Lehrerin Zora, vom Vierten, hat da unten drei Jahre lang Schule gehalten. Bei Kerzenlicht, mit einem Ofen aus einem Ölfass. Alle Kinder aus dem Haus. Und aus den Nachbarhäusern.'); A.note('s3_zora');
         await D.say('Du warst auch da unten, Marko. Achte Klasse. Du hast immer hinten gesessen und Straßenbahnen gemalt. Oder malen lassen.'); await A.m('Ich erinnere mich nicht.'); await D.say('Ich schon. Ich erinnere mich für alle. Das ist mein Beruf.'); }},
-    {t:'Kann ich das Hausbuch sehen?',once:'dr3',go:async function(A){ await D.say('Das im Glaskasten? Das ist von einundneunzig. Šehić hat es nie ausgetauscht. „Damit man weiß, wer hier gewohnt hat“, sagt er.'); await D.say('Schau. Es beißt nicht. Šehić schon.'); }},
-    {t:'Was ist mit Zora passiert?',once:'dr4',if:A.hasNote('s3_zora'),go:async function(A){ await D.say('Gestorben, achtundneunzig. Herz. Sie war nicht alt.'); await A.wait(600); await D.say('Sie hat nach dem Krieg nie wieder unterrichtet. Sie hat gesagt, sie hat ein Kind nicht beschützt. Mehr hat sie nicht gesagt.'); }},
+    {t:'Kann ich das Hausbuch sehen?',topic:'Das Hausbuch',once:'dr3',go:async function(A){ await D.say('Das im Glaskasten? Das ist von einundneunzig. Šehić hat es nie ausgetauscht. „Damit man weiß, wer hier gewohnt hat“, sagt er.'); await D.say('Schau. Es beißt nicht. Šehić schon.'); }},
+    {t:'Was ist mit Zora passiert?',topic:'Der Keller',once:'dr4',if:A.hasNote('s3_zora'),go:async function(A){ await D.say('Gestorben, achtundneunzig. Herz. Sie war nicht alt.'); await A.wait(600); await D.say('Sie hat nach dem Krieg nie wieder unterrichtet. Sie hat gesagt, sie hat ein Kind nicht beschützt. Mehr hat sie nicht gesagt.'); }},
     A.askOpt({ m2_marko7:'Siebter Stock, links. Deine Mutter hat die besten Pita gemacht. Dein Vater hat jeden Sonntag das Auto gewaschen, obwohl es nie gefahren ist.',
       m2_pupil:'Hinten gesessen, Straßenbahnen gemalt, nie aufgepasst. Und trotzdem alles gewusst. Zora hat sich über dich geärgert und dich gemocht.',
       m2_split_register:'Ein Hotel in Split? Da waren viele von hier. Wer einen Platz im Bus bekam, ist gefahren. Wer nicht, hat Wasser getragen.',
@@ -44,10 +44,10 @@ async function talkSehic(A){ var S=A.npc('sehic');
   if (A.has('key_shelter') && A.flag('k2.s3.done')) return returnKey(A,S);
   if (A.has('key_shelter')) return S.say('Heute Abend will ich ihn zurück. Und Sie erzählen mir, was unten ist.');
   await A.menuLoop(function(){ return [
-    {t:'Ich brauche den Schlüssel zum Schutzraum.',if:!A.flag('k2.s3.inShelter'),go:async function(A){ await S.anim('keys'); await S.say('Den Schlüssel? Zum Schutzraum? Wozu?'); await A.m('Ich will mir die alte Schule ansehen.');
+    {t:'Ich brauche den Schlüssel zum Schutzraum.',topic:'Der Schlüssel',if:!A.flag('k2.s3.inShelter'),go:async function(A){ await S.anim('keys'); await S.say('Den Schlüssel? Zum Schutzraum? Wozu?'); await A.m('Ich will mir die alte Schule ansehen.');
         await S.say('Der Schutzraum ist seit achtundneunzig geschlossen. Beschluss des Hausrats, einstimmig. Ich bin der Hausrat.'); await S.say('Nur mit Beschluss. Und es gibt keinen Beschluss.'); A.note('s3_locked');
         if (A.G.malaOn && A.malaHere() && !A.hasNote('s3_hanka')){ await A.wait(500); await A.g('Mit dir redet er nicht. Aber hinter seiner Tür hängt noch seine Stimme. Jeden Abend redet er dort mit jemandem.'); await A.g('Ich könnte an seiner Tür lauschen.'); } }},
-    {t:'Wie lange sind Sie schon im Hausrat?',once:'sh1',go:async function(A){ await S.say('Seit neunundachtzig. Jemand muss die Ordnung halten. Die Treppe, die Briefkästen, das Licht. Und den Keller.'); }},
+    {t:'Wie lange sind Sie schon im Hausrat?',topic:'Der Hausrat',once:'sh1',go:async function(A){ await S.say('Seit neunundachtzig. Jemand muss die Ordnung halten. Die Treppe, die Briefkästen, das Licht. Und den Keller.'); }},
     A.askOpt({ s3_hanka:function(A){ return sehicHanka(A,S); }, s3_zora:'Zora Marić. Eine gute Lehrerin. Sie hat sich nicht an die Vorschriften gehalten. Gott sei Dank.', s3_roll:async function(A){ await S.say('Wer hat Ihnen das erzählt?'); await A.wait(700); await S.say('Unsinn. Da unten ist niemand. Da unten ist nur Feuchtigkeit.'); },
       s3_locked:'Ohne Beschluss nicht. Ich habe Vorschriften. Ohne Vorschriften bin ich nur ein alter Mann mit Schlüsseln.' },'Dazu gibt es keinen Beschluss.'),
     ...M.k2Extra('sehic',A,S),
@@ -70,13 +70,13 @@ async function talkMirza(A){ var Mz=A.npc('mirza'), p=A.G.phase;
   if (p!=='k2_s3') return Mz.say(A.cycle('mzL',['Das Licht im Treppenhaus geht wieder. Ich habe es repariert. Wer weiß, wie lange.','Danke. Für gestern.']));
   if (A.flag('k2.s3.mirza')) return Mz.say('Heute Abend. Ich bringe Kerzen. Wie damals.');
   await A.menuLoop(function(){ return [
-    {t:'Sie sind der Hausmeister?',once:'mz1',go:async function(A){ await Mz.say('Domar. Ich repariere, was kaputt ist. Hier ist alles kaputt. Ich habe viel zu tun.'); }},
-    {t:'Waren Sie in der Kellerschule?',once:'mz2',if:A.hasNote('s3_zora'),go:async function(A){ await Mz.say('Zweite Klasse. Dann nicht mehr.'); await A.wait(500); await Mz.say('Fragen Sie nicht weiter.'); }},
-    {t:'Wie hat Zora die Kinder in den Keller gerufen?',once:'mz3',if:A.flag('k2.s3.inShelter')||A.hasNote('s3_roll'),go:async function(A){ await Mz.say('Mit der Klingel. Oben neben der Stahltür ist ein Knopf. Wenn oben jemand gedrückt hat, hat es unten geläutet, und Zora hat gerufen: „Pause vorbei!“'); A.note('s3_bell');
+    {t:'Sie sind der Hausmeister?',topic:'Mirza',once:'mz1',go:async function(A){ await Mz.say('Domar. Ich repariere, was kaputt ist. Hier ist alles kaputt. Ich habe viel zu tun.'); }},
+    {t:'Waren Sie in der Kellerschule?',topic:'Die Kellerschule',once:'mz2',if:A.hasNote('s3_zora'),go:async function(A){ await Mz.say('Zweite Klasse. Dann nicht mehr.'); await A.wait(500); await Mz.say('Fragen Sie nicht weiter.'); }},
+    {t:'Wie hat Zora die Kinder in den Keller gerufen?',topic:'Zora',once:'mz3',if:A.flag('k2.s3.inShelter')||A.hasNote('s3_roll'),go:async function(A){ await Mz.say('Mit der Klingel. Oben neben der Stahltür ist ein Knopf. Wenn oben jemand gedrückt hat, hat es unten geläutet, und Zora hat gerufen: „Pause vorbei!“'); A.note('s3_bell');
         await Mz.say('Die Klingel geht noch. Ich habe sie nie abgeklemmt. Ich weiß nicht, warum.'); }},
-    {t:'Zora wollte Zeugnisse mit Stempel verteilen.',if:A.hasNote('s3_stamp')&&!A.has('pecat')&&!A.flag('k2.s3.stamped'),go:async function(A){ await Mz.say('Der Stempel.'); await A.wait(700); await Mz.say('Ich habe ihn. Aus der Schule, die sie zweiundneunzig zerschossen haben. Ich habe als Kind im Schutt gesucht und ihn gefunden. Ich weiß nicht, warum ich ihn behalten habe.');
+    {t:'Zora wollte Zeugnisse mit Stempel verteilen.',topic:'Der Stempel',if:A.hasNote('s3_stamp')&&!A.has('pecat')&&!A.flag('k2.s3.stamped'),go:async function(A){ await Mz.say('Der Stempel.'); await A.wait(700); await Mz.say('Ich habe ihn. Aus der Schule, die sie zweiundneunzig zerschossen haben. Ich habe als Kind im Schutt gesucht und ihn gefunden. Ich weiß nicht, warum ich ihn behalten habe.');
         await A.narrate('Er holt eine Blechkiste aus dem Hausmeisterraum. Schrauben, Glühbirnen, ein Kinderschuh, und darunter, in ein Tuch gewickelt, ein Rundstempel.'); A.give('pecat'); A.sfx('tin'); await Mz.say('Nehmen Sie. Er gehört ihr.'); }},
-    {t:'Kommen Sie heute Abend in den Keller. Zora ruft die Namen auf.',if:A.hasNote('s3_register'),go:function(A){ return mirzaAsk(A,Mz); }},
+    {t:'Kommen Sie heute Abend in den Keller. Zora ruft die Namen auf.',topic:'Heute Abend',if:A.hasNote('s3_register'),go:function(A){ return mirzaAsk(A,Mz); }},
     A.askOpt({ s3_guilt:function(A){ return mirzaGuilt(A,Mz); }, s3_truth:function(A){ return mirzaGuilt(A,Mz); }, s3_bell:'Die Klingel geht noch. Drücken Sie. Ich höre sie unten nicht mehr. Aber sie läutet.', s3_hanka:'Teta Hanka hat gesungen. Ich habe da unten schlafen gelernt, wegen ihr.' },'Ich bin Hausmeister, kein Archiv.'),
     ...M.k2Extra('mirza',A,Mz),
     {t:'Danke.',bye:true}
@@ -93,10 +93,10 @@ async function mirzaGuilt(A,Mz){ if (A.hasNote('s3_rescued')) return Mz.say('Sie
 async function talkSelma(A){ var Se=A.npc('selma');
   if (A.flag('k2.s3.selma')) return Se.say(A.cycle('seY',['Heute Abend. Meine Mutter nimmt den Kleinen.','Danke für den Wagen. Ehrlich.']));
   await A.menuLoop(function(){ return [
-    {t:'Kann ich Ihnen helfen?',if:!A.S.strollerGone,go:async function(A){ await Se.say('Wenn Sie einen Kinderwagen in den dritten Stock tragen wollen, ohne zu fluchen: ja. Der Aufzug geht seit zwanzig Jahren nicht.'); await A.m('Ich trage.');
+    {t:'Kann ich Ihnen helfen?',topic:'Der Kinderwagen',if:!A.S.strollerGone,go:async function(A){ await Se.say('Wenn Sie einen Kinderwagen in den dritten Stock tragen wollen, ohne zu fluchen: ja. Der Aufzug geht seit zwanzig Jahren nicht.'); await A.m('Ich trage.');
         await A.fade(6,500); A.sfx('steps'); await A.wait(700); A.set('strollerGone',true); A.rebuild(); await A.fade(0,500); await A.m('Drei Stockwerke. Ich habe nicht geflucht. Fast nicht.'); await Se.say('Danke. Sie sind der Erste seit Jahren. Die anderen gehen vorbei und tun, als wäre ich eine Pflanze.'); A.setFlag('k2.s3.selmaHelped'); }},
-    {t:'Waren Sie in der Kellerschule?',once:'se1',if:A.hasNote('s3_zora'),go:async function(A){ await Se.say('Erste und zweite Klasse. Ich habe da unten lesen gelernt. Bei Kerzenlicht, aus einem Buch ohne Umschlag.'); await Se.say('Ich habe nie ein Zeugnis bekommen. Die Schule danach hat mich einfach eingeschrieben.'); }},
-    {t:'Kommen Sie heute Abend in den Keller? Zora ruft die Namen auf.',if:A.hasNote('s3_register'),go:async function(A){ if (!A.flag('k2.s3.selmaHelped')){ await Se.say('Heute Abend? Ich habe ein Baby und keinen Aufzug. Und Sie reden von Geistern.'); return; }
+    {t:'Waren Sie in der Kellerschule?',topic:'Die Kellerschule',once:'se1',if:A.hasNote('s3_zora'),go:async function(A){ await Se.say('Erste und zweite Klasse. Ich habe da unten lesen gelernt. Bei Kerzenlicht, aus einem Buch ohne Umschlag.'); await Se.say('Ich habe nie ein Zeugnis bekommen. Die Schule danach hat mich einfach eingeschrieben.'); }},
+    {t:'Kommen Sie heute Abend in den Keller? Zora ruft die Namen auf.',topic:'Heute Abend',if:A.hasNote('s3_register'),go:async function(A){ if (!A.flag('k2.s3.selmaHelped')){ await Se.say('Heute Abend? Ich habe ein Baby und keinen Aufzug. Und Sie reden von Geistern.'); return; }
         await Se.say('Sie haben meinen Wagen getragen.'); await A.wait(600); await Se.say('Gut. Ich komme. Meine Mutter nimmt den Kleinen.'); await Se.say('Ich will das Zeugnis. Ich will es wirklich.'); A.setFlag('k2.s3.selma'); await M.k2CheckS3Night(A); if (!A.flag('k2.s3.night')) A.save(); return 'bye'; }},
     ...M.k2Extra('selma',A,Se),
     {t:'Bis später.',bye:true}

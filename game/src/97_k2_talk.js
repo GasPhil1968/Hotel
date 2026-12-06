@@ -92,10 +92,35 @@ var X={
     o('xsl2','Wie alt ist Amar?',!!A.G.seen['dlg:xsl1'],async function(A){ await Se.say('Acht Monate. Wenn der Kinderwagen nicht fährt, trage ich ihn. Am liebsten auf der Treppe. Er hat den Aufzug nie fahren sehen.'); await Se.say('Vielleicht glaubt er, Häuser haben gar keine Aufzüge. Nur Treppen und Nachbarn.'); })
   ]; }
 };
-M.k2Extra=function(id,A,h){ var f=X[id]; if (!f || M.chapterOf(A.G)!==2) return []; try{ return f(A,h); }catch(e){ console.error(e); return []; } };
+// Themen für die Interview-Ansicht (05_engine.js interview()): je Figur und once-Schlüssel ein kurzer Name; gleiche Namen landen im selben Thema
+// (die Schlüssel wiederholen sich zwischen Figuren, z. B. xn1 bei Senada und Nedžad, daher je Figur)
+var XT={
+  fikret:{xf1:'Fikret',xf2:'Fikret',xf3:'Burek'},
+  hajra:{xh1:'Hajras Küche',xh2:'Mačak',xh3:'Kovači',xh4:'Bekir Omerović'},
+  senada:{xn1:'Senada',xn2:'Der Kiosk'},
+  fadila:{xfa1:'Fadila'},
+  rade:{rf1:'Die Drei',rf2:'Das Wetter',xr1:'Die Drei',xr2:'Rade',xr3:'Rade'},
+  damir:{xd1:'Die Drei',xd2:'Die Drei',xd3:'Die Drei'},
+  lejla:{xl1:'Die Geige',xl2:'Die Geige',xl3:'Emina'},
+  sacir:{xs1:'Die Kafana',xs2:'Domino'},
+  emina:{xe1:'Kaffee',xe2:'Die Kafana',xe3:'Das Radio'},
+  nedzad:{xn1:'Die Werkstatt',xn2:'Die Werkstatt'},
+  jakob:{xj1:'Jakob',xj2:'Jakob',xj3:'Das Antiquariat'},
+  milka:{xm1:'Die Obala',xm2:'Die Tauben'},
+  amra:{xa1:'Die Restaurierung',xa2:'Amra'},
+  ilija:{xi1:'Schach',xi2:'Die Wache'},
+  dragica:{xg1:'Meine Eltern',xg2:'Der Kanarienvogel'},
+  sehic:{xse1:'Der Aufzug',xse2:'Der Aufzug',xse3:'Der Hausrat'},
+  mirza:{xz1:'Mirza',xz2:'Mirza'},
+  selma:{xsl1:'Das Kind',xsl2:'Das Kind'},
+  mala:{mx1:'Sarajevo',mx2:'Die Toten',mx3:'Die Toten',mx4:'Emina',mx5:'Mala',mx6:'Das Warten',mx7:'Der Keller',mx8:'Haus 7',mx9:'Das Versprechen',mx10:'Aus Split',mx11:'Mostar',mx12:'Malas Name'},
+  inter:{ia5:'Split',ia6:'Das Erinnern'}
+};
+function topics(id,L){ var m=XT[id]||{}; return L.map(function(x){ if (x && m[x.once]) x.topic=m[x.once]; return x; }); }
+M.k2Extra=function(id,A,h){ var f=X[id]; if (!f || M.chapterOf(A.G)!==2) return []; try{ return topics(id,f(A,h)); }catch(e){ console.error(e); return []; } };
 // ---------------------------------------------------------------- Mehr Marko und Mala
 M.k2MalaExtra=function(A,p){ var N=function(id){ return A.hasNote(id); }, F=function(k){ return A.flag(k); };
-  return [
+  return topics('mala',[
     o('mx1','Wie fühlt sich Sarajevo für dich an?',ph(A,['k2_pro','k2_pro_n','k2_s1']),async function(A){ await A.g('Wie ein Mantel, den jemand anderes getragen hat, und er passt trotzdem.'); await A.m('Und für mich wie ein Raum, in dem jemand das Licht ausgemacht hat. Ich weiß, wo die Möbel stehen. Ich stoße mich trotzdem.'); await A.g('Dann gehen wir langsam.'); }),
     o('mx2','Warum hilfst du ihnen eigentlich? Den Toten.',ph(A,['k2_s1','k2_s1_n','k2_s2']),async function(A){ await A.g('Weil ich weiß, wie es ist, wenn man nicht weiterkommt.'); await A.wait(600); await A.g('Und weil ich hoffe, dass mir auch jemand hilft. Irgendwann.'); await A.m('Jemand?'); await A.g('Du. Ich dachte, das wäre klar.'); }),
     o('mx3','Ist es schlimm, tot zu sein?',ph(A,['k2_s1','k2_s1_n','k2_s2','k2_s2_n']),async function(A){ await A.g('Nicht schlimm. Leise. Alles ist leise und weit weg, wie unter Wasser.'); await A.g('Nur wenn du lachst, ist es laut. Dann bin ich ganz da.'); await A.m('Ich lache selten.'); await A.g('Ich weiß. Ich zähle mit.'); }),
@@ -108,7 +133,7 @@ M.k2MalaExtra=function(A,p){ var N=function(id){ return A.hasNote(id); }, F=func
     o('mx10','Erinnerst du dich jetzt an die Treppe im Palma?',N('f2_bus'),async function(A){ await A.g('Ein bisschen. Die siebte Stufe von oben knarrte. Bruno hat mir jeden Abend einen Tee gebracht und so getan, als hätte er sich in der Tasse geirrt.'); await A.g('Ich habe auf einen Bus gewartet. Jeden Abend. Er kam nicht.'); await A.m('Welcher Bus?'); await A.g('Einer, der nachkommen sollte.'); await A.wait(600); await A.g('Ich habe die Drei an die Wand gemalt, damit wenigstens etwas fährt.'); }),
     o('mx11','Was wird in Mostar sein?',ph(A,['k2_fin_n','k2_epi']),async function(A){ await A.g('Ein Fluss. Eine Brücke. Und das, was ich noch nicht weiß.'); await A.m('Wir finden es heraus.'); await A.g('Wir.'); await A.wait(600); await A.g('Du sagst das jetzt so leicht.'); await A.m('Ich übe.'); }),
     o('mx12','Willst du wissen, wie du heißt?',N('f2_tickets'),async function(A){ await A.g('Ja.'); await A.wait(800); await A.g('Und nein. Mala reicht mir. Mit Mala bin ich angekommen.'); await A.m('In Split.'); await A.g('Bei dir.'); })
-  ]; };
+  ]); };
 // ---------------------------------------------------------------- Malas Bemerkungen beim ersten Betreten (je Ort und Abschnitt)
 var REM={
   stanica:{ k2_fin:['Hier bin ich verschwunden. Ich weiß nicht, wohin. Nur weg, an den Gleisen entlang.'] },
@@ -160,23 +185,23 @@ var travel2=M.canTravel; M.canTravel=async function(A,L){ if (A.G.phase==='k2_ep
 // ---------------- Mala mit den Geistern: mehr Gespräch
 addG('kula','tomaz','talk',async function(A,f0){ var T=A.npc('tomaz'); if (A.flag('k2.s1.free')||A.G.phase==='k2_pro_n') return f0?f0(A):null; if (!A.flag('k2.s1.tzG') && A.G.seen['first:tzG']===undefined){ return f0?f0(A):null; }
   await A.menuLoop(function(){ return [
-    {t:'Wie ist sie, Emina?',once:'tzg1',go:async function(A){ await T.say('Sie lacht, bevor der Witz fertig ist. Sie verbrennt sich jeden Tag an der Džezva und tut so, als wäre nichts.'); await T.say('Sie will Lehrerin werden. Ihr Vater will, dass sie die Kafana übernimmt.'); }},
-    {t:'Was wirst du ihr sagen, wenn sie kommt?',once:'tzg2',go:async function(A){ await T.say('Dass ich wiederkomme. Nach dem Dienst. Mit dem Zug, im Dezember.'); await A.wait(500); await T.say('Und dann nichts mehr. Dann schweige ich und sehe sie an. Das kann ich gut.'); }},
-    {t:'Was, wenn sie nicht kommt?',once:'tzg3',go:async function(A){ T.agitate(2000); await T.say('Sie kommt.'); await A.wait(700); await T.say('Wenn sie nicht kommt, schreibe ich ihr. Bis sie antwortet.'); await A.g('Das hast du.'); await T.say('Was?'); await A.g('Nichts.'); }},
+    {t:'Wie ist sie, Emina?',topic:'Emina',once:'tzg1',go:async function(A){ await T.say('Sie lacht, bevor der Witz fertig ist. Sie verbrennt sich jeden Tag an der Džezva und tut so, als wäre nichts.'); await T.say('Sie will Lehrerin werden. Ihr Vater will, dass sie die Kafana übernimmt.'); }},
+    {t:'Was wirst du ihr sagen, wenn sie kommt?',topic:'Der Abend',once:'tzg2',go:async function(A){ await T.say('Dass ich wiederkomme. Nach dem Dienst. Mit dem Zug, im Dezember.'); await A.wait(500); await T.say('Und dann nichts mehr. Dann schweige ich und sehe sie an. Das kann ich gut.'); }},
+    {t:'Was, wenn sie nicht kommt?',topic:'Der Abend',once:'tzg3',go:async function(A){ T.agitate(2000); await T.say('Sie kommt.'); await A.wait(700); await T.say('Wenn sie nicht kommt, schreibe ich ihr. Bis sie antwortet.'); await A.g('Das hast du.'); await T.say('Was?'); await A.g('Nichts.'); }},
     {t:'(Gehen.)',bye:true}
   ]; }); });
 addG('antikvarijat','ivan','talk',async function(A,f0){ var I=A.npc('ivan'); if (A.G.phase==='k2_s1'||!A.hasNote('s2_due')) return f0?f0(A):null;
   await A.menuLoop(function(){ return [
-    {t:'Warum gerade Rilke?',once:'ivg1',go:async function(A){ await I.say('Weil er Engel schreibt, an die er nicht glaubt, und trotzdem mit ihnen redet. Das ist die ehrlichste Art zu beten.'); }},
-    {t:'Haben Sie Angst vor dem Feuer?',once:'ivg2',if:A.hasNote('s2_fire'),go:async function(A){ I.agitate(2600); await I.say('Feuer? Welches Feuer?'); await A.wait(800); await I.say('Es riecht nach Rauch, seit Tagen. Aber die Stadt riecht immer nach Rauch.'); }},
-    {t:'Lesen Sie mir etwas vor?',once:'ivg3',go:async function(A){ await I.say('„Denn das Schöne ist nichts als des Schrecklichen Anfang, den wir noch grade ertragen.“'); await A.wait(800); await I.say('Siehst du, Mädchen. Das kann man nicht übersetzen. Ich versuche es seit vierzig Jahren.'); }},
+    {t:'Warum gerade Rilke?',topic:'Das Buch',once:'ivg1',go:async function(A){ await I.say('Weil er Engel schreibt, an die er nicht glaubt, und trotzdem mit ihnen redet. Das ist die ehrlichste Art zu beten.'); }},
+    {t:'Haben Sie Angst vor dem Feuer?',topic:'Das Feuer',once:'ivg2',if:A.hasNote('s2_fire'),go:async function(A){ I.agitate(2600); await I.say('Feuer? Welches Feuer?'); await A.wait(800); await I.say('Es riecht nach Rauch, seit Tagen. Aber die Stadt riecht immer nach Rauch.'); }},
+    {t:'Lesen Sie mir etwas vor?',topic:'Das Buch',once:'ivg3',go:async function(A){ await I.say('„Denn das Schöne ist nichts als des Schrecklichen Anfang, den wir noch grade ertragen.“'); await A.wait(800); await I.say('Siehst du, Mädchen. Das kann man nicht übersetzen. Ich versuche es seit vierzig Jahren.'); }},
     {t:'(Gehen.)',bye:true}
   ]; }); });
 addG('skloniste','zora','talk',async function(A,f0){ var Z=A.npc('zora'); if (A.G.phase!=='k2_s3' || !A.hasNote('s3_stamp')) return f0?f0(A):null;
   await A.menuLoop(function(){ return [
-    {t:'Was unterrichten Sie?',once:'zrg1',go:async function(A){ await Z.say('Alles. Rechnen, Lesen, Geschichte ohne die letzten Jahre, Erdkunde ohne die Grenzen. Und Singen, wenn es draußen zu laut ist.'); await Z.say('Wenn es draußen sehr laut ist, singen wir sehr laut.'); }},
-    {t:'Hilft Ihnen jemand?',once:'zrg2',go:async function(A){ await Z.say('Hanka singt mit ihnen, wenn es draußen laut wird. Und die Großen helfen den Kleinen.'); await A.wait(700); await Z.say('Der Vuković aus der Achten malt ihnen Straßenbahnen an die Wand. Mit eckigen Rädern, damit sie lachen.'); await A.g('…Eckig.'); }},
-    {t:'Wie lange halten Sie das aus?',once:'zrg3',go:async function(A){ await Z.say('Solange sie kommen.'); await A.wait(600); await Z.say('Und wenn sie nicht mehr kommen, rufe ich trotzdem ihre Namen auf. Damit sie nicht verloren gehen.'); }},
+    {t:'Was unterrichten Sie?',topic:'Die Schule',once:'zrg1',go:async function(A){ await Z.say('Alles. Rechnen, Lesen, Geschichte ohne die letzten Jahre, Erdkunde ohne die Grenzen. Und Singen, wenn es draußen zu laut ist.'); await Z.say('Wenn es draußen sehr laut ist, singen wir sehr laut.'); }},
+    {t:'Hilft Ihnen jemand?',topic:'Die Schule',once:'zrg2',go:async function(A){ await Z.say('Hanka singt mit ihnen, wenn es draußen laut wird. Und die Großen helfen den Kleinen.'); await A.wait(700); await Z.say('Der Vuković aus der Achten malt ihnen Straßenbahnen an die Wand. Mit eckigen Rädern, damit sie lachen.'); await A.g('…Eckig.'); }},
+    {t:'Wie lange halten Sie das aus?',topic:'Zora',once:'zrg3',go:async function(A){ await Z.say('Solange sie kommen.'); await A.wait(600); await Z.say('Und wenn sie nicht mehr kommen, rufe ich trotzdem ihre Namen auf. Damit sie nicht verloren gehen.'); }},
     {t:'(Schweigen.)',bye:true}
   ]; }); });
 // ---------------- weitere Bemerkungen Malas beim Betreten
@@ -187,26 +212,26 @@ Object.keys(REM2).forEach(function(id){ var R=M.ROOMS[id]; if (!R) return; var e
 // ================================================================ Dritte Runde: wo bisher nur ein Satz kam
 function wrapTalk(room,hsId,phases,fn){ var R=M.ROOMS[room]; if (!R||!R.byId[hsId]) return; var h=R.byId[hsId], t0=h.talk; var old=function(A){ return typeof t0==='function'?t0(A):A.m(t0||'…'); }; h.talk=async function(A){ if (phases.indexOf(A.G.phase)>=0) return fn(A,old); return old(A); }; }
 wrapTalk('kafana','emina',['k2_s2'],async function(A,t0){ var E=A.npc('emina'); await A.menuLoop(function(){ return [
-  {t:'Wie geht es Ihnen?',once:'es1',go:async function(A){ await E.say('Ich habe heute Nacht geschlafen. Zum ersten Mal seit … ich weiß es nicht.'); await E.say('Und ich habe von Ljubljana geträumt. Ich war nie in Ljubljana.'); }},
-  {t:'Tragen Sie das Armband?',once:'es2',go:async function(A){ await E.say('Unter dem Ärmel. Lejla sieht es nicht. Lejla sieht alles.'); await A.wait(500); await E.say('Es ist kalt, wenn ich es anziehe, und warm, wenn ich es ablege. Das ist falsch herum. Es stört mich nicht.'); }},
-  {t:'Werden Sie Lejla die Briefe zeigen?',once:'es3',go:async function(A){ await E.say('Wenn sie aus Wien zurückkommt. Wenn sie selbst einmal auf jemanden gewartet hat.'); await E.say('Vorher versteht man es nicht. Vorher ist es eine Geschichte.'); }},
+  {t:'Wie geht es Ihnen?',topic:'Emina',once:'es1',go:async function(A){ await E.say('Ich habe heute Nacht geschlafen. Zum ersten Mal seit … ich weiß es nicht.'); await E.say('Und ich habe von Ljubljana geträumt. Ich war nie in Ljubljana.'); }},
+  {t:'Tragen Sie das Armband?',topic:'Das Armband',once:'es2',go:async function(A){ await E.say('Unter dem Ärmel. Lejla sieht es nicht. Lejla sieht alles.'); await A.wait(500); await E.say('Es ist kalt, wenn ich es anziehe, und warm, wenn ich es ablege. Das ist falsch herum. Es stört mich nicht.'); }},
+  {t:'Werden Sie Lejla die Briefe zeigen?',topic:'Die Briefe',once:'es3',go:async function(A){ await E.say('Wenn sie aus Wien zurückkommt. Wenn sie selbst einmal auf jemanden gewartet hat.'); await E.say('Vorher versteht man es nicht. Vorher ist es eine Geschichte.'); }},
   ...M.k2Extra('emina',A,E),
-  {t:'Und sonst?',go:function(A){ return t0(A); }},
+  {t:'Und sonst?',topic:'Sonstiges',go:function(A){ return t0(A); }},
   {t:'Einen Kaffee, bitte.',bye:true,go:async function(A){ await E.anim('pour'); A.sfx('cup'); await E.say('Heute auf das Haus. Morgen nicht mehr.'); }} ]; }); });
 wrapTalk('kafana','lejla',['k2_s2'],async function(A,t0){ var L=A.npc('lejla'); await A.menuLoop(function(){ return [
-  {t:'Hast du den Brief abgeschickt?',once:'ls1',go:async function(A){ await L.say('Gestern! Mit Ihren Kommas. Ich habe ihn dreimal geküsst, bevor ich ihn eingeworfen habe. Das ist kein Deutsch, das ist Aberglaube.'); }},
-  {t:'Was ist mit deiner Großmutter?',once:'ls2',go:async function(A){ await L.say('Sie ist komisch. Sie summt. Sie hat mir heute früh die Haare geflochten, wie früher, als ich klein war.'); await L.say('Und sie hat gesagt: Wenn du nach Wien gehst, schreib. Jede Woche. Auch wenn nichts passiert.'); }},
+  {t:'Hast du den Brief abgeschickt?',topic:'Lejla',once:'ls1',go:async function(A){ await L.say('Gestern! Mit Ihren Kommas. Ich habe ihn dreimal geküsst, bevor ich ihn eingeworfen habe. Das ist kein Deutsch, das ist Aberglaube.'); }},
+  {t:'Was ist mit deiner Großmutter?',topic:'Emina',once:'ls2',go:async function(A){ await L.say('Sie ist komisch. Sie summt. Sie hat mir heute früh die Haare geflochten, wie früher, als ich klein war.'); await L.say('Und sie hat gesagt: Wenn du nach Wien gehst, schreib. Jede Woche. Auch wenn nichts passiert.'); }},
   ...M.k2Extra('lejla',A,L),
-  {t:'Und sonst?',go:function(A){ return t0(A); }},
+  {t:'Und sonst?',topic:'Sonstiges',go:function(A){ return t0(A); }},
   {t:'Bis bald, Lejla.',bye:true,go:async function(A){ await L.say('Ciao, Übersetzer. Wenn ich berühmt bin, übersetzen Sie meine Interviews.'); }} ]; }); });
 var HX2=M.ROOMS.haustor; if (HX2){ var se=HX2.byId.selma, sv=se.vis; se.vis=function(S,G){ return (sv&&sv(S,G)) || (G.phase==='k2_fin' && !!G.flags['k2.s3.done']); };
   var sa=HX2.actors; HX2.actors=function(S,G){ var L=sa(S,G); if (G.phase==='k2_fin' && G.flags['k2.s3.done'] && !L.some(function(a){ return a.id==='selma'; })){ var p=M.apos('haustor','selma',[210,124,'L']); L.push({id:'selma',ch:'selma',x:p[0],y:p[1],f:p[2]||'L',name:'Selma',speechY:46}); } return L; }; }
 wrapTalk('haustor','selma',['k2_fin'],async function(A){ var Se=A.npc('selma'); if (A.first('seFin')){ await Se.say('Ich habe das Zeugnis eingerahmt. Mein Mann hat gelacht. Dann hat er es gelesen und nicht mehr gelacht.'); await Se.say('Amar wird es einmal finden. Dann erzähle ich ihm vom Keller. Nicht alles. Genug.'); return; } return Se.say('Der Aufzug geht immer noch nicht. Aber ich habe jetzt einen Grund, die Treppe zu mögen.'); });
 var ia0=M.ROOMS.vratnik&&M.ROOMS.vratnik.byId.bench;
-M.K2_INTER_EXTRA=function(A){ return [
+M.K2_INTER_EXTRA=function(A){ return topics('inter',[
   o('ia5','Wie war Split für dich, damals?',true,async function(A){ await A.g('Grau. Im Winter war das Meer grau, und ich habe es trotzdem jeden Tag angesehen, weil man von der Treppe aus ein Stück davon sah.'); await A.g('Ich habe gedacht: Wenn ich lange genug hinsehe, kommt von dort etwas, das ich kenne.'); await A.m('Ich bin im Mai vierundneunzig in Split angekommen. Mit dem Bus.'); await A.g('Da war ich schon nicht mehr dort.'); await A.m('Woher weißt du das?'); await A.g('Weil ich dich sonst gesehen hätte. Ich habe jeden Bus angesehen, der ankam.'); }),
   o('ia6','Was, wenn ich mich nicht erinnern will?',true,async function(A){ await A.g('Dann bleibe ich leer.'); await A.wait(800); await A.g('Das ist keine Drohung. Das ist nur, wie es ist.'); await A.m('Ich will.'); await A.g('Ich weiß. Du hast nur Angst. Das ist etwas anderes.'); })
-]; };
+]); };
 // ================================================================ Mala zu Markos Sachen (Gegenstand auf Mala ziehen)
 var IT=M.ITEMS, MI={
   mobitel:async function(A){ await A.g('Du schaust da öfter hinein als in Gesichter.'); await A.m('Ich schaue nach der Uhrzeit.'); await A.g('In Sarajevo fragt man jemanden nach der Uhrzeit. Dann hat man ein Gespräch und kommt zu spät.'); },

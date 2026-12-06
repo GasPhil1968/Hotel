@@ -30,15 +30,15 @@ async function promise(A,Mt){ if (A.flag('k3.b.promise')) return;
 async function talkMate(A){ var Mt=A.npc('mate'), p=A.G.phase;
   if (!A.isFound('mate')) return A.m('Ein leerer Stuhl am Fenster. Kalt, als hätte gerade jemand darauf gesessen.');
   await A.menuLoop(function(){ var d2=p==='k3_d2'; return [
-    {t:'Ihr Sohn kommt aus München?',once:'mt1',go:async function(A){ await Mt.say('Davor. Er ist Ingenieur. Er hat eine Tochter, die ich nur von Postkarten kenne.'); await A.wait(500); await Mt.say('Ich schreibe ihm jedes Jahr. Er schreibt nicht oft zurück. Er hat viel zu tun.'); }},
-    {t:'Wie lange warten Sie schon?',once:'mt2',go:async function(A){ await Mt.say('Seit heute früh.'); await A.wait(800); await Mt.say('Oder seit gestern. Ich bin immer zu früh. Das habe ich in Deutschland gelernt. Da ist man zu früh, oder man ist weg.'); }},
-    {t:'Sie kennen hier jeden?',once:'mt3',go:async function(A){ await Mt.say('Jeden, der einen Bus nimmt. Und jeden, der keinen mehr nimmt.'); }},
-    {t:'Ich suche einen Fahrer. Er ist im Krieg Mehl gefahren, in die Dörfer am Fluss. Er hat geraucht und nichts gesagt.',if:!A.hasNote('v3_mate'),go:function(A){ return driverHint(A,Mt); }},
-    {t:'Welches Jahr ist heute?',once:'mt4',go:async function(A){ await Mt.say('Zweitausendzehn. März.'); await A.wait(500); await Mt.say('Es ist noch kalt für März. Darum habe ich den Tee dabei.'); }},
-    {t:'Der Bus aus München war da.',once:'mt5',if:d2&&A.flag('k3.b.arrived'),go:async function(A){ await Mt.say('Ja. Er hatte Verspätung.'); await A.wait(700); await Mt.say('Er kommt mit dem nächsten. Mein Sohn ist jung.'); }},
-    {t:'Der graue Mann aus dem Bus. Das war vielleicht Ihr Sohn.',once:'mt6',if:d2&&A.flag('k3.b.arrived'),go:async function(A){ Mt.agitate(1600); await Mt.say('Der?'); await A.wait(600); await Mt.say('Der ist alt. Mein Sohn hat Haare wie ein Igel und lacht laut. Der da hat nicht gelacht.'); }},
-    {t:'Und das Mädchen bei ihm? Im rosa Anorak?',once:'mt7',if:d2&&A.flag('k3.b.arrived'),go:async function(A){ await Mt.say('Meine Enkelin ist klein. So klein.'); await A.narrate('Er hält die Hand über den Tisch, auf der Höhe einer Kaffeetasse.'); await Mt.say('Auf den Postkarten ist sie immer so klein.'); }},
-    {t:'Herr Zelenika. Sie sind nicht mehr …',go:async function(A){ await Mt.say(A.cycle('mtDead',['Was? Die Busse sind so laut hier. Sagen Sie es noch einmal, wenn keiner einfährt.','Was? … Da kommt einer. Nein. Der fährt nach Split.'])); }},
+    {t:'Ihr Sohn kommt aus München?',topic:'Der Sohn',once:'mt1',go:async function(A){ await Mt.say('Davor. Er ist Ingenieur. Er hat eine Tochter, die ich nur von Postkarten kenne.'); await A.wait(500); await Mt.say('Ich schreibe ihm jedes Jahr. Er schreibt nicht oft zurück. Er hat viel zu tun.'); }},
+    {t:'Wie lange warten Sie schon?',topic:'Mate',once:'mt2',go:async function(A){ await Mt.say('Seit heute früh.'); await A.wait(800); await Mt.say('Oder seit gestern. Ich bin immer zu früh. Das habe ich in Deutschland gelernt. Da ist man zu früh, oder man ist weg.'); }},
+    {t:'Sie kennen hier jeden?',topic:'Mate',once:'mt3',go:async function(A){ await Mt.say('Jeden, der einen Bus nimmt. Und jeden, der keinen mehr nimmt.'); }},
+    {t:'Ich suche einen Fahrer. Er ist im Krieg Mehl gefahren, in die Dörfer am Fluss. Er hat geraucht und nichts gesagt.',topic:'Der Fahrer',if:!A.hasNote('v3_mate'),go:function(A){ return driverHint(A,Mt); }},
+    {t:'Welches Jahr ist heute?',topic:'Das Jahr',once:'mt4',go:async function(A){ await Mt.say('Zweitausendzehn. März.'); await A.wait(500); await Mt.say('Es ist noch kalt für März. Darum habe ich den Tee dabei.'); }},
+    {t:'Der Bus aus München war da.',topic:'Der Münchner Bus',once:'mt5',if:d2&&A.flag('k3.b.arrived'),go:async function(A){ await Mt.say('Ja. Er hatte Verspätung.'); await A.wait(700); await Mt.say('Er kommt mit dem nächsten. Mein Sohn ist jung.'); }},
+    {t:'Der graue Mann aus dem Bus. Das war vielleicht Ihr Sohn.',topic:'Der Münchner Bus',once:'mt6',if:d2&&A.flag('k3.b.arrived'),go:async function(A){ Mt.agitate(1600); await Mt.say('Der?'); await A.wait(600); await Mt.say('Der ist alt. Mein Sohn hat Haare wie ein Igel und lacht laut. Der da hat nicht gelacht.'); }},
+    {t:'Und das Mädchen bei ihm? Im rosa Anorak?',topic:'Der Münchner Bus',once:'mt7',if:d2&&A.flag('k3.b.arrived'),go:async function(A){ await Mt.say('Meine Enkelin ist klein. So klein.'); await A.narrate('Er hält die Hand über den Tisch, auf der Höhe einer Kaffeetasse.'); await Mt.say('Auf den Postkarten ist sie immer so klein.'); }},
+    {t:'Herr Zelenika. Sie sind nicht mehr …',topic:'Die Wahrheit',go:async function(A){ await Mt.say(A.cycle('mtDead',['Was? Die Busse sind so laut hier. Sagen Sie es noch einmal, wenn keiner einfährt.','Was? … Da kommt einer. Nein. Der fährt nach Split.'])); }},
     A.askOpt({
       k3_c_bridge:function(A){ return driverHint(A,Mt); },
       v3_ljerka:function(A){ return driverHint(A,Mt,'ljerka'); },
@@ -54,9 +54,9 @@ async function talkMate(A){ var Mt=A.npc('mate'), p=A.G.phase;
 // ---------------------------------------------------------------- Mate (mit Mala)
 async function talkMateG(A){ var Mt=A.npc('mate'); if (!A.isFound('mate')) return mateFind(A);
   await A.menuLoop(function(){ return [
-    {t:'Warum warten Sie hier und nicht zu Hause?',once:'mg1',go:async function(A){ await Mt.say('Zu Hause wartet man nicht richtig. Da macht man sich Kaffee und vergisst die Uhr.'); await A.wait(400); await Mt.say('Hier vergisst man nichts. Hier fährt alle zehn Minuten einer ab.'); }},
-    {t:'Was ist in Ihrer Jackentasche?',once:'mg2',go:async function(A){ await Mt.say('Mein Hausschlüssel.'); await A.wait(600); await Mt.say('Ich halte ihn fest, damit ich ihn nicht verlege, wenn er kommt. Ein alter Mann verlegt alles.'); }},
-    {t:'Ich habe auch gewartet. In Split. Auf einer Treppe.',once:'mg3',go:async function(A){ await Mt.say('Und? Ist er gekommen?'); await A.wait(900); await A.g('Ich bin gegangen. Vorher.'); await A.wait(600); await Mt.say('Das ist das Schlimmste. Man geht immer einen Bus zu früh.'); }},
+    {t:'Warum warten Sie hier und nicht zu Hause?',topic:'Mate',once:'mg1',go:async function(A){ await Mt.say('Zu Hause wartet man nicht richtig. Da macht man sich Kaffee und vergisst die Uhr.'); await A.wait(400); await Mt.say('Hier vergisst man nichts. Hier fährt alle zehn Minuten einer ab.'); }},
+    {t:'Was ist in Ihrer Jackentasche?',topic:'Die Jackentasche',once:'mg2',go:async function(A){ await Mt.say('Mein Hausschlüssel.'); await A.wait(600); await Mt.say('Ich halte ihn fest, damit ich ihn nicht verlege, wenn er kommt. Ein alter Mann verlegt alles.'); }},
+    {t:'Ich habe auch gewartet. In Split. Auf einer Treppe.',topic:'Split',once:'mg3',go:async function(A){ await Mt.say('Und? Ist er gekommen?'); await A.wait(900); await A.g('Ich bin gegangen. Vorher.'); await A.wait(600); await Mt.say('Das ist das Schlimmste. Man geht immer einen Bus zu früh.'); }},
     {t:'(Gehen.)',bye:true,silent:true}
   ]; }); }
 // ---------------------------------------------------------------- Zdravko
@@ -93,13 +93,13 @@ async function lenaFolder(A){ var G=A.G, Z=A.npc('zdravko'), Ln=A.npc('lena'); i
   if (G.malaOn && A.malaHere()){ await A.wait(800); await A.g('Zwölf Jahre fragen, wann sie kommen.'); await A.wait(500); await A.g('Und dann eine Fahrkarte kaufen und nicht fahren.'); await A.m('Er ist gestorben.'); await A.g('Ich weiß. Ich meine: Er hat sich entschieden. Zu spät, aber er hat.'); } }
 async function talkZdravko(A){ var Z=A.npc('zdravko'), p=A.G.phase;
   await A.menuLoop(function(){ return [
-    {t:'Eine Kafa, bitte.',go:function(A){ return coffee(A,Z); }},
-    {t:A.isFound('mate')?'Wer sitzt da am Fenster?':'Warum steht da eine umgedrehte Tasse am Fenster?',if:!A.hasNote('b3_zdravko'),go:function(A){ return windowTable(A,Z); }},
-    {t:'Die Karte an der Wand?',once:'zd1',go:async function(A){ await Z.say('Von fünfundachtzig. Damals wusste man noch, wo was ist.'); await A.wait(400); await Z.say('Die Dörfer, die Fähren, jeder Feldweg. Schauen Sie sie an. Sie ist umsonst. Der Kaffee nicht.'); A.setFlag('k3.zd.map'); }},
-    {t:'Der Mann mit dem Mädchen. Aus dem Bus aus München.',once:'zd2',if:p==='k3_d2'&&A.flag('k3.b.arrived'),go:async function(A){ await Z.say('Davor. Der Sohn von Dida Mate.'); await A.wait(600); await Z.say('Ich habe ihn erkannt. Am Gang. Er hat mich nicht erkannt. Ich habe zugenommen. Er auch.'); }},
-    {t:'Kommt heute ein Bus aus München?',once:'zd3',if:p==='k3_d3',go:async function(A){ await Z.say('Sonntags? Nein. Sonntags kommt aus München nur das Fernsehen.'); }},
-    {t:'Hat Dida Mate beim Warten etwas gesummt?',if:A.hasNote('b3_zdravko')&&!A.hasNote('b3_hum'),go:function(A){ return hum(A,Z); }},
-    {t:'Kennen Sie den Taxifahrer am Ostbahnhof?',once:'zd4',if:A.hasNote('v3_where')||A.flag('k3.x.taxiZd'),go:async function(A){ await Z.say('Den mit dem Mercedes? Wir waren eine Firma. Ein Depot, ein Kaffee um sechs.'); await A.wait(600); await Z.say('Jetzt sind wir zwei Bahnhöfe. Er fährt von drüben, ich schenke hier aus.'); await A.wait(500); await Z.say('Wenn sein Taxi vorbeifährt, hebt er die Hand. Ich auch. Das ist unser Gespräch.'); A.setFlag('k3.x.zdTaxi'); }},
+    {t:'Eine Kafa, bitte.',topic:'Kaffee',go:function(A){ return coffee(A,Z); }},
+    {t:A.isFound('mate')?'Wer sitzt da am Fenster?':'Warum steht da eine umgedrehte Tasse am Fenster?',topic:'Der Fenstertisch',if:!A.hasNote('b3_zdravko'),go:function(A){ return windowTable(A,Z); }},
+    {t:'Die Karte an der Wand?',topic:'Die Karte',once:'zd1',go:async function(A){ await Z.say('Von fünfundachtzig. Damals wusste man noch, wo was ist.'); await A.wait(400); await Z.say('Die Dörfer, die Fähren, jeder Feldweg. Schauen Sie sie an. Sie ist umsonst. Der Kaffee nicht.'); A.setFlag('k3.zd.map'); }},
+    {t:'Der Mann mit dem Mädchen. Aus dem Bus aus München.',topic:'Der Münchner Bus',once:'zd2',if:p==='k3_d2'&&A.flag('k3.b.arrived'),go:async function(A){ await Z.say('Davor. Der Sohn von Dida Mate.'); await A.wait(600); await Z.say('Ich habe ihn erkannt. Am Gang. Er hat mich nicht erkannt. Ich habe zugenommen. Er auch.'); }},
+    {t:'Kommt heute ein Bus aus München?',topic:'Der Münchner Bus',once:'zd3',if:p==='k3_d3',go:async function(A){ await Z.say('Sonntags? Nein. Sonntags kommt aus München nur das Fernsehen.'); }},
+    {t:'Hat Dida Mate beim Warten etwas gesummt?',topic:'Der Fenstertisch',if:A.hasNote('b3_zdravko')&&!A.hasNote('b3_hum'),go:function(A){ return hum(A,Z); }},
+    {t:'Kennen Sie den Taxifahrer am Ostbahnhof?',topic:'Der Taxifahrer',once:'zd4',if:A.hasNote('v3_where')||A.flag('k3.x.taxiZd'),go:async function(A){ await Z.say('Den mit dem Mercedes? Wir waren eine Firma. Ein Depot, ein Kaffee um sechs.'); await A.wait(600); await Z.say('Jetzt sind wir zwei Bahnhöfe. Er fährt von drüben, ich schenke hier aus.'); await A.wait(500); await Z.say('Wenn sein Taxi vorbeifährt, hebt er die Hand. Ich auch. Das ist unser Gespräch.'); A.setFlag('k3.x.zdTaxi'); }},
     A.askOpt({
       v3_ljerka:async function(A){ await Z.say('Vlado, der Raucher?'); await A.wait(500); await Z.say('Vlado Rajić. Vulkanizer hinter dem Bulevar. Er kommt jeden Morgen um sieben auf einen Kaffee, steht an der Theke, zahlt und geht.'); await Z.say('Zehn Jahre, und ich weiß nicht, wie seine Stimme klingt.'); if (!A.hasNote('v3_where')) A.note('v3_where'); A.setFlag('k3.v.known'); },
       v3_mate:'Rajić? Der Vulkaniseur? Der kommt jeden Morgen. Wer hat Ihnen von ihm erzählt?',

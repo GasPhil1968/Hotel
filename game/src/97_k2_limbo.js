@@ -50,16 +50,16 @@ async function zoraBell(A){ var Z=A.npc('zora'); if (A.S.given) return Z.say('Di
   A.setFlag('k2.s3.limbo'); await A.wait(800); await A.g('Sie hat Schule. Da drüben.'); await A.m('Natürlich hat sie das.'); await A.wait(800); await A.g('Komm. Durch das Tor.'); }
 // ---------------------------------------------------------------- Gespräche in der Zwischenwelt
 async function talkT(A){ var T=A.npc('tomaz'); if (A.S.given) return T.say('Sie war da.'); await A.menuLoop(function(){ return [
-  {t:'Haben Sie Angst?',once:'lt1',go:async function(A){ await T.say('Ich? Ich habe neununddreißig Jahre zu spät Angst. Das lohnt sich nicht mehr.'); }},
-  {t:'Was sehen Sie im Licht?',once:'lt2',go:async function(A){ await T.say('Einen Bahnsteig. Ljubljana, im Schnee. Und jemanden mit einer Mütze, der winkt.'); }},
+  {t:'Haben Sie Angst?',topic:'Die Angst',once:'lt1',go:async function(A){ await T.say('Ich? Ich habe neununddreißig Jahre zu spät Angst. Das lohnt sich nicht mehr.'); }},
+  {t:'Was sehen Sie im Licht?',topic:'Das Licht',once:'lt2',go:async function(A){ await T.say('Einen Bahnsteig. Ljubljana, im Schnee. Und jemanden mit einer Mütze, der winkt.'); }},
   {t:'(Schweigen.)',bye:true} ]; }); }
 async function talkI(A){ var I=A.npc('ivan'); if (A.S.given) return I.say('Danke.'); await A.menuLoop(function(){ return [
-  {t:'Was sehen Sie im Licht?',once:'li1',go:async function(A){ await I.say('Regale. Unendlich viele. Und an jedem Regal ein Schild: „Zurückgegeben“.'); }},
-  {t:'Soll ich Ihrem Sohn etwas sagen?',once:'li2',go:async function(A){ await I.say('Dass er es richtig gemacht hat. Er hat es verkauft, und so ist es zurückgekommen. Umwege sind auch Wege.'); }},
+  {t:'Was sehen Sie im Licht?',topic:'Das Licht',once:'li1',go:async function(A){ await I.say('Regale. Unendlich viele. Und an jedem Regal ein Schild: „Zurückgegeben“.'); }},
+  {t:'Soll ich Ihrem Sohn etwas sagen?',topic:'Der Sohn',once:'li2',go:async function(A){ await I.say('Dass er es richtig gemacht hat. Er hat es verkauft, und so ist es zurückgekommen. Umwege sind auch Wege.'); }},
   {t:'(Schweigen.)',bye:true} ]; }); }
 async function talkZ(A){ var Z=A.npc('zora'); if (A.S.given) return Z.say('Die Stunde ist aus.'); await A.menuLoop(function(){ return [
-  {t:'Was sehen Sie im Licht?',once:'lz1',go:async function(A){ await Z.say('Eine Klasse mit Fenstern. Richtigen Fenstern, mit Sonne. Das hatten wir nie.'); }},
-  {t:'Haben Sie Angst?',once:'lz2',go:async function(A){ await Z.say('Vor Kindern? Nie. Vor dem Licht? Ein bisschen. Es ist so laut.'); }},
+  {t:'Was sehen Sie im Licht?',topic:'Das Licht',once:'lz1',go:async function(A){ await Z.say('Eine Klasse mit Fenstern. Richtigen Fenstern, mit Sonne. Das hatten wir nie.'); }},
+  {t:'Haben Sie Angst?',topic:'Die Angst',once:'lz2',go:async function(A){ await Z.say('Vor Kindern? Nie. Vor dem Licht? Ein bisschen. Es ist so laut.'); }},
   {t:'(Schweigen.)',bye:true} ]; }); }
 // ---------------------------------------------------------------- Requisit und Geister-Hotspots ergänzen
 var prop=R.byId.prop;
