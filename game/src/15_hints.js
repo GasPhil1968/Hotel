@@ -77,7 +77,7 @@ async function topicLoop(A,G,h,who,F){
   return 'bye'; }
 
 // Eintrag für Malas Gesprächsmenü (Kapitel 1 und 2): dasselbe System wie im Menü
-M.hintTalkOpt=function(A){ return {t:'Ich komme gerade nicht weiter.',noGray:true,go:async function(A){ await M.showHints('mala'); }}; };
+M.hintTalkOpt=function(A){ return {t:'Ich komme gerade nicht weiter.',ivTopic:'Hinweise',noGray:true,go:async function(A){ await M.showHints('mala'); }}; };
 
 // ältere Spielstände: die alten drei Stufen (Schalter hint.<id>) in die neue Hinweisgeschichte übernehmen (3 hieß: Schritt verraten)
 M.MIGRATE=M.MIGRATE||[]; M.MIGRATE.push(function(G){ if (!G.hints) G.hints={};

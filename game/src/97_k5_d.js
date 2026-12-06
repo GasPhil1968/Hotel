@@ -39,8 +39,8 @@ M.k5BStairsDown=async function(A){ var p=ph(A);
   return true; };
 M.k5BTalkKolar=async function(A){ var K=A.npc('kolar');
   await A.menuLoop(function(){ return [
-    {t:'Wie ist sie?',once:'k5bk1',go:async function(A){ await K.say('Ruhig. Sie hat siebzehn Jahre denselben Brief geschrieben. Wer das kann, ist ruhig. Oder er tut so.'); }},
-    {t:'Wie haben Sie sie gefunden?',once:'k5bk2',go:async function(A){ await K.say('Die Probe aus Skela. Im Abgleich mit allen, die suchen. Am Montag hat der Computer gepiept. Ich habe ihn dreimal piepen lassen, bevor ich angerufen habe.'); }},
+    {t:'Wie ist sie?',topic:'Nada',once:'k5bk1',go:async function(A){ await K.say('Ruhig. Sie hat siebzehn Jahre denselben Brief geschrieben. Wer das kann, ist ruhig. Oder er tut so.'); }},
+    {t:'Wie haben Sie sie gefunden?',topic:'Die Probe',once:'k5bk2',go:async function(A){ await K.say('Die Probe aus Skela. Im Abgleich mit allen, die suchen. Am Montag hat der Computer gepiept. Ich habe ihn dreimal piepen lassen, bevor ich angerufen habe.'); }},
     {t:'Ich klopfe.',bye:true,go:async function(A){ await K.say('Ja.'); }}
   ]; }); };
 M.k5BTalkNadaDoor=async function(A){ return A.npc('nada').say('Uđite.'); };
@@ -173,23 +173,23 @@ M.k5StanSenseG=async function(A,id){ if (ph(A)==='k5_d2_n' && M.k5MealSense) ret
   return A.g(t||'Da ist nichts, das sich an mich erinnert.'); };
 async function talkNadaD1(A){ var N=A.npc('nada');
   await A.menuLoop(function(){ return [
-    {t:'Am dritten März ist ihr Geburtstag …',if:!has(A,'f5_klopf'),go:async function(A){ await N.say('Übermorgen. Sechsunddreißig.'); await A.wait(400);
+    {t:'Am dritten März ist ihr Geburtstag …',topic:'Der Geburtstag',if:!has(A,'f5_klopf'),go:async function(A){ await N.say('Übermorgen. Sechsunddreißig.'); await A.wait(400);
       await N.say('Rodila se u jedanaest i deset. Na rođendan je uvijek kucala na moja vrata u jedanaest i deset. Dvaput kratko, jednom dugo.');
       await A.m('„Sie ist um zehn nach elf geboren. An ihrem Geburtstag hat sie immer um zehn nach elf an meine Tür geklopft. Zweimal kurz, einmal lang.“');
       if (A.G.malaOn){ await A.wait(600); await A.narrate('Mala sieht mich an. In München hat sie so geklopft. An Mamas Tür, an Weihnachten. Keiner wusste, warum.'); }
       await A.wait(300); await N.say('Ich habe jedes Mal gefragt: Ko je? Wer ist da? Sie hat gesagt: Niko. Keiner. Siebzehn Jahre lang.'); A.note('f5_klopf'); A.save(); }},
-    {t:'Wie war sie?',once:'k5na3',go:async function(A){ await N.say('Sie hat gezeichnet. Immer. Auf Servietten, auf Fahrscheinen, auf meinen Einkaufszetteln.'); await N.say('Straßenbahnen. Immer die Drei. In jedem Fenster ein Gesicht. Räder hat sie nie gemalt. Räder sind langweilig, hat sie gesagt. Die Leute sind wichtig.');
+    {t:'Wie war sie?',topic:'Lana',once:'k5na3',go:async function(A){ await N.say('Sie hat gezeichnet. Immer. Auf Servietten, auf Fahrscheinen, auf meinen Einkaufszetteln.'); await N.say('Straßenbahnen. Immer die Drei. In jedem Fenster ein Gesicht. Räder hat sie nie gemalt. Räder sind langweilig, hat sie gesagt. Die Leute sind wichtig.');
       if (gHere(A)){ await A.wait(300); await A.g('Das habe ich gesagt. Das weiß ich wieder.'); } }},
-    {t:'Die Tafel bei Nedžad …',if:!has(A,'s5_frist'),once:'k5na1',go:async function(A){ await N.say('Messing. Zweiunddreißig mal zwölf. Nedžad graviert, was man ihm sagt. Ich habe ihm noch nichts gesagt.'); await N.say('Bis Freitag, zwölf Uhr, will er den Text. Er sitzt in der Kazandžiluk.'); if (!has(A,'s5_tafel')) A.note('s5_tafel'); }},
-    {t:'Ihr Mann …',once:'k5na5',go:async function(A){ await N.say('Esad. Zweitausendfünf. Herz. Er hat ihr den Platz im Bus besorgt, dreiundneunzig. Er hat sich das nie verziehen.'); await N.say('Sie wollte nicht fahren. Sie hat gesagt, sie hat jemandem etwas versprochen. Ich habe gesagt: Versprechen halten die, die leben.'); await A.wait(500); await N.say('Das war das Dümmste, was ich je gesagt habe.');
+    {t:'Die Tafel bei Nedžad …',topic:'Die Tafel',if:!has(A,'s5_frist'),once:'k5na1',go:async function(A){ await N.say('Messing. Zweiunddreißig mal zwölf. Nedžad graviert, was man ihm sagt. Ich habe ihm noch nichts gesagt.'); await N.say('Bis Freitag, zwölf Uhr, will er den Text. Er sitzt in der Kazandžiluk.'); if (!has(A,'s5_tafel')) A.note('s5_tafel'); }},
+    {t:'Ihr Mann …',topic:'Nadas Mann',once:'k5na5',go:async function(A){ await N.say('Esad. Zweitausendfünf. Herz. Er hat ihr den Platz im Bus besorgt, dreiundneunzig. Er hat sich das nie verziehen.'); await N.say('Sie wollte nicht fahren. Sie hat gesagt, sie hat jemandem etwas versprochen. Ich habe gesagt: Versprechen halten die, die leben.'); await A.wait(500); await N.say('Das war das Dümmste, was ich je gesagt habe.');
       if (gHere(A)){ await A.wait(400); await A.g('…'); } }},
-    {t:'Kommt Zlata?',once:'k5na4',go:async function(A){ await N.say('Heute Abend. Mit Vlado. Sie bringt etwas mit. Ein Brett, hat sie am Telefon gesagt.'); await N.say('Ich weiß, was auf dem Brett steht. Nicht ihr Name.'); }},
+    {t:'Kommt Zlata?',topic:'Zlata',once:'k5na4',go:async function(A){ await N.say('Heute Abend. Mit Vlado. Sie bringt etwas mit. Ein Brett, hat sie am Telefon gesagt.'); await N.say('Ich weiß, was auf dem Brett steht. Nicht ihr Name.'); }},
     {t:'Bis später.',bye:true,go:async function(A){ await N.say(A.cycle('k5naB',['Gehen Sie. Kommen Sie wieder.','Ja. Später.'])); }}
   ]; }); }
 async function talkZlataEve(A){ var Z=A.npc('zlata');
   await A.menuLoop(function(){ return [
-    {t:'Das Brett …',once:'k5zl1',go:async function(A){ await Z.say('Bato hat es geschnitten. Mit dem Messer, das er immer hatte. In der Nacht, bevor wir sie unter den Baum gelegt haben.'); await Z.say('Kod mene se zvala Mala. Tako je htjela.'); await A.m('„Bei mir hieß sie Mala. So wollte sie es.“'); }},
-    {t:'Wie war die Fahrt?',once:'k5zl2',go:async function(A){ await Z.say('Vlado fährt wie ein Traktor. Drei Stunden für hundertdreißig Kilometer. Das Brett lag auf meinen Knien.'); }},
+    {t:'Das Brett …',topic:'Das Brett',once:'k5zl1',go:async function(A){ await Z.say('Bato hat es geschnitten. Mit dem Messer, das er immer hatte. In der Nacht, bevor wir sie unter den Baum gelegt haben.'); await Z.say('Kod mene se zvala Mala. Tako je htjela.'); await A.m('„Bei mir hieß sie Mala. So wollte sie es.“'); }},
+    {t:'Wie war die Fahrt?',topic:'Die Fahrt',once:'k5zl2',go:async function(A){ await Z.say('Vlado fährt wie ein Traktor. Drei Stunden für hundertdreißig Kilometer. Das Brett lag auf meinen Knien.'); }},
     {t:'Später, Zlata.',bye:true,go:async function(A){ await Z.say('Polako, sine.'); }}
   ]; }); }
 
@@ -226,23 +226,23 @@ async function proposal(A){ if (!has(A,'s5_teile')){ await A.m('Ich weiß noch n
   A.setFlag('k5.s.agreed'); await N.say('Gehen Sie zu Nedžad. Bevor wir es uns anders überlegen.'); A.save(); return true; }
 async function nadaD2(A){ var N=A.npc('nada');
   await A.menuLoop(function(){ return [
-    {t:'Was soll auf der Tafel stehen?',once:'k5n21',go:async function(A){ await N.say('Ihr Name. Wie sie heißt. Auf dem Grab meiner Tochter steht, wie sie heißt.'); }},
-    {t:'Beide Namen. Oben und unten.',once:'k5n22',if:!F(A,'k5.s.toNada'),go:async function(A){ await N.say('Damit auf ihrem Grab steht, wie eine Fremde sie genannt hat?'); await A.wait(300); await N.say('Zlata ist gut zu ihr gewesen. Achtzehn Jahre. Aber sie war meine. Siebzehn Jahre lebendig.'); }},
-    {t:'„Mala“ ist der Name, den ich ihr gegeben habe.',once:'k5n23',if:!F(A,'k5.s.toNada'),go:async function(A){ await N.say('Ihr Name. Auf ihrem Grab. Von einem, den sie nicht kannte.'); if (A.G.malaOn){ await A.wait(300); await A.g('Das war ungeschickt.'); } }},
-    {t:'In Skela hat sie selbst „Mala“ gesagt. Zlata hat geschrieben, was sie gehört hat. Damit man sie findet.',if:has(A,'s5_beide')&&!F(A,'k5.s.toNada'),go:async function(A){ A.setFlag('k5.s.toNada');
+    {t:'Was soll auf der Tafel stehen?',topic:'Die Tafel',once:'k5n21',go:async function(A){ await N.say('Ihr Name. Wie sie heißt. Auf dem Grab meiner Tochter steht, wie sie heißt.'); }},
+    {t:'Beide Namen. Oben und unten.',topic:'Die Tafel',once:'k5n22',if:!F(A,'k5.s.toNada'),go:async function(A){ await N.say('Damit auf ihrem Grab steht, wie eine Fremde sie genannt hat?'); await A.wait(300); await N.say('Zlata ist gut zu ihr gewesen. Achtzehn Jahre. Aber sie war meine. Siebzehn Jahre lebendig.'); }},
+    {t:'„Mala“ ist der Name, den ich ihr gegeben habe.',topic:'Der Name Mala',once:'k5n23',if:!F(A,'k5.s.toNada'),go:async function(A){ await N.say('Ihr Name. Auf ihrem Grab. Von einem, den sie nicht kannte.'); if (A.G.malaOn){ await A.wait(300); await A.g('Das war ungeschickt.'); } }},
+    {t:'In Skela hat sie selbst „Mala“ gesagt. Zlata hat geschrieben, was sie gehört hat. Damit man sie findet.',topic:'Der Name Mala',if:has(A,'s5_beide')&&!F(A,'k5.s.toNada'),go:async function(A){ A.setFlag('k5.s.toNada');
       await A.wait(500); await N.say('Selbst?'); await A.m('Zlata hat es erzählt. In Skela. Sie hat gefragt, und Lana hat „Mala“ gesagt.'); await A.wait(800);
       await N.say('Damit man sie findet.'); await A.wait(600); await N.say('Wie ich. Siebzehn Januare.'); A.save(); await twoNamesNext(A); }},
-    {t:'Ein Vorschlag. Für Sie beide.',if:F(A,'k5.s.toNada')&&F(A,'k5.s.toZlata')&&!F(A,'k5.s.agreed')&&has(A,'s5_teile'),go:async function(A){ if (await proposal(A)) return 'bye'; }},
+    {t:'Ein Vorschlag. Für Sie beide.',topic:'Zusammen',if:F(A,'k5.s.toNada')&&F(A,'k5.s.toZlata')&&!F(A,'k5.s.agreed')&&has(A,'s5_teile'),go:async function(A){ if (await proposal(A)) return 'bye'; }},
     {t:'Ich gehe zu Nedžad.',if:F(A,'k5.s.agreed')&&!F(A,'k5.s.engraved'),bye:true,go:async function(A){ await N.say('Gehen Sie. Bis zwölf.'); }},
     {t:'Bis später.',bye:true,go:async function(A){ await N.say('Ja.'); }}
   ]; }); }
 async function zlataD2(A){ var Z=A.npc('zlata');
   await A.menuLoop(function(){ return [
-    {t:'Warum „Mala“?',once:'k5z21',go:async function(A){ await Z.say('Bei mir hieß sie Mala. So wollte sie es. Ich habe sie gefragt, wie sie heißt, und sie hat „Mala“ gesagt. Die Kleine. Sie hatte Fieber.'); }},
-    {t:'Beide Namen. Oben und unten.',once:'k5z22',if:!F(A,'k5.s.toZlata'),go:async function(A){ await Z.say('Dann steht sie da wie eine Fremde mit zwei Namen.'); await A.wait(300); await Z.say('Nein. Das Brett ist, wie es ist. Bato hat geschnitten, was sie gesagt hat.'); }},
-    {t:'Siebzehn Briefe. Jeder fängt mit ihrem Namen an. Damit man sie findet.',if:has(A,'s5_beide')&&!F(A,'k5.s.toZlata'),go:async function(A){ A.setFlag('k5.s.toZlata');
+    {t:'Warum „Mala“?',topic:'Der Name Mala',once:'k5z21',go:async function(A){ await Z.say('Bei mir hieß sie Mala. So wollte sie es. Ich habe sie gefragt, wie sie heißt, und sie hat „Mala“ gesagt. Die Kleine. Sie hatte Fieber.'); }},
+    {t:'Beide Namen. Oben und unten.',topic:'Die Tafel',once:'k5z22',if:!F(A,'k5.s.toZlata'),go:async function(A){ await Z.say('Dann steht sie da wie eine Fremde mit zwei Namen.'); await A.wait(300); await Z.say('Nein. Das Brett ist, wie es ist. Bato hat geschnitten, was sie gesagt hat.'); }},
+    {t:'Siebzehn Briefe. Jeder fängt mit ihrem Namen an. Damit man sie findet.',topic:'Nadas Briefe',if:has(A,'s5_beide')&&!F(A,'k5.s.toZlata'),go:async function(A){ A.setFlag('k5.s.toZlata');
       await A.wait(600); await Z.say('Siebzehn.'); await A.wait(600); await Z.say('Ich habe einmal schneiden lassen. Sie hat siebzehnmal geschrieben.'); await A.wait(400); await Z.say('Damit man sie findet. Wie ich.'); A.save(); await twoNamesNext(A); }},
-    {t:'Ein Vorschlag. Für Sie beide.',if:F(A,'k5.s.toNada')&&F(A,'k5.s.toZlata')&&!F(A,'k5.s.agreed')&&has(A,'s5_teile'),go:async function(A){ if (await proposal(A)) return 'bye'; }},
+    {t:'Ein Vorschlag. Für Sie beide.',topic:'Zusammen',if:F(A,'k5.s.toNada')&&F(A,'k5.s.toZlata')&&!F(A,'k5.s.agreed')&&has(A,'s5_teile'),go:async function(A){ if (await proposal(A)) return 'bye'; }},
     {t:'Bis später, Zlata.',bye:true,go:async function(A){ await Z.say('Polako, sine.'); }}
   ]; }); }
 async function vladoD2(A){ var V=A.npc('vlado');
@@ -259,9 +259,9 @@ async function vladoD2(A){ var V=A.npc('vlado');
 // Freitag, kurz nach eins: Marko allein bei Nada. Die Seite.
 async function pageTalk(A){ var N=A.npc('nada');
   await A.menuLoop(function(){ return [
-    {t:'Frau Delić. Ist Lana am neunzehnten April dreiundneunzig ohne Wasser nach Hause gekommen?',go:async function(A){ await pageScene(A); return 'bye'; }},
-    {t:'Wie geht es Ihnen?',once:'k5pg1',go:async function(A){ await N.say('In einer Stunde begrabe ich meine Tochter. Fragen Sie, was Sie fragen wollen. Dafür sind Sie allein gekommen.'); }},
-    {t:'Die Seite in ihrem Skizzenbuch …',once:'k5pg2',if:has(A,'f5_page'),go:async function(A){ await N.say('Die fehlende? Ich habe gesagt: Fragen Sie nicht.'); await A.wait(500); await N.say('Fragen Sie etwas anderes. Etwas, das Sie wirklich wissen wollen.'); }},
+    {t:'Frau Delić. Ist Lana am neunzehnten April dreiundneunzig ohne Wasser nach Hause gekommen?',topic:'Der 19. April',go:async function(A){ await pageScene(A); return 'bye'; }},
+    {t:'Wie geht es Ihnen?',topic:'Nada',once:'k5pg1',go:async function(A){ await N.say('In einer Stunde begrabe ich meine Tochter. Fragen Sie, was Sie fragen wollen. Dafür sind Sie allein gekommen.'); }},
+    {t:'Die Seite in ihrem Skizzenbuch …',topic:'Die Seite',once:'k5pg2',if:has(A,'f5_page'),go:async function(A){ await N.say('Die fehlende? Ich habe gesagt: Fragen Sie nicht.'); await A.wait(500); await N.say('Fragen Sie etwas anderes. Etwas, das Sie wirklich wissen wollen.'); }},
     {t:'Später.',bye:true,go:async function(A){ await N.say('Um zwei.'); }}
   ]; }); }
 async function pageScene(A){ var N=A.npc('nada'), G=A.G;
@@ -297,17 +297,17 @@ M.k5Meal=async function(A){ if (F(A,'k5.meal.done')) return;
   A.setFlag('k5.meal.done'); A.save(); };
 M.k5JasnaMeal=async function(A){ var J=A.npc('jasna');
   await A.menuLoop(function(){ return [
-    {t:'Mama?',once:'k5jm1',go:async function(A){ await J.say('Ich gehe gleich. Ich bin müde. Das ist keine Ausrede. Es ist die Wahrheit, und trotzdem eine Ausrede.'); await A.wait(400);
+    {t:'Mama?',topic:'Mama',once:'k5jm1',go:async function(A){ await J.say('Ich gehe gleich. Ich bin müde. Das ist keine Ausrede. Es ist die Wahrheit, und trotzdem eine Ausrede.'); await A.wait(400);
       await J.say('Er hat ihre Flaschen genommen, Marko. Und sie nach hinten geschickt. Zu dir.'); await A.wait(600); await J.say('Ich weiß nicht, ob ich ihr danken soll. Oder ihn verfluchen. Oder beides, und dann Kaffee kochen.'); A.setFlag('k5.e.mealJ'); mealCheck(A); A.save(); await dayCheck(A); }},
-    {t:'Morgen fährst du die Drei?',once:'k5jm2',go:async function(A){ await J.say('Am Donnerstag habe ich gesagt: noch nicht. Morgen ist es nicht mehr noch nicht.'); }},
-    {t:'Die zwei Taschen …',once:'k5jm3',go:async function(A){ await J.say('Ruža stand an der Endstation, mit zwei Taschen. Eine für das Brot, eine für euch. Jeden Samstag. Ich will das noch einmal sehen.'); }},
+    {t:'Morgen fährst du die Drei?',topic:'Die Straßenbahn',once:'k5jm2',go:async function(A){ await J.say('Am Donnerstag habe ich gesagt: noch nicht. Morgen ist es nicht mehr noch nicht.'); }},
+    {t:'Die zwei Taschen …',topic:'Die Taschen',once:'k5jm3',go:async function(A){ await J.say('Ruža stand an der Endstation, mit zwei Taschen. Eine für das Brot, eine für euch. Jeden Samstag. Ich will das noch einmal sehen.'); }},
     {t:'Gute Nacht, Mama.',bye:true,go:async function(A){ await J.say('Noch nicht. Gleich.'); }}
   ]; }); };
 M.k5StanTalkMeal=async function(A,id){ var P=A.npc(id);
   if (id==='nada') return A.menuLoop(function(){ return [
-    {t:'Danke, Nada.',once:'k5nm1',go:async function(A){ await P.say('Wofür? Für Pita, die Hajra gebacken hat?'); await A.wait(400); await P.say('Heute steht ihr Name auf einem Pfosten. Zweimal. Ich habe gedacht, ich halte das nicht aus. Ich halte es aus.'); A.setFlag('k5.e.mealN'); mealCheck(A); A.save(); await dayCheck(A); }},
-    {t:'Meine Mutter …',once:'k5nm2',go:async function(A){ await P.say('Sie sitzt an der Tür. Ich sitze am Fenster. Morgen sitzen wir vielleicht näher. Heute nicht.'); }},
-    {t:'Die Zeichnungen in Lanas Zimmer …',once:'k5nm3',go:async function(A){ await P.say('Sie hat nie Räder gemalt. Sie hat gesagt, Räder sind langweilig. Die Leute sind wichtig.'); if (A.G.malaOn){ await A.wait(300); await A.g('Er kann sie auch nicht. Die Räder. Ich habe es gesehen, in Split, im Beschlag.'); } }},
+    {t:'Danke, Nada.',topic:'Nada',once:'k5nm1',go:async function(A){ await P.say('Wofür? Für Pita, die Hajra gebacken hat?'); await A.wait(400); await P.say('Heute steht ihr Name auf einem Pfosten. Zweimal. Ich habe gedacht, ich halte das nicht aus. Ich halte es aus.'); A.setFlag('k5.e.mealN'); mealCheck(A); A.save(); await dayCheck(A); }},
+    {t:'Meine Mutter …',topic:'Mama',once:'k5nm2',go:async function(A){ await P.say('Sie sitzt an der Tür. Ich sitze am Fenster. Morgen sitzen wir vielleicht näher. Heute nicht.'); }},
+    {t:'Die Zeichnungen in Lanas Zimmer …',topic:'Die Zeichnungen',once:'k5nm3',go:async function(A){ await P.say('Sie hat nie Räder gemalt. Sie hat gesagt, Räder sind langweilig. Die Leute sind wichtig.'); if (A.G.malaOn){ await A.wait(300); await A.g('Er kann sie auch nicht. Die Räder. Ich habe es gesehen, in Split, im Beschlag.'); } }},
     {t:'Bis gleich.',bye:true,go:async function(A){ await P.say('Essen Sie etwas. Sie essen nie.'); }} ]; });
   var t={ zlata:['Sie hat den Ableger gerade gerückt bekommen. Ich weiß nicht, wer es war. Ich glaube, ich.','Nada hat mir ihre Schürze geliehen. Zum Abspülen. Morgen spülen wir wieder ab.'],vlado:['Pfosten hält.','Gut gegessen. Sarma wie in Skela, nur mit weniger Paprika.'],
     ana:['Mama hat zum ersten Mal seit Papas Brief etwas gegessen.','Niko redet die ganze Zeit von dem Mädchen. Mit dem Schal. Ich weiß nicht, was ich ihm sagen soll.'],mia:['Ich habe den Kuchen angeschnitten. Schief. Nada hat gesagt, schief ist richtig.','Warum flüstern hier alle?'],

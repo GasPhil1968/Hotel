@@ -297,20 +297,20 @@ async function malaTalk(A){ var G=A.G, cs=consent(); if (F(A,'k4.e.mala')) retur
   A.setFlag('k4.e.done'); await M.k4DayCheck(A); }
 M.k4TalkJasnaEpi=async function(A){ var J=A.npc('jasna');
   await A.menuLoop(function(){ return [
-    {t:'Dragica wartet auch.',silent:true,if:!F(A,'k4.e.nada'),go:function(A){ return nadaCall(A,J); }},
-    {t:'Das Dach in Vratnik.',once:'epR',go:function(A){ return M.k4EpiRoof(A); }},
-    {t:'Bist du wütend? Auf mich?',once:'epW',go:async function(A){ await J.say('Ja.'); await A.wait(700); await J.say('Auf dich, auf Ana, auf Ruža. Auf mich am meisten.'); await A.wait(600); await J.say('Trink deinen Kaffee. Wütend sein kann ich auch, wenn du trinkst.'); }},
-    {t:'Woran denkst du?',once:'epK',if:!F(A,'k4.fin.kurve'),go:async function(A){ await J.say('An den Bus.'); await A.wait(900); await J.say('Ich hätte aussteigen können.'); await A.wait(800); await A.m('Du hattest Ana auf dem Schoß.'); await A.wait(900); await J.say('Ich hätte aussteigen können.'); }},
-    {t:'Woran denkst du?',once:'epK2',if:F(A,'k4.fin.kurve'),go:async function(A){ await J.say('Dass ich zurückgesehen habe. Bis zur Kurve. Woher du das weißt, frage ich nicht.'); await A.wait(600); await J.say('Ich will es gar nicht wissen. Ich will nur, dass es einer weiß.'); }},
-    {t:'(Den Nachruf schreiben.)',silent:true,if:!F(A,'k4.e.obit'),go:function(A){ return obit(A); }},
+    {t:'Dragica wartet auch.',topic:'Dragica',silent:true,if:!F(A,'k4.e.nada'),go:function(A){ return nadaCall(A,J); }},
+    {t:'Das Dach in Vratnik.',topic:'Vratnik',once:'epR',go:function(A){ return M.k4EpiRoof(A); }},
+    {t:'Bist du wütend? Auf mich?',topic:'Mama',once:'epW',go:async function(A){ await J.say('Ja.'); await A.wait(700); await J.say('Auf dich, auf Ana, auf Ruža. Auf mich am meisten.'); await A.wait(600); await J.say('Trink deinen Kaffee. Wütend sein kann ich auch, wenn du trinkst.'); }},
+    {t:'Woran denkst du?',topic:'Mama',once:'epK',if:!F(A,'k4.fin.kurve'),go:async function(A){ await J.say('An den Bus.'); await A.wait(900); await J.say('Ich hätte aussteigen können.'); await A.wait(800); await A.m('Du hattest Ana auf dem Schoß.'); await A.wait(900); await J.say('Ich hätte aussteigen können.'); }},
+    {t:'Woran denkst du?',topic:'Mama',once:'epK2',if:F(A,'k4.fin.kurve'),go:async function(A){ await J.say('Dass ich zurückgesehen habe. Bis zur Kurve. Woher du das weißt, frage ich nicht.'); await A.wait(600); await J.say('Ich will es gar nicht wissen. Ich will nur, dass es einer weiß.'); }},
+    {t:'(Den Nachruf schreiben.)',topic:'Der Nachruf',silent:true,if:!F(A,'k4.e.obit'),go:function(A){ return obit(A); }},
     {t:'Später.',bye:true,go:async function(A){ await J.say('Ich bin da. Ich sitze heute nur.'); }}
   ]; });
   await epiCheck(A); };
 M.k4TalkAnaEpi=async function(A){ var An=A.npc('ana');
   await A.menuLoop(function(){ return [
-    {t:'Was steht da? In der Nachricht.',once:'eaN',go:async function(A){ await An.say('„Zoran je otišao po vodu i nije se vratio.“'); await A.wait(800); await An.say('Ich habe es dreimal gelesen. Beim dritten Mal habe ich es verstanden. In beiden Sprachen.'); }},
-    {t:'Die Straßenbahn.',once:'eaT',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie dabei. Im März nehme ich sie mit.'); await A.wait(500); await An.say('Ich will sie ihm zeigen. Damit er sieht, dass ich sie aufgehoben habe. Die nächste hat mich ja mitgenommen.'); if (gHere(A)) await A.g('Er sieht es.'); }},
-    {t:'Wie geht es dir?',once:'eaW',go:async function(A){ await An.say('Ich habe zum ersten Mal einen Vater, der tot ist. Nicht einen, der fehlt.'); await A.wait(700); await An.say('Es ist schlimmer. Und besser.'); }},
+    {t:'Was steht da? In der Nachricht.',topic:'Die Nachricht',once:'eaN',go:async function(A){ await An.say('„Zoran je otišao po vodu i nije se vratio.“'); await A.wait(800); await An.say('Ich habe es dreimal gelesen. Beim dritten Mal habe ich es verstanden. In beiden Sprachen.'); }},
+    {t:'Die Straßenbahn.',topic:'Die Straßenbahn',once:'eaT',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie dabei. Im März nehme ich sie mit.'); await A.wait(500); await An.say('Ich will sie ihm zeigen. Damit er sieht, dass ich sie aufgehoben habe. Die nächste hat mich ja mitgenommen.'); if (gHere(A)) await A.g('Er sieht es.'); }},
+    {t:'Wie geht es dir?',topic:'Ana',once:'eaW',go:async function(A){ await An.say('Ich habe zum ersten Mal einen Vater, der tot ist. Nicht einen, der fehlt.'); await A.wait(700); await An.say('Es ist schlimmer. Und besser.'); }},
     {t:'Später.',bye:true,go:async function(A){ await An.say('Geh. Ich lese noch.'); }}
   ]; });
   await epiCheck(A); };

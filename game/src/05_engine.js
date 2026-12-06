@@ -467,7 +467,7 @@ async function menuLoop(getOpts){
 function ivAsked(o){ return !!(GS.seen['ask:'+(o.sk||o.t)] || (o.key && GS.seen['dlg:'+o.key])); }
 function ivGroups(opts){ var G=[], by={}, bye=[];
   opts.forEach(function(o){ if (o.bye){ bye.push({label:o.t,opts:[o],bye:true}); return; } if (o.ask){ G.push({label:o.t,opts:[o],ask:true}); return; }
-    var k=o.topic||o.t; if (!by[k]){ by[k]={label:k,opts:[]}; G.push(by[k]); } by[k].opts.push(o); });
+    var k=o.topic||o.ivTopic||o.t; if (!by[k]){ by[k]={label:k,opts:[]}; G.push(by[k]); } by[k].opts.push(o); });
   // das Notizbuch: Themen, dann „Etwas anderes aus dem Notizbuch …“, ganz unten der Abschied
   return G.filter(function(g){ return !g.ask; }).concat(G.filter(function(g){ return g.ask; }),bye); }
 // Notizbuch-Themen, zu denen das Gegenüber etwas sagt (askOpt-Tabelle), stehen als Themen auf der Seite: gruppiert wie im Notizbuch (Person, Ort, Ding),
@@ -493,7 +493,7 @@ async function interview(getOpts,moved){
   var enter=async function(g){ if (entered[g.label]) return; entered[g.label]=1; for (var i=0;i<g.opts.length;i++) if (g.opts[i].enter){ await g.opts[i].enter(API); break; } };
   for (var guard=0;guard<160;guard++){
     var opts=avail(); if (!opts.length) return; var G=ivGroups(opts);
-    if (M.TEST) opts.forEach(function(o){ if (!o.topic && !o.bye && !o.ask){ M.ivNoTopic=M.ivNoTopic||{}; var kk=room.id+':'+npc+':'+o.t; if (!M.ivNoTopic[kk]){ M.ivNoTopic[kk]=1; console.error('Interview: Frage ohne Thema – '+kk); } } });   // Prüfhilfe: Frage ohne Thema
+    if (M.TEST) opts.forEach(function(o){ if (!o.topic && !o.ivTopic && !o.bye && !o.ask){ M.ivNoTopic=M.ivNoTopic||{}; var kk=room.id+':'+npc+':'+o.t; if (!M.ivNoTopic[kk]){ M.ivNoTopic[kk]=1; console.error('Interview: Frage ohne Thema – '+kk); } } });   // Prüfhilfe: Frage ohne Thema
     // Test-Hilfe (M.TA.choose): eine Frage, die in einem Thema steckt, wird direkt gestellt
     var want=E.__ivWant; E.__ivWant=null;
     var nbq=E.__ivNb; E.__ivNb=null;   // Test-Hilfe: eine Notiz ohne eigenes Thema → „Etwas anderes aus dem Notizbuch …“

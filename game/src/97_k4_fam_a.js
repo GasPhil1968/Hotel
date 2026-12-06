@@ -146,11 +146,11 @@ M.k4Dzezva=async function(A){ var G=A.G; if (F(A,'k4.d1.dzezva')) return;
     await J.say('Mir hat sie es gesagt, als ich sieben war. Ich habe den Kaffee überkochen lassen. Sie hat den Herd geputzt, eine Stunde lang, und kein Wort gesagt.');
     A.sfx('pour'); await A.wait(400); var t=M.stand('jwohnung','table')||[200,124,'B']; await A.walkM(t[0],t[1]); await A.faceM('L'); A.sfx('cup'); });
   await A.menuLoop(function(){ if (F(A,'k4.d1.dzezva')) return []; return [
-    {t:'Du hast heute dein Brot vergessen.',once:'dzBr',if:F(A,'k4.g.bread'),go:async function(A){ await J.say('Du hast es mir zur Arbeit gebracht. Die Kolleginnen wollten wissen, wer der Mann ist.'); await A.wait(400); await J.say('Ich habe gesagt: mein Sohn. Sie haben gesagt: Du hast einen Sohn?'); await A.wait(800); await J.say('Iss die Vanilice. Sonst esse ich sie.'); }},
-    {t:'Ana hat mich mitgenommen. Zum Rodeln.',once:'dzWa',if:F(A,'k4.d1.walk'),go:async function(A){ await J.say('Sie hat geschrieben. Du bist hingefallen. Mit Absicht, sagt Mia.'); await A.wait(300); await J.say('Mia lügt nicht. Sie ist sieben.'); }},
-    {t:'Wie war der Dienst?',once:'dzDi',go:async function(A){ await J.say('Weihnachten im Heim. Kartoffelsalat, Musik vom Band, die keiner hören will, und ein Bewohner, der den ganzen Nachmittag am Aufzug steht.'); await A.wait(400); await J.say('Wie jeden Tag.'); }},
-    {t:'Erzähl mir von Baka.',silent:true,if:!F(A,'k4.d1.baka'),go:function(A){ return dzBaka(A,J); }},
-    {t:'Was hat Baka dir damals geschrieben? Dreiundneunzig.',silent:true,if:F(A,'k4.d1.baka'),go:async function(A){ await dzLesart(A,J); return 'bye'; }}
+    {t:'Du hast heute dein Brot vergessen.',topic:'Das Brot',once:'dzBr',if:F(A,'k4.g.bread'),go:async function(A){ await J.say('Du hast es mir zur Arbeit gebracht. Die Kolleginnen wollten wissen, wer der Mann ist.'); await A.wait(400); await J.say('Ich habe gesagt: mein Sohn. Sie haben gesagt: Du hast einen Sohn?'); await A.wait(800); await J.say('Iss die Vanilice. Sonst esse ich sie.'); }},
+    {t:'Ana hat mich mitgenommen. Zum Rodeln.',topic:'Ana',once:'dzWa',if:F(A,'k4.d1.walk'),go:async function(A){ await J.say('Sie hat geschrieben. Du bist hingefallen. Mit Absicht, sagt Mia.'); await A.wait(300); await J.say('Mia lügt nicht. Sie ist sieben.'); }},
+    {t:'Wie war der Dienst?',topic:'Mama',once:'dzDi',go:async function(A){ await J.say('Weihnachten im Heim. Kartoffelsalat, Musik vom Band, die keiner hören will, und ein Bewohner, der den ganzen Nachmittag am Aufzug steht.'); await A.wait(400); await J.say('Wie jeden Tag.'); }},
+    {t:'Erzähl mir von Baka.',topic:'Baka',silent:true,if:!F(A,'k4.d1.baka'),go:function(A){ return dzBaka(A,J); }},
+    {t:'Was hat Baka dir damals geschrieben? Dreiundneunzig.',topic:'Baka',silent:true,if:F(A,'k4.d1.baka'),go:async function(A){ await dzLesart(A,J); return 'bye'; }}
   ]; });
   if (!F(A,'k4.d1.dzezva')) return;
   await lock(A,async function(){
@@ -261,10 +261,10 @@ M.k4TalkJasna=async function(A){ var J=A.npc('jasna'), G=A.G, p=G.phase;
   if (p!=='k4_d2_n') return J.say(A.cycle('tjX',['Iss etwas.','Setz dich. Du stehst wie bei der Post.']));
   var bed=false;
   await A.menuLoop(function(){ if (bed) return []; return [
-    {t:'Hast du ihn je suchen lassen? Beim Suchdienst?',silent:true,if:!F(A,'k4.n.antragJasna')&&(N(A,'z4_kode')||N(A,'z4_lesart')),go:function(A){ return suchdienst(A,J); }},
-    {t:'Mama. Ich muss dir etwas sagen. Über Tata.',silent:true,once:'tjTell',if:N(A,'z4_kolar'),go:async function(A){ await A.m('Mama. Ich muss dir etwas sagen. Über Tata.'); var gone=await tooEarly(A,J); if (gone){ await toBed(A,J); bed=true; if (gHere(A)){ await A.wait(800); await A.g('Zu früh.'); await A.wait(400); await A.g('Dir fehlt noch etwas. Nicht ihr.'); } return 'bye'; } }},
-    {t:'Danke, dass du am Donnerstag mitkommst.',once:'tjDo',if:F(A,'k4.d2.jasnaComes'),go:async function(A){ await J.say('Nicht für dich. Für ihn.'); await A.wait(500); await J.say('Und ein bisschen für mich. Ich war auf keiner Beerdigung seit … ich war lange auf keiner.'); }},
-    {t:'War es schlimm, im Heim, heute?',once:'tjHe',go:async function(A){ await J.say('Nicht schlimm. Wie immer. Ein Mann ruft jeden Tag um drei nach seiner Frau.'); await A.wait(500); await J.say('Wir sagen ihm: Sie kommt später. Jeden Tag.'); await A.wait(500); await J.say('Iss.'); }},
+    {t:'Hast du ihn je suchen lassen? Beim Suchdienst?',topic:'Der Suchdienst',silent:true,if:!F(A,'k4.n.antragJasna')&&(N(A,'z4_kode')||N(A,'z4_lesart')),go:function(A){ return suchdienst(A,J); }},
+    {t:'Mama. Ich muss dir etwas sagen. Über Tata.',topic:'Tata',silent:true,once:'tjTell',if:N(A,'z4_kolar'),go:async function(A){ await A.m('Mama. Ich muss dir etwas sagen. Über Tata.'); var gone=await tooEarly(A,J); if (gone){ await toBed(A,J); bed=true; if (gHere(A)){ await A.wait(800); await A.g('Zu früh.'); await A.wait(400); await A.g('Dir fehlt noch etwas. Nicht ihr.'); } return 'bye'; } }},
+    {t:'Danke, dass du am Donnerstag mitkommst.',topic:'Donnerstag',once:'tjDo',if:F(A,'k4.d2.jasnaComes'),go:async function(A){ await J.say('Nicht für dich. Für ihn.'); await A.wait(500); await J.say('Und ein bisschen für mich. Ich war auf keiner Beerdigung seit … ich war lange auf keiner.'); }},
+    {t:'War es schlimm, im Heim, heute?',topic:'Mama',once:'tjHe',go:async function(A){ await J.say('Nicht schlimm. Wie immer. Ein Mann ruft jeden Tag um drei nach seiner Frau.'); await A.wait(500); await J.say('Wir sagen ihm: Sie kommt später. Jeden Tag.'); await A.wait(500); await J.say('Iss.'); }},
     {t:'(Gute Nacht sagen.)',silent:true,bye:true,go:async function(A){ await A.m('Gute Nacht, Mama.'); await toBed(A,J); bed=true; }}
   ]; });
   await M.k4DayCheck(A); };

@@ -35,10 +35,10 @@ M.k5TalkTaxi=async function(A){ var G=A.G, T=A.npc('taxist');
   if (G.phase!=='k5_pro' || F(A,'k5.p.taxi')) return M.k5Taxi(A);
   if (A.first('k5txHi')){ await T.say('Dobro jutro. Minhen?'); await A.m('„Guten Morgen. München?“ Er sieht auf die Koffer, nicht auf mich.'); await A.m('München.'); }
   await A.menuLoop(function(){ return [
-    {t:'Sind Sie frei?',go:async function(A){ await M.k5Taxi(A); return 'bye'; }},
-    {t:'Was kostet es nach Kovači?',once:'k5tx1',go:async function(A){ await T.say('Kovači? Deset maraka. Vratnik petnaest, gore je.'); await A.m('„Zehn Mark. Vratnik fünfzehn, das ist oben.“ Er sagt Mark. Wie Mama.'); }},
-    {t:'Ist das Ihr Wagen?',once:'k5tx2',go:async function(A){ await T.say('Moj. Dvadeset godina. Prije rata je bio bijel, poslije isto.'); await A.m('„Meiner. Zwanzig Jahre. Vor dem Krieg war er weiß, danach auch.“'); await A.wait(300); await A.m('Das ist bei uns nicht anders.'); }},
-    {t:'Rauchen Sie immer so früh?',once:'k5tx3',go:async function(A){ await T.anim('smoke'); await T.say('Od pet. Prvi autobus je u pola šest.'); await A.m('„Seit fünf. Der erste Bus kommt um halb sechs.“');
+    {t:'Sind Sie frei?',topic:'Die Fahrt',go:async function(A){ await M.k5Taxi(A); return 'bye'; }},
+    {t:'Was kostet es nach Kovači?',topic:'Der Preis',once:'k5tx1',go:async function(A){ await T.say('Kovači? Deset maraka. Vratnik petnaest, gore je.'); await A.m('„Zehn Mark. Vratnik fünfzehn, das ist oben.“ Er sagt Mark. Wie Mama.'); }},
+    {t:'Ist das Ihr Wagen?',topic:'Der Wagen',once:'k5tx2',go:async function(A){ await T.say('Moj. Dvadeset godina. Prije rata je bio bijel, poslije isto.'); await A.m('„Meiner. Zwanzig Jahre. Vor dem Krieg war er weiß, danach auch.“'); await A.wait(300); await A.m('Das ist bei uns nicht anders.'); }},
+    {t:'Rauchen Sie immer so früh?',topic:'Taxifahrer',once:'k5tx3',go:async function(A){ await T.anim('smoke'); await T.say('Od pet. Prvi autobus je u pola šest.'); await A.m('„Seit fünf. Der erste Bus kommt um halb sechs.“');
         if (gHere(A)){ await A.wait(400); await A.g('Er wartet auch. Nicht auf jemanden. Auf irgendwen.'); } }},
     {t:'Gleich. Ich hole noch Mama.',bye:true,go:async function(A){ await T.say(A.cycle('k5txBye',['Polako. Nikud ne žurim.','Tu sam.'])); await A.m(A.cycle('k5txBye2',['„Langsam. Ich hab’s nicht eilig.“','„Ich bin da.“'])); }}
   ]; }); };
@@ -123,12 +123,12 @@ M.k5TalkHajra=async function(A){ var H=A.npc('hajra'), p=ph(A);
   if (p==='k5_sat' && M.k5SatHajra) return M.k5SatHajra(A);
   if (p==='k5_epi' && M.k5EpiHajra) return M.k5EpiHajra(A);
   await A.menuLoop(function(){ return [
-    {t:'Kannten Sie eine Amra? Ein kleines Kind …',if:has(A,'b5_amra')&&!has(A,'b5_kovaci'),go:async function(A){ await hajraAmra(A); }},
-    {t:'Die Kleine, die ich gesucht habe …',once:'k5ha1',if:p==='k5_pro'||p==='k5_d1',go:async function(A){ await H.say('Die Unbekannte aus Mostar? Die du im Dezember gesucht hast?'); await A.m(F(A,'k5.d1.name')?'Sie hat einen Namen. Morgen ist ihr Begräbnis.':'Heute erfahre ich ihren Namen. Morgen ist ihr Begräbnis.'); await A.wait(400); await H.say('…'); await H.say('Dann bringe ich Pita. Zum Totenmahl bringt man Pita.');
+    {t:'Kannten Sie eine Amra? Ein kleines Kind …',topic:'Der Kinderwagen',if:has(A,'b5_amra')&&!has(A,'b5_kovaci'),go:async function(A){ await hajraAmra(A); }},
+    {t:'Die Kleine, die ich gesucht habe …',topic:'Die Unbekannte',once:'k5ha1',if:p==='k5_pro'||p==='k5_d1',go:async function(A){ await H.say('Die Unbekannte aus Mostar? Die du im Dezember gesucht hast?'); await A.m(F(A,'k5.d1.name')?'Sie hat einen Namen. Morgen ist ihr Begräbnis.':'Heute erfahre ich ihren Namen. Morgen ist ihr Begräbnis.'); await A.wait(400); await H.say('…'); await H.say('Dann bringe ich Pita. Zum Totenmahl bringt man Pita.');
       if (gHere(A)){ await A.wait(300); await A.g('Mit Spinat. Sag es ihr.'); await A.m('Mit Spinat, Hajra.'); await H.say('Mit Spinat. Natürlich mit Spinat. Woher weißt du das?'); await A.m('Ich weiß es nicht.'); } }},
-    {t:'Wo holt man hier Wasser?',once:'k5ha2',if:p==='k5_d1'||p==='k5_n1',go:async function(A){ await H.say('An der Pivara. Bistrik, an der Mauer, der Hahn. Im Krieg hat die halbe Stadt da angestanden. Mit Kanistern, mit Flaschen, mit Kinderwagen.'); await H.say('Heute stehen die Touristen da. Mit Flaschen. Und fotografieren das Wasser.'); }},
-    {t:'Wie geht es Mama?',once:'k5ha3',if:p!=='k5_pro',go:async function(A){ await H.say('Sie sitzt in ihrem Zimmer im Mantel. Ich habe ihr Tee gebracht. Sie hat Danke gesagt, auf Bosnisch, und dann hat sie geweint, auf Deutsch.'); }},
-    {t:'Das Holz im Garten …',once:'k5ha4',go:async function(A){ await H.say('Zwanzig Jahre staple ich Holz für Ružas Haus. Für niemanden.'); await H.say('Diese Woche brennt es. Endlich weiß das Holz, wofür.'); }},
+    {t:'Wo holt man hier Wasser?',topic:'Das Wasser',once:'k5ha2',if:p==='k5_d1'||p==='k5_n1',go:async function(A){ await H.say('An der Pivara. Bistrik, an der Mauer, der Hahn. Im Krieg hat die halbe Stadt da angestanden. Mit Kanistern, mit Flaschen, mit Kinderwagen.'); await H.say('Heute stehen die Touristen da. Mit Flaschen. Und fotografieren das Wasser.'); }},
+    {t:'Wie geht es Mama?',topic:'Mama',once:'k5ha3',if:p!=='k5_pro',go:async function(A){ await H.say('Sie sitzt in ihrem Zimmer im Mantel. Ich habe ihr Tee gebracht. Sie hat Danke gesagt, auf Bosnisch, und dann hat sie geweint, auf Deutsch.'); }},
+    {t:'Das Holz im Garten …',topic:'Das Holz',once:'k5ha4',go:async function(A){ await H.say('Zwanzig Jahre staple ich Holz für Ružas Haus. Für niemanden.'); await H.say('Diese Woche brennt es. Endlich weiß das Holz, wofür.'); }},
     {t:'Danke, Hajra.',bye:true,go:async function(A){ await H.say(A.cycle('k5haB',['Ništa, sine. Iss.','Geh. Und zieh eine Mütze auf.'])); }}
   ]; }); };
 
@@ -139,15 +139,15 @@ M.k5TalkJasna=async function(A){ var J=A.npc('jasna'), p=ph(A), r=A.room.id;
   if (p==='k5_sat' && M.k5SatJasna) return M.k5SatJasna(A);
   if (p==='k5_epi' && M.k5EpiJasna) return M.k5EpiJasna(A);
   if (r==='stanica5'){ return A.menuLoop(function(){ return [
-    {t:'Wie war die Fahrt?',once:'k5ja1',go:async function(A){ await J.say('Lang. Ich habe nicht geschlafen. Ich habe hinausgesehen.'); await J.say(C().kurve?'Bis zur Kurve habe ich damals zurückgesehen. Jetzt habe ich von der anderen Seite hingesehen. Es ist dieselbe Kurve.':'Zweiundneunzig habe ich bis zu einer Kurve zurückgesehen. Dann nicht mehr. Heute habe ich die Kurve gesucht. Es gibt sie noch.'); }},
-    {t:'Soll ich ein Taxi holen?',once:'k5ja2',go:async function(A){ await J.say('Ja. Und du sagst, wohin. Ich kann das heute nicht. Ich kann heute die Namen nicht sagen.'); }},
+    {t:'Wie war die Fahrt?',topic:'Die Fahrt',once:'k5ja1',go:async function(A){ await J.say('Lang. Ich habe nicht geschlafen. Ich habe hinausgesehen.'); await J.say(C().kurve?'Bis zur Kurve habe ich damals zurückgesehen. Jetzt habe ich von der anderen Seite hingesehen. Es ist dieselbe Kurve.':'Zweiundneunzig habe ich bis zu einer Kurve zurückgesehen. Dann nicht mehr. Heute habe ich die Kurve gesucht. Es gibt sie noch.'); }},
+    {t:'Soll ich ein Taxi holen?',topic:'Das Taxi',once:'k5ja2',go:async function(A){ await J.say('Ja. Und du sagst, wohin. Ich kann das heute nicht. Ich kann heute die Namen nicht sagen.'); }},
     {t:'Gleich.',bye:true,go:async function(A){ await J.say('Gleich. Hier ist alles gleich. Und nichts.'); }} ]; }); }
   if (r==='kuca5'){ return A.menuLoop(function(){ return [
-    {t:'Mama?',once:'k5ja3',go:async function(A){ await J.say('Achtzehn Jahre.'); await A.wait(400); await J.say('Jeden Monat. Das Dach. Ich habe nie gefragt, ob es dicht ist. Ich wollte nur, dass es dicht ist.'); }},
-    {t:'Papas Kanister stehen im Garten.',once:'k5ja4',if:!has(A,'b5_hand'),go:async function(A){ await J.say('Ich weiß. Hajra hat es gesagt. Ich gehe nicht hin. Noch nicht. Geh du.'); }},
+    {t:'Mama?',topic:'Mama',once:'k5ja3',go:async function(A){ await J.say('Achtzehn Jahre.'); await A.wait(400); await J.say('Jeden Monat. Das Dach. Ich habe nie gefragt, ob es dicht ist. Ich wollte nur, dass es dicht ist.'); }},
+    {t:'Papas Kanister stehen im Garten.',topic:'Die Kanister',once:'k5ja4',if:!has(A,'b5_hand'),go:async function(A){ await J.say('Ich weiß. Hajra hat es gesagt. Ich gehe nicht hin. Noch nicht. Geh du.'); }},
     {t:'Ich bin draußen.',bye:true,go:async function(A){ await J.say('Ja.'); }} ]; }); }
   if (r==='neboder5'||r==='haustor5'){ return A.menuLoop(function(){ return [
-    {t:'Willst du hinauf?',once:'k5ja5',go:async function(A){ await J.say('Bis in den siebten. Bis an die Tür. Hinein nicht.'); }},
+    {t:'Willst du hinauf?',topic:'Haus 7',once:'k5ja5',go:async function(A){ await J.say('Bis in den siebten. Bis an die Tür. Hinein nicht.'); }},
     {t:'Komm.',bye:true,go:async function(A){ await J.say('Ja.'); }} ]; }); }
   if (r==='stiege5') return J.say('Lass mich noch einen Augenblick hier stehen.');
   return J.say(A.cycle('k5jaX',['Später, Marko.','Ich bin hier.'])); };
@@ -248,16 +248,16 @@ async function dragicaSenada(A){ var D=A.npc('dragica');
   A.note('b5_senada'); if (gHere(A)){ await A.wait(300); await A.g('Senada Hodžić. Sie will, dass man sie so ruft. Nicht „die mit dem Kinderwagen“.'); } A.save(); }
 M.k5TalkDragica=async function(A){ var D=A.npc('dragica'), p=ph(A);
   await A.menuLoop(function(){ return [
-    {t:'Eine Senada aus diesem Haus …',if:has(A,'b5_kovaci')&&!has(A,'b5_senada'),go:async function(A){ await dragicaSenada(A); }},
-    {t:'Wie geht es Ihnen, Dragica?',once:'k5dr1',go:async function(A){ await D.say('Wie soll es gehen. Das Knie, die Treppe, der Aufzug. Und keiner mehr, der mir Brot mitbringt, seit die Begićs im Neunten Enkel haben.'); }},
-    {t:'Kommen Sie am Freitag?',once:'k5dr2',if:p==='k5_d1'||p==='k5_pro',go:async function(A){ await D.say('Zum Begräbnis? Von der Unbekannten aus Mostar? Jasna hat es erzählt. Šehić fährt mich. Er fährt wie ein Hausrat. Langsam und mit Protokoll.'); await D.say('Ich kenne sie nicht. Aber zu Begräbnissen gehe ich. Da merkt man, dass man noch geht.'); }},
-    {t:'Erinnern Sie sich an Papa?',once:'k5dr3',go:async function(A){ await D.say('Zoran? Er hat mir das Radio repariert, mit einem Kugelschreiber. Und ausgerechnet, wie viele Stufen ich am Tag gehe. Dreihundertzwanzig.'); await A.wait(300); await D.say('Am neunzehnten April bin ich nicht zur Pivara gegangen. Das Knie. Seitdem danke ich dem Knie.'); }},
+    {t:'Eine Senada aus diesem Haus …',topic:'Der Kinderwagen',if:has(A,'b5_kovaci')&&!has(A,'b5_senada'),go:async function(A){ await dragicaSenada(A); }},
+    {t:'Wie geht es Ihnen, Dragica?',topic:'Dragica',once:'k5dr1',go:async function(A){ await D.say('Wie soll es gehen. Das Knie, die Treppe, der Aufzug. Und keiner mehr, der mir Brot mitbringt, seit die Begićs im Neunten Enkel haben.'); }},
+    {t:'Kommen Sie am Freitag?',topic:'Das Begräbnis',once:'k5dr2',if:p==='k5_d1'||p==='k5_pro',go:async function(A){ await D.say('Zum Begräbnis? Von der Unbekannten aus Mostar? Jasna hat es erzählt. Šehić fährt mich. Er fährt wie ein Hausrat. Langsam und mit Protokoll.'); await D.say('Ich kenne sie nicht. Aber zu Begräbnissen gehe ich. Da merkt man, dass man noch geht.'); }},
+    {t:'Erinnern Sie sich an Papa?',topic:'Papa',once:'k5dr3',go:async function(A){ await D.say('Zoran? Er hat mir das Radio repariert, mit einem Kugelschreiber. Und ausgerechnet, wie viele Stufen ich am Tag gehe. Dreihundertzwanzig.'); await A.wait(300); await D.say('Am neunzehnten April bin ich nicht zur Pivara gegangen. Das Knie. Seitdem danke ich dem Knie.'); }},
     {t:'Auf Wiedersehen.',bye:true,go:async function(A){ await D.say('Geh, geh. Und komm wieder. Mit Mütze.'); }}
   ]; }); };
 M.k5TalkSehic=async function(A){ var S=A.npc('sehic');
   await A.menuLoop(function(){ return [
-    {t:'Wie lange sind Sie schon Hausrat?',once:'k5se2',go:async function(A){ await S.say('Seit 1979. Durch drei Staaten, einen Krieg und vier Hausmeister. Das Hausbuch hat alles überstanden. Das Haus fast.'); }},
-    {t:'Haben Sie die Hodžićs gekannt?',once:'k5se3',if:has(A,'b5_senada'),go:async function(A){ await S.say('Fünfter Stock. Senad hat jeden Monat pünktlich bezahlt. Seine Tochter hat die Treppe gefegt, als Kind, für ein Bonbon. Ich habe es aufgeschrieben.'); }},
+    {t:'Wie lange sind Sie schon Hausrat?',topic:'Herr Šehić',once:'k5se2',go:async function(A){ await S.say('Seit 1979. Durch drei Staaten, einen Krieg und vier Hausmeister. Das Hausbuch hat alles überstanden. Das Haus fast.'); }},
+    {t:'Haben Sie die Hodžićs gekannt?',topic:'Die Hodžićs',once:'k5se3',if:has(A,'b5_senada'),go:async function(A){ await S.say('Fünfter Stock. Senad hat jeden Monat pünktlich bezahlt. Seine Tochter hat die Treppe gefegt, als Kind, für ein Bonbon. Ich habe es aufgeschrieben.'); }},
     {t:'Danke, Herr Šehić.',bye:true,go:async function(A){ await S.say('Molim. Ich schreibe es auf.'); }}
   ]; }); };
 // Siebter Stock: Mama an der alten Tür. „Pazi na njega.“

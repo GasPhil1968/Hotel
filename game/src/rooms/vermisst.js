@@ -101,12 +101,12 @@ M.k3MotherCall=async function(A){ var G=A.G; if (F(G,'k3.e.mother')) return A.m(
 async function talkKolar(A){ var K=A.npc('kolar'), G=A.G;
   if (F(G,'k3.e.mother')) return K.say(A.cycle('kvBye',['Wir rufen an. Versprochen ist das falsche Wort. Wir rufen an.','Gute Reise, Herr Vuković. Und grüßen Sie Ihre Mutter. Sie kennt mich nicht. Grüßen Sie sie trotzdem.']));
   await A.menuLoop(function(){ return [
-    {t:'Der Antrag. Für Skela.',if:!A.flag('k3.e.report'),go:function(A){ return report(A); }},
-    {t:'Das Protokoll.',if:A.flag('k3.e.report')&&!A.flag('k3.e.form'),go:async function(A){ await form(A); if (A.flag('k3.e.form')) return 'bye'; }},
-    {t:'Wegen der Probe. Für meinen Vater.',if:A.hasNote('e3_kolar')&&!A.flag('k3.e.sample'),go:async function(A){ if (A.flag('k3.e.sampleDone')){ await K.say('Doch?'); await A.wait(500); await A.m('Doch.'); await giveSample(A,K); return; } await K.say('Wollen Sie eine Probe abgeben?'); await sample(A,K); }},
-    {t:'Entschuldigen Sie. Ich muss telefonieren.',if:A.hasNote('e3_mothersample')&&!A.flag('k3.e.mother'),go:async function(A){ await M.k3MotherCall(A); return 'bye'; }},
-    {t:'Wie viele sind es noch?',once:'kv1',go:async function(A){ await K.say('In diesem Land? Ein paar Tausend.'); await A.wait(500); await K.say('In diesem Büro? Jeder, der durch diese Tür kommt, bringt einen mit.'); }},
-    {t:'Wie lange machen Sie das schon?',once:'kv2',go:async function(A){ await K.say('Seit zweitausendvier. Vorher war ich Lehrerin. Mathematik.'); await A.wait(500); await K.say('Ich zähle immer noch. Nur anders.'); }},
+    {t:'Der Antrag. Für Skela.',topic:'Der Antrag',if:!A.flag('k3.e.report'),go:function(A){ return report(A); }},
+    {t:'Das Protokoll.',topic:'Das Protokoll',if:A.flag('k3.e.report')&&!A.flag('k3.e.form'),go:async function(A){ await form(A); if (A.flag('k3.e.form')) return 'bye'; }},
+    {t:'Wegen der Probe. Für meinen Vater.',topic:'Der Vater',if:A.hasNote('e3_kolar')&&!A.flag('k3.e.sample'),go:async function(A){ if (A.flag('k3.e.sampleDone')){ await K.say('Doch?'); await A.wait(500); await A.m('Doch.'); await giveSample(A,K); return; } await K.say('Wollen Sie eine Probe abgeben?'); await sample(A,K); }},
+    {t:'Entschuldigen Sie. Ich muss telefonieren.',topic:'Der Vater',if:A.hasNote('e3_mothersample')&&!A.flag('k3.e.mother'),go:async function(A){ await M.k3MotherCall(A); return 'bye'; }},
+    {t:'Wie viele sind es noch?',topic:'Die Vermissten',once:'kv1',go:async function(A){ await K.say('In diesem Land? Ein paar Tausend.'); await A.wait(500); await K.say('In diesem Büro? Jeder, der durch diese Tür kommt, bringt einen mit.'); }},
+    {t:'Wie lange machen Sie das schon?',topic:'Frau Kolar',once:'kv2',go:async function(A){ await K.say('Seit zweitausendvier. Vorher war ich Lehrerin. Mathematik.'); await A.wait(500); await K.say('Ich zähle immer noch. Nur anders.'); }},
     A.askOpt({
       e3_father:'Sie haben ihn nie gesucht. Das sagen viele, die hier sitzen. Es gibt hier keinen, der das nicht irgendwann sagt.',
       e3_avoid:'Ich bin keine Psychologin, Herr Vuković. Ich zähle. Aber ich höre zu.',

@@ -63,17 +63,17 @@ M.k5TalkHamdija=async function(A){ var H=A.npc('hamdija'), p=ph(A);
   if (!F(A,'k5.b.met')) return A.m('Da ist keiner.');
   if (F(A,'k5.b.away')) return A.m('Er ist weg. Ich muss mich neu anstellen.');
   await A.menuLoop(function(){ return [
-    {t:'Welches Jahr ist es?',once:'k5hd1',if:!F(A,'k5.b.ready'),go:async function(A){ await H.say('Šta pričaš? April je.'); await A.m('„Was reden Sie da? Es ist April.“'); }},
-    {t:'Was ist in dem Kasten?',once:'k5hd2',if:!F(A,'k5.b.trust'),go:async function(A){ await H.say('Ne diraj kutiju!'); await A.m('„Fass den Kasten nicht an!“'); await A.wait(300); await H.say('To nije za tebe. To je za porodice.'); await A.m('„Das ist nicht für dich. Das ist für die Familien.“'); }},
-    {t:'Sie sind tot.',once:'k5hd3',if:!F(A,'k5.b.ready'),go:async function(A){ await H.say('Šta pričaš!'); await A.m('„Was reden Sie da!“'); await flicker(A); return 'bye'; }},
-    {t:'Ich bin der Junge. Mit den zwei Kanistern.',once:'k5hd4',if:p==='k5_d2'&&!F(A,'k5.b.trust'),go:async function(A){ await H.say('Mali ima trinaest, četrnaest godina. Ti si čovjek.'); await A.m('„Der Kleine ist dreizehn, vierzehn. Du bist ein Mann.“');
+    {t:'Welches Jahr ist es?',topic:'Das Jahr',once:'k5hd1',if:!F(A,'k5.b.ready'),go:async function(A){ await H.say('Šta pričaš? April je.'); await A.m('„Was reden Sie da? Es ist April.“'); }},
+    {t:'Was ist in dem Kasten?',topic:'Der Kasten',once:'k5hd2',if:!F(A,'k5.b.trust'),go:async function(A){ await H.say('Ne diraj kutiju!'); await A.m('„Fass den Kasten nicht an!“'); await A.wait(300); await H.say('To nije za tebe. To je za porodice.'); await A.m('„Das ist nicht für dich. Das ist für die Familien.“'); }},
+    {t:'Sie sind tot.',topic:'Die Toten',once:'k5hd3',if:!F(A,'k5.b.ready'),go:async function(A){ await H.say('Šta pričaš!'); await A.m('„Was reden Sie da!“'); await flicker(A); return 'bye'; }},
+    {t:'Ich bin der Junge. Mit den zwei Kanistern.',topic:'Der Junge',once:'k5hd4',if:p==='k5_d2'&&!F(A,'k5.b.trust'),go:async function(A){ await H.say('Mali ima trinaest, četrnaest godina. Ti si čovjek.'); await A.m('„Der Kleine ist dreizehn, vierzehn. Du bist ein Mann.“');
       // Analyse K5-B08 (P18): wer nachts schon gespürt hat, braucht einen Wink, dass der Tag mehr zeigt
       if (gHere(A) && !(F(A,'k5.b.t1')&&F(A,'k5.b.t2')&&F(A,'k5.b.t3'))){ await A.wait(400); await A.g('Er glaubt dir nicht. Der Tag weiß es. Am Hahn, in der Mitte, an der Brücke.'); } }},
-    {t:'Sie haben mir danach beide Kanister gefüllt. Keiner hat etwas gesagt.',if:p==='k5_d2'&&has(A,'b5_wer')&&!F(A,'k5.b.say1'),go:async function(A){ A.setFlag('k5.b.say1');
+    {t:'Sie haben mir danach beide Kanister gefüllt. Keiner hat etwas gesagt.',topic:'Der Junge',if:p==='k5_d2'&&has(A,'b5_wer')&&!F(A,'k5.b.say1'),go:async function(A){ A.setFlag('k5.b.say1');
       await A.narrate('Hamdija hält inne. Das Wasser läuft über den Rand eines Kanisters, den es nicht gibt.'); if (!F(A,'k5.b.say2')){ await H.say('To je vidio svako ko je stajao u redu.'); await A.m('„Das hat jeder gesehen, der in der Reihe stand.“'); } else await trust(A); }},
-    {t:'Den Rechenschieber haben Sie ihm in die Tasche gesteckt.',if:p==='k5_d2'&&has(A,'b5_drei')&&has(A,'b5_kasten')&&!F(A,'k5.b.say2'),go:async function(A){ A.setFlag('k5.b.say2');
+    {t:'Den Rechenschieber haben Sie ihm in die Tasche gesteckt.',topic:'Der Rechenschieber',if:p==='k5_d2'&&has(A,'b5_drei')&&has(A,'b5_kasten')&&!F(A,'k5.b.say2'),go:async function(A){ A.setFlag('k5.b.say2');
       if (!F(A,'k5.b.say1')){ await H.say('To može reći svako ko je kopao.'); await A.m('„Das kann jeder sagen, der beim Graben dabei war.“'); } else await trust(A); }},
-    {t:'Sie sind gefunden. Alle sieben.',if:F(A,'k5.b.listKolar')&&!F(A,'k5.b.ready'),go:async function(A){ await found(A); return 'bye'; }},
+    {t:'Sie sind gefunden. Alle sieben.',topic:'Die Toten',if:F(A,'k5.b.listKolar')&&!F(A,'k5.b.ready'),go:async function(A){ await found(A); return 'bye'; }},
     {t:'Ich warte.',bye:true,go:async function(A){ await H.say(A.cycle('k5hdB',['Čekaj. Svi čekaju.','Hinten. Jedan po jedan.'])); }}
   ]; }); };
 async function flicker(A){ var H=A.npc('hamdija'); if (H.actor) H.agitate(1600); A.sfx('static'); await A.wait(700); A.despawn('hamdija'); A.setFlag('k5.b.away');
@@ -177,12 +177,12 @@ M.k5TalkSenada=async function(A){ var S=A.npc('senadaH');
   if (!A.isFound('senadaH')) return A.m('Da ist keiner.');
   if (F(A,'k5.sen.named')) return S.say(A.cycle('k5snN',['Sad mogu na red.','Hvala ti, sine.']));
   await A.menuLoop(function(){ return [
-    {t:'Wie heißen Sie?',once:'k5sn1',go:async function(A){ await S.say('Kad dođem na red, reći ću.'); await A.m('„Wenn ich dran bin, sage ich es.“'); }},
-    {t:'Frau … mit dem Kinderwagen?',once:'k5sn2',go:async function(A){ await A.narrate('Sie sieht nicht auf.'); await S.say('Ja nisam „ona s kolicima“.'); await A.m('„Ich bin nicht ‚die mit dem Kinderwagen‘.“'); if (gHere(A)){ await A.wait(300); await A.g('So haben sie sie genannt. Die Leute in der Schlange. Das will sie nicht mehr hören.'); } }},
-    {t:'Waren Sie am neunzehnten April hier?',once:'k5sn3',go:async function(A){ await S.say('Svaki dan sam ovdje. Svaki dan je devetnaesti.'); await A.m('„Ich bin jeden Tag hier. Jeden Tag ist der neunzehnte.“'); }},
-    {t:'Amra?',once:'k5sn4',if:has(A,'b5_amra'),go:async function(A){ await A.narrate('Ihre Hände schließen sich um den Griff. Sie schiebt nicht mehr.'); await S.say('Amra spava. Nemoj je buditi.'); await A.m('„Amra schläft. Weck sie nicht.“'); if (gHere(A)){ await A.wait(300); await A.g('Das ist das Kind. Nicht sie. Sie will ihren eigenen Namen hören.'); } }},
-    {t:'Senada?',once:'k5sn5',if:has(A,'b5_kovaci')&&!has(A,'b5_senada'),go:async function(A){ await A.narrate('Sie hebt den Kopf, halb. Dann senkt sie ihn wieder.'); await S.say('Senada … koja? Ima nas puno.'); await A.m('„Senada … welche? Wir sind viele.“'); if (gHere(A)){ await A.wait(300); await A.g('Fast. Ganz. Sie will ihn ganz hören.'); } }},
-    {t:'Senada Hodžić.',if:has(A,'b5_senada'),go:async function(A){ await named(A); return 'bye'; }},
+    {t:'Wie heißen Sie?',topic:'Ihr Name',once:'k5sn1',go:async function(A){ await S.say('Kad dođem na red, reći ću.'); await A.m('„Wenn ich dran bin, sage ich es.“'); }},
+    {t:'Frau … mit dem Kinderwagen?',topic:'Der Kinderwagen',once:'k5sn2',go:async function(A){ await A.narrate('Sie sieht nicht auf.'); await S.say('Ja nisam „ona s kolicima“.'); await A.m('„Ich bin nicht ‚die mit dem Kinderwagen‘.“'); if (gHere(A)){ await A.wait(300); await A.g('So haben sie sie genannt. Die Leute in der Schlange. Das will sie nicht mehr hören.'); } }},
+    {t:'Waren Sie am neunzehnten April hier?',topic:'Der 19. April',once:'k5sn3',go:async function(A){ await S.say('Svaki dan sam ovdje. Svaki dan je devetnaesti.'); await A.m('„Ich bin jeden Tag hier. Jeden Tag ist der neunzehnte.“'); }},
+    {t:'Amra?',topic:'Amra',once:'k5sn4',if:has(A,'b5_amra'),go:async function(A){ await A.narrate('Ihre Hände schließen sich um den Griff. Sie schiebt nicht mehr.'); await S.say('Amra spava. Nemoj je buditi.'); await A.m('„Amra schläft. Weck sie nicht.“'); if (gHere(A)){ await A.wait(300); await A.g('Das ist das Kind. Nicht sie. Sie will ihren eigenen Namen hören.'); } }},
+    {t:'Senada?',topic:'Ihr Name',once:'k5sn5',if:has(A,'b5_kovaci')&&!has(A,'b5_senada'),go:async function(A){ await A.narrate('Sie hebt den Kopf, halb. Dann senkt sie ihn wieder.'); await S.say('Senada … koja? Ima nas puno.'); await A.m('„Senada … welche? Wir sind viele.“'); if (gHere(A)){ await A.wait(300); await A.g('Fast. Ganz. Sie will ihn ganz hören.'); } }},
+    {t:'Senada Hodžić.',topic:'Ihr Name',if:has(A,'b5_senada'),go:async function(A){ await named(A); return 'bye'; }},
     {t:'Ich warte.',bye:true,go:async function(A){ await S.say(A.cycle('k5snB',['Čekaj. Svi čekaju.','Iza mene je red.'])); }}
   ]; }); };
 async function named(A){ var S=A.npc('senadaH');
@@ -276,12 +276,12 @@ async function instScene(A){ var K=A.npc('kolar'), c=C(), G=A.G;
 M.k5JasnaInst=async function(A){ var J=A.npc('jasna'); return J.say(A.cycle('k5jI',['Er hat auf alles seinen Namen geschrieben.','Zdravo, Zorane. Zwanzig Jahre wollte ich das sagen. Es hat zwei Wörter.'])); };
 M.k5TalkKolar=async function(A){ var K=A.npc('kolar'), p=ph(A);
   await A.menuLoop(function(){ return [
-    {t:'Ich habe eine Liste.',if:inv(A,'liste'),go:async function(A){ await M.k5GiveListe(A); return 'bye'; }},
-    {t:'Nummer fünf heißt Senada Hodžić.',if:has(A,'b5_senada')&&F(A,'k5.b.listKolar')&&!F(A,'k5.sen.kolar'),go:async function(A){ A.setFlag('k5.sen.kolar');
+    {t:'Ich habe eine Liste.',topic:'Die Liste',if:inv(A,'liste'),go:async function(A){ await M.k5GiveListe(A); return 'bye'; }},
+    {t:'Nummer fünf heißt Senada Hodžić.',topic:'Die Liste',if:has(A,'b5_senada')&&F(A,'k5.b.listKolar')&&!F(A,'k5.sen.kolar'),go:async function(A){ A.setFlag('k5.sen.kolar');
       await K.say('Hodžić.'); await A.narrate('Frau Kolar blättert in einem Ordner. Sie blättert lange.'); await K.say('Ein Bruder. Mirza Hodžić. Probe von zweitausendvier. Er hat jedes Jahr angerufen.'); await K.say('Dann rufe ich ihn heute an. Bevor er wieder anruft.'); A.save(); }},
-    {t:'Die Flaschen …',once:'k5ko3',if:F(A,'k5.d2.bottles'),go:async function(A){ await K.say('DELIĆ. Ich habe den Namen damals in alle Listen gegeben. Im April dreiundneunzig hat in Bistrik keiner eine Delić vermisst. Die Delićs hatten ihre Tochter ja noch.'); await A.wait(300); await K.say('Bis zum Winter.'); }},
-    {t:'Die drei ohne Namen …',once:'k5ko1',if:has(A,'b5_drei')&&!F(A,'k5.b.listKolar'),go:async function(A){ await K.say('Drei Nummern. Zwei Männer, eine junge Frau. Wir haben Proben von elf Familien, die noch suchen. Ohne Beschreibung ist das ein Raten mit Röhrchen.'); }},
-    {t:'Kommen Sie heute um zwei?',once:'k5ko2',if:p==='k5_d2',go:async function(A){ await K.say('Nach Bare? Ja. Ich komme zu allen, die ich gefunden habe. Die meisten Familien wundern sich. Frau Delić nicht.'); }},
+    {t:'Die Flaschen …',topic:'Die Flaschen',once:'k5ko3',if:F(A,'k5.d2.bottles'),go:async function(A){ await K.say('DELIĆ. Ich habe den Namen damals in alle Listen gegeben. Im April dreiundneunzig hat in Bistrik keiner eine Delić vermisst. Die Delićs hatten ihre Tochter ja noch.'); await A.wait(300); await K.say('Bis zum Winter.'); }},
+    {t:'Die drei ohne Namen …',topic:'Die Liste',once:'k5ko1',if:has(A,'b5_drei')&&!F(A,'k5.b.listKolar'),go:async function(A){ await K.say('Drei Nummern. Zwei Männer, eine junge Frau. Wir haben Proben von elf Familien, die noch suchen. Ohne Beschreibung ist das ein Raten mit Röhrchen.'); }},
+    {t:'Kommen Sie heute um zwei?',topic:'Das Begräbnis',once:'k5ko2',if:p==='k5_d2',go:async function(A){ await K.say('Nach Bare? Ja. Ich komme zu allen, die ich gefunden habe. Die meisten Familien wundern sich. Frau Delić nicht.'); }},
     {t:'Danke, Frau Kolar.',bye:true,go:async function(A){ await K.say(A.cycle('k5koB',['Molim. Gehen Sie vorsichtig. Draußen ist Glatteis, und hier drinnen ist Papier.','Molim.'])); }}
   ]; }); };
 M.k5GiveListe=async function(A){ var K=A.npc('kolar');
@@ -299,12 +299,12 @@ M.k5KazanEnter=async function(A,from){ var N=A.npc('nedzad'); if (A.isMala()) re
   if ((p==='k5_d1'||p==='k5_d2') && A.first('k5kz1')){ await N.say('Sie schon wieder. Was brechen Sie diesmal auf?'); await A.m('Nichts. Diesmal nicht.'); await N.say('Das sagen alle. Dann fehlt ein Stemmeisen.'); } };
 M.k5TalkNedzad=async function(A){ var N=A.npc('nedzad'), p=ph(A);
   await A.menuLoop(function(){ return [
-    {t:'Nadas Tafel …',if:!has(A,'s5_frist'),go:async function(A){ await N.say('Gospođa Delić. Messing, zweiunddreißig mal zwölf. Für einen Pfosten. Den Text hat sie offengelassen.');
+    {t:'Nadas Tafel …',topic:'Die Tafel',if:!has(A,'s5_frist'),go:async function(A){ await N.say('Gospođa Delić. Messing, zweiunddreißig mal zwölf. Für einen Pfosten. Den Text hat sie offengelassen.');
       await N.say('Ich graviere, was man mir sagt. Nicht, was man meint.'); await N.say('Bis Freitag, zwölf Uhr. Um zwei ist das Begräbnis. Messing braucht Zeit, und Polieren braucht mehr.');
       if (!has(A,'s5_tafel')) A.note('s5_tafel'); A.note('s5_frist'); A.save(); await dayCheck(A); }},
-    {t:'Das Stemmeisen …',once:'k5nz2',go:async function(A){ await N.say('Behalten Sie es. Ich habe ein neues. Das alte war besser. Das sage ich jedem, der etwas behält.'); }},
-    {t:'Wir haben den Text.',if:p==='k5_d2'&&F(A,'k5.s.agreed')&&!F(A,'k5.s.engraved'),go:async function(A){ await engrave(A); return 'bye'; }},
-    {t:'Den Text haben wir noch nicht.',once:'k5nz3',if:p==='k5_d2'&&!F(A,'k5.s.agreed'),go:async function(A){ await N.say('Dann habe ich noch kein Messing, sondern ein Blech. Bis zwölf, Herr Vuković. Ich zähle nicht laut, aber ich zähle.'); }},
+    {t:'Das Stemmeisen …',topic:'Das Stemmeisen',once:'k5nz2',go:async function(A){ await N.say('Behalten Sie es. Ich habe ein neues. Das alte war besser. Das sage ich jedem, der etwas behält.'); }},
+    {t:'Wir haben den Text.',topic:'Die Tafel',if:p==='k5_d2'&&F(A,'k5.s.agreed')&&!F(A,'k5.s.engraved'),go:async function(A){ await engrave(A); return 'bye'; }},
+    {t:'Den Text haben wir noch nicht.',topic:'Die Tafel',once:'k5nz3',if:p==='k5_d2'&&!F(A,'k5.s.agreed'),go:async function(A){ await N.say('Dann habe ich noch kein Messing, sondern ein Blech. Bis zwölf, Herr Vuković. Ich zähle nicht laut, aber ich zähle.'); }},
     {t:'Bis später, Nedžad.',bye:true,go:async function(A){ await N.say(A.cycle('k5nzB',['Doviđenja. Fassen Sie nichts an.','Ja, ja.'])); }}
   ]; }); };
 M.k5Engrave=async function(A){ var p=ph(A);
@@ -338,20 +338,20 @@ M.k5CarsijaStop=async function(A){ if (ph(A)==='k5_sat' && M.k5SatCarsijaStop) r
 M.k5TalkRade=async function(A){ var R=A.npc('rade'), p=ph(A);
   if (p==='k5_sat' && M.k5SatRade) return M.k5SatRade(A);
   await A.menuLoop(function(){ return [
-    {t:'Haben Sie noch die alten Hefte?',once:'k5ra1',go:async function(A){ await R.say('Alle. Seit 1979. Im Keller vom Depot, in Kartons, nach Jahren. Keiner will sie. Ich schon.');
+    {t:'Haben Sie noch die alten Hefte?',topic:'Die Hefte',once:'k5ra1',go:async function(A){ await R.say('Alle. Seit 1979. Im Keller vom Depot, in Kartons, nach Jahren. Keiner will sie. Ich schon.');
       await A.narrate('Rade bückt sich unter den Tisch und holt ein Heft mit braunem Umschlag hervor. 1993. Er blättert, ohne zu suchen.');
       await R.say('Devetnaesti april. Nema tramvaja, nema struje.'); await A.m('„Neunzehnter April. Keine Bahnen, kein Strom.“'); await A.wait(400);
       await R.say('An dem Tag habe ich Leute gezählt. Die zur Pivara gingen, mit Kanistern. Hundertzwölf hin. Hundertfünf zurück.'); A.setFlag('k5.d1.radeHeft');
       if (gHere(A)){ await A.wait(500); await A.g('Hundertfünf. Ich war bei denen, die zurückkamen.'); } }},
-    {t:'Gab es im Krieg Fahrscheine?',once:'k5ra3',if:has(A,'f5_dose'),go:async function(A){ await R.say('Bahnen gab es keine. Fahrscheine schon. Am Kiosk beim Depot, im Herbst dreiundneunzig. Für später, hat die Frau gesagt.'); await R.say('Die Leute haben sie gekauft wie Lose. Für die erste Drei nach dem Krieg.'); if (gHere(A)){ await A.wait(300); await A.g('Zwei. Ich habe zwei gekauft.'); } }},
-    {t:'Zählen Sie noch?',once:'k5ra2',go:async function(A){ await R.say('Bahnen. Leute. Was ich sehe. Einmal habe ich etwas gezählt, das ich nicht gesehen habe. Das war im Dezember. Seitdem zähle ich genauer.'); }},
+    {t:'Gab es im Krieg Fahrscheine?',topic:'Die Fahrscheine',once:'k5ra3',if:has(A,'f5_dose'),go:async function(A){ await R.say('Bahnen gab es keine. Fahrscheine schon. Am Kiosk beim Depot, im Herbst dreiundneunzig. Für später, hat die Frau gesagt.'); await R.say('Die Leute haben sie gekauft wie Lose. Für die erste Drei nach dem Krieg.'); if (gHere(A)){ await A.wait(300); await A.g('Zwei. Ich habe zwei gekauft.'); } }},
+    {t:'Zählen Sie noch?',topic:'Rade',once:'k5ra2',go:async function(A){ await R.say('Bahnen. Leute. Was ich sehe. Einmal habe ich etwas gezählt, das ich nicht gesehen habe. Das war im Dezember. Seitdem zähle ich genauer.'); }},
     {t:'Auf Wiedersehen.',bye:true,go:async function(A){ await R.say(A.cycle('k5raB',['Doviđenja. Die nächste kommt in neun Minuten.','Ja.'])); }}
   ]; }); };
 M.k5TalkDamir=async function(A){ var D=A.npc('damir');
   await A.menuLoop(function(){ return [
-    {t:A.G.phase==='k5_d2'?'Heute ist ein Begräbnis. Auf Bare. Um zwei.':'Morgen ist ein Begräbnis. Auf Bare. Um zwei.',once:'k5dm1',go:async function(A){ await D.say('Wessen?'); await A.m('Lana Delić. Sie hat Straßenbahnen gezeichnet. Immer die Drei.'); await A.wait(500);
+    {t:A.G.phase==='k5_d2'?'Heute ist ein Begräbnis. Auf Bare. Um zwei.':'Morgen ist ein Begräbnis. Auf Bare. Um zwei.',topic:'Das Begräbnis',once:'k5dm1',go:async function(A){ await D.say('Wessen?'); await A.m('Lana Delić. Sie hat Straßenbahnen gezeichnet. Immer die Drei.'); await A.wait(500);
       await D.say('Um zwei habe ich Pause. Ich komme in Uniform. Meine Mutter sagt, die Toten mögen Uniformen. Sie sehen dann, dass man von der Arbeit kommt.'); A.setFlag('k5.d2.damir'); }},
-    {t:'Fahren Sie samstags die Drei?',once:'k5dm2',go:async function(A){ await D.say('Meistens. Samstags fahren die Alten in die Stadt, mit Taschen, und die Jungen aus der Stadt, mit Kopfschmerzen.'); }},
+    {t:'Fahren Sie samstags die Drei?',topic:'Die Straßenbahn',once:'k5dm2',go:async function(A){ await D.say('Meistens. Samstags fahren die Alten in die Stadt, mit Taschen, und die Jungen aus der Stadt, mit Kopfschmerzen.'); }},
     {t:'Bis bald, Damir.',bye:true,go:async function(A){ await D.say('Doviđenja. Und halten Sie sich fest. Immer festhalten.'); }}
   ]; }); };
 
