@@ -58,7 +58,7 @@ async function runOne(spec, opt = {}) {
     start: spec.startCh === 1 ? 'Neues Spiel über das Titelmenü (Kapitel 1: Split, Platz 1), leerer localStorage' : 'Neues Spiel über das Titelmenü (' + CH_TITLE[spec.startCh] + ', Platz 1), leerer localStorage, Vorgaben für frühere Kapitel',
     chapters: [], events: [], perturb: [], saveload: [], result: null, reason: null };
   const env = (ch) => { const v = spec.variant || {}; const e = {};
-    if (spec.cat !== 'B' && spec.cat !== 'E') { if (ch <= 2 && v.nb === 'think') e.MALA_NB = 'think'; if (ch === 2 && v.order2 === 'alt') e.MALA_ORDER = 'alt'; if (ch === 3) { e.QA_CONSENT = v.consent; e.QA_SAMPLE = v.sample; } if (ch === 4) { e.QA_KONSULAT_EARLY = v.konsEarly; e.QA_C2 = v.c2; } }
+    if (spec.cat !== 'B' && spec.cat !== 'E') { if (ch === 2 && v.order2 === 'alt') e.MALA_ORDER = 'alt'; if (ch === 3) { e.QA_CONSENT = v.consent; e.QA_SAMPLE = v.sample; } if (ch === 4) { e.QA_KONSULAT_EARLY = v.konsEarly; e.QA_C2 = v.c2; } }
     else if (ch === 3) { e.QA_CONSENT = v.consent; }
     return e; };
   let I = await S.open({}); await I.ev(() => { window.__QA_CHAINED = true; });

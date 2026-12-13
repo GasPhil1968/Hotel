@@ -18,8 +18,9 @@ function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }                    // Mala allein: Marko ist woanders
 function seppName(S,G){ if (N(G,'s4_name')) return 'Giuseppe'; if (N(G,'s4_peppino')) return 'Peppino'; return '???'; }
 // eine Frage mit dem Notizbuch (K4: die gültigen Antworten stehen in also)
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
-  var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
+// design/SYSTEME.md: wie überall eine Antworttabelle – jede Notiz mit Antwort steht im Gespräch als Frage da (also: sonst ausgeblendete Notizen)
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',table:table,also:also,askTitle:title,silent:true,noGray:true,ask:async function(A,id){
+  var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 
 // ---------------------------------------------------------------- Mala findet Sepp
 async function seppFind(A){ var G=A.G, Sp=A.npc('sepp'); if (A.isFound('sepp')||!seppHere(G)) return;

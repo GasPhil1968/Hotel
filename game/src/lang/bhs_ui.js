@@ -5,7 +5,7 @@ M.trAdd('bhs', {
   // Verben und Knöpfe
   'Schau an':'Pogledaj', 'Nimm':'Uzmi', 'Benutze':'Upotrijebi', 'Öffne':'Otvori', 'Schiebe':'Pomakni', 'Rede mit':'Razgovaraj s', 'Lies':'Pročitaj',
   'Hingehen':'Idi tamo', 'Gib':'Daj', 'Sprich mit':'Razgovaraj s', 'Spüre':'Osjeti', 'Lausche':'Osluhni', 'Hindurchgehen':'Prođi kroz', 'Hinüberbringen':'Prevedi', 'Zeichne':'Crtaj',
-  'Notizen':'Bilješke', 'Zeigen':'Pokaži', 'Menü':'Izbornik', 'Nachdenken':'Razmisli', '(Tippen zum Schließen)':'(Dodirni za zatvaranje)',
+  'Notizen':'Bilješke', 'Zeigen':'Pokaži', 'Umsehen':'Pogled', 'Menü':'Izbornik', 'Nachdenken':'Razmisli', '(Tippen zum Schließen)':'(Dodirni za zatvaranje)',
   'Schimmer':'Odsjaj', 'Mala':'Mala', 'Marko':'Marko',
   // Überlagerungen
   'Nachhall':'Odjek', 'Übersetzung':'Prijevod', 'Tippe auf eine Zeile, um eine andere Fassung zu wählen.':'Dodirni redak da odabereš drugu inačicu.',
@@ -20,6 +20,7 @@ M.trAdd('bhs', {
   'Offen':'Otvoreno', 'Erledigt':'Riješeno', 'Gehört':'Čuo sam', 'Erledigt. Antippen zum Nachlesen.':'Riješeno. Dodirni da pročitaš.', 'Was ich gehört habe. Antippen zum Nachlesen.':'Što sam čuo. Dodirni da pročitaš.',
   '(Erledigtes und Gehörtes nachlesen …)':'(Pročitaj riješeno i čuto …)', 'Was lese ich nach?':'Što da pročitam?', '(Zurück.)':'(Natrag.)', '(Ältere Notizen …)':'(Starije bilješke …)',
   'Oben im Notizbuch liegen, sobald etwas darin steht, „Erledigt“ und „Gehört“: zum Nachlesen, und im Gespräch auch zum Fragen.':'Gore u bilježnici, čim u njima nešto ima, stoje „Riješeno“ i „Čuo sam“: za čitanje, a u razgovoru i za pitanja.',
+  'Oben im Notizbuch liegen, sobald etwas darin steht, „Erledigt“ und „Gehört“: zum Nachlesen.':'Gore u bilježnici, čim u njima nešto ima, stoje „Riješeno“ i „Čuo sam“: za čitanje.',
   'Das hängt nicht zusammen.':'To nije povezano.', 'Da fehlt noch etwas.':'Tu još nešto nedostaje.', 'Das habe ich schon verstanden.':'To sam već shvatio.',
   'Liste':'popis',
   // Spielmenü
@@ -48,7 +49,7 @@ M.trAdd('bhs', {
   'Gegenstände ziehst du aus der Leiste auf ihr Ziel. Auch auf Mala, wenn sie sich etwas ansehen soll.':'Predmete povučeš iz trake na cilj. I na Malu, ako treba nešto pogledati.',
   'Unten links kannst du zu mir wechseln. Ich gehe durch Wände, sehe, was er nicht sieht, und spüre, was an den Dingen hängt. Und wer losgelassen hat, den bringe ich hinüber.':'Dolje lijevo možeš prebaciti na mene. Ja prolazim kroz zidove, vidim šta on ne vidi i osjetim šta se drži stvari. A ko je pustio, tog ja prevedem.',
   '„Nachdenken“: Ich wähle einen Gedanken und dann einen zweiten, der dazugehört. Passt es, ziehe ich einen Schluss. Im Gespräch kann ich nach jedem Gedanken fragen. Im Menü lässt sich auf ein Notizbuch umschalten.':'„Razmisli“: odaberem jednu misao, pa drugu koja ide uz nju. Ako se slažu, izvučem zaključak. U razgovoru mogu pitati o svakoj misli. U izborniku se može prebaciti na bilježnicu.',
-  '„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Zwei Notizen nacheinander antippen verbindet sie. Im Gespräch kann ich nach jeder Notiz fragen. Im Menü lässt sich auf „Nachdenken“ umschalten.':'„Bilješke“ su moja bilježnica. Naprijed je ono što je još otvoreno. Dodirneš li dvije bilješke jednu za drugom, povežeš ih. U razgovoru mogu pitati o svakoj bilješci. U izborniku se može prebaciti na „Razmisli“.',
+  '„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Zwei Notizen nacheinander antippen verbindet sie. Im Gespräch steht alles, wozu jemand etwas weiß, als Thema bereit.':'„Bilješke“ su moja bilježnica. Naprijed je ono što je još otvoreno. Dodirneš li dvije bilješke jednu za drugom, povežeš ih. U razgovoru sve o čemu netko nešto zna stoji kao tema.',
   '„Zeigen“ markiert kurz alles, was man hier anfassen kann. Doppeltipp auf einen Ausgang bringt mich sofort hin.':'„Pokaži“ nakratko označi sve što se ovdje može dirati. Dvostruki dodir na izlaz odmah me odvede onamo.',
   // Standardsätze Marko
   'Nichts Besonderes.':'Ništa posebno.', 'Ich sehe es an. Es bleibt, was es ist.':'Gledam. Ostaje ono što jest.', 'Da ist nichts, was mir weiterhilft.':'Tu nema ničega što bi mi pomoglo.',
@@ -138,6 +139,7 @@ M.trAdd('bhs', {
   'Unten links wechselst du zwischen Marko und Mala (Tab oder M).':'Dolje lijevo mijenjaš između Marka i Male (Tab ili M).',
   '„Notizen“: zwei Notizen nacheinander antippen verbindet sie (N).':'„Bilješke“: dodirni dvije bilješke jednu za drugom i povežeš ih (N).',
   '„Zeigen“ markiert kurz alles, was man hier anfassen kann (Z).':'„Pokaži“ nakratko označi sve što se ovdje može dirati (Z).',
+  '„Umsehen“ markiert kurz alles, was man hier anfassen kann (U).':'„Pogled“ nakratko označi sve što se ovdje može dirati (U).',
   '„Karte“ öffnet den Stadtplan (K). Ein Tipp auf einen Ort, und Marko geht hin.':'„Karta“ otvara plan grada (K). Dodir na mjesto, i Marko ide onamo.',
   'Ein Tipp auf einen Ausgang, und Marko geht hin; zweimal schnell, und er ist sofort draußen.':'Dodir na izlaz, i Marko ide onamo; dvaput brzo, i odmah je vani.',
   'Antworten: Ziffern 1–9, Pfeiltasten und Enter; das Mausrad blättert.':'Odgovori: znamenke 1–9, strelice i Enter; kotačić miša lista.',

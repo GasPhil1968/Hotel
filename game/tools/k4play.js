@@ -71,7 +71,9 @@ function play(D, opts = {}) {
       const done = await until(Object.assign({}, s));
       if (done) { if (!s.dlg) return s; const ob = await P.dlgOpts(), k = ob ? ob.findIndex(x => P.BYE.test(x.t)) : -1; if (k < 0) return s; await P.pickOpt(Object.assign({ k }, ob[k])); P.trace.push('  > ' + ob[k].t); await D.page.waitForTimeout(40); continue; }
       if (s.dlg) { const opts = await P.dlgOpts(); if (!opts) continue;
-        const nk = opts.findIndex(x => notes.indexOf(x.id) >= 0);
+        // Interview: Notiz-Fragen stehen flach neben den anderen Zeilen; eine passende Zeile aus prefs geht vor (wie in der flachen Liste, wo die Notizen erst hinter „Nach etwas aus dem Notizbuch“ liegen)
+        const ivPref = opts.some(x => x.iv) && prefs.some(p => opts.some(x => x.t.indexOf(p) >= 0 && used.indexOf(x.t) < 0));
+        const nk = ivPref ? -1 : opts.findIndex(x => notes.indexOf(x.id) >= 0);
         if (nk >= 0) { notes.splice(notes.indexOf(opts[nk].id), 1); P.trace.push('  > [Notiz] ' + opts[nk].t); await P.pickOpt(Object.assign({ k: nk }, opts[nk])); await D.page.waitForTimeout(40); continue; }
         // Zeilen, die in diesem Gespräch schon gewählt wurden, kommen zuletzt dran (Menüs, die sich wiederholen)
         let pick = -1; for (const p of prefs) { pick = opts.findIndex(x => x.t.indexOf(p) >= 0 && used.indexOf(x.t) < 0); if (pick >= 0) break; }

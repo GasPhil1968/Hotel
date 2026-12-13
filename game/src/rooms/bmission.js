@@ -14,8 +14,9 @@ function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }
 function noticeDay(G){ return ['k4_d2','k4_d3','k4_d4','k4_d5'].indexOf(G.phase)>=0; }
 function gast2Here(G){ return G.phase==='k4_d2'||G.phase==='k4_d4'; }
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
-  var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
+// design/SYSTEME.md: wie überall eine Antworttabelle – jede Notiz mit Antwort steht im Gespräch als Frage da (also: sonst ausgeblendete Notizen)
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',table:table,also:also,askTitle:title,silent:true,noGray:true,ask:async function(A,id){
+  var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 
 // ---------------------------------------------------------------- Frau Wimmer erzählt vom Sepp (erst, als Marko sagt, dass er Übersetzer ist)
 async function wimmerSepp(A,W){ var G=A.G; if (F(G,'k4.s.wimmer')) return;

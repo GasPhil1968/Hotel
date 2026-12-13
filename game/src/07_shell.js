@@ -207,8 +207,6 @@ SCR.settings=function(){ var ts=E.textSpeed(), tap=E.tapText(), it=[];
   it.push({type:'seg',label:'Röhrenbild',value:(M.crtOn&&M.crtOn())?1:0,options:[[0,'aus'],[1,'an']],act:function(v){ if (M.setCRT) M.setCRT(+v===1); }});
   // Intro (89_intro.js): beim Start an oder aus; vom Titel aus jederzeit ansehen (dann mit Ton)
   if (M.introOn) it.push({type:'seg',label:'Intro beim Start',sub:'Ein Tipp überspringt es.',value:M.introOn()?1:0,options:[[0,'aus'],[1,'an']],act:function(v){ M.introOn(+v===1); }});
-  if (M.k3bfSetting) it.push({type:'seg',label:'Gespräche in Kapitel 3',sub:'Wie bei Baphomet: Fragen und Zeigen über Bilder, Schlüsse entstehen im Gespräch mit der richtigen Person, Markos Tagebuch, Mala als Hinweisknopf. Klassisch: Notizen im Notizbuch verbinden.',value:M.k3bfSetting()?1:0,options:[[0,'klassisch'],[1,'wie bei Baphomet']],act:function(v){ M.k3bfSetting(+v===1); }});
-  if (M.k1Setting) it.push({type:'seg',label:'Rätsel in Kapitel 1 (Probe)',sub:'Gespräch & Nachruf: Geistern mit Belegen widersprechen, am Fallende den Nachruf schreiben. Klassisch: Notizen im Notizbuch verbinden.',value:M.k1Setting()?1:0,options:[[0,'klassisch'],[1,'Gespräch & Nachruf']],act:function(v){ M.k1Setting(+v===1); }});
   if (M.atmoSetting) it.push({type:'seg',label:'Atmosphäre',sub:'Licht und Dunkel, Lichtstrahlen, Staub, Malas Leuchten.',value:M.atmoSetting()?1:0,options:[[0,'aus'],[1,'an']],act:function(v){ M.atmoSetting(+v===1); }});
   if (M.kinoOn) it.push({type:'seg',label:'Zwischenfilme',sub:'Intro und Outro jedes Kapitels. Ein Tipp überspringt sie.',value:M.kinoOn()?1:0,options:[[0,'aus'],[1,'an']],act:function(v){ M.kinoOn(+v===1); }});
   if (M.startIntro && SH.ctx==='title') it.push({type:'seg',label:'Intro',value:-1,options:[[1,'ansehen']],act:function(){ closeAll(); M.startIntro(); }});
@@ -220,8 +218,6 @@ SCR.settings=function(){ var ts=E.textSpeed(), tap=E.tapText(), it=[];
     it.push({type:'hint',label:'Ton',sub:'Ist das iPhone stummgeschaltet (Schalter, Aktionstaste oder Kontrollzentrum), bleibt auch das Spiel stumm.'});
     if (!standalone()) it.push({type:'hint',label:'Spielstände',sub:'Safari kann sie löschen, wenn das Spiel sieben Tage nicht geöffnet wird. Sicher sind sie in der App vom Home-Bildschirm oder als Datei („Sicherung exportieren …“ unter „Spiel laden“).'});
     else it.push({type:'hint',label:'Spielstände',sub:'Die App vom Home-Bildschirm speichert getrennt von Safari. Übertragen: „Sicherung exportieren …“ und „… importieren“ unter „Spiel laden“.'}); }
-  it.push({type:'head',label:'Notizbuch'});
-  it.push({type:'seg',label:'Ansicht',sub:E.nbStyle()==='think'?'Nachdenken: Marko fragt sich durch':'Liste: alle offenen Notizen auf einer Seite',value:E.nbStyle(),options:[['list','Liste'],['think','Nachdenken']],act:function(v){ E.setNbStyle(v); }});
   it.push({type:'head',label:'Sprache'});
   it.push({type:'seg',label:'Sprache',sub:'Bosanski / Hrvatski: Kapitel 2–4 bisher nur auf Deutsch',value:M.lang,options:[['de','Deutsch'],['bhs','Bos./Hrv.']],act:function(v){ if (M.setLang) M.setLang(v); }});
   return {layout:'settings',title:'Einstellungen',items:it,back:true}; };
@@ -237,7 +233,7 @@ SCR.controls=function(){ return {layout:'about',title:'Steuerung',list:[
   'Gegenstände aus der Leiste auf ihr Ziel ziehen – auch auf Mala, wenn sie sich etwas ansehen soll.',
   'Unten links wechselst du zwischen Marko und Mala (Tab oder M).',
   '„Notizen“: zwei Notizen nacheinander antippen verbindet sie (N).',
-  '„Zeigen“ markiert kurz alles, was man hier anfassen kann (Z).',
+  '„Umsehen“ markiert kurz alles, was man hier anfassen kann (U).',
   '„Karte“ öffnet den Stadtplan (K). Ein Tipp auf einen Ort, und Marko geht hin.',
   'Ein Tipp auf einen Ausgang, und Marko geht hin; zweimal schnell, und er ist sofort draußen.',
   'Antworten: Ziffern 1–9, Pfeiltasten und Enter; das Mausrad blättert.',

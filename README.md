@@ -49,7 +49,7 @@ node game/build.js --artifact out/mala.html   # zusätzlich eine Fassung für cl
 open web/index.html         # oder bei Netlify hochladen
 ```
 
-Steuerung kurz: Tippen = ansehen bzw. Verb-Menü · Ziehen = Gegenstand benutzen · unten links = zwischen Marko und Mala wechseln · „Notizen“ = Notizbuch (zwei Einträge antippen = verbinden; im Menü auf „Nachdenken“ umschaltbar) · „Zeigen“, „Menü“. Hinweise gibt es in allen fünf Kapiteln nur auf Wunsch unter „Menü → Hinweis …“, in vier Stufen.
+Steuerung kurz: Tippen = ansehen bzw. Verb-Menü · Ziehen = Gegenstand benutzen · unten links = zwischen Marko und Mala wechseln · „Notizen“ = Notizbuch (zwei Einträge antippen = verbinden) · „Umsehen“ = alles Anklickbare kurz markieren · „Menü“. Gespräche über Themen; Hinweise in vier Stufen bei Mala („Ich komme gerade nicht weiter.“) oder unter „Menü → Hinweis …“. In allen fünf Kapiteln dieselbe Bedienung (design/SYSTEME.md).
 
 ## Prüfen
 

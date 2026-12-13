@@ -32,7 +32,6 @@ const SHOTS = process.argv[2] || null;
   const go = async (loc) => { if ((await room()) !== 'map') { throw new Error('nicht auf dem Stadtplan'); } await D.travel(loc); await D.drain(); };
   const toMap = async (exitId) => { await D.exit(exitId || 'exit'); await D.drain(); await at('map'); };
   try {
-    if (process.env.MALA_NB) await D.ev((v) => M.E.setNbStyle(v), process.env.MALA_NB);
     // ================= PROLOG: die Linie Drei
     await D.ev(() => { M.__gt0 = M.E.gt(); M.E.setSlot(1); M.E.newGame(2); }); await D.drain(); await at('stanica'); await expect(await phase() === 'k2_pro', 'Prolog'); await note('p2_mala_gone'); await note('m2_split_register'); await log('Ankunft in Sarajevo'); await shot('arrive');
     await talk('senada', 'Einen Fahrschein'); await note('p2_km'); await log('Kune? Ne.');

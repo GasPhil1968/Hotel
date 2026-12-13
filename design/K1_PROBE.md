@@ -1,5 +1,7 @@
 # Probe in Kapitel 1: Gespräch & Nachruf statt Kombinieren
 
+> **Entfernt am 13.12.2026.** Die Probe in Kapitel 1 ist aus dem Spiel genommen (eine Bedienung in allen Kapiteln, design/SYSTEME.md). Diese Beschreibung bleibt als Archiv; der Code steht in der Versionsgeschichte.
+
 Stand 14.11.2026. Code: `game/src/23_k1probe.js` (Einstellung, Kreuzverhör, Polaroid-Auswahl, Nachruf, Inhalte, Hinweise).
 Eingebunden in `rooms/riva.js` (Ivkas Finale), `rooms/ledana.js` (Luka), `92_jakov.js` (Jakov, Nachrufe Luka/Anka), `rooms/flat.js`
 (Nachruf Tonći), `92_story2.js` (Nachruf Bruno). Kleine Haken: `05_engine.js` (`M.afterAct`, `TA.combine` über `E.combineNotes`),

@@ -11,7 +11,8 @@ M.trAdd('bhs', {
   // ---------------------------------------------------------------- 06_ui.js: Knopf, Menüüberschrift, Spielanleitung, Doppelklick
   'Karte': 'Karta',   // Knopf
   'Die Stillen – Kapitel 2: Sarajevo': 'Tihi – Poglavlje 2: Sarajevo',   // Menüüberschrift
-  '„Zeigen“ markiert kurz alles, was man hier anfassen kann.': '„Pokaži“ nakratko označi sve što se ovdje može dirati.',   // Marko (Anleitung)
+  '„Zeigen“ markiert kurz alles, was man hier anfassen kann.': '„Pokaži“ nakratko označi sve što se ovdje može dirati.',
+  '„Umsehen“ markiert kurz alles, was man hier anfassen kann.': '„Pogled“ nakratko označi sve što se ovdje može dirati.',   // Marko (Anleitung)
   'Ein Tipp auf einen Ausgang, und ich gehe hin. Ein zweiter schneller Tipp, ein Doppelklick mit der Maus, und ich bin sofort draußen.': 'Jedan dodir na izlaz i idem onamo. Još jedan brzi dodir, ili dvostruki klik mišem, i odmah sam vani.',   // Marko (Anleitung)
   '„Karte“ öffnet den Stadtplan, mit der Maus auch die Taste K. Ein Tipp auf einen Ort, und ich gehe hin. „Schließen“ oder Esc, und ich bleibe.': '„Karta“ otvara plan grada, a uz miš i tipka K. Jedan dodir na mjesto i idem onamo. „Zatvori“ ili Esc i ostajem.',   // Marko (Anleitung)
   'Komme ich nicht weiter, frage ich Mala: „Ich komme gerade nicht weiter.“ Oder im Menü: „Hinweis …“. Sie verrät erst den Weg, dann den Schritt, und nur, wenn ich will.': 'Kad zapnem, pitam Malu: „Zapeo sam.“ Ili u izborniku: „Savjet …“. Ona mi prvo oda smjer, onda korak, i samo ako to želim.',   // Marko (Anleitung)

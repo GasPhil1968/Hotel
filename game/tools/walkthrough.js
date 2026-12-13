@@ -25,16 +25,13 @@ const SHOTS = process.argv[2] || null;
   const inv = async (id) => expect((await D.st()).inv.indexOf(id) >= 0, 'Gegenstand ' + id);
   const flag = async (k) => expect(await D.flag(k), 'Flag ' + k);
   const shot = async (n) => { if (SHOTS) await D.shot(`${SHOTS}/wt_${String(step).padStart(3, '0')}_${n}.png`); };
-  // Probe Kapitel 1 (23_k1probe.js): MALA_K1NEU=1 spielt Kreuzverhöre und Nachrufe statt Kombinieren
-  const NEU = !!process.env.MALA_K1NEU;
+  const NEU = false;   // Probe Kapitel 1 (Kreuzverhör und Nachruf) ist entfernt, design/SYSTEME.md
   const showEv = async (id) => { await D.choose('Beleg zeigen'); await D.until(s => s.overlay === 'evidence', 20000, 'Belege'); await D.ev((n) => { const ov = M.E.overlay; M.OVTAP.evidence(ov, 'n:' + n); M.OVTAP.evidence(ov, 'n:' + n); }, id); await D.settle(); };
   const obit = async (key) => { await D.until(s => s.overlay === 'obit', 60000, 'Nachruf ' + key); await D.ev(() => { const ov = M.E.overlay, T = M.OVTAP.obit, B = ov.data.parts.filter(s => typeof s !== 'string'); B.forEach((b, k) => { T(ov, 'b' + k); T(ov, 'w:' + b.a); }); T(ov, 'go'); T(ov, 'go'); }); await D.drain(); await flag('obit.' + key); await log('Nachruf: ' + key); };
   const talk = async (id, ...choices) => { await D.act('talk', id); await D.drain(); for (const c of choices) { await D.choose(c); await D.drain(); } };
   const room = async () => (await D.st()).room;
   try {
     // ================= PROLOG
-    if (process.env.MALA_NB) await D.ev((v) => M.E.setNbStyle(v), process.env.MALA_NB);
-    if (NEU) await D.ev(() => { M.K1NEU = true; });
     await D.ev(() => { M.__gt0 = M.E.gt(); M.E.setSlot(1); M.E.newGame(); }); await D.drain(); await log('Start', await room()); await shot('start');
     await D.act('use', 'answer'); await D.drain(); await note('pro_auftrag'); await note('pro_noone'); await log('Anrufbeantworter: Vesna und Sanja');
     await expect(await D.flag('met.sanja'), 'Sanja gilt als bekannt');

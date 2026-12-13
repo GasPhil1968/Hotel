@@ -11,7 +11,7 @@ var gmask=new Uint8Array(W*SH), gcol=new Uint8Array(W*SH);
 var amask=new Uint8Array(W*SH); M.SCENE_AMASK=amask;
 var tapMark=null, snapFx=null, noFang=false;   // Touch-Konzept T01: Tippmarke und Rahmen um das erkannte Ding
 var pointer={x:-99,y:-99,down:false,touch:false,show:false}, hover=null, hoverUI=null, press=null, drag=null, reveal=null, lastTap=null;
-M.uiHover=function(){ return hoverUI; };   // für Overlays aus anderen Dateien (23_k1probe.js)
+M.uiHover=function(){ return hoverUI; };   // für Overlays aus anderen Dateien
 // Touch-Layout: größere Zeilen für Antworten und Verb-Menü, sobald mit dem Finger bedient wird (UI-Konzept D9/D10)
 var touchUI=false; try{ touchUI=!!(typeof matchMedia!=='undefined' && matchMedia('(pointer: coarse)').matches); }catch(e){}
 M.touchUI=function(v){ if (v!==undefined) touchUI=!!v; return touchUI; };
@@ -205,8 +205,8 @@ function shadow(x,y,w){ for (var dy=-1;dy<=1;dy++) for (var dx=-w;dx<=w;dx++){ i
 
 // ---------------------------------------------------------------- Leiste
 var BTN_Y=SH+2, INV_Y=161, SLOT_W=40, SLOT_H=36, INV_X=51, INV_N=6, SW_X=2, SW_W=38;
-var BTNS=[{id:'notes',t:'Notizen',x:4},{id:'map',t:'Karte',x:0,right:true},{id:'reveal',t:'Zeigen',x:0,right:true},{id:'menu',t:'Menü',x:0,right:true}];
-function layoutBtns(){ BTNS[0].t=(M.k3bf&&M.k3bf())?'Tagebuch':((E.nbStyle&&E.nbStyle()==='think')?'Nachdenken':'Notizen'); var x=W-4; for (var i=BTNS.length-1;i>=0;i--){ var b=BTNS[i]; b.w=M.textWidth(b.t); if (b.right){ x-=b.w; b.x=x; x-=14; } } var lx=4; BTNS.forEach(function(b){ if (!b.right){ b.x=lx; lx+=b.w+14; } }); }
+var BTNS=[{id:'notes',t:'Notizen',x:4},{id:'map',t:'Karte',x:0,right:true},{id:'reveal',t:'Umsehen',x:0,right:true},{id:'menu',t:'Menü',x:0,right:true}];
+function layoutBtns(){ BTNS[0].t='Notizen'; var x=W-4; for (var i=BTNS.length-1;i>=0;i--){ var b=BTNS[i]; b.w=M.textWidth(b.t); if (b.right){ x-=b.w; b.x=x; x-=14; } } var lx=4; BTNS.forEach(function(b){ if (!b.right){ b.x=lx; lx+=b.w+14; } }); }
 layoutBtns();
 function btnAt(x,y){ if (y<SH||y>=SH+15) return null; for (var i=0;i<BTNS.length;i++){ var b=BTNS[i]; if (x>=b.x-5&&x<b.x+b.w+5) return b.id; } return null; }
 function drawButton(b,on){ var c=ui(), hot=hoverUI===b.id&&pointer.show, act=(b.id==='reveal'&&reveal); if (b.id==='map' && M.mapBlocked && M.mapBlocked()) on=false; var x0=b.x-4, x1=b.x+b.w+3, y0=BTN_Y, y1=BTN_Y+11;
@@ -216,7 +216,7 @@ function drawButton(b,on){ var c=ui(), hot=hoverUI===b.id&&pointer.show, act=(b.
   M.text(fb,b.t,b.x,BTN_Y+2,!on?P.s2:((hot||act)?c.hi:c.tx));
   if (b.id==='notes' && Object.keys(GS().noteNew).some(function(k){ return M.NOTES[k]&&M.NOTES[k].show; })){ fb.rect(x1-2,y0-1,3,3,P.r4); } }
 function invList(){ return isG()?['tin']:GS().inv; }
-function drawUI(){ var bfk=M.trVer+'|'+!!(M.k3bf&&M.k3bf()); if (BTNS.v!==bfk){ layoutBtns(); BTNS.v=bfk; }   // Knopfbreiten nach Sprache
+function drawUI(){ var bfk=M.trVer; if (BTNS.v!==bfk){ layoutBtns(); BTNS.v=bfk; }   // Knopfbreiten nach Sprache
   fb.rect(0,SH,W,H-SH,P.k0); var room=E.room, c=ui();
   if (E.dlg && E.conv) return;
   if (room && room.noVerbs){ var s0=hover?E.nameOf(hover):(room.prompt||''); M.text(fb,s0,Math.max(2,Math.floor((W-M.textWidth(s0))/2)),SH+4,c.tx); drawButton(BTNS.filter(function(b){ return b.id==='menu'; })[0],true); return; }
@@ -673,17 +673,13 @@ OVTAP.glyphs=function(ov,id){ var d=ov.data; if (id==='x'){ E.closeOverlay(null)
     var res=d.check?d.check(ov.rd):{ok:true}; if (res&&res.ok){ E.closeOverlay(ov.rd); } else { ov.bad=res?res.bad:-1; ov.msg=res&&res.msg; M.sfx('nope'); } return; }
   if (!id||id[0]!=='g') return; var p=id.slice(1).split('_'), w=+p[0], c=+p[1], cell=d.words[w][c]; ov.rd[w][c]=(ov.rd[w][c]+1)%cell.o.length; ov.bad=-1; ov.msg=null; M.sfx('page'); };
 
-// ---------------------------------------------------------------- Notizbuch: zwei Arten, im Menü umschaltbar
-// „Liste“ (wie in Blackwell): eine Seite, große Schrift, nur offene Hinweise, zwei antippen = verbinden.
-// „Nachdenken“: kein eigener Bildschirm; Marko denkt in der gewohnten Auswahlliste nach, zwei Gedanken = verbinden.
+// ---------------------------------------------------------------- Notizbuch (in allen Kapiteln gleich, design/SYSTEME.md)
+// Liste (wie in Blackwell): große Schrift, offene Hinweise vorn, zwei antippen = verbinden.
 // Analyse P22/P23 (Kann-Liste): Die Liste hat bis zu drei Seiten. „Offen“ ordnet die Notizen nach Frage oder Person;
 // „Erledigt“ und „Gehört“ sind nur zum Lesen. „Gehört“ sammelt, was das Spiel sich im Hintergrund merkt (vor allem Gesagtes
 // in Kapitel 1 und 2, Analyse K1-B07). Im Gespräch kann man auch auf diesen Seiten nachfragen, damit keine Antwort tot bleibt (P24).
 var NB={sel:null,page:0,msg:null,tab:'open'};
 var NB_PER=5, NB_RH=20, NB_Y0=26, NB_HH=10, NB_RH2=16;   // Zeilen 26–126 (gruppiert: Zeilen 16 und Überschriften 10 hoch), Blättern 125–138, Beschreibung und „Danach fragen“ 142–186
-var nbStyle='list'; try{ nbStyle=localStorage.getItem('mala.nbstyle')||'list'; }catch(e){}
-E.nbStyle=function(){ return nbStyle; };
-E.setNbStyle=function(v){ nbStyle=v; try{ localStorage.setItem('mala.nbstyle',v); }catch(e){} layoutBtns(); };
 layoutBtns();
 function nbTargets(){ var t={}; Object.keys(M.DEDUCE).forEach(function(k){ var d=M.DEDUCE[k]; if (d&&d.to) t[d.to]=1; }); return t; }
 function doneOwn(n,g){ if (n.doneIf && n.doneIf(g)) return true; if (n.doneBy) for (var i=0;i<n.doneBy.length;i++) if (g.notes.indexOf(n.doneBy[i])>=0) return true; return false; }
@@ -734,8 +730,7 @@ function nbPages(list,grouped,rh){ var pages=[], cur=[], h=0, budget=NB_PER*NB_R
   if (cur.length) pages.push(cur); return pages.length?pages:[[]]; }
 function notesOf(){ return nbOpen(false); }
 E.openNotes=function(){ if (M.onOpenNotes && M.onOpenNotes()) return Promise.resolve();
-  if (M.k3bf && M.k3bf() && M.bfOpenDiary) return M.bfOpenDiary();   // Kapitel 3: Markos Tagebuch (24_k3bf.js)   // ein Raum darf vorher etwas sagen (Morgen nach Ivka)
-  if (nbStyle==='think') return M.thinkAbout(); NB.sel=null; NB.page=0; NB.msg=null; NB.tab='open'; return E.showOverlay('notebook',{mode:'browse'}); };
+  NB.sel=null; NB.page=0; NB.msg=null; NB.tab='open'; return E.showOverlay('notebook',{mode:'browse'}); };
 function nbButton(x,y,w,t,hot,h){ h=h||13; fb.rect(x,y,w,h,hot?P.s6:P.s4); var c=hot?P.r3:P.n1; fb.hl(x,x+w-1,y,c); fb.hl(x,x+w-1,y+h-1,c); fb.vl(x,y,y+h-1,c); fb.vl(x+w-1,y,y+h-1,c); M.text(fb,t,x+((w-M.textWidth(t))>>1),y+((h-7)>>1),hot?P.r2:P.n1); return [x,y,w,h]; }
 // Variante 1: die Liste
 M.defineOverlay('notebook',function(fb,ov,gt){ var d=ov.data, ask=d.mode==='ask', g=GS(), ph0=M.PHASES[g.phase]||{}, ded=nbTargets(), i;
@@ -763,7 +758,7 @@ M.defineOverlay('notebook',function(fb,ov,gt){ var d=ov.data, ask=d.mode==='ask'
   var fit=function(t,w,y0){ var L=M.wrap(t,w), room=186-y0-1, lh=9; if (L.length*lh>room) lh=8; var n=Math.floor(room/lh); if (L.length>n){ L=L.slice(0,n); L[n-1]=L[n-1].replace(/\s*\S*$/,'')+' …'; } return {L:L,lh:lh}; };
   if (NB.msg){ fb.rect(46,by,238,186-by,NB.msg.ok?P.g5:P.s4); var fm=fit(NB.msg.t,228,by+3); fm.L.forEach(function(l,j){ M.text(fb,l,50,by+3+j*fm.lh,NB.msg.ok?P.g0:P.k1); }); }
   else if (NB.sel && M.NOTES[NB.sel]){ var fs=fit(M.NOTES[NB.sel].t,ask?156:228,by+2); fs.L.forEach(function(l,j){ M.text(fb,l,50,by+2+j*fs.lh,P.n1); }); if (ask){ var bw=Math.max(72,M.textWidth('Danach fragen')+14); lay.btn=nbButton(284-bw,by+12,bw,'Danach fragen',hoverUI==='nb',18); } }
-  else { var hint=ask?'Antippen, dann „Danach fragen“.':(tab==='open'?((M.nbBrowseHint&&M.nbBrowseHint())||'Eine Notiz antippen, dann eine zweite, die dazu passt.'):(tab==='done'?'Erledigt. Antippen zum Nachlesen.':'Was ich gehört habe. Antippen zum Nachlesen.')), hy=by+2;
+  else { var hint=ask?'Antippen, dann „Danach fragen“.':(tab==='open'?('Eine Notiz antippen, dann eine zweite, die dazu passt.'):(tab==='done'?'Erledigt. Antippen zum Nachlesen.':'Was ich gehört habe. Antippen zum Nachlesen.')), hy=by+2;
     if (ask && tabs.length>1){ M.text(fb,d.title||'Wonach fragen?',50,hy,P.r2); hy+=10; }   // der Titel steht oben nicht mehr, wenn dort die Seiten stehen
     M.wrap(hint,228).forEach(function(l,j){ M.text(fb,l,50,hy+j*9,P.s1); }); }
   ov.lay=lay; });
@@ -784,34 +779,11 @@ async function notebookTap(x,y){ var ov=E.overlay; if (!ov||!ov.lay) return; var
   var a=NB.sel, res=await E.combineNotes(a,id); NB.msg={ok:res.ok,t:res.ok?('Schlussfolgerung: '+res.t):res.t}; NB.sel=res.ok&&res.to?res.to:null; if (res.ok&&res.to) delete GS().noteNew[res.to]; }
 // für Tests und die Prüfwerkzeuge: eine Seite des Notizbuchs aufschlagen
 E.nbTab=function(k){ if (E.overlay&&E.overlay.kind==='notebook'){ NB.tab=k||'open'; NB.page=0; NB.sel=null; NB.msg=null; } return NB.tab; };
-// Variante 3: Nachdenken in der Auswahlliste (nach Gruppen geordnet; Erledigtes und Gehörtes am Ende zum Nachlesen)
-function thinkOrder(list){ var out=[]; nbGroups(list).forEach(function(gr){ out=out.concat(gr.ids); }); return out; }
-function thinkOpts(list,ex){ return list.filter(function(id){ return id!==ex; }).map(function(id){ var n=M.NOTES[id]; return {t:n.s||n.t,id:id,silent:true,noGray:true}; }); }
-async function thinkRead(A,L){ var more=L.done.concat(L.heard); if (!more.length) return;
-  var r=await A.choose(thinkOpts(more).concat([{t:'(Zurück.)',id:null,silent:true,bye:true,noGray:true}]),{title:'Was lese ich nach?',conv:false});
-  if (r) await A.m(M.NOTES[r].t); }
-M.thinkAbout=async function(){ if (E.busy) return; var A=M.API; E.busy=true;
-  try{ var L=nbRest(false), list=thinkOrder(L.open), more=L.done.length+L.heard.length;
-    if (!list.length && !more){ await A.m('Mir geht nichts im Kopf herum. Noch nicht.'); return; }
-    list.forEach(function(id){ delete GS().noteNew[id]; });
-    var extra=more?[{t:'(Erledigtes und Gehörtes nachlesen …)',id:'__more',silent:true,noGray:true}]:[];
-    var a=await A.choose(thinkOpts(list).concat(extra,[{t:'(Nicht mehr nachdenken.)',id:null,silent:true,bye:true,noGray:true}]),{title:'Worüber denke ich nach?',conv:false});
-    if (!a) return; if (a==='__more') return await thinkRead(A,L); await A.m(M.NOTES[a].t);
-    var b=await A.choose(thinkOpts(list,a).concat([{t:'(Das passt zu nichts.)',id:null,silent:true,bye:true,noGray:true}]),{title:'Und was gehört dazu?',conv:false});
-    if (!b) return; var res=await E.combineNotes(a,b);
-    if (res.ok){ await A.m(res.say||res.t); if (res.to) await A.m(M.NOTES[res.to].t); } else await A.m(res.t);
-  } finally { E.busy=false; } };
-// im Gespräch fragen: in der Liste oder gleich in der Auswahl (Erledigtes und Gehörtes über einen eigenen Eintrag)
-E.pickNoteThink=async function(title,also){ var L=nbRest(true,also), more=L.done.concat(L.heard); if (!L.open.length && !more.length) return null;
-  var extra=more.length?[{t:'(Ältere Notizen …)',id:'__more',silent:true,noGray:true}]:[];
-  var r=await M.API.choose(thinkOpts(L.open).concat(extra,[{t:'(Doch nichts.)',id:null,silent:true,bye:true,noGray:true}]),{title:title||'Wonach frage ich?'});
-  if (r!=='__more') return r;
-  return await M.API.choose(thinkOpts(more).concat([{t:'(Doch nichts.)',id:null,silent:true,bye:true,noGray:true}]),{title:title||'Wonach frage ich?'}); };
 E.afterNotes=function(){ };
 
 
 
-// ---------------------------------------------------------------- Zeigen (alle Hotspots kurz markieren)
+// ---------------------------------------------------------------- Umsehen (alle Hotspots kurz markieren; hieß „Zeigen“, design/SYSTEME.md: „Zeigen“ heißt nur noch, einer Person etwas hinhalten)
 var REVEAL_MS=4500;
 // Gegenstand in der Hand (Spielvideo-Vergleich 12/2026, 4:17–4:18): Mit der Maus hängt das Bild des gewählten Gegenstands am Zeiger, und über
 // dem Ziel steht der ganze Satz („Benutze … mit …“) direkt dort, wo man hinschaut – nicht nur unten in der Leiste. Das gilt für jede Stelle
@@ -841,7 +813,6 @@ function menuItems(){ var inG=E.screen==='game', sl=E.slot(); return [
   {t:'Speichern (Platz '+sl+')',dis:E.busy||!inG||(E.room&&E.room.noSave),a:function(){ var ok=E.saveGame(); flash(ok?'Gespeichert.':'Hier geht Speichern nicht.'); }},
   {t:'Laden (Platz '+sl+')',dis:!E.hasSave(),a:function(){ if (E.loadGame()){ E.menu=null; E.paused(false); flash('Geladen.'); } else flash('Kein Spielstand.'); }},
   {t:'Text: '+(E.tapText()?'wartet auf Tippen':['langsam','normal','schnell'][E.textSpeed()]),a:function(){ if (E.tapText()) E.setText(0,false); else if (E.textSpeed()<2) E.setText(E.textSpeed()+1,false); else E.setText(1,true); }},
-  {t:'Notizbuch: '+(E.nbStyle()==='think'?'Nachdenken':'Liste'),a:function(){ E.setNbStyle(E.nbStyle()==='think'?'list':'think'); }},
   {t:'Musik: '+(M.musicOn()?'an':'aus'),a:function(){ M.setMusic(!M.musicOn()); }},
   {t:'Geräusche: '+(M.soundOn()?'an':'aus'),a:function(){ M.setSound(!M.soundOn()); }},
   {t:'Röhrenbild: '+(M.crtOn&&M.crtOn()?'an':'aus'),a:function(){ if (M.setCRT) M.setCRT(!M.crtOn()); }},
@@ -864,10 +835,9 @@ async function help(){ if (E.busy||E.screen!=='game') return; E.busy=true; try{
   await M.API.m('Tippe etwas an: Ist nur etwas zu sehen, schaue ich es mir an. Kann man etwas damit tun, kommt ein kleines Menü.');
   await M.API.m('Gegenstände ziehst du aus der Leiste auf ihr Ziel. Auch auf Mala, wenn sie sich etwas ansehen soll.');
   if (GS().malaOn && !GS().flags['mala.unknown'] && !GS().flags['mala.noSwitch'] && !GS().flags['mala.voice']) await M.API.g('Unten links kannst du zu mir wechseln. Ich gehe durch Wände, sehe, was er nicht sieht, und spüre, was an den Dingen hängt. Und wer losgelassen hat, den bringe ich hinüber.');
-  if (E.nbStyle()==='think') await M.API.m('„Nachdenken“: Ich wähle einen Gedanken und dann einen zweiten, der dazugehört. Passt es, ziehe ich einen Schluss. Im Gespräch kann ich nach jedem Gedanken fragen. Im Menü lässt sich auf ein Notizbuch umschalten.');
-  else { await M.API.m('„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Zwei Notizen nacheinander antippen verbindet sie. Im Gespräch kann ich nach jeder Notiz fragen. Im Menü lässt sich auf „Nachdenken“ umschalten.');
-    await M.API.m('Oben im Notizbuch liegen, sobald etwas darin steht, „Erledigt“ und „Gehört“: zum Nachlesen, und im Gespräch auch zum Fragen.'); }
-  await M.API.m('„Zeigen“ markiert kurz alles, was man hier anfassen kann.');
+  await M.API.m('„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Zwei Notizen nacheinander antippen verbindet sie. Im Gespräch steht alles, wozu jemand etwas weiß, als Thema bereit.');
+  await M.API.m('Oben im Notizbuch liegen, sobald etwas darin steht, „Erledigt“ und „Gehört“: zum Nachlesen.');
+  await M.API.m('„Umsehen“ markiert kurz alles, was man hier anfassen kann.');
   await M.API.m('Ein Tipp auf einen Ausgang, und ich gehe hin. Ein zweiter schneller Tipp, ein Doppelklick mit der Maus, und ich bin sofort draußen.');
   await M.API.m('„Karte“ öffnet den Stadtplan, mit der Maus auch die Taste K. Ein Tipp auf einen Ort, und ich gehe hin. „Schließen“ oder Esc, und ich bleibe.');
   await M.API.m(GS().malaOn&&!GS().flags['mala.unknown']?'Komme ich nicht weiter, frage ich Mala: „Ich komme gerade nicht weiter.“ Oder im Menü: „Hinweis …“. Sie verrät erst den Weg, dann den Schritt, und nur, wenn ich will.':'Komme ich nicht weiter, ordne ich meine Gedanken: im Menü unter „Hinweis …“. Erst der Weg, dann der Schritt, und nur, wenn ich will.');
@@ -954,7 +924,7 @@ M.renderFrame=function(){ SUBS=!!(M.subsOn&&M.subsOn()); LISTH=SUBS||!!(M.listHt
   else if (E.screen==='title') drawTitle();
   else if (E.screen==='card') drawCard();
   else if (E.screen==='credits') drawCredits();
-  else if (E.room && !(E.overlay && E.overlay.data && E.overlay.data.blank)){ drawScene(); drawReveal(); drawPending(); if (!WIDE){ drawUI(); hudRest(); } drawConv(); if (M.bfFrame){ var bfk2=!!(M.k3bf&&M.k3bf()); if (BTNS.bf!==bfk2){ layoutBtns(); BTNS.bf=bfk2; } M.bfFrame(fb,{SH:SH,WIDE:!!WIDE,LISTH:LISTH}); } drawOverlay(); drawSpeech(); drawFocus(); drawFine(); drawTapMark(); drawPop(); drawDrag(); }
+  else if (E.room && !(E.overlay && E.overlay.data && E.overlay.data.blank)){ drawScene(); drawReveal(); drawPending(); if (!WIDE){ drawUI(); hudRest(); } drawConv(); drawOverlay(); drawSpeech(); drawFocus(); drawFine(); drawTapMark(); drawPop(); drawDrag(); }
   // Prüfbericht K3: Erinnerung vor dem ersten Raum (Kapitelanfang) oder mit data.blank: auf dunklem Grund statt unsichtbar
   else if (E.screen==='game' && (E.overlay || E.speech)){ fb.rect(0,0,W,H,P.k0); drawOverlay(); drawSpeech(); }
   applyFade(); drawFF(); drawMenu(); drawMsg(); drawCursor(); return fb; };
@@ -966,8 +936,8 @@ function drawFF(){ if (!(M.ffActive&&M.ffActive())) return; var t='▸▸', w=M.
 // Puffer (HB, Leistenpixel), Aufteilung siehe wideLayout. Leistenkoordinaten
 // kommen als y ≥ 1000 an (99_main.js, toLogical). Overlays, Karten, Abspann und Titel nutzen weiter das gewohnte 320×200-Bild.
 var WIDE=null, HB=null;
-// Aufteilung (Touch-Konzept D1): „rails“ = Figurenknopf und Notizen links, Menü, Karte, Zeigen rechts neben der Szene, unten Satz und Inventar;
-// „bottom“ = unter der Szene eine Satzzeile, darunter alle Knöpfe in einer Reihe (Figur, Notizen | Inventar | Menü, Karte, Zeigen).
+// Aufteilung (Touch-Konzept D1): „rails“ = Figurenknopf und Notizen links, Menü, Karte, Umsehen rechts neben der Szene, unten Satz und Inventar;
+// „bottom“ = unter der Szene eine Satzzeile, darunter alle Knöpfe in einer Reihe (Figur, Notizen | Inventar | Menü, Karte, Umsehen).
 // g.k: Mindestmaß eines Bedienelements in Leistenpixeln (44 CSS-px bei Touch, sonst 0: gewohnte Maße für die Maus).
 function wideLayout(g){ var Wh=g.Wh, S0=g.S0, k=g.k||0, bh=g.bh||32, aw=Math.max(15,k), sw=k?34:36, mode=g.mode||'rails';
   var L={ n:g.n, m:g.m, W:Wh, H:g.Hh, S0:S0, mode:mode, rail:mode==='rails'?(g.rail||33):0, sx:g.sx!=null?g.sx:33, bh:bh };
@@ -1021,7 +991,7 @@ function drawUIWide(){ var b=HB, L=WIDE; if (!b||!L) return; b.d.fill(P.k0); var
   ls.forEach(function(l,i){ M.text(b,l,L.text[0],L.text[1]-(ls.length>1?7:3)+i*10,c.tx); });
   var nbNew=Object.keys(GS().noteNew).some(function(k){ return M.NOTES[k]&&M.NOTES[k].show; }), mapOn=!(M.mapBlocked&&M.mapBlocked());
   wideButton(b,L.notes,BTNS[0].t,true,hoverUI==='notes'&&pointer.show,false); if (nbNew) b.rect(L.notes[0]+L.notes[2]-4,L.notes[1]+1,3,3,P.r4);
-  wideButton(b,L.menu,'Menü',true,hoverUI==='menu'&&pointer.show,false); wideButton(b,L.map,'Karte',mapOn,hoverUI==='map'&&pointer.show,false); wideButton(b,L.reveal,'Zeigen',true,hoverUI==='reveal'&&pointer.show,!!reveal);
+  wideButton(b,L.menu,'Menü',true,hoverUI==='menu'&&pointer.show,false); wideButton(b,L.map,'Karte',mapOn,hoverUI==='map'&&pointer.show,false); wideButton(b,L.reveal,'Umsehen',true,hoverUI==='reveal'&&pointer.show,!!reveal);
   wideSwitch(b,L.sw);
   var I=L.inv, inv=invList(), pages=Math.max(1,Math.ceil(inv.length/INV_N)); if (E.invTop>=pages) E.invTop=pages-1;
   var ao=(I.aw-15)>>1; wideArrow(b,I.x+5+ao,I.y+(I.sh>>1),true,E.invTop>0,hoverUI==='up'); wideArrow(b,I.x+2*I.aw+I.n*I.sw-6-ao,I.y+(I.sh>>1),false,E.invTop<pages-1,hoverUI==='dn');
@@ -1055,7 +1025,6 @@ function uiAt(x,y){
     return null; }
   if (E.pop && !E.dlg){ var pr=popAt(x,y); if (pr!==null) return pr>=0?'p:'+pr:'pop'; }
   if (E.dlg){ if (M.bfBarAt){ var bb=M.bfBarAt(x,y); if (bb) return 'bf:'+bb; } var L=E.dlg.lay; if (!L) return null; var inR2=function(r){ return r&&x>=r[0]&&x<r[0]+r[2]&&y>=r[1]&&y<r[1]+r[3]; }; if (inR2(L.close)) return 'cx'; if (inR2(L.up)) return 'cu'; if (inR2(L.dn)) return 'cd'; for (var ri=0;ri<L.rows.length;ri++) if (inR2(L.rows[ri].r)) return 'c:'+L.rows[ri].k; return null; }
-  if (y<SH && M.bfBtnAt && M.bfBtnAt(x,y)) return 'bfh';   // Kapitel 3: Mala-Knopf (24_k3bf.js)
   if (WIDE){ if (y>=1000) return uiAtWide(x,y-1000); return null; }
   if (y>=SH&&y<SH+15){ var bt=btnAt(x,y); if (E.room&&E.room.noVerbs&&bt!=='menu') return null; return bt; }
   if (y<SH) return null; if (E.room&&E.room.noVerbs) return null;
@@ -1127,9 +1096,7 @@ async function click(x,y){ var now0=E.gt(), prevTap=lastTapT; lastTapT=now0;
       if (u2[0]==='z'){ var zi=+u2.slice(2); ov.sel[zi]=(ov.sel[zi]<0?0:(ov.sel[zi]+1)%ov.data.slots[zi].length); ov.bad=-1; ov.msg=null; M.sfx('page'); } return; }
     E.closeOverlay(); return; }
   if (E.speech && (E.busy||E.dlg)){ if (E.gt()-E.speech.at>200 && now0-prevTap>M.DBL_MS) E.endSpeech(); return; }   // der zweite Tipp eines Doppeltipps überspringt keinen Satz
-  if (E.dlg && !dlgLocked() && M.bfBarTap && M.bfBarTap(x,y)) return;   // Themenleiste (24_k3bf.js)
   if (E.dlg){ var ud=uiAt(x,y), D=E.dlg; if (!ud) return; if ((ud==='cx'||ud[0]==='c'&&ud[1]===':') && dlgLocked()) return; if (ud==='cx'){ var bi=dlgBye(); if (bi>=0) E.chooseDone(bi); return; } if (ud==='cu'){ D.top=Math.max(0,D.top-1); return; } if (ud==='cd'){ D.top=Math.min(D.opts.length-1,D.top+1); return; } if (ud[0]==='c'){ M.sfx('click'); E.chooseDone(+ud.slice(2)); } return; }
-  if (y<SH && M.bfBtnAt && M.bfBtnAt(x,y)){ if (!E.busy) M.bfHint(); return; }
   var uiH=uiAt(x,y);
   if (E.pop && E.pop.hs && lastExit && now0-lastExit.t<=M.DBL_MS && lastExit.key===E.exitKey(E.pop.hs) && !E.busy){ var hp=E.pop.hs; lastExit=null; E.pop=null; E.actionTok(); E.doVerb(isG()&&hp.gexit?'pass':'walk',hp); return; }   // zweiter Tipp eines Doppeltipps auf einen Ausgang mit Menü
   if (E.pop){ var pr=popAt(x,y); if (pr!==null){ if (pr>=0){ M.sfx('click'); popPick(E.pop,E.pop.opts[pr]); } return; } var softP=!!E.pop.soft; E.pop=null; if (!softP && (!uiH || y<SH)) { if (y<SH) return; } }
@@ -1251,5 +1218,5 @@ M.key=function(k){ var kl0=String(k).toLowerCase(); if (M.audioInit) M.audioInit
   if (E.screen!=='game'||E.menu) return; if (E.dlg && dlgKey(k)) return; if (k===' '||k==='Enter'){ if (E.speech) E.endSpeech(); return; }
   if (kl0==='k' && E.overlay && E.overlay.kind==='map'){ M.toggleMap(); return; }
   if (kl0==='k' && !E.overlay && !E.dlg){ M.toggleMap(); return; }   // K: Karte (meldet selbst, wenn sie gerade nicht geht)
-  if (E.overlay||E.dlg||E.busy) return; var kl=k.toLowerCase(); if (k==='Tab'||kl==='m'){ if (swOffered()) trySwitch(); } else if (kl==='n'){ E.openNotes(); } else if (kl==='z'||kl==='r'){ reveal={at:E.gt()}; } };
+  if (E.overlay||E.dlg||E.busy) return; var kl=k.toLowerCase(); if (k==='Tab'||kl==='m'){ if (swOffered()) trySwitch(); } else if (kl==='n'){ E.openNotes(); } else if (kl==='u'||kl==='z'||kl==='r'){ reveal={at:E.gt()}; } };
 })(M);

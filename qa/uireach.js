@@ -23,7 +23,7 @@ const INSTALL = function () {
 };
 const VARIANTS = [
   { name: 'Standard', env: {} },
-  { name: 'K2 andere Reihenfolge, Notizbuch Nachdenken, Zustimmung c, keine Probe', env: { 1: { MALA_NB: 'think' }, 2: { MALA_ORDER: 'alt', MALA_NB: 'think' }, 3: { QA_CONSENT: 'c', QA_SAMPLE: 'no' }, 4: { QA_KONSULAT_EARLY: '1' } } },
+  { name: 'K2 andere Reihenfolge, Zustimmung c, keine Probe', env: { 2: { MALA_ORDER: 'alt' }, 3: { QA_CONSENT: 'c', QA_SAMPLE: 'no' }, 4: { QA_KONSULAT_EARLY: '1' } } },
   { name: 'Zustimmung a', env: { 3: { QA_CONSENT: 'a' } } }
 ];
 (async () => {

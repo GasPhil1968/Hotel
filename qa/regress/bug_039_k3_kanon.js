@@ -1,6 +1,6 @@
 // BUG-039 (Kanon geändert 11/2026, design/KANON_MALA.md, design/K3_UMBAU.md): Kapitel 3 ohne Lana und ohne Nada.
 // (1) Neues Spiel: Übernahme „Mala reicht“, zwei Fahrscheine, die Busnacht statt Lana/Nada/Versprechen; Regelversion 3; Hajras SMS.
-// (2) Texte: keine Notiz, kein Schluss, kein Hinweis (vier Stufen), kein Schluss im Modus „wie bei Baphomet“, kein Gegenstand nennt Lana, Delić oder Nada.
+// (2) Texte: keine Notiz, kein Schluss, kein Hinweis (vier Stufen), kein Gegenstand nennt Lana, Delić oder Nada.
 // (3) Kette „Zwei Namen“ aus einem alten Stand (Samstag, alte Notizen): Migration; „Sie hat gesagt, sie heißt Mala“ + „Mala reicht“ → „Mala heißt Kleine“;
 //     dazu „Was hätte ich schreiben sollen?“ → „Ein Grab ohne Namen“. Der alte Partner („Vermisst“) und der alte Schluss gibt es nicht mehr.
 // (4) Epilog aus einem alten Stand (Nada am Ostbusbahnhof): Frau Kolar statt Nada; in Skela das Brett „MALA · 15.1.1994“, Zlatas Brief, das Skizzenbuch
@@ -28,7 +28,6 @@ module.exports = { id: 'BUG-039', title: 'K3 im neuen Kanon: keine Lana, keine N
     Object.keys(M.NOTES).forEach(id => { const n = M.NOTES[id]; if (!K3C[n.c]) return; let t = ''; try { t = n.t; } catch (e) {} out.push(['Notiz ' + id, n.s + ' | ' + t]); });
     Object.keys(M.DEDUCE).forEach(k => { const d = M.DEDUCE[k]; if (!k.split('+').some(i => M.NOTES[i] && K3C[M.NOTES[i].c])) return; if (d && typeof d === 'object') out.push(['Schluss ' + k, (d.say || '') + ' | ' + (d.no || '')]); });
     (M.HINTS_K3 || []).forEach(h => { out.push(['Hinweis ' + h.id, h.t]); (h.s || []).forEach((x, i) => { let t = x; try { if (typeof x === 'function') t = x(G); } catch (e) { t = ''; } if (t && typeof t === 'object') t = (t.m || '') + ' ' + (t.g || ''); out.push(['Hinweis ' + h.id + '/' + (i + 1), String(t || '')]); }); });
-    (M.K3BFD || []).forEach(d => Object.keys(d.who).forEach(w => d.who[w].forEach(l => out.push(['Zeigen ' + d.to + '/' + w, l[1]]))));
     ['rueckfahrt', 'brief1996', 'skizzenbuch', 'olovka_mala', 'mapa_mate', 'formular', 'deka'].forEach(id => { const it = M.ITEMS[id]; if (it) out.push(['Gegenstand ' + id, it.name + ' | ' + (typeof it.look === 'string' ? it.look : '') + ' | ' + (typeof it.mala === 'string' ? it.mala : '')]); });
     return out; });
   const badTxt = txt.filter(x => BAD.test(x[1]));

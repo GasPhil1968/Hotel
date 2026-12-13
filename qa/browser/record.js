@@ -26,7 +26,6 @@ const INSTALL = function () {
   W(M.E, 'walkPlayerTo', 'walkTo');
   W(M.E, 'openNotes', 'openNotes', () => []);
   W(M.E, 'switchChar', 'switchChar', () => []);
-  W(M.E, 'setNbStyle', 'nbStyle');
   if (M.k3PeilTap) W(M, 'k3PeilTap', 'peil');
   const pu = M.pointerUp; M.pointerUp = function (x, y, t) { R.push(Object.assign({ k: 'tap', a: [x, y], ov: M.E.overlay ? M.E.overlay.kind : null, hit: M.uiHit ? M.uiHit(x, y) : null }, ctx())); return pu.apply(this, arguments); };
   // Rätsel, deren Lösung die Testskripte direkt in den Overlay-Zustand schreiben: Ziel festhalten, damit die Wiedergabe es antippen kann

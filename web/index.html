@@ -2548,8 +2548,6 @@ function choose(opts,o){ o=o||{}; opts=opts.map(function(x,i){ return typeof x==
   var top0=0, kf0=null; if (o.keep){ var ki=-1; opts.forEach(function(x,i){ if (ki<0 && x.t===o.keep.t) ki=i; }); if (ki>=0){ kf0=ki; top0=Math.max(0,Math.min(ki,o.keep.top||0)); } }
   return new Promise(function(res){ E.dlg={opts:opts,res:res,top:top0,kf:kf0,title:o.title||null,free:o.free,to:to0,atR:nowR(),style:o.style||null,iv:o.iv||null}; }).then(async function(op){ if (!op.bye && !op.noGray) GS.seen['ask:'+(op.sk||op.t)]=1; if (!op.silent) await say(op.t,GS.active,{to:to0}); return op.id; }); }
 E.chooseDone=function(i){ var d=E.dlg; if (!d) return; E.dlg=null; E.lastDlgTop=d.top||0; E.dlgOut={d:d,k:i,at:nowR()}; d.res(d.opts[i]); };   // dlgOut: die Liste blendet aus, während die Frage oben erscheint (06_ui.js)
-// Themenleiste (24_k3bf.js): eine Wahl aus der Leiste beendet die Auswahl ohne Satz
-E.choosePick=function(){ var d=E.dlg; if (!d) return; E.dlg=null; d.res({id:'__bf',t:'',silent:true,noGray:true,bye:false}); };
 function convStart(npc){ if (!E.conv||E.conv.room!==room) E.conv={room:room,npc:null}; if (npc && ACT[npc]) E.conv.npc=npc; }
 E.convStart=convStart;
 
@@ -2569,7 +2567,7 @@ async function combineNotes(a,b){ var d=M.DEDUCE[a+'+'+b]||M.DEDUCE[b+'+'+a];
 E.combineNotes=combineNotes;
 // im Gespräch eine Notiz auswählen
 // opt.also: Notizen, die in diesem Gespräch gültige Antworten sind; sie stehen zur Wahl, sobald man sie hat, auch wenn das Notizbuch sie sonst ausblendet
-function pickNote(title,opt){ var also=(opt&&opt.also)||null; if (M.k3bf && M.k3bf() && M.bfPickNote) return M.bfPickNote(title,also); if (E.nbStyle && E.nbStyle()==='think' && E.pickNoteThink) return E.pickNoteThink(title,also); return new Promise(function(res){ E.overlay={kind:'notebook',data:{mode:'ask',title:title||'Wonach fragen?',also:also},res:res,at:gt,page:'notes'}; M.sfx('page'); }); }
+function pickNote(title,opt){ var also=(opt&&opt.also)||null; return new Promise(function(res){ E.overlay={kind:'notebook',data:{mode:'ask',title:title||'Wonach fragen?',also:also},res:res,at:gt,page:'notes'}; M.sfx('page'); }); }
 
 // ---------------------------------------------------------------- Interaktions-Helfer
 var lastClick=null;
@@ -2661,23 +2659,18 @@ M.API=API;
 async function menuLoop(getOpts){
   // Analyse K5-B04: Hat eine Option den Raum, den Abschnitt oder den Bildschirm gewechselt, ist das Gespräch vorbei.
   // Vorher stand danach das alte Menü weiter offen, z. B. Nedžads Optionen in Nadas Wohnung.
-  var r0=room, p0=GS.phase, moved=function(){ return room!==r0 || GS.phase!==p0 || E.screen!=='game'; }, bfNpc=null;
+  var r0=room, p0=GS.phase, moved=function(){ return room!==r0 || GS.phase!==p0 || E.screen!=='game'; };
   for (var guard=0;guard<80;guard++){
-    var opts=getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]); });
+    var opts=getOpts().filter(function(o){ return o && !(('if' in o) && !o.if) && !(o.once && GS.seen['dlg:'+o.once]) && !(o.ask && o.table && !askKnown(o).length); });
     if (!opts.length) return;
-    if (guard===0 && opts.some(function(o){ return o.topic; }) && !(M.k3bf && M.k3bf()) && !M.ivFlat) return await interview(getOpts,moved);   // M.ivFlat: Prüfwerkzeuge, die die flache Liste lesen (qa/vmdriver.js)   // Interview-Ansicht: Themen → Fragen → Zurück
-    // Kapitel 3 „wie bei Baphomet“ (24_k3bf.js): statt „Nach etwas aus dem Notizbuch fragen …“ eine Themenleiste unter den Sätzen
-    var bf=M.bfMenuOn?M.bfMenuOn(opts):null; if (bf){ opts=opts.filter(function(o){ return !o.ask; }); bfNpc=bf.npc; E.bfBar={ask:bf.ask,npc:bf.npc,page:0,pick:null,pop:null}; }
+    if (guard===0 && opts.some(function(o){ return o.topic; }) && !M.ivFlat) return await interview(getOpts,moved);   // M.ivFlat: Prüfwerkzeuge, die die flache Liste lesen (qa/vmdriver.js)   // Interview-Ansicht: Themen → Fragen → Zurück
     var keepKey=(room&&room.id)+':'+((E.conv&&E.conv.npc)||''), i; E.dlgKeep=E.dlgKeep||{};
-    try{ i=await choose(opts.map(function(o,k){ return {t:o.t,id:k,silent:o.silent||!!o.ask,bye:!!o.bye,ask:!!o.ask,noGray:!!(o.ask||o.noGray)}; }),{keep:E.dlgKeep[keepKey]}); }
-    finally{ var pk=E.bfBar&&E.bfBar.pick, bar=E.bfBar; E.bfBar=null; }
-    if (i==='__bf' && pk){ var rb=await M.bfDoPick(API,pk,bar); if (rb==='bye' || moved()){ if (M.bfMenuEnd) M.bfMenuEnd(bfNpc); return; } continue; }
+    i=await choose(opts.map(function(o,k){ return {t:o.t,id:k,silent:o.silent||!!o.ask,bye:!!o.bye,ask:!!o.ask,noGray:!!(o.ask||o.noGray)}; }),{keep:E.dlgKeep[keepKey]});
     var o=opts[i]; if (!o) return; if (o.once) GS.seen['dlg:'+o.once]=1; if (o.key) GS.seen['dlg:'+o.key]=1; if (!o.bye) E.dlgKeep[keepKey]={t:o.t,top:E.lastDlgTop||0};
-    if (o.bye && bfNpc && M.bfMenuEnd) M.bfMenuEnd(bfNpc);
     if (o.ask){ GS.seen['askN:'+((E.conv&&E.conv.npc)||room.id)]=shownNotes();   // Redesign 12/2026: „wieder interessant“, sobald danach neue Notizen dazukommen (06_ui.js)
       // Redesign 2: Notizbuch-Themen, zu denen diese Figur etwas sagt, stehen gleich als Fragen da (ohne Suchen im Notizbuch);
       // nach jeder Antwort öffnet die Themenliste wieder an derselben Stelle, „Zurück“ führt ins Gespräch
-      if (o.table && !(E.nbStyle && E.nbStyle()==='think') && !(M.k3bf && M.k3bf())){ var rt=await askTopics(o); if (rt==='bye' || moved()) return; continue; }
+      if (o.table){ var rt=await askTopics(o); if (rt==='bye' || moved()) return; continue; }
       var nid=await pickNote(o.askTitle); if (nid){ var ra=await o.ask(API,nid); if (ra==='bye' || moved()) return; } continue; }
     if (o.go){ var r=await o.go(API); if (r==='bye' || moved()) return; }
     if (o.bye) return; }
@@ -2696,13 +2689,12 @@ function ivGroups(opts){ var G=[], by={}, bye=[];
   return G.filter(function(g){ return !g.ask; }).concat(G.filter(function(g){ return g.ask; }),bye); }
 // Notizbuch-Themen, zu denen das Gegenüber etwas sagt (askOpt-Tabelle), stehen als Themen auf der Seite: gruppiert wie im Notizbuch (Person, Ort, Ding),
 // je Notiz eine Frage. Ein Thema mit demselben Namen wie ein geschriebenes Thema wird damit zusammengelegt. „Etwas anderes …“ bleibt für alle übrigen Notizen.
-// Im Notizbuch-Stil „selbst suchen“ (nbStyle 'think') bleibt es beim Suchen im Notizbuch.
 function ivNotes(opts,npc){ var out=[], tail=[];
-  opts.forEach(function(o){ if (!o.ask || !o.table || (E.nbStyle && E.nbStyle()==='think')){ out.push(o); return; }
-    var all=E.nbAll?E.nbAll(true):GS.notes.slice(), tm=o.topics||{};
+  opts.forEach(function(o){ if (!o.ask || !o.table){ out.push(o); return; }
+    var all=E.nbAll?E.nbAll(true,o.also):GS.notes.slice(), tm=o.topics||{};
     all.forEach(function(id){ var h=o.table[id]; if (h===undefined) return; var n=M.NOTES[id]||{}, fn=typeof h==='function';
       tail.push({t:topicQ(id)+' – was ist damit?',topic:tm[id]||n.g||topicLabel(id),sk:'topic:'+(npc||room.id)+':'+id,silent:fn,nid:id,go:function(A){ return o.ask(A,id); }}); });
-    out.push(Object.assign({},o,{t:o.t==='Nach etwas aus dem Notizbuch fragen …'?'Etwas anderes aus dem Notizbuch …':o.t})); });
+    /* design/SYSTEME.md: keine Zeile „Etwas anderes aus dem Notizbuch …“ mehr – zu allem, wozu die Person etwas weiß, steht schon eine Frage da; der Rest gab nur „Weiß ich nicht“ */ });
   // vor der Notizbuch-Zeile und dem Abschied einreihen; ivGroups legt gleiche Namen zusammen
   var cut=out.findIndex(function(o){ return o.ask||o.bye; }); if (cut<0) cut=out.length;
   return out.slice(0,cut).concat(tail,out.slice(cut)); }
@@ -2761,22 +2753,24 @@ E.ivWant=function(t){ var d=E.dlg; if (!d||!d.iv) return false; var hit=d.iv.all
   E.__ivWant=hit.t; var dd=E.dlg; E.dlg=null; E.lastDlgTop=dd.top||0; dd.res({id:'__want',t:'',silent:true,noGray:true}); return true; };
 // Für Prüfwerkzeuge: alle wählbaren Zeilen eines Interviews flach (Fragen mit Notiz-ID, Abschied); außerhalb die sichtbare Liste
 M.ivFlatOpts=function(){ var d=E.dlg; if (!d) return null; if (!d.iv) return d.opts.map(function(o){ return {t:o.t,id:o.id}; });
-  return d.iv.all.map(function(x){ return {t:x.ask?'Nach etwas aus dem Notizbuch fragen …':x.t,id:x.nid||null,iv:true}; }); };
+  var L=d.iv.all.map(function(x){ return {t:x.ask?'Nach etwas aus dem Notizbuch fragen …':x.t,id:x.nid||null,iv:true}; });
+  if (!d.iv.all.some(function(x){ return x.ask; }) && d.iv.all.some(function(x){ return x.nid; })) L.push({t:'Nach etwas aus dem Notizbuch fragen …',id:null,iv:true});   // Werkzeuge: Notiz-Fragen über den alten Namen
+  return L; };
 M.ivPickFlat=function(t,id){ var d=E.dlg; if (!d) throw new Error('keine Auswahl offen'); if (!d.iv){ var k=d.opts.findIndex(function(o){ return o.t===t; }); if (k<0) throw new Error('Zeile fehlt: '+t); E.chooseDone(k); return; }
   if (id) return M.TA.pickNote(id); if (/^Nach etwas aus dem Notizbuch/.test(t)) return M.TA.choose(t); if (!E.ivWant(t)) throw new Error('Frage fehlt: '+t); };
 // Für Tests (M.TA.status().dlg): sichtbare Zeilen und alle Fragen in den Themen; die Notizbuch-Zeile heißt dort auch wie früher
 function ivStatus(d){ var L=d.opts.map(function(o){ return o.t; }); if (!d.iv) return L;
-  d.iv.all.forEach(function(x){ if (x.ask){ if (L.indexOf('Nach etwas aus dem Notizbuch fragen …')<0) L.push('Nach etwas aus dem Notizbuch fragen …'); return; } if (L.indexOf(x.t)<0) L.push(x.t); }); return L; }
+  d.iv.all.forEach(function(x){ if (x.ask||x.nid){ if (L.indexOf('Nach etwas aus dem Notizbuch fragen …')<0) L.push('Nach etwas aus dem Notizbuch fragen …'); if (x.ask) return; } if (L.indexOf(x.t)<0) L.push(x.t); }); return L; }
 function topicLabel(id){ var n=M.NOTES[id]; return n?(n.s||n.t):id; }
 function topicQ(id){ var t=topicLabel(id); return /^[„"»]/.test(t)?t:'„'+t+'“'; }   // Zitat-Notizen haben ihre Anführungszeichen schon
+// Notizen, zu denen diese Antworttabelle etwas sagt (nur was der Spieler kennt; o.also: Kapitel 4, sonst ausgeblendete Notizen)
+function askKnown(o){ var all=E.nbAll?E.nbAll(true,o.also):GS.notes.slice(); return all.filter(function(id){ return o.table[id]!==undefined; }); }
 async function askTopics(o){ var npc=(E.conv&&E.conv.npc)||room.id; E.topicKeep=E.topicKeep||{};
-  var all=E.nbAll?E.nbAll(true):GS.notes.slice(), topics=all.filter(function(id){ return o.table[id]!==undefined; });
-  if (!topics.length){ var nid=await pickNote(o.askTitle); return nid?await o.ask(API,nid):undefined; }
+  var topics=askKnown(o); if (!topics.length) return;
   var rows=topics.map(function(id){ return {t:topicQ(id),id:id,silent:true,sk:'topic:'+npc+':'+id}; });
-  rows.push({t:'Etwas anderes aus dem Notizbuch …',id:'__nb',silent:true,noGray:true}); rows.push({t:'Zurück',id:null,silent:true,bye:true,noGray:true});
+  rows.push({t:'Zurück',id:null,silent:true,bye:true,noGray:true});
   var nid2=await choose(rows,{title:ivName(npc)||'Wonach fragen?',style:'topics',keep:E.topicKeep[npc]}); if (nid2===null || nid2===undefined) return;   // Notizbuchseite wie im Interview (06_ui.js drawNotebook)
   var k=rows.findIndex(function(x){ return x.id===nid2; }); E.topicKeep[npc]={t:rows[k].t,top:E.lastDlgTop||0};
-  if (nid2==='__nb'){ if (E.__qaPick){ nid2=E.__qaPick; E.__qaPick=null; } else { nid2=await pickNote(o.askTitle); if (!nid2) return; } }
   // ausgeschriebene Frage: nur wenn die Antwort ein fertiger Satz ist (Antwort-Funktionen stellen ihre Frage selbst)
   var h=o.table[nid2]; if (h===undefined || typeof h==='string' || Array.isArray(h)) await say(topicQ(nid2)+' – was ist damit?',GS.active);
   return await o.ask(API,nid2); }
@@ -2876,7 +2870,6 @@ async function doVerb0(v,hs,withItem){ var tok=++actionTok, isG=GS.active==='mal
       else if (isG && v==='sense' && M.senseNeutral && M.senseNeutral(hs,room.id)) await say(M.senseLine(hs,room),'mala');   // Analyse P21: fester Leertext je Ding (08_sense.js)
       else await say(pick((isG?DEF.g:DEF.m)[v]||(isG?DEF.g.look:DEF.m.look)),GS.active); }
     if (room.check) await room.check(API);
-    if (M.afterAct) await M.afterAct(API);   // Probe Kapitel 1: Schlüsse, die Marko selbst zieht (23_k1probe.js)
   } finally { E.busy=false; } }
 async function useWithItem(hs,withItem,ctx){ var it=M.ITEMS[withItem], h=hs.with&&hs.with[withItem];
         if (h===undefined && hs.give && hs.give[withItem]!==undefined){ h=hs.give[withItem];
@@ -2892,8 +2885,6 @@ async function useWithItem(hs,withItem,ctx){ var it=M.ITEMS[withItem], h=hs.with
         if (E.lastUse.hit && hs.npc && GS.active==='marko' && ACT.marko && ACT[hs.npc] && hs.npc!=='marko' && actorShown(ACT.marko) && actorShown(ACT[hs.npc]) && Math.abs(ACT[hs.npc].x-ACT.marko.x)>4){
           await faceOn(ACT.marko,ACT[hs.npc].x<ACT.marko.x?'L':'R'); await playAnimOn(ACT.marko,'give'); }
         if (h!==undefined && h!==null) await respond(h,ctx); else await say(pick(hs.npc?DEF.m.give:DEF.m.usewith),'marko'); }
-// Themenleiste (24_k3bf.js): einen Gegenstand im Gespräch zeigen – dieselbe Antwort wie „Gib … an …“
-E.giveTo=async function(npc,item){ var hs=npc==='mala'?MALA_HS:null; if (!hs && room) room.hotspots.forEach(function(h){ if (h.npc===npc) hs=h; }); if (!hs) return say(pick(DEF.m.give),'marko'); return useWithItem(hs,item,{key:hs.id+':give:'+item,hs:hs,item:item}); };
 E.doVerb=doVerb;
 function reachFor(hs){ var mode=hs.reach||'M'; if (mode==='none') return null; var r=hsRect(hs), st=hsStand(hs); if (!r||!st) return 'reachM';
   var h=st[1]-(r[1]+r[3]/2); if (r[1]>st[1]-30) h=Math.min(h,st[1]-r[1]-2); var back=st[2]==='B';
@@ -3106,12 +3097,12 @@ M.TA={
   act:function(verb,id,item){ if (E.overlay && E.overlay.kind==='map' && /^loc2?_/.test(id)){ M.mapGo(id.replace(/^loc2?_/,'')); return; } var hs=id==='_mala'?MALA_HS:(id==='_marko'?MARKO_HS:room.byId[id]); if (!hs) throw new Error('kein Hotspot '+id+' in '+room.id); E.pop=null; doVerb(verb,hs,item); },
   exit:function(id){ var hs=room.byId[id]; if (!hs) throw new Error('kein Ausgang '+id); E.pop=null; doVerb(hs.gexit&&GS.active==='mala'?'pass':'walk',hs); },
   item:function(verb,id,other){ doItem(verb,id,other); },
-  choose:function(sub){ if (!E.dlg) throw new Error('keine Auswahl offen'); if (E.dlg.iv && /^Nach etwas aus dem Notizbuch/.test(sub) && E.dlg.iv.all.some(function(x){ return x.ask; })){ E.__ivAskNext=true; return; }   // Interview: die nächste Notiz kommt mit pickNote
+  choose:function(sub){ if (!E.dlg) throw new Error('keine Auswahl offen'); if (E.dlg.iv && /^Nach etwas aus dem Notizbuch/.test(sub) && E.dlg.iv.all.some(function(x){ return x.ask||x.nid; })){ E.__ivAskNext=true; return; }   // Interview: die nächste Notiz kommt mit pickNote
     if (E.dlg.iv && E.ivWant(sub)) return;   // Interview: Tests nennen Fragen, nicht Themen – erst in den Fragen suchen
     var i=E.dlg.opts.findIndex(function(o){ return o.t.indexOf(sub)>=0; }); if (i<0) throw new Error('Option nicht gefunden: '+sub+' | '+E.dlg.opts.map(function(o){ return o.t; }).join(' / ')); E.chooseDone(i); },
   pickNote:function(id){ if (E.dlg && E.dlg.iv && !id){ E.__ivAskNext=false; return; }
     if (E.dlg && E.dlg.iv && id){ var hn=E.dlg.iv.all.find(function(x){ return x.nid===id; }), dd=E.dlg; E.__ivAskNext=false;
-      if (!hn){ var al1=E.nbAll?E.nbAll(true):GS.notes; if (al1.indexOf(id)<0) throw new Error('Notiz steht im Notizbuch nicht zur Wahl: '+id); if (!dd.iv.all.some(function(x){ return x.ask; })) throw new Error('keine Notizbuch-Frage in diesem Gespräch: '+id); E.__ivNb=id; }
+      if (!hn){ var al1=E.nbAll?E.nbAll(true):GS.notes; if (al1.indexOf(id)<0) throw new Error('Notiz steht im Notizbuch nicht zur Wahl: '+id); if (!dd.iv.all.some(function(x){ return x.ask; })) throw new Error('Zu dieser Notiz gibt es in diesem Gespräch keine Frage (design/SYSTEME.md): '+id); E.__ivNb=id; }
       else E.__ivWant=hn.t;
       E.dlg=null; E.lastDlgTop=dd.top||0; dd.res({id:'__want',t:'',silent:true,noGray:true}); return; }
     if (E.dlg){ var k=E.dlg.opts.findIndex(function(o){ return o.id===id; }), kn=E.dlg.opts.findIndex(function(o){ return o.id==='__nb'; });
@@ -3122,7 +3113,7 @@ M.TA={
       if (E.nbOpen(true,al).indexOf(id)<0){ (M.__nbOlder=M.__nbOlder||[]).push(GS.phase+':'+id); if (E.nbTab) E.nbTab(E.nbLists(true,al).done.indexOf(id)>=0?'done':'heard'); } }   // Analyse P22: auf einer anderen Seite als „Offen“ (für die Prüfung gezählt)
     closeOverlay(id); },
   closeOverlay:function(v){ closeOverlay(v); },
-  combine:function(a,b){ return E.combineNotes(a,b); },   // über E, damit die Probe in Kapitel 1 (23_k1probe.js) greift
+  combine:function(a,b){ return E.combineNotes(a,b); },
   switchTo:function(w){ return switchTo(w,true); },
   skip:function(){ if (E.speech) endSpeech(); if (E.card) closeCard(); },
   // Reisen wie ein Spieler: über den Stadtplan (öffnet ihn bei Bedarf wie der Knopf „Karte“), mit allen Prüfungen. Kein Teleport.
@@ -3168,7 +3159,7 @@ var gmask=new Uint8Array(W*SH), gcol=new Uint8Array(W*SH);
 var amask=new Uint8Array(W*SH); M.SCENE_AMASK=amask;
 var tapMark=null, snapFx=null, noFang=false;   // Touch-Konzept T01: Tippmarke und Rahmen um das erkannte Ding
 var pointer={x:-99,y:-99,down:false,touch:false,show:false}, hover=null, hoverUI=null, press=null, drag=null, reveal=null, lastTap=null;
-M.uiHover=function(){ return hoverUI; };   // für Overlays aus anderen Dateien (23_k1probe.js)
+M.uiHover=function(){ return hoverUI; };   // für Overlays aus anderen Dateien
 // Touch-Layout: größere Zeilen für Antworten und Verb-Menü, sobald mit dem Finger bedient wird (UI-Konzept D9/D10)
 var touchUI=false; try{ touchUI=!!(typeof matchMedia!=='undefined' && matchMedia('(pointer: coarse)').matches); }catch(e){}
 M.touchUI=function(v){ if (v!==undefined) touchUI=!!v; return touchUI; };
@@ -3362,8 +3353,8 @@ function shadow(x,y,w){ for (var dy=-1;dy<=1;dy++) for (var dx=-w;dx<=w;dx++){ i
 
 // ---------------------------------------------------------------- Leiste
 var BTN_Y=SH+2, INV_Y=161, SLOT_W=40, SLOT_H=36, INV_X=51, INV_N=6, SW_X=2, SW_W=38;
-var BTNS=[{id:'notes',t:'Notizen',x:4},{id:'map',t:'Karte',x:0,right:true},{id:'reveal',t:'Zeigen',x:0,right:true},{id:'menu',t:'Menü',x:0,right:true}];
-function layoutBtns(){ BTNS[0].t=(M.k3bf&&M.k3bf())?'Tagebuch':((E.nbStyle&&E.nbStyle()==='think')?'Nachdenken':'Notizen'); var x=W-4; for (var i=BTNS.length-1;i>=0;i--){ var b=BTNS[i]; b.w=M.textWidth(b.t); if (b.right){ x-=b.w; b.x=x; x-=14; } } var lx=4; BTNS.forEach(function(b){ if (!b.right){ b.x=lx; lx+=b.w+14; } }); }
+var BTNS=[{id:'notes',t:'Notizen',x:4},{id:'map',t:'Karte',x:0,right:true},{id:'reveal',t:'Umsehen',x:0,right:true},{id:'menu',t:'Menü',x:0,right:true}];
+function layoutBtns(){ BTNS[0].t='Notizen'; var x=W-4; for (var i=BTNS.length-1;i>=0;i--){ var b=BTNS[i]; b.w=M.textWidth(b.t); if (b.right){ x-=b.w; b.x=x; x-=14; } } var lx=4; BTNS.forEach(function(b){ if (!b.right){ b.x=lx; lx+=b.w+14; } }); }
 layoutBtns();
 function btnAt(x,y){ if (y<SH||y>=SH+15) return null; for (var i=0;i<BTNS.length;i++){ var b=BTNS[i]; if (x>=b.x-5&&x<b.x+b.w+5) return b.id; } return null; }
 function drawButton(b,on){ var c=ui(), hot=hoverUI===b.id&&pointer.show, act=(b.id==='reveal'&&reveal); if (b.id==='map' && M.mapBlocked && M.mapBlocked()) on=false; var x0=b.x-4, x1=b.x+b.w+3, y0=BTN_Y, y1=BTN_Y+11;
@@ -3373,7 +3364,7 @@ function drawButton(b,on){ var c=ui(), hot=hoverUI===b.id&&pointer.show, act=(b.
   M.text(fb,b.t,b.x,BTN_Y+2,!on?P.s2:((hot||act)?c.hi:c.tx));
   if (b.id==='notes' && Object.keys(GS().noteNew).some(function(k){ return M.NOTES[k]&&M.NOTES[k].show; })){ fb.rect(x1-2,y0-1,3,3,P.r4); } }
 function invList(){ return isG()?['tin']:GS().inv; }
-function drawUI(){ var bfk=M.trVer+'|'+!!(M.k3bf&&M.k3bf()); if (BTNS.v!==bfk){ layoutBtns(); BTNS.v=bfk; }   // Knopfbreiten nach Sprache
+function drawUI(){ var bfk=M.trVer; if (BTNS.v!==bfk){ layoutBtns(); BTNS.v=bfk; }   // Knopfbreiten nach Sprache
   fb.rect(0,SH,W,H-SH,P.k0); var room=E.room, c=ui();
   if (E.dlg && E.conv) return;
   if (room && room.noVerbs){ var s0=hover?E.nameOf(hover):(room.prompt||''); M.text(fb,s0,Math.max(2,Math.floor((W-M.textWidth(s0))/2)),SH+4,c.tx); drawButton(BTNS.filter(function(b){ return b.id==='menu'; })[0],true); return; }
@@ -3830,17 +3821,13 @@ OVTAP.glyphs=function(ov,id){ var d=ov.data; if (id==='x'){ E.closeOverlay(null)
     var res=d.check?d.check(ov.rd):{ok:true}; if (res&&res.ok){ E.closeOverlay(ov.rd); } else { ov.bad=res?res.bad:-1; ov.msg=res&&res.msg; M.sfx('nope'); } return; }
   if (!id||id[0]!=='g') return; var p=id.slice(1).split('_'), w=+p[0], c=+p[1], cell=d.words[w][c]; ov.rd[w][c]=(ov.rd[w][c]+1)%cell.o.length; ov.bad=-1; ov.msg=null; M.sfx('page'); };
 
-// ---------------------------------------------------------------- Notizbuch: zwei Arten, im Menü umschaltbar
-// „Liste“ (wie in Blackwell): eine Seite, große Schrift, nur offene Hinweise, zwei antippen = verbinden.
-// „Nachdenken“: kein eigener Bildschirm; Marko denkt in der gewohnten Auswahlliste nach, zwei Gedanken = verbinden.
+// ---------------------------------------------------------------- Notizbuch (in allen Kapiteln gleich, design/SYSTEME.md)
+// Liste (wie in Blackwell): große Schrift, offene Hinweise vorn, zwei antippen = verbinden.
 // Analyse P22/P23 (Kann-Liste): Die Liste hat bis zu drei Seiten. „Offen“ ordnet die Notizen nach Frage oder Person;
 // „Erledigt“ und „Gehört“ sind nur zum Lesen. „Gehört“ sammelt, was das Spiel sich im Hintergrund merkt (vor allem Gesagtes
 // in Kapitel 1 und 2, Analyse K1-B07). Im Gespräch kann man auch auf diesen Seiten nachfragen, damit keine Antwort tot bleibt (P24).
 var NB={sel:null,page:0,msg:null,tab:'open'};
 var NB_PER=5, NB_RH=20, NB_Y0=26, NB_HH=10, NB_RH2=16;   // Zeilen 26–126 (gruppiert: Zeilen 16 und Überschriften 10 hoch), Blättern 125–138, Beschreibung und „Danach fragen“ 142–186
-var nbStyle='list'; try{ nbStyle=localStorage.getItem('mala.nbstyle')||'list'; }catch(e){}
-E.nbStyle=function(){ return nbStyle; };
-E.setNbStyle=function(v){ nbStyle=v; try{ localStorage.setItem('mala.nbstyle',v); }catch(e){} layoutBtns(); };
 layoutBtns();
 function nbTargets(){ var t={}; Object.keys(M.DEDUCE).forEach(function(k){ var d=M.DEDUCE[k]; if (d&&d.to) t[d.to]=1; }); return t; }
 function doneOwn(n,g){ if (n.doneIf && n.doneIf(g)) return true; if (n.doneBy) for (var i=0;i<n.doneBy.length;i++) if (g.notes.indexOf(n.doneBy[i])>=0) return true; return false; }
@@ -3891,8 +3878,7 @@ function nbPages(list,grouped,rh){ var pages=[], cur=[], h=0, budget=NB_PER*NB_R
   if (cur.length) pages.push(cur); return pages.length?pages:[[]]; }
 function notesOf(){ return nbOpen(false); }
 E.openNotes=function(){ if (M.onOpenNotes && M.onOpenNotes()) return Promise.resolve();
-  if (M.k3bf && M.k3bf() && M.bfOpenDiary) return M.bfOpenDiary();   // Kapitel 3: Markos Tagebuch (24_k3bf.js)   // ein Raum darf vorher etwas sagen (Morgen nach Ivka)
-  if (nbStyle==='think') return M.thinkAbout(); NB.sel=null; NB.page=0; NB.msg=null; NB.tab='open'; return E.showOverlay('notebook',{mode:'browse'}); };
+  NB.sel=null; NB.page=0; NB.msg=null; NB.tab='open'; return E.showOverlay('notebook',{mode:'browse'}); };
 function nbButton(x,y,w,t,hot,h){ h=h||13; fb.rect(x,y,w,h,hot?P.s6:P.s4); var c=hot?P.r3:P.n1; fb.hl(x,x+w-1,y,c); fb.hl(x,x+w-1,y+h-1,c); fb.vl(x,y,y+h-1,c); fb.vl(x+w-1,y,y+h-1,c); M.text(fb,t,x+((w-M.textWidth(t))>>1),y+((h-7)>>1),hot?P.r2:P.n1); return [x,y,w,h]; }
 // Variante 1: die Liste
 M.defineOverlay('notebook',function(fb,ov,gt){ var d=ov.data, ask=d.mode==='ask', g=GS(), ph0=M.PHASES[g.phase]||{}, ded=nbTargets(), i;
@@ -3920,7 +3906,7 @@ M.defineOverlay('notebook',function(fb,ov,gt){ var d=ov.data, ask=d.mode==='ask'
   var fit=function(t,w,y0){ var L=M.wrap(t,w), room=186-y0-1, lh=9; if (L.length*lh>room) lh=8; var n=Math.floor(room/lh); if (L.length>n){ L=L.slice(0,n); L[n-1]=L[n-1].replace(/\s*\S*$/,'')+' …'; } return {L:L,lh:lh}; };
   if (NB.msg){ fb.rect(46,by,238,186-by,NB.msg.ok?P.g5:P.s4); var fm=fit(NB.msg.t,228,by+3); fm.L.forEach(function(l,j){ M.text(fb,l,50,by+3+j*fm.lh,NB.msg.ok?P.g0:P.k1); }); }
   else if (NB.sel && M.NOTES[NB.sel]){ var fs=fit(M.NOTES[NB.sel].t,ask?156:228,by+2); fs.L.forEach(function(l,j){ M.text(fb,l,50,by+2+j*fs.lh,P.n1); }); if (ask){ var bw=Math.max(72,M.textWidth('Danach fragen')+14); lay.btn=nbButton(284-bw,by+12,bw,'Danach fragen',hoverUI==='nb',18); } }
-  else { var hint=ask?'Antippen, dann „Danach fragen“.':(tab==='open'?((M.nbBrowseHint&&M.nbBrowseHint())||'Eine Notiz antippen, dann eine zweite, die dazu passt.'):(tab==='done'?'Erledigt. Antippen zum Nachlesen.':'Was ich gehört habe. Antippen zum Nachlesen.')), hy=by+2;
+  else { var hint=ask?'Antippen, dann „Danach fragen“.':(tab==='open'?('Eine Notiz antippen, dann eine zweite, die dazu passt.'):(tab==='done'?'Erledigt. Antippen zum Nachlesen.':'Was ich gehört habe. Antippen zum Nachlesen.')), hy=by+2;
     if (ask && tabs.length>1){ M.text(fb,d.title||'Wonach fragen?',50,hy,P.r2); hy+=10; }   // der Titel steht oben nicht mehr, wenn dort die Seiten stehen
     M.wrap(hint,228).forEach(function(l,j){ M.text(fb,l,50,hy+j*9,P.s1); }); }
   ov.lay=lay; });
@@ -3941,34 +3927,11 @@ async function notebookTap(x,y){ var ov=E.overlay; if (!ov||!ov.lay) return; var
   var a=NB.sel, res=await E.combineNotes(a,id); NB.msg={ok:res.ok,t:res.ok?('Schlussfolgerung: '+res.t):res.t}; NB.sel=res.ok&&res.to?res.to:null; if (res.ok&&res.to) delete GS().noteNew[res.to]; }
 // für Tests und die Prüfwerkzeuge: eine Seite des Notizbuchs aufschlagen
 E.nbTab=function(k){ if (E.overlay&&E.overlay.kind==='notebook'){ NB.tab=k||'open'; NB.page=0; NB.sel=null; NB.msg=null; } return NB.tab; };
-// Variante 3: Nachdenken in der Auswahlliste (nach Gruppen geordnet; Erledigtes und Gehörtes am Ende zum Nachlesen)
-function thinkOrder(list){ var out=[]; nbGroups(list).forEach(function(gr){ out=out.concat(gr.ids); }); return out; }
-function thinkOpts(list,ex){ return list.filter(function(id){ return id!==ex; }).map(function(id){ var n=M.NOTES[id]; return {t:n.s||n.t,id:id,silent:true,noGray:true}; }); }
-async function thinkRead(A,L){ var more=L.done.concat(L.heard); if (!more.length) return;
-  var r=await A.choose(thinkOpts(more).concat([{t:'(Zurück.)',id:null,silent:true,bye:true,noGray:true}]),{title:'Was lese ich nach?',conv:false});
-  if (r) await A.m(M.NOTES[r].t); }
-M.thinkAbout=async function(){ if (E.busy) return; var A=M.API; E.busy=true;
-  try{ var L=nbRest(false), list=thinkOrder(L.open), more=L.done.length+L.heard.length;
-    if (!list.length && !more){ await A.m('Mir geht nichts im Kopf herum. Noch nicht.'); return; }
-    list.forEach(function(id){ delete GS().noteNew[id]; });
-    var extra=more?[{t:'(Erledigtes und Gehörtes nachlesen …)',id:'__more',silent:true,noGray:true}]:[];
-    var a=await A.choose(thinkOpts(list).concat(extra,[{t:'(Nicht mehr nachdenken.)',id:null,silent:true,bye:true,noGray:true}]),{title:'Worüber denke ich nach?',conv:false});
-    if (!a) return; if (a==='__more') return await thinkRead(A,L); await A.m(M.NOTES[a].t);
-    var b=await A.choose(thinkOpts(list,a).concat([{t:'(Das passt zu nichts.)',id:null,silent:true,bye:true,noGray:true}]),{title:'Und was gehört dazu?',conv:false});
-    if (!b) return; var res=await E.combineNotes(a,b);
-    if (res.ok){ await A.m(res.say||res.t); if (res.to) await A.m(M.NOTES[res.to].t); } else await A.m(res.t);
-  } finally { E.busy=false; } };
-// im Gespräch fragen: in der Liste oder gleich in der Auswahl (Erledigtes und Gehörtes über einen eigenen Eintrag)
-E.pickNoteThink=async function(title,also){ var L=nbRest(true,also), more=L.done.concat(L.heard); if (!L.open.length && !more.length) return null;
-  var extra=more.length?[{t:'(Ältere Notizen …)',id:'__more',silent:true,noGray:true}]:[];
-  var r=await M.API.choose(thinkOpts(L.open).concat(extra,[{t:'(Doch nichts.)',id:null,silent:true,bye:true,noGray:true}]),{title:title||'Wonach frage ich?'});
-  if (r!=='__more') return r;
-  return await M.API.choose(thinkOpts(more).concat([{t:'(Doch nichts.)',id:null,silent:true,bye:true,noGray:true}]),{title:title||'Wonach frage ich?'}); };
 E.afterNotes=function(){ };
 
 
 
-// ---------------------------------------------------------------- Zeigen (alle Hotspots kurz markieren)
+// ---------------------------------------------------------------- Umsehen (alle Hotspots kurz markieren; hieß „Zeigen“, design/SYSTEME.md: „Zeigen“ heißt nur noch, einer Person etwas hinhalten)
 var REVEAL_MS=4500;
 // Gegenstand in der Hand (Spielvideo-Vergleich 12/2026, 4:17–4:18): Mit der Maus hängt das Bild des gewählten Gegenstands am Zeiger, und über
 // dem Ziel steht der ganze Satz („Benutze … mit …“) direkt dort, wo man hinschaut – nicht nur unten in der Leiste. Das gilt für jede Stelle
@@ -3998,7 +3961,6 @@ function menuItems(){ var inG=E.screen==='game', sl=E.slot(); return [
   {t:'Speichern (Platz '+sl+')',dis:E.busy||!inG||(E.room&&E.room.noSave),a:function(){ var ok=E.saveGame(); flash(ok?'Gespeichert.':'Hier geht Speichern nicht.'); }},
   {t:'Laden (Platz '+sl+')',dis:!E.hasSave(),a:function(){ if (E.loadGame()){ E.menu=null; E.paused(false); flash('Geladen.'); } else flash('Kein Spielstand.'); }},
   {t:'Text: '+(E.tapText()?'wartet auf Tippen':['langsam','normal','schnell'][E.textSpeed()]),a:function(){ if (E.tapText()) E.setText(0,false); else if (E.textSpeed()<2) E.setText(E.textSpeed()+1,false); else E.setText(1,true); }},
-  {t:'Notizbuch: '+(E.nbStyle()==='think'?'Nachdenken':'Liste'),a:function(){ E.setNbStyle(E.nbStyle()==='think'?'list':'think'); }},
   {t:'Musik: '+(M.musicOn()?'an':'aus'),a:function(){ M.setMusic(!M.musicOn()); }},
   {t:'Geräusche: '+(M.soundOn()?'an':'aus'),a:function(){ M.setSound(!M.soundOn()); }},
   {t:'Röhrenbild: '+(M.crtOn&&M.crtOn()?'an':'aus'),a:function(){ if (M.setCRT) M.setCRT(!M.crtOn()); }},
@@ -4021,10 +3983,9 @@ async function help(){ if (E.busy||E.screen!=='game') return; E.busy=true; try{
   await M.API.m('Tippe etwas an: Ist nur etwas zu sehen, schaue ich es mir an. Kann man etwas damit tun, kommt ein kleines Menü.');
   await M.API.m('Gegenstände ziehst du aus der Leiste auf ihr Ziel. Auch auf Mala, wenn sie sich etwas ansehen soll.');
   if (GS().malaOn && !GS().flags['mala.unknown'] && !GS().flags['mala.noSwitch'] && !GS().flags['mala.voice']) await M.API.g('Unten links kannst du zu mir wechseln. Ich gehe durch Wände, sehe, was er nicht sieht, und spüre, was an den Dingen hängt. Und wer losgelassen hat, den bringe ich hinüber.');
-  if (E.nbStyle()==='think') await M.API.m('„Nachdenken“: Ich wähle einen Gedanken und dann einen zweiten, der dazugehört. Passt es, ziehe ich einen Schluss. Im Gespräch kann ich nach jedem Gedanken fragen. Im Menü lässt sich auf ein Notizbuch umschalten.');
-  else { await M.API.m('„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Zwei Notizen nacheinander antippen verbindet sie. Im Gespräch kann ich nach jeder Notiz fragen. Im Menü lässt sich auf „Nachdenken“ umschalten.');
-    await M.API.m('Oben im Notizbuch liegen, sobald etwas darin steht, „Erledigt“ und „Gehört“: zum Nachlesen, und im Gespräch auch zum Fragen.'); }
-  await M.API.m('„Zeigen“ markiert kurz alles, was man hier anfassen kann.');
+  await M.API.m('„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Zwei Notizen nacheinander antippen verbindet sie. Im Gespräch steht alles, wozu jemand etwas weiß, als Thema bereit.');
+  await M.API.m('Oben im Notizbuch liegen, sobald etwas darin steht, „Erledigt“ und „Gehört“: zum Nachlesen.');
+  await M.API.m('„Umsehen“ markiert kurz alles, was man hier anfassen kann.');
   await M.API.m('Ein Tipp auf einen Ausgang, und ich gehe hin. Ein zweiter schneller Tipp, ein Doppelklick mit der Maus, und ich bin sofort draußen.');
   await M.API.m('„Karte“ öffnet den Stadtplan, mit der Maus auch die Taste K. Ein Tipp auf einen Ort, und ich gehe hin. „Schließen“ oder Esc, und ich bleibe.');
   await M.API.m(GS().malaOn&&!GS().flags['mala.unknown']?'Komme ich nicht weiter, frage ich Mala: „Ich komme gerade nicht weiter.“ Oder im Menü: „Hinweis …“. Sie verrät erst den Weg, dann den Schritt, und nur, wenn ich will.':'Komme ich nicht weiter, ordne ich meine Gedanken: im Menü unter „Hinweis …“. Erst der Weg, dann der Schritt, und nur, wenn ich will.');
@@ -4111,7 +4072,7 @@ M.renderFrame=function(){ SUBS=!!(M.subsOn&&M.subsOn()); LISTH=SUBS||!!(M.listHt
   else if (E.screen==='title') drawTitle();
   else if (E.screen==='card') drawCard();
   else if (E.screen==='credits') drawCredits();
-  else if (E.room && !(E.overlay && E.overlay.data && E.overlay.data.blank)){ drawScene(); drawReveal(); drawPending(); if (!WIDE){ drawUI(); hudRest(); } drawConv(); if (M.bfFrame){ var bfk2=!!(M.k3bf&&M.k3bf()); if (BTNS.bf!==bfk2){ layoutBtns(); BTNS.bf=bfk2; } M.bfFrame(fb,{SH:SH,WIDE:!!WIDE,LISTH:LISTH}); } drawOverlay(); drawSpeech(); drawFocus(); drawFine(); drawTapMark(); drawPop(); drawDrag(); }
+  else if (E.room && !(E.overlay && E.overlay.data && E.overlay.data.blank)){ drawScene(); drawReveal(); drawPending(); if (!WIDE){ drawUI(); hudRest(); } drawConv(); drawOverlay(); drawSpeech(); drawFocus(); drawFine(); drawTapMark(); drawPop(); drawDrag(); }
   // Prüfbericht K3: Erinnerung vor dem ersten Raum (Kapitelanfang) oder mit data.blank: auf dunklem Grund statt unsichtbar
   else if (E.screen==='game' && (E.overlay || E.speech)){ fb.rect(0,0,W,H,P.k0); drawOverlay(); drawSpeech(); }
   applyFade(); drawFF(); drawMenu(); drawMsg(); drawCursor(); return fb; };
@@ -4123,8 +4084,8 @@ function drawFF(){ if (!(M.ffActive&&M.ffActive())) return; var t='▸▸', w=M.
 // Puffer (HB, Leistenpixel), Aufteilung siehe wideLayout. Leistenkoordinaten
 // kommen als y ≥ 1000 an (99_main.js, toLogical). Overlays, Karten, Abspann und Titel nutzen weiter das gewohnte 320×200-Bild.
 var WIDE=null, HB=null;
-// Aufteilung (Touch-Konzept D1): „rails“ = Figurenknopf und Notizen links, Menü, Karte, Zeigen rechts neben der Szene, unten Satz und Inventar;
-// „bottom“ = unter der Szene eine Satzzeile, darunter alle Knöpfe in einer Reihe (Figur, Notizen | Inventar | Menü, Karte, Zeigen).
+// Aufteilung (Touch-Konzept D1): „rails“ = Figurenknopf und Notizen links, Menü, Karte, Umsehen rechts neben der Szene, unten Satz und Inventar;
+// „bottom“ = unter der Szene eine Satzzeile, darunter alle Knöpfe in einer Reihe (Figur, Notizen | Inventar | Menü, Karte, Umsehen).
 // g.k: Mindestmaß eines Bedienelements in Leistenpixeln (44 CSS-px bei Touch, sonst 0: gewohnte Maße für die Maus).
 function wideLayout(g){ var Wh=g.Wh, S0=g.S0, k=g.k||0, bh=g.bh||32, aw=Math.max(15,k), sw=k?34:36, mode=g.mode||'rails';
   var L={ n:g.n, m:g.m, W:Wh, H:g.Hh, S0:S0, mode:mode, rail:mode==='rails'?(g.rail||33):0, sx:g.sx!=null?g.sx:33, bh:bh };
@@ -4178,7 +4139,7 @@ function drawUIWide(){ var b=HB, L=WIDE; if (!b||!L) return; b.d.fill(P.k0); var
   ls.forEach(function(l,i){ M.text(b,l,L.text[0],L.text[1]-(ls.length>1?7:3)+i*10,c.tx); });
   var nbNew=Object.keys(GS().noteNew).some(function(k){ return M.NOTES[k]&&M.NOTES[k].show; }), mapOn=!(M.mapBlocked&&M.mapBlocked());
   wideButton(b,L.notes,BTNS[0].t,true,hoverUI==='notes'&&pointer.show,false); if (nbNew) b.rect(L.notes[0]+L.notes[2]-4,L.notes[1]+1,3,3,P.r4);
-  wideButton(b,L.menu,'Menü',true,hoverUI==='menu'&&pointer.show,false); wideButton(b,L.map,'Karte',mapOn,hoverUI==='map'&&pointer.show,false); wideButton(b,L.reveal,'Zeigen',true,hoverUI==='reveal'&&pointer.show,!!reveal);
+  wideButton(b,L.menu,'Menü',true,hoverUI==='menu'&&pointer.show,false); wideButton(b,L.map,'Karte',mapOn,hoverUI==='map'&&pointer.show,false); wideButton(b,L.reveal,'Umsehen',true,hoverUI==='reveal'&&pointer.show,!!reveal);
   wideSwitch(b,L.sw);
   var I=L.inv, inv=invList(), pages=Math.max(1,Math.ceil(inv.length/INV_N)); if (E.invTop>=pages) E.invTop=pages-1;
   var ao=(I.aw-15)>>1; wideArrow(b,I.x+5+ao,I.y+(I.sh>>1),true,E.invTop>0,hoverUI==='up'); wideArrow(b,I.x+2*I.aw+I.n*I.sw-6-ao,I.y+(I.sh>>1),false,E.invTop<pages-1,hoverUI==='dn');
@@ -4212,7 +4173,6 @@ function uiAt(x,y){
     return null; }
   if (E.pop && !E.dlg){ var pr=popAt(x,y); if (pr!==null) return pr>=0?'p:'+pr:'pop'; }
   if (E.dlg){ if (M.bfBarAt){ var bb=M.bfBarAt(x,y); if (bb) return 'bf:'+bb; } var L=E.dlg.lay; if (!L) return null; var inR2=function(r){ return r&&x>=r[0]&&x<r[0]+r[2]&&y>=r[1]&&y<r[1]+r[3]; }; if (inR2(L.close)) return 'cx'; if (inR2(L.up)) return 'cu'; if (inR2(L.dn)) return 'cd'; for (var ri=0;ri<L.rows.length;ri++) if (inR2(L.rows[ri].r)) return 'c:'+L.rows[ri].k; return null; }
-  if (y<SH && M.bfBtnAt && M.bfBtnAt(x,y)) return 'bfh';   // Kapitel 3: Mala-Knopf (24_k3bf.js)
   if (WIDE){ if (y>=1000) return uiAtWide(x,y-1000); return null; }
   if (y>=SH&&y<SH+15){ var bt=btnAt(x,y); if (E.room&&E.room.noVerbs&&bt!=='menu') return null; return bt; }
   if (y<SH) return null; if (E.room&&E.room.noVerbs) return null;
@@ -4284,9 +4244,7 @@ async function click(x,y){ var now0=E.gt(), prevTap=lastTapT; lastTapT=now0;
       if (u2[0]==='z'){ var zi=+u2.slice(2); ov.sel[zi]=(ov.sel[zi]<0?0:(ov.sel[zi]+1)%ov.data.slots[zi].length); ov.bad=-1; ov.msg=null; M.sfx('page'); } return; }
     E.closeOverlay(); return; }
   if (E.speech && (E.busy||E.dlg)){ if (E.gt()-E.speech.at>200 && now0-prevTap>M.DBL_MS) E.endSpeech(); return; }   // der zweite Tipp eines Doppeltipps überspringt keinen Satz
-  if (E.dlg && !dlgLocked() && M.bfBarTap && M.bfBarTap(x,y)) return;   // Themenleiste (24_k3bf.js)
   if (E.dlg){ var ud=uiAt(x,y), D=E.dlg; if (!ud) return; if ((ud==='cx'||ud[0]==='c'&&ud[1]===':') && dlgLocked()) return; if (ud==='cx'){ var bi=dlgBye(); if (bi>=0) E.chooseDone(bi); return; } if (ud==='cu'){ D.top=Math.max(0,D.top-1); return; } if (ud==='cd'){ D.top=Math.min(D.opts.length-1,D.top+1); return; } if (ud[0]==='c'){ M.sfx('click'); E.chooseDone(+ud.slice(2)); } return; }
-  if (y<SH && M.bfBtnAt && M.bfBtnAt(x,y)){ if (!E.busy) M.bfHint(); return; }
   var uiH=uiAt(x,y);
   if (E.pop && E.pop.hs && lastExit && now0-lastExit.t<=M.DBL_MS && lastExit.key===E.exitKey(E.pop.hs) && !E.busy){ var hp=E.pop.hs; lastExit=null; E.pop=null; E.actionTok(); E.doVerb(isG()&&hp.gexit?'pass':'walk',hp); return; }   // zweiter Tipp eines Doppeltipps auf einen Ausgang mit Menü
   if (E.pop){ var pr=popAt(x,y); if (pr!==null){ if (pr>=0){ M.sfx('click'); popPick(E.pop,E.pop.opts[pr]); } return; } var softP=!!E.pop.soft; E.pop=null; if (!softP && (!uiH || y<SH)) { if (y<SH) return; } }
@@ -4408,7 +4366,7 @@ M.key=function(k){ var kl0=String(k).toLowerCase(); if (M.audioInit) M.audioInit
   if (E.screen!=='game'||E.menu) return; if (E.dlg && dlgKey(k)) return; if (k===' '||k==='Enter'){ if (E.speech) E.endSpeech(); return; }
   if (kl0==='k' && E.overlay && E.overlay.kind==='map'){ M.toggleMap(); return; }
   if (kl0==='k' && !E.overlay && !E.dlg){ M.toggleMap(); return; }   // K: Karte (meldet selbst, wenn sie gerade nicht geht)
-  if (E.overlay||E.dlg||E.busy) return; var kl=k.toLowerCase(); if (k==='Tab'||kl==='m'){ if (swOffered()) trySwitch(); } else if (kl==='n'){ E.openNotes(); } else if (kl==='z'||kl==='r'){ reveal={at:E.gt()}; } };
+  if (E.overlay||E.dlg||E.busy) return; var kl=k.toLowerCase(); if (k==='Tab'||kl==='m'){ if (swOffered()) trySwitch(); } else if (kl==='n'){ E.openNotes(); } else if (kl==='u'||kl==='z'||kl==='r'){ reveal={at:E.gt()}; } };
 })(M);
 
 /* ---- 07_bar.js ---- */
@@ -4716,8 +4674,6 @@ SCR.settings=function(){ var ts=E.textSpeed(), tap=E.tapText(), it=[];
   it.push({type:'seg',label:'Röhrenbild',value:(M.crtOn&&M.crtOn())?1:0,options:[[0,'aus'],[1,'an']],act:function(v){ if (M.setCRT) M.setCRT(+v===1); }});
   // Intro (89_intro.js): beim Start an oder aus; vom Titel aus jederzeit ansehen (dann mit Ton)
   if (M.introOn) it.push({type:'seg',label:'Intro beim Start',sub:'Ein Tipp überspringt es.',value:M.introOn()?1:0,options:[[0,'aus'],[1,'an']],act:function(v){ M.introOn(+v===1); }});
-  if (M.k3bfSetting) it.push({type:'seg',label:'Gespräche in Kapitel 3',sub:'Wie bei Baphomet: Fragen und Zeigen über Bilder, Schlüsse entstehen im Gespräch mit der richtigen Person, Markos Tagebuch, Mala als Hinweisknopf. Klassisch: Notizen im Notizbuch verbinden.',value:M.k3bfSetting()?1:0,options:[[0,'klassisch'],[1,'wie bei Baphomet']],act:function(v){ M.k3bfSetting(+v===1); }});
-  if (M.k1Setting) it.push({type:'seg',label:'Rätsel in Kapitel 1 (Probe)',sub:'Gespräch & Nachruf: Geistern mit Belegen widersprechen, am Fallende den Nachruf schreiben. Klassisch: Notizen im Notizbuch verbinden.',value:M.k1Setting()?1:0,options:[[0,'klassisch'],[1,'Gespräch & Nachruf']],act:function(v){ M.k1Setting(+v===1); }});
   if (M.atmoSetting) it.push({type:'seg',label:'Atmosphäre',sub:'Licht und Dunkel, Lichtstrahlen, Staub, Malas Leuchten.',value:M.atmoSetting()?1:0,options:[[0,'aus'],[1,'an']],act:function(v){ M.atmoSetting(+v===1); }});
   if (M.kinoOn) it.push({type:'seg',label:'Zwischenfilme',sub:'Intro und Outro jedes Kapitels. Ein Tipp überspringt sie.',value:M.kinoOn()?1:0,options:[[0,'aus'],[1,'an']],act:function(v){ M.kinoOn(+v===1); }});
   if (M.startIntro && SH.ctx==='title') it.push({type:'seg',label:'Intro',value:-1,options:[[1,'ansehen']],act:function(){ closeAll(); M.startIntro(); }});
@@ -4729,8 +4685,6 @@ SCR.settings=function(){ var ts=E.textSpeed(), tap=E.tapText(), it=[];
     it.push({type:'hint',label:'Ton',sub:'Ist das iPhone stummgeschaltet (Schalter, Aktionstaste oder Kontrollzentrum), bleibt auch das Spiel stumm.'});
     if (!standalone()) it.push({type:'hint',label:'Spielstände',sub:'Safari kann sie löschen, wenn das Spiel sieben Tage nicht geöffnet wird. Sicher sind sie in der App vom Home-Bildschirm oder als Datei („Sicherung exportieren …“ unter „Spiel laden“).'});
     else it.push({type:'hint',label:'Spielstände',sub:'Die App vom Home-Bildschirm speichert getrennt von Safari. Übertragen: „Sicherung exportieren …“ und „… importieren“ unter „Spiel laden“.'}); }
-  it.push({type:'head',label:'Notizbuch'});
-  it.push({type:'seg',label:'Ansicht',sub:E.nbStyle()==='think'?'Nachdenken: Marko fragt sich durch':'Liste: alle offenen Notizen auf einer Seite',value:E.nbStyle(),options:[['list','Liste'],['think','Nachdenken']],act:function(v){ E.setNbStyle(v); }});
   it.push({type:'head',label:'Sprache'});
   it.push({type:'seg',label:'Sprache',sub:'Bosanski / Hrvatski: Kapitel 2–4 bisher nur auf Deutsch',value:M.lang,options:[['de','Deutsch'],['bhs','Bos./Hrv.']],act:function(v){ if (M.setLang) M.setLang(v); }});
   return {layout:'settings',title:'Einstellungen',items:it,back:true}; };
@@ -4746,7 +4700,7 @@ SCR.controls=function(){ return {layout:'about',title:'Steuerung',list:[
   'Gegenstände aus der Leiste auf ihr Ziel ziehen – auch auf Mala, wenn sie sich etwas ansehen soll.',
   'Unten links wechselst du zwischen Marko und Mala (Tab oder M).',
   '„Notizen“: zwei Notizen nacheinander antippen verbindet sie (N).',
-  '„Zeigen“ markiert kurz alles, was man hier anfassen kann (Z).',
+  '„Umsehen“ markiert kurz alles, was man hier anfassen kann (U).',
   '„Karte“ öffnet den Stadtplan (K). Ein Tipp auf einen Ort, und Marko geht hin.',
   'Ein Tipp auf einen Ausgang, und Marko geht hin; zweimal schnell, und er ist sofort draußen.',
   'Antworten: Ziffern 1–9, Pfeiltasten und Enter; das Mausrad blättert.',
@@ -17490,539 +17444,6 @@ M.ATMO.bar=function(S,G,tod){ if (tod!=='day') return { dark:0.66, steps:3, vig:
 // Bunker unter Gleis 11: immer Kunstlicht von der einen Lampe, Staub in der Luft
 M.ATMO.bunker=function(S,G,tod){ return { dark:0.6, vig:0.9, steps:3, pools:[{x:176,y:70,rx:110,ry:70,amt:0.5,col:'warm',flicker:0.05},{follow:'marko',dy:-22,rx:24,ry:36,amt:0.3}],
   halos:[{x:176,y:20,r:10,amt:0.7,col:'warm',flicker:0.06}], motes:[{x:120,y:24,w:120,h:90,n:18,col:'warm'}] }; };
-})(M);
-
-/* ---- 23_k1probe.js ---- */
-/* ===== 23_k1probe.js — Probe in Kapitel 1: Kreuzverhör statt Kombinieren, Nachruf als Lückentext am Ende jedes Falls =====
-   Einstellung „Rätsel in Kapitel 1“: „Gespräch & Nachruf (Probe)“ (Vorgabe) oder „Notizbuch (klassisch)“. Gilt nur in Kapitel 1.
-   ?k1neu=1 / ?k1neu=0 erzwingt; unter Testautomatisierung und in der Test-VM klassisch, außer M.K1NEU ist gesetzt.
-   Im Probemodus:
-   · Das Notizbuch ist nur noch Ablage: Kombinieren gibt es nicht. Zwei Schlüsse, die nur Ordnung schaffen (Prolog: „Keine Familie heißt nicht:
-     niemand“, Fall 3: „Bruno hat sie versteckt“), zieht Marko selbst, sobald er beide Hinweise hat.
-   · Kreuzverhör (M.confront): Ivka (Finale, Runden 1–2), Luka (Ledana), Jakov (Sustipan). Aussagen durchgehen, nachhaken, einen Beleg zeigen.
-     Ein Treffer bringt den Schluss als Notiz, ein Beinahe-Treffer kostet nichts, ein falscher Beleg kostet Geduld (drei). Ohne Geduld dreht
-     sich die Figur weg; man spricht sie neu an, der Fortschritt der Runden bleibt.
-   · Belege wählt man als Polaroids (Overlay „evidence“).
-   · Nachruf (Overlay „obit“) am Ende jedes Falls: Tonći, Luka, Anka, Bruno. Lücken antippen, Wörter einsetzen; bei höchstens zwei Fehlern
-     sagt Marko nur „fast“, nach zwei Versuchen kann man eine Lücke aufdecken. Kein Abbruch, keine Sackgasse. ===== */
-(function(M){
-'use strict';
-var P=M.P, T=M.T, bayer=M.bayer, hash=M.hash;
-var K1P={pro:1,pro_eve:1,pro_night:1,c1:1,c1_night:1,i1:1,i1m:1,c2:1,c2_night:1,i2:1,cj:1,c3:1,c3_night:1,epi:1};
-function setting(){ try{ return localStorage.getItem('mala.k1neu')!=='0'; }catch(e){ return true; } }
-function wanted(){ if (M.K1NEU!==undefined) return !!M.K1NEU; var q=''; try{ q=location.search||''; }catch(e){ return false; }
-  if (/[?&]k1neu=1(&|$)/.test(q)) return true; if (/[?&]k1neu=0(&|$)/.test(q)) return false;
-  try{ if (navigator.webdriver) return false; }catch(e){} return setting(); }
-M.k1neu=function(G){ G=G||M.GS; return !!(G && K1P[G.phase] && wanted()); };
-M.k1Setting=function(v){ if (v===undefined) return setting(); try{ localStorage.setItem('mala.k1neu',v?'1':'0'); }catch(e){} return v; };
-
-// ---------------------------------------------------------------- Notizbuch: nur Ablage
-(function(){ var E=M.E; if (!E || !E.combineNotes) return; var orig=E.combineNotes;
-  E.combineNotes=function(a,b){ if (M.k1neu()) return Promise.resolve({ok:false,t:'Hier verbinde ich nichts mehr. Was zusammengehört, kläre ich im Gespräch – und am Ende im Nachruf.'}); return orig(a,b); };
-  E.combineNotesRaw=orig; })();
-M.nbBrowseHint=function(){ return M.k1neu()?'Zum Nachlesen antippen. Verbunden wird im Gespräch.':null; };
-// Schlüsse, die Marko im Probemodus selbst zieht (nur Ordnung, kein Rätsel)
-var AUTO=[['pro_noone','pro_list','pro_people'],['c3_zagreb','c3_accept','c3_hid']];
-M.afterAct=async function(A){ if (!M.k1neu()) return; for (var i=0;i<AUTO.length;i++){ var r=AUTO[i]; if (!A.hasNote(r[0])||!A.hasNote(r[1])||A.hasNote(r[2])) continue;
-  var res=await M.E.combineNotesRaw(r[0],r[1]); if (res && res.ok){ await A.m(res.t||M.NOTES[r[2]].t); } } };
-
-// ---------------------------------------------------------------- Bilder für Polaroids
-var GROUP_PIC={ Ivka:'ivka', Dinko:'dinko', Luka:'luka', Nina:'nina', Jakov:'jakov', 'Ankas Baum':'jakov', Anka:'mala', Bruno:'bruno', Ljerka:'ljerka', 'Brunos Bilder':'bruno', Mala:'mala', 'Die Stimme':'mala' };
-var ITEMBUF={};
-function itemBuf(id){ if (ITEMBUF[id]!==undefined) return ITEMBUF[id]; var it=M.ITEMS[id]; if (!it||!it.icon) return (ITEMBUF[id]=null); var b=new M.Buf(32,28,T);
-  var w={ rect:function(x,y,ww,h,c){ b.rect(x,y,ww,h,c); }, hl:function(a,z,y,c){ b.hl(a,z,y,c); }, vl:function(x,a,z,c){ b.vl(x,a,z,c); }, px:function(x,y,c){ b.px(x,y,c); }, ellipse:function(cx,cy,rx,ry,c){ b.ellipse(cx,cy,rx,ry,c); }, line:function(a,bb,c2,d,c){ b.line(a,bb,c2,d,c); } };
-  try{ it.icon(w); }catch(e){} return (ITEMBUF[id]=b); }
-function picOf(id){ var n=M.NOTES[id]||{}, p=n.p||'';
-  if (p.indexOf('p:')===0 && M.hasPortrait(p.slice(2))) return {k:'p',id:p.slice(2)};
-  if (p.indexOf('i:')===0) return {k:'i',id:p.slice(2)};
-  var g=GROUP_PIC[n.g]; if (g && M.hasPortrait(g)) return {k:'p',id:g}; return {k:'n'}; }
-function drawPic(fb,id,x,y,w,h,dim){ var pc=picOf(id); fb.rect(x,y,w,h,P.k2);
-  if (pc.k==='p'){ var b=M.portrait(pc.id,'n',false); if (b){ var sx=Math.max(0,Math.floor((b.w-w)/2)), sy=6; for (var j=0;j<h;j++) for (var i=0;i<w;i++){ var c=b.get(sx+i,sy+j); if (c===T) continue; if (dim && bayer(x+i,y+j)<0.45) c=P.s4; fb.px(x+i,y+j,c); } } }
-  else if (pc.k==='i'){ fb.rect(x,y,w,h,P.e3); var ib=itemBuf(pc.id); if (ib){ var ox=x+Math.floor((w-32)/2), oy=y+Math.floor((h-28)/2); for (var j2=0;j2<28;j2++) for (var i2=0;i2<32;i2++){ var c2=ib.get(i2,j2); if (c2!==T && ox+i2>=x && ox+i2<x+w && oy+j2>=y && oy+j2<y+h) fb.px(ox+i2,oy+j2,c2); } } }
-  else { fb.rect(x,y,w,h,P.e3); fb.rect(x+6,y+4,w-12,h-8,P.s6); for (var ly=y+8;ly<y+h-6;ly+=3) fb.hl(x+9,x+w-10,ly,P.s3); fb.vl(x+8,y+4,y+h-5,P.r4); }
-  fb.hl(x,x+w-1,y,P.s2); fb.hl(x,x+w-1,y+h-1,P.s2); fb.vl(x,y,y+h-1,P.s2); fb.vl(x+w-1,y,y+h-1,P.s2); }
-function frameR(fb,x,y,w,h,c){ fb.hl(x,x+w-1,y,c); fb.hl(x,x+w-1,y+h-1,c); fb.vl(x,y,y+h-1,c); fb.vl(x+w-1,y,y+h-1,c); }
-function btn(fb,x,y,w,t,hot,on){ on=on!==false; fb.rect(x,y,w,14,on?(hot?P.n2:P.n1):P.k2); frameR(fb,x,y,w,14,on?P.n3:P.k2); M.text(fb,t,x+((w-M.textWidth(t))>>1),y+4,on?P.s6:P.s1); }
-function hov(id){ return M.uiHover && M.uiHover()==='o:'+id; }
-
-// ---------------------------------------------------------------- Overlay: Beleg wählen (Polaroids)
-var CW=48, CH=63, COLS=6, ROWS=2;
-M.defineOverlay('evidence',function(fb,ov){ var d=ov.data, ids=d.ids||[], per=COLS*ROWS, pages=Math.max(1,Math.ceil(ids.length/per)); ov.page=Math.min(ov.page||0,pages-1);
-  fb.rect(0,0,320,200,P.k1); for (var y=0;y<200;y++) for (var x=0;x<320;x++) if (hash(x>>1,y>>1)<0.06) fb.px(x,y,P.k2);
-  var hits=[]; M.text(fb,d.title||'Welchen Beleg zeige ich?',8,5,P.y4); M.text(fb,'Zurück',282,5,hov('x')?P.r4:P.s3); hits.push({id:'x',r:[278,1,42,15]});
-  var x0=Math.floor((320-(COLS*CW+(COLS-1)*4))/2);
-  ids.slice(ov.page*per,(ov.page+1)*per).forEach(function(id,k){ var col=k%COLS, row=Math.floor(k/COLS), sel=ov.sel===id, hot=hov('n:'+id), x=x0+col*(CW+4), y=18+row*(CH+6)-(sel?1:0), n=M.NOTES[id];
-    for (var j=y+2;j<y+CH+2;j++) for (var i=x+2;i<x+CW+2;i++) if (bayer(i,j)<0.5) fb.px(i,j,P.k0);
-    fb.rect(x,y,CW,CH,P.s6); frameR(fb,x,y,CW,CH,sel?P.y3:(hot?P.s4:P.s3)); if (sel) frameR(fb,x-1,y-1,CW+2,CH+2,P.y4);
-    drawPic(fb,id,x+3,y+3,CW-6,30);
-    var L=M.wrap(n.s||n.t,CW-6); if (L.length>3){ L=L.slice(0,3); L[2]=L[2].replace(/\s*\S*$/,'')+'…'; } L.forEach(function(l,i){ M.text(fb,l,x+3,y+36+i*8,P.n1); });
-    fb.rect(x+CW/2-1,y-1,3,3,P.r3); fb.px(x+CW/2-1,y-1,P.r4);
-    hits.push({id:'n:'+id,r:[x,y,CW,CH]}); });
-  var by=18+ROWS*(CH+6)+2;
-  if (ov.sel && M.NOTES[ov.sel]){ var t=M.NOTES[ov.sel].t, L2=M.wrap(t,300).slice(0,3); L2.forEach(function(l,i){ M.text(fb,l,10,by+i*9,P.s5); }); }
-  else M.text(fb,ids.length?'Antippen zum Lesen, noch einmal antippen oder „Zeigen“.':'Ich habe noch nichts, was ich zeigen könnte.',10,by,P.s3);
-  if (pages>1){ M.text(fb,(ov.page+1)+'/'+pages,150,186,P.s3); if (ov.page>0){ btn(fb,8,182,24,'<',hov('pv')); hits.push({id:'pv',r:[8,182,24,14]}); } if (ov.page<pages-1){ btn(fb,36,182,24,'>',hov('nx')); hits.push({id:'nx',r:[36,182,24,14]}); } }
-  btn(fb,248,182,64,'Zeigen',hov('go'),!!ov.sel); if (ov.sel) hits.push({id:'go',r:[248,182,64,14]});
-  ov.lay={hits:hits}; });
-M.OVTAP.evidence=function(ov,id){ if (!id) return; if (id==='x'){ M.E.closeOverlay(null); return; } if (id==='pv'){ ov.page--; M.sfx('page'); return; } if (id==='nx'){ ov.page++; M.sfx('page'); return; }
-  if (id==='go'){ if (ov.sel) M.E.closeOverlay(ov.sel); return; }
-  if (id.indexOf('n:')===0){ var n=id.slice(2); if (ov.sel===n){ M.E.closeOverlay(n); return; } ov.sel=n; M.sfx('click'); } };
-// welche Notizen zur Auswahl stehen: die des Falls (c), ohne erledigte Kleinigkeiten zu verstecken – alles, was man hat
-M.pickEvidence=function(A,o){ o=o||{}; var cs=o.cases||[], ids=A.G.notes.filter(function(id){ var n=M.NOTES[id]; return n && (cs.indexOf(n.c)>=0); });
-  return M.E.showOverlay('evidence',{ids:ids,title:o.title}); };
-
-// ---------------------------------------------------------------- Kreuzverhör
-function who(A,spec,w,t){ var N=A.npc(spec.npc);
-  if (w==='N') return N.say(t); if (w==='G') return A.malaHere()?A.g(t):Promise.resolve(); return A.m(t); }
-async function lines(A,spec,L){ for (var i=0;i<L.length;i++) await who(A,spec,L[i][0],L[i][1]); }
-M.confront=async function(A,spec){ var key='cx.'+spec.id, r=A.G.flags[key]||0, N=A.npc(spec.npc), pat=spec.patience||3, i=0, said=-1;
-  if (A.G.flags[key+'.done']) return true;
-  if (spec.intro && !A.G.flags[key+'.intro']){ A.setFlag(key+'.intro'); await lines(A,spec,spec.intro); }
-  while (r<spec.rounds.length){ var R=spec.rounds[r], st=R.st[i];
-    if (said!==i){ if (i===0 && said===-1 && spec.rounds.length>1) await A.narrate(R.title); await N.say(st.t); said=i; }
-    // Stand im Menü selbst (der Titel einer Auswahl erscheint im Gespräch nicht): Aussage n/m, Geduld
-    var c=await A.choose([{t:'Nachhaken',id:'press',silent:true},{t:'Beleg zeigen … (Geduld '+pat+'/'+(spec.patience||3)+')',id:'show',silent:true},{t:'Nächste Aussage ('+(((i+1)%R.st.length)+1)+'/'+R.st.length+')',id:'next',silent:true},{t:'(Aufhören.)',id:'stop',silent:true,bye:true}],
-      {title:spec.name+' · '+R.title+' · Aussage '+(i+1)+'/'+R.st.length+' · Geduld '+pat+'/'+(spec.patience||3)});
-    if (c==='stop' || c===null || c===undefined) return false;
-    if (c==='next'){ i=(i+1)%R.st.length; continue; } if (c==='prev'){ i=(i+R.st.length-1)%R.st.length; continue; }
-    if (c==='press'){ await lines(A,spec,st.press||[['N','…']]); continue; }
-    var ev=await M.pickEvidence(A,{cases:spec.cases,title:'Was halte ich '+spec.dat+' entgegen?'}); if (!ev) continue;
-    if (st.ok && st.ok[ev]){ await lines(A,spec,st.ok[ev]); if (M.stampFx) M.stampFx('GETROFFEN'); r++; A.G.flags[key]=r; i=0; said=-1; pat=spec.patience||3; if (R.gain) R.gain.forEach(function(n){ A.note(n); }); A.save(); continue; }
-    if (st.near && st.near[ev]){ await A.m(st.near[ev]); continue; }
-    pat--; M.sfx('nope'); A.shake(180); var dm=spec.dismiss||['Was soll das?']; await N.say(dm[(3-pat)%dm.length]);
-    if (pat<=0){ await N.say(spec.turn||'Lassen Sie mich.'); await A.m('Jetzt hört er mir nicht mehr zu. Ich versuche es gleich noch einmal.'); return false; } }
-  A.setFlag(key+'.done'); return true; };
-
-// ---------------------------------------------------------------- Overlay: Nachruf
-function paperBg(fb){ fb.rect(0,0,320,200,P.s5); for (var y=0;y<200;y++) for (var x=0;x<320;x++){ var h=hash(x,y); if (h<0.04) fb.px(x,y,P.s4); else if (h>0.985) fb.px(x,y,P.s6); }
-  for (var ly=30;ly<196;ly+=11) for (var x2=6;x2<314;x2++) if (bayer(x2,ly)<0.5) fb.px(x2,ly,P.b4); fb.vl(10,0,199,P.r4); }
-function flow(fb,ov,d,x,y,w,interactive,hits){ var cx=x, cy=y, lh=11, bi=0;
-  function nl(){ cx=x; cy+=lh; }
-  d.parts.forEach(function(seg){
-    if (typeof seg==='string'){ seg.split('\n').forEach(function(part,pi){ if (pi>0) nl(); part.split(/( )/).forEach(function(wd){ if (!wd) return; if (wd===' '){ cx+=3; return; } var ww=M.textWidth(wd); if (cx+ww>x+w && cx>x) nl(); M.text(fb,wd,cx,cy+2,P.k1); cx+=ww; }); }); return; }
-    var k=bi++, f=ov.fill[k], s=f?f.w:'', bw=Math.max(26,(s?M.textWidth(s):0)+6); if (cx+bw>x+w && cx>x) nl();
-    if (interactive){ var sel=ov.bsel===k && !ov.done; fb.rect(cx,cy,bw,10,f?(f.lock?P.g5:P.y5):P.s4); fb.hl(cx,cx+bw-1,cy+9,sel?P.r3:P.s2); if (sel) frameR(fb,cx-1,cy-1,bw+2,12,P.r3); else if (hov('b'+k)) frameR(fb,cx-1,cy-1,bw+2,12,P.y3);
-      if (s) M.text(fb,s,cx+3,cy+2,f.lock?P.g0:P.n1); hits.push({id:'b'+k,r:[cx-1,cy-1,bw+2,12]}); }
-    else { M.text(fb,s,cx,cy+2,P.k0); fb.hl(cx,cx+M.textWidth(s)-1,cy+9,P.s3); bw=M.textWidth(s); }
-    cx+=bw+1; });
-  return cy+lh; }
-M.defineOverlay('obit',function(fb,ov){ var d=ov.data, hits=[]; ov.fill=ov.fill||{}; if (ov.bsel===undefined) ov.bsel=0; ov.tries=ov.tries||0;
-  paperBg(fb); M.text(fb,'Nachruf',16,4,P.r2); M.text(fb,'Slobodna Dalmacija · 2.000 Zeichen',16+M.textWidth('Nachruf')+8,4,P.s2);
-  if (ov.done){ fb.rect(14,16,292,150,P.s6); frameR(fb,14,16,292,150,P.s3); M.text(fb,'IN MEMORIAM',160-(M.textWidth('IN MEMORIAM')>>1),20,P.k1); fb.hl(20,300,29,P.k2);
-    flow(fb,ov,d,20,32,280,false,hits); var sw=M.textWidth('GEDRUCKT')+10; frameR(fb,296-sw,150,sw,13,P.g2); M.text(fb,'GEDRUCKT',301-sw,153,P.g2);
-    M.text(fb,'Abgelegt in der Akte unter „Nachrufe“.',16,172,P.s1); btn(fb,240,182,72,'Ablegen',hov('go')); hits.push({id:'go',r:[240,182,72,14]}); ov.lay={hits:hits}; return; }
-  M.text(fb,'Lücke antippen, dann ein Wort. Noch einmal antippen leert sie.',16,15,P.s1);
-  var ty=flow(fb,ov,d,16,26,290,true,hits)+4, cx=16, used={}; Object.keys(ov.fill).forEach(function(k){ used[ov.fill[k].w]=1; });
-  fb.hl(14,306,ty,P.s3); ty+=4;
-  d.words.forEach(function(wd){ var ww=M.textWidth(wd[0])+8, u=!!used[wd[0]]; if (cx+ww>306){ cx=16; ty+=13; }
-    fb.rect(cx+1,ty+1,ww,10,P.s3); fb.rect(cx,ty,ww,10,u?P.s4:P.s6); frameR(fb,cx,ty,ww,10,hov('w:'+wd[0])&&!u?P.r3:P.s3); M.text(fb,wd[0],cx+4,ty+2,u?P.s2:P.n1);
-    if (!u) hits.push({id:'w:'+wd[0],r:[cx,ty,ww,10]}); cx+=ww+4; });
-  ty+=14; if (ov.src) M.text(fb,'Woher: '+ov.src,16,ty,P.s2);
-  var full=d.parts.filter(function(s){ return typeof s!=='string'; }).every(function(_,k){ return ov.fill[k]; });
-  if (ov.msg){ M.wrap(ov.msg,220).slice(0,2).forEach(function(l,i){ M.text(fb,l,16,176+i*9,P.r2); }); }
-  if (ov.tries>=2 && !ov.msg){ M.text(fb,'Eine Lücke aufdecken',16,186,hov('rv')?P.r3:P.n2); hits.push({id:'rv',r:[14,183,M.textWidth('Eine Lücke aufdecken')+4,13]}); }
-  btn(fb,240,182,72,'Abgeben',hov('go'),full); if (full) hits.push({id:'go',r:[240,182,72,14]});
-  ov.lay={hits:hits}; });
-M.OVTAP.obit=function(ov,id){ var d=ov.data, B=d.parts.filter(function(s){ return typeof s!=='string'; }); if (!id) return; ov.fill=ov.fill||{}; if (ov.bsel===undefined) ov.bsel=0; ov.tries=ov.tries||0;
-  if (ov.done){ if (id==='go') M.E.closeOverlay(true); return; }
-  if (id==='go'){ var wrong=B.filter(function(b,k){ return !ov.fill[k] || ov.fill[k].w!==b.a; }).length; ov.tries++;
-    if (!wrong){ ov.done=true; ov.msg=null; M.sfx('stamp'); return; } M.sfx('nope'); ov.msg=wrong<=2?'Fast. Höchstens zwei Lücken stimmen noch nicht.':'Da stimmt noch einiges nicht. Ich lese es mir noch einmal vor.'; return; }
-  if (id==='rv'){ var k0=B.findIndex(function(b,k){ return !ov.fill[k] || ov.fill[k].w!==b.a; }); if (k0>=0){ ov.fill[k0]={w:B[k0].a,lock:true}; ov.msg='Da bin ich mir sicher: „'+B[k0].a+'“.'; } return; }
-  ov.msg=null;
-  if (id[0]==='b'){ var k=+id.slice(1); if (ov.fill[k] && !ov.fill[k].lock && ov.bsel===k) delete ov.fill[k]; ov.bsel=k; M.sfx('click'); return; }
-  if (id.indexOf('w:')===0){ var w=id.slice(2), wd=d.words.filter(function(x){ return x[0]===w; })[0]; ov.src=wd&&wd[1]!=='–'?wd[1]:null;
-    var t=(ov.bsel>=0 && !ov.fill[ov.bsel])?ov.bsel:B.findIndex(function(_,k){ return !ov.fill[k]; });
-    if (t<0 && ov.bsel>=0 && ov.fill[ov.bsel] && !ov.fill[ov.bsel].lock) t=ov.bsel; if (t<0) return;
-    ov.fill[t]={w:w}; var nx=B.findIndex(function(_,k){ return !ov.fill[k]; }); ov.bsel=nx<0?t:nx; M.sfx('page'); } };
-
-// ---------------------------------------------------------------- Nachrufe
-var OBITS={
-  tonci:{intro:'Am Morgen setze ich mich an den Schreibtisch. Über Tonći Perić hat nie jemand geschrieben. Siebenundzwanzig Jahre lang nicht.',
-    after:'Abgeschickt. Jetzt steht sein Name in der Zeitung. Neben dem seiner Mutter.',
-    parts:['TONĆI ',{a:'Perić'},' · † 22. 12. ',{a:'1984'},'\nEr wollte mit dem Boot um ',{a:'sieben'},' aus Supetar nach Hause kommen, zu seiner Mutter ',{a:'Ivka'},'. Als die ',{a:'Fähre'},
-      ' wegen der Bura ausfiel, fuhr er mit seinem Freund ',{a:'Dinko'},' auf der ',{a:'ANKICA'},' los. Das Boot kenterte vor ',{a:'Sustipan'},'. Dinko wurde gerettet. Für seine Mutter hatte Tonći ',
-      {a:'Handschuhe'},' gekauft, für die kalten Abende auf der Riva. Sie hat siebenundzwanzig Jahre auf ihn gewartet.'],
-    words:[['Perić','Ivkas Tür'],['Matić','Dinko'],['1984','Fahrtenbuch'],['1999','–'],['sieben','Postkarte'],['neun','–'],['Ivka','Zdenka'],['Zdenka','–'],['Fähre','Fahrtenbuch'],['LASTAVICA','Fährhafen'],
-      ['Dinko','Postkarte'],['Mladen','Hafenbüro'],['ANKICA','Foto'],['Sustipan','Gedenktafel'],['Supetar','Postkarte'],['Handschuhe','Tonćis Brief'],['Socken','Strickheft']]},
-  luka:{intro:'Bevor ich losgehe, schreibe ich noch einen Text. Über einen Jungen, der seit zwölf Jahren auf eine Fähre wartet. Gewartet hat.',
-    after:'Abgeschickt. Nina wird ihn lesen. Vielleicht malt sie ihn.',
-    parts:['LUKA ',{a:'Radić'},' · † 23. 8. ',{a:'1999'},'\nEr war ',{a:'zwanzig'},' und wollte mit ',{a:'Nina'},' die Fähre um ',{a:'neun'},' nach ',{a:'Ancona'},' nehmen. Die Tickets hatte er schon. Auf dem Weg zum Treffpunkt stürzte er in der alten ',
-      {a:'Ledana'},' von der morschen ',{a:'Treppe'},'. Nina wartete am ',{a:'Kiosk'},', bis die Fähre fort war. Er hatte ein ',{a:'Lied'},' für sie geschrieben. Es hat noch keinen Namen.'],
-    words:[['Radić','Luka'],['Barić','Nina'],['1999','Luka'],['1984','–'],['zwanzig','Luka'],['dreißig','–'],['Nina','Luka'],['Mira','Kiosk'],['neun','Fährplan'],['sieben','–'],['Ancona','Tickets'],['Supetar','–'],
-      ['Ledana','Abrissplan'],['Palma','–'],['Treppe','Ledana'],['Galerie','–'],['Kiosk','Treffpunkt'],['Rampe','–'],['Lied','Kassette'],['Brief','–']]},
-  anka:{intro:'Ich schreibe, solange ich es noch vor mir sehe: die Kreide an der Pinie, das rote Licht.',
-    after:'Abgeschickt. Dreiundfünfzig Jahre zu spät. Aber jetzt steht ihr Name nicht nur in Kreide.',
-    parts:['ANKA ',{a:'Matošić'},' · ',{a:'1941'},' – ',{a:'1947'},'\nSie war die Tochter des Totengräbers ',{a:'Jakov'},' und zählte jeden Abend die Fähren, bis zur ',{a:'siebten'},'. Als die Stadt ',
-      {a:'1958'},' den Friedhof Sustipan räumte, war ihr Sarg ',{a:'leer'},'. Ihr Vater hatte sie in der Nacht davor selbst unter die ',{a:'dritte Pinie'},' gelegt, die er zu ihrer ',{a:'Geburt'},
-      ' gepflanzt hatte. Dort liegt sie bis heute, am Meer, und nicht in ',{a:'Lovrinac'},'. Naša mala.'],
-    words:[['Matošić','Stipe'],['Perić','–'],['Jakov','Stipe'],['Stipe','–'],['1941','Durchreibung'],['1947','Durchreibung'],['1958','Jakov'],['1959','Stipe'],['siebten','Zdenka'],['dritten','–'],
-      ['leer','Stipe'],['voll','–'],['dritte Pinie','Jakov'],['Ufermauer','Efeu'],['Geburt','Zdenka'],['Taufe','–'],['Lovrinac','Jakov'],['Supetar','–']]},
-  bruno:{intro:'Am Fährhafen, bevor der Bus kommt, schreibe ich den letzten Text aus Split. Über einen Mann, der immer Dienst hatte.',
-    after:'Abgeschickt. Ljerka wird ihn lesen.',
-    parts:['BRUNO ',{a:'Lalić'},' · Nachtportier im Hotel ',{a:'Palma'},'\n',{a:'Zweiunddreißig'},' Jahre hatte er Dienst, Nacht für Nacht. Jeden ',{a:'Sonntag'},' tanzte er nach Mitternacht im Salon mit seiner Frau ',
-      {a:'Danica'},', bis sie 1975 starb. Die Zusage aus ',{a:'Zagreb'},', die seine Tochter ',{a:'Ljerka'},' an die Musikakademie rief, versteckte er im ',{a:'Klavierhocker'},
-      ', weil er Angst hatte, allein zu sein. Sein letzter Satz war eine Bitte: Spiel wieder.'],
-    words:[['Lalić','Bruno'],['Perić','–'],['Palma','Hotel'],['Bura','–'],['Zweiunddreißig','Bruno'],['Dreizehn','Haken'],['Sonntag','Nachtbuch'],['Samstag','–'],['Danica','Foto'],['Nada','–'],
-      ['Zagreb','Umschlag'],['Mostar','–'],['Ljerka','Ljerka'],['Klavierhocker','Brunos Bilder'],['Telefonbuch','Kurbel']]}
-};
-M.K1_OBITS=OBITS;
-// ---------------------------------------------------------------- Die Kreuzverhöre in Kapitel 1
-// Zeilen: N = die befragte Figur, M = Marko, m = Marko denkt laut, G = Mala (nur wenn sie dabei ist)
-M.CX={
-  ivka:{id:'ivka',npc:'ivka',name:'Ivka',dat:'ihr',cases:['c1'],turn:'Lassen Sie mich. Ich muss aufpassen, dass ich ihn nicht verpasse.',
-    dismiss:['Was hat das mit meinem Sohn zu tun?','Ich verstehe nicht, was Sie meinen.','Das Boot kommt doch gerade. Sehen Sie nicht?'],
-    rounds:[
-      {title:'Das Boot um sieben',st:[
-        {t:'Das Boot um sieben. Gleich legt es an.',press:[['N','Sehen Sie die Lichter draußen? Das ist es. Es ist immer ein bisschen zu spät.']]},
-        {t:'Tonći kommt mit der Fähre aus Supetar. Das hat er geschrieben.',press:[['N','Auf der Postkarte. „Mit dem Boot um sieben.“'],['m','Mit dem Boot um sieben. Aber fuhr an dem Abend überhaupt eins?']],
-          ok:{c1_ferry:[['M','Gospođa Perić. An dem Abend, an dem er kommen wollte, fuhr keine Fähre. Die Bura war zu stark.'],['N','Keine Fähre …'],['N','Dann kommt er mit der ersten morgen früh. Dann warte ich eben bis morgen.']]},
-          near:{c1_boat7:'Dass er um sieben kommen wollte, weiß sie selbst. Ich muss ihr etwas sagen, was sie nicht weiß.',c1_capsized:'Damit fange ich nicht an. Erst muss sie hören, dass gar keine Fähre fuhr.',c1_aboard:'Damit fange ich nicht an. Erst muss sie hören, dass gar keine Fähre fuhr.'}},
-        {t:'Er ist immer zu spät. Aber er kommt immer.',press:[['N','Zu spät aus der Schule, zu spät zum Essen. Aber er kam. Jedes Mal.']]}]},
-      {title:'Morgen früh',gain:['c1_aboard','c1_came'],st:[
-        {t:'Dann kommt er mit der ersten Fähre morgen früh.',press:[['N','Um sechs. Ich gehe nicht nach Hause. Von hier sehe ich sie zuerst.']]},
-        {t:'Bei der Bura fährt keiner raus. Er wartet in Supetar, er ist ja nicht dumm.',press:[['N','Kein Fischer fährt bei der Bura. Nicht einmal Matić mit seinem kleinen Boot.'],['m','Nicht einmal Matić? Was stand im Fahrtenbuch um 21:40?']],
-          ok:(function(){ var L=[['M','Er hat nicht auf die Fähre gewartet. Er wollte sein Versprechen halten. Er ist mit Dinko auf der ANKICA losgefahren.'],['N','Mit Matićs kleinem Boot? Bei der Bura?'],['N','Dieser Dickkopf. Dieser …'],['N','Und Dinko?'],['M','Dinko hat es geschafft.'],['N','…und Tonći nicht.']];
-            return {c1_capsized:L,c1_aboard:L,c1_story:L}; })(),
-          near:{c1_ankica:'Das Foto zeigt die beiden auf der ANKICA. Aber im Sommer. Was war in jener Nacht?',c1_ferry:'Das weiß sie jetzt. Sie glaubt nur, er warte drüben auf besseres Wetter.',c1_rescued:'Gerettet: nur Dinko. Aber erst muss sie hören, dass Tonći überhaupt hinausgefahren ist.'}},
-        {t:'Ich warte. Ich habe Zeit.',press:[['N','Siebenundzwanzig Jahre sind nichts, wenn einer versprochen hat zu kommen.'],['m','Siebenundzwanzig Jahre. Sie weiß es. Irgendwo weiß sie es.']]}]}]},
-  luka:{id:'luka',npc:'luka',name:'Luka',dat:'ihm',cases:['c2'],turn:'Lass mich üben, Mann. Halb neun muss das Lied sitzen.',
-    dismiss:['Keine Ahnung, wovon du redest.','Red keinen Mist.','Und? Was soll das heißen?'],
-    rounds:[{title:'Halb neun am Kiosk',gain:['c2_waited'],st:[
-      {t:'Halb neun am Kiosk. Dann die Fähre um neun nach Ancona.',press:[['N','Zwei Tickets, heute früh gekauft. Und Nina hat eine Reservierung, damit sie die Zeit weiß.']]},
-      {t:'Wenn sie nicht kommt, ist sie mit ihrem Vater nach Zagreb. Dann hat sie es sich anders überlegt.',press:[['N','Ihr Vater will, dass sie Jura studiert. In Zagreb. Weit weg von mir.'],['m','Hat sie es sich anders überlegt? Wer hat sie an dem Abend gesehen?']],
-        ok:(function(){ var L=[['M','Sie war da, Luka. Am Kiosk, in einem roten Kleid. Sie hat gewartet, bis die Fähre weg war.'],['N','Was? Nein. Die Fähre geht doch erst um neun.'],['N','Es ist … es ist doch noch hell. Oder?'],['G','Er hört es. Zum ersten Mal.']];
-          return {c2_echo:L,c2_mira1:L}; })(),
-        near:{c2_unused:'Ihre Reservierung wurde nie eingelöst. Sie ist also nicht gefahren. Aber war sie am Kiosk? Dafür brauche ich jemanden, der sie dort gesehen hat.',c2_meet:'Den Treffpunkt kennt er selbst. Ich brauche, was dort an dem Abend passiert ist.'}},
-      {t:'Nina kommt nie zu spät. Ich bin der, der immer zu spät kommt.',press:[['N','Einmal bin ich eine Stunde zu spät gekommen. Sie hat trotzdem gewartet.']]}]}]},
-  jakov:{id:'jakov',npc:'jakov',name:'Jakov',dat:'ihm',cases:['cj'],turn:'Genug. Geh. Ich habe zu tun.',
-    dismiss:['Was soll das? Das hat damit nichts zu tun.','Lass mich fegen, Junge.','Davon verstehst du nichts.'],
-    rounds:[
-      {title:'Was morgen geschieht',st:[
-        {t:'Morgen früh um sechs kommen sie. Mit Schaufeln und einem Lastwagen.',press:[['N','Ich habe den Brief von der Stadt gelesen. Achtundfünfzig ist ein schlechtes Jahr für Tote.']]},
-        {t:'Die Knochen kommen in Kisten nach Lovrinac. Alle. Auch meine Anka.',press:[['N','Kisten mit Nummern. Weit weg vom Meer.'],['m','Alle? Stipe hat in der Bar etwas anderes erzählt.']],
-          ok:{cj_stipe:[['M','Ankas Sarg war leer, Jakov. Als sie achtundfünfzig gegraben haben. Stipe hat es gesehen.'],['N','Leer …'],['N','Stipe ist ein Kind. Der schaut unter dem Zaun durch und sieht Gespenster.'],['G','Er weicht aus, Marko. Er weiß genau, warum der Sarg leer war.']]},
-          near:{cj_roots:'Mala spürt etwas unter der Pinie. Aber das glaubt er mir nie. Ich brauche etwas, das andere mit eigenen Augen gesehen haben.',cj_path:'Sein Weg endet an der Pinie. „Zufall“, würde er sagen. Ich brauche etwas, das zeigt: Sie ist nicht in Lovrinac.'}},
-        {t:'Ihren Stein lassen sie mir. Der steht in der Mauer, richtig herum.',press:[['N','Den habe ich selbst gesetzt. Mit beiden Händen.']],near:{cj_stone:'Ihr Stein steht in der Mauer, das stimmt ja. Daran ist nichts falsch.',cj_moss:'Ihr Stein steht in der Mauer, das stimmt ja. Daran ist nichts falsch.'}},
-        {t:'Ich fege, damit sie vorsichtig graben. Mehr kann ich nicht tun.',press:[['N','Wo einer aufpasst, graben sie vorsichtiger.'],['m','Mehr kann er nicht tun? Oder hat er schon mehr getan?']]}]},
-      {title:'Wo Anka schläft',gain:['cj_where'],st:[
-        {t:'Ich bin der Totengräber. Ich grabe, wo man es mir sagt. Sonst nirgends.',press:[['N','Vierzig Jahre. Mein Vater auch.']]},
-        {t:'Anka schläft, wo alle schlafen. Bei den anderen.',press:[['N','Wo denn sonst?'],['G','Er sieht zur dritten Pinie, wenn er das sagt.']],
-          ok:{cj_tree:[['M','Du hast es ihr selbst gesagt, Jakov. „Unter unserem Baum. Da habe ich dich selbst hingelegt.“'],['N','…'],['N','In der Nacht davor. Mit der Laterne. Ganz tief, zwischen die Wurzeln.'],['N','Sie sollte nicht in eine Kiste mit einer Nummer. Weit weg vom Meer.'],['G','Deshalb fegst du jeden Tag bis dorthin.'],['N','Damit keiner merkt, dass am Ende einer liegt.']]},
-          near:{cj_roots:'Mala spürt sie dort. Aber „Gespenster“, wird er sagen. Ich brauche seine eigenen Worte.',cj_zdenka:'Ihr Baum, ja. Aber dass sie dort liegt, hat nur einer gesagt: er selbst.'}},
-        {t:'Unter den Pinien ist nur Erde. Harz und Wurzeln.',press:[['N','Da gräbt keiner. Da sind die Wurzeln zu dick.']],
-          ok:{cj_tree:[['M','Nur Erde? Du hast es ihr selbst gesagt. „Da habe ich dich selbst hingelegt, zwischen die Wurzeln.“'],['N','…'],['N','In der Nacht davor. Mit der Laterne.'],['N','Sie sollte nicht in eine Kiste mit einer Nummer. Weit weg vom Meer.'],['G','Deshalb fegst du jeden Tag bis dorthin.'],['N','Damit keiner merkt, dass am Ende einer liegt.']]},
-          near:{cj_roots:'Mala spürt sie dort. Aber „Gespenster“, wird er sagen. Ich brauche seine eigenen Worte.'}}]}]}
-};
-
-// ---------------------------------------------------------------- Hinweise im Probemodus
-(function(){ var H=M.HINTS_K1; if (!H) return; function T(id){ for (var i=0;i<H.length;i++) if (H[i].id===id) return H[i]; return null; }
-  function N(G,n){ return G.notes.indexOf(n)>=0; } function I(G,n){ return G.inv.indexOf(n)>=0; } function F(G,k){ return !!G.flags[k]; }
-  function alt(t,neu){ var old=t.s.slice(); t.s=old.map(function(x,i){ return function(G){ if (!M.k1neu(G)) return typeof x==='function'?x(G):x; var y=neu[i]; return typeof y==='function'?y(G):y; }; }); }
-  var t;
-  if ((t=T('k1_people'))){ var o1=t.open; t.open=function(G){ return !M.k1neu(G) && o1(G); }; }
-  if ((t=T('k1_came'))){ var o2=t.open; t.open=function(G){ return !M.k1neu(G) && o2(G); }; }
-  if ((t=T('k1_ivka2'))){ var o3=t.open; t.open=function(G){ if (!M.k1neu(G)) return o3(G); return (G.phase==='c1'||G.phase==='c1_night') && N(G,'c1_ferry') && N(G,'c1_letter') && I(G,'gloves') && (N(G,'c1_capsized')||N(G,'c1_story')) && !F(G,'c1.release'); };
-    alt(t,['Alles für Ivka ist beisammen. Jetzt muss sie es glauben.','Ivka hält an zwei Dingen fest: dass er mit der Fähre kommt, und dass bei der Bura keiner hinausfährt.',
-      'Widersprich ihr mit Belegen: erst die ausgefallene Fähre, dann die gekenterte ANKICA. Danach der Brief und die Handschuhe.',
-      'An der Mole Tonćis Brief auf Ivka ziehen. Bei „Er kommt mit der Fähre“ die ausgefallene Fähre zeigen, bei „Bei der Bura fährt keiner raus“ die gekenterte ANKICA. Dann den Brief vorlesen und die Handschuhe geben.']); }
-  if ((t=T('k2_waited'))){ alt(t,['Luka glaubt, Nina habe es sich anders überlegt.','Wer hat Nina an dem Abend gesehen, und wo?',
-      function(G){ return N(G,'c2_echo')||N(G,'c2_mira1')?'Du weißt jetzt, dass Nina am Kiosk gewartet hat. Sag es Luka – mit dem Beleg.':'Mira am Kiosk erinnert sich. Und Mala kann am Kiosk spüren, wer dort gewartet hat.'; },
-      function(G){ return N(G,'c2_echo')||N(G,'c2_mira1')?'In der Ledana Luka zur Rede stellen: bei „Wenn sie nicht kommt …“ den Beleg zeigen, dass sie am Kiosk gewartet hat.':'Am Fährhafen Mira nach dem Mädchen am Kiosk fragen.'; }]); }
-  if ((t=T('kj_where'))){ alt(t,['Jakov glaubt, es sei 1958, und Anka komme morgen nach Lovrinac.','Wer Angst hat, sagt manchmal etwas, das nicht stimmt.',
-      'Stell ihn zur Rede. Der leere Sarg widerspricht ihm. Und seine eigenen Worte zu „Anka“.',
-      'In Sustipan Jakov zur Rede stellen: bei „Auch meine Anka“ den leeren Sarg zeigen, dann bei „Anka schläft, wo alle schlafen“ den Beleg „Unter unserem Baum“.']); }
-})();
-
-M.k1Obit=async function(A,key){ if (!M.k1neu() || A.flag('obit.'+key) || !OBITS[key]) return; var o=OBITS[key];
-  await A.narrate(o.intro); await M.E.showOverlay('obit',o); A.setFlag('obit.'+key); M.sfx('click'); await A.m(o.after); A.save(); };
-})(M);
-
-/* ---- 24_k3bf.js ---- */
-/* ===== 24_k3bf.js — Kapitel 3 (Mostar) „wie bei Baphomet“: Fragen über Bilder, Schlüsse durch Zeigen, Markos Tagebuch, Mala als Hinweisknopf =====
-   Einstellung „Gespräche in Kapitel 3“: „Wie bei Baphomet“ (Vorgabe) oder „Notizbuch (klassisch)“. Gilt nur in Kapitel 3.
-   ?k3bf=1 / ?k3bf=0 erzwingt; unter Testautomatisierung und in der Test-VM klassisch, außer M.K3BF ist gesetzt.
-   · Gespräch: Unter den Antwortsätzen liegt eine Themenleiste (05_engine.js menuLoop → E.bfBar, gezeichnet hier über M.bfFrame).
-     Themen sind die Notizgruppen des Kapitels als Bilder; ein Tipp fragt nach (eine Notiz) oder öffnet die Liste der Notizen dieser Gruppe.
-     Daneben die Gegenstände zum Zeigen (dieselben Antworten wie „Gib … an …“). Gelber Funke: seit dem letzten Gespräch mit dieser Person
-     neu und mit eigener Antwort. Blass mit Haken: dazu ist alles gesagt.
-   · Schlüsse: Kombinieren gibt es nicht. Die zwölf Schlüsse, die der Spieler bisher im Notizbuch zog, entstehen, wenn er der richtigen Person
-     das Richtige zeigt (BFD). Die Person reagiert, Marko zieht den Schluss (dieselbe Notiz, dieselben Folgeszenen über M.onDeduce).
-     Peilung und Karte liest Marko wie bisher selbst; auch, wenn die Reihenfolge anders war (AUTO).
-   · Tagebuch: „Notizen“ heißt „Tagebuch“. Marko schreibt jede Notiz als Eintrag unter den Tag, an dem sie kam; neue Zeilen schreibt der Stift.
-     Links stehen höchstens drei offene Fragen (die offenen Hinweisthemen).
-   · Mala-Knopf: oben rechts im Bild. Ohne Fortschritt flimmert er (Vorgabe vier Minuten Spielzeit). Jeder Tipp gibt die nächste Stufe des
-     ersten offenen Hinweisthemas; vor der letzten fragt Mala nach. Ist Mala nicht da, ordnet Marko seine Gedanken allein. ===== */
-(function(M){
-'use strict';
-var P=M.P, T=M.T, bayer=M.bayer, hash=M.hash, E=M.E;
-var CASES={p3:1,l3:1,v3:1,a3:1,b3:1,e3:1};
-function setting(){ try{ return localStorage.getItem('mala.k3bf')!=='0'; }catch(e){ return true; } }
-function wanted(){ if (M.K3BF!==undefined) return !!M.K3BF; var q=''; try{ q=location.search||''; }catch(e){ return false; }
-  if (/[?&]k3bf=1(&|$)/.test(q)) return true; if (/[?&]k3bf=0(&|$)/.test(q)) return false;
-  try{ if (navigator.webdriver) return false; }catch(e){} return setting(); }
-M.k3bf=function(G){ G=G||M.GS; try{ return !!(G && G.phase && M.chapterOf && M.chapterOf(G)===3 && wanted()); }catch(e){ return false; } };
-M.k3bfSetting=function(v){ if (v===undefined) return setting(); try{ localStorage.setItem('mala.k3bf',v?'1':'0'); }catch(e){} return v; };
-function N(G,id){ return G.notes.indexOf(id)>=0; }
-function seenK(npc,k){ return 'bf:'+npc+':'+k; }
-
-// ---------------------------------------------------------------- Bilder
-var GPIC={ 'Ankunft':'i:mobitel','Aus Sarajevo':'p:mala','Die Brücke':'p:dino','Die Peilung':'i:plan','Die Leine':'p:mala','Zwei Namen':'p:ljerka','Malas Nacht':'i:olovka_mala','Die Unbekannte':'p:kolar',
-  'Der Fahrer':'p:vlado','Das Führerhaus':'i:kaseta','Die Schublade':'p:kata','Zwei Fassungen':'i:putni_nalog','Skela':'p:bato','Der Fährmann':'i:knjiga_skele','Die Lichtprobe':'i:mobitel',
-  'Zlata':'p:zlata','Mate':'p:mate','Die Zelenikas':'p:jela','Die Briefe':'i:pismo','Das Lied':'p:aussie3','Der Stein':'i:foto_1965','Die Garage':'i:kljuc_garaza','Der Vater':'p:kolar' };
-var IB={};
-function itemBuf(id){ if (IB[id]!==undefined) return IB[id]; var it=M.ITEMS[id]; if (!it||!it.icon) return (IB[id]=null); var b=new M.Buf(32,28,T);
-  var w={ rect:function(x,y,ww,h,c){ b.rect(x,y,ww,h,c); }, hl:function(a,z,y,c){ b.hl(a,z,y,c); }, vl:function(x,a,z,c){ b.vl(x,a,z,c); }, px:function(x,y,c){ b.px(x,y,c); }, ellipse:function(cx,cy,rx,ry,c){ if (b.ellipse) b.ellipse(cx,cy,rx,ry,c); }, line:function(a,bb,c2,d,c){ if (b.line) b.line(a,bb,c2,d,c); } };
-  try{ it.icon(w); }catch(e){} return (IB[id]=b); }
-function frameR(fb,x,y,w,h,c){ fb.hl(x,x+w-1,y,c); fb.hl(x,x+w-1,y+h-1,c); fb.vl(x,y,y+h-1,c); fb.vl(x+w-1,y,y+h-1,c); }
-function shadeR(fb,x,y,w,h,l,c){ for (var j=y;j<y+h;j++) for (var i=x;i<x+w;i++) if (bayer(i,j)<l) fb.px(i,j,c); }
-// ein Bild in s×s: 'p:<porträt>' (Gesicht), 'i:<gegenstand>' (Symbol) oder Papier
-function drawPic(fb,pic,x,y,s){ fb.rect(x,y,s,s,P.n1); pic=pic||'';
-  if (pic.indexOf('p:')===0 && M.hasPortrait && M.hasPortrait(pic.slice(2))){ var b=M.portrait(pic.slice(2),'n',false); if (b){ var sx=Math.max(0,Math.floor((b.w-s)/2)), sy=Math.max(0,Math.min(8,b.h-s));
-      for (var j=0;j<s;j++) for (var i=0;i<s;i++){ var c=b.get(sx+i,sy+j); if (c!==T && c!==undefined) fb.px(x+i,y+j,c); } return; } }
-  if (pic.indexOf('i:')===0){ var ib=itemBuf(pic.slice(2)); if (ib){ fb.rect(x,y,s,s,P.e3); var ox=x+Math.floor((s-32)/2), oy=y+Math.floor((s-28)/2);
-      for (var j2=0;j2<28;j2++) for (var i2=0;i2<32;i2++){ var c2=ib.get(i2,j2); if (c2!==T && ox+i2>=x && ox+i2<x+s && oy+j2>=y && oy+j2<y+s) fb.px(ox+i2,oy+j2,c2); } return; } }
-  fb.rect(x+4,y+3,s-8,s-6,P.s6); for (var ly=y+7;ly<y+s-4;ly+=3) fb.hl(x+7,x+s-6,ly,P.s3); fb.vl(x+6,y+3,y+s-4,P.r4); }
-
-// ---------------------------------------------------------------- Schlüsse durch Zeigen
-// to: Ziel-Notiz; pairs: die Notizpaare des alten Verbindens (M.DEDUCE); who: Person → Reaktion ('N' Person, 'M' Marko, 'G' Mala, falls da)
-var BFD=[
-  {to:'l3_notbridge',pairs:[['l3_mybridge','l3_onearch'],['l3_mybridge','p3_history']],who:{
-    dino:[['M','Die Brücke, die ich suche, stand im Wasser. Auf Pfeilern.'],['N','Im Wasser? Die Stari Most? Nikad, brate. Ein Bogen, von Ufer zu Ufer. Kein einziges Bein im Fluss.']],
-    mala:[['M','Die Alte Brücke ist ein einziger Bogen, Mala. Kein Pfeiler im Wasser.'],['N','Meine hatte Beine. Im Wasser. Ich habe sie gesehen, von oben, aus dem Lastwagen.']]}},
-  {to:'l3_uncounted',pairs:[['l3_notbridge','k3_c_bridge']],who:{
-    mala:[['M','Es war nicht die Alte Brücke. Erzähl mir noch einmal von deiner.'],['N','Ein Lastwagen. Mehl. Ein Fluss, grün und laut, ganz tief unten. Und dann war die Brücke nicht mehr da.']],
-    dino:[['M','Gab es noch andere Brücken? Welche, die im Krieg gefallen sind?'],['N','Alle sind gefallen, brate. Alle. Über die anderen hat nur keiner einen Film gedreht.']]}},
-  {to:'l3_person',pairs:[['l3_skela','l3_city'],['l3_down','l3_city']],who:{
-    mala:[['M','Gestern hat die Leine flussab gezeigt. Nach Skela.'],['N','Und heute zieht sie in die Stadt. Ganz deutlich.'],['N','Ein Ort läuft nicht weg, Marko.']]}},
-  // Kanon 11/2026: die Kette „Zwei Namen“ ohne Lana und Nada (13_k3_notes.js)
-  {to:'l3_onetrail',pairs:[['v3_mala','k3_c_mala'],['l3_ljerka_pic','k3_c_mala']],who:{
-    mala:[['M','Unterwegs hast du dich nur Mala genannt. Bei Ljerka, bei Vlado. Wie bei mir in Split.'],['N','Mala reicht. Das habe ich gesagt.'],['M','Es ist kein Name.'],['N','Für alle anderen hat es gereicht.']],
-    vlado:[['M','In Split hat sie sich auch Mala genannt. Nur Mala.'],['N','Mala. Wie jede. Ich habe nicht weiter gefragt.'],['N','Man fragt nicht, wenn eine so heißen will.']]}},
-  {to:'l3_twosearches',pairs:[['l3_onetrail','a3_grave'],['l3_onetrail','l3_abreise']],who:{
-    mala:[['M','Hier kannte dich keiner anders als Mala.'],['N','Und wer mich anders kennt, sucht woanders.'],['N','Unter einem Namen, den ich nicht mehr weiß.']],
-    zlata:[['M','Sie hat sich nur Mala genannt. Wenn sie jemand unter ihrem richtigen Namen sucht …'],['N','… dann findet er dieses Brett nie.'],['N','Ich weiß. Ich habe einmal geschrieben.']]}},
-  {to:'v3_who',pairs:[['v3_sent','v3_mala_left']],who:{   // Vlado ist nach Teil 2 hinten; erreichbar ist Mala (im Hof, beim Lastwagen)
-    mala:[['M','„Sie hat mich weggeschickt“, sagt Vlado.'],['N','Er ist gefahren. Das habe ich gesagt.'],['N','Mehr sage ich jetzt nicht.']],
-    vlado:[['M','Mala sagt, Sie sind gefahren. Einfach so.'],['N','Gefahren? Sie hat mich weggeschickt! „Fahr“, hat sie gesagt. Was hätte ich denn tun sollen?']]}},
-  {to:'a3_awake',pairs:[['a3_thrice','a3_slept'],['a3_book','a3_slept'],['a3_book','a3_soldier'],['a3_lightroom','a3_slept']],who:{
-    zlata:[['M','Ihr Mann weiß genau, was in der Nacht an der Glocke war.'],['N','Er hat geschlafen. Das hat er mir gesagt. Siebzehn Jahre lang.'],['N','…']],
-    bato:[['M','Ihre Frau sagt, Sie haben in der Nacht geschlafen.'],['N','Geschlafen. Ja.'],['N','…Der Fluss war zu laut.']]}},
-  {to:'a3_girl',pairs:[['a3_voice','a3_pencil'],['a3_voice','a3_soldier']],who:{
-    zlata:[['M','An der Glocke hat jemand gerufen. „Halo! Ima li koga?“ Mit einer Mädchenstimme.'],['N','Und am Morgen lag dort ein Bleistift. Angekaut. Wie von einem Schulkind.']],
-    mala:[['M','An der Glocke hat jemand gerufen. „Halo! Ima li koga?“'],['N','Ich höre es noch. Eine Stimme, ganz dünn.'],['N','Kein Mann. Ein Mann ruft nicht so.']]}},
-  {to:'l3_survived',pairs:[['a3_blanket','a3_fromzlata']],who:{
-    mala:[['M','Die Decke ist von Zlata. Sie hat sie mir mitgegeben.'],['N','Ich lag in ihr. An einem Herd. Mir war so kalt, dass ich gezittert habe.']],
-    zlata:[['M','Diese Decke. Hat schon einmal jemand darin gelegen? Jemand, der aus dem Fluss kam?'],['N','…'],['N','Fragen Sie das nicht. Nicht heute.']]}},
-  {to:'b3_invite',pairs:[['b3_letters','b3_kidsroom']],who:{
-    davor:[['M','Oben ist ein Kinderzimmer. Eingerichtet 1998.'],['N','Ein Kinderzimmer? Hier? Ich war seit dem Krieg nicht mehr oben.'],['N','Für wen denn?']],
-    jela:[['M','Wissen Sie, für wen das Kinderzimmer oben ist?'],['N','Für den Kleinen. Für Davors Kind. Mate hat es selbst gestrichen. Gekommen ist keiner.']]}},
-  {to:'b3_dida',pairs:[['b3_cards','b3_pencil'],['b3_zdravko','b3_pencil']],who:{
-    lena:[['M','Unter deinen Karten steht etwas in Bleistift. „Dragi dida.“'],['N','Dida? Ich habe immer „Lieber Opa“ geschrieben. Wer schreibt denn da …']],
-    davor:[['M','„Dragi dida“, mit Bleistift unter Lenas Karten.'],['N','Das ist seine Schrift. So klein schreibt nur er.']],
-    jela:[['M','„Dragi dida“. Wer hat das unter Lenas Karten geschrieben?'],['N','Er. Dida, so wollte er heißen. Laut gesagt hat er es nie.']]}},
-  {to:'e3_avoid',pairs:[['e3_father','e3_kolar']],who:{
-    mala:[['M','Frau Kolar hat gefragt: „Und Sie?“ Ob ich auch jemanden suche.'],['N','Und?'],['M','Meinen Vater. Nie gesucht. Ich suche lieber einen Namen für dich.']],
-    kolar:[['M','Mein Vater ist auch nie zurückgekommen. Aus dem Krieg.'],['N','Und Sie haben nie eine Probe abgegeben?']]}}
-];
-M.K3BFD=BFD;
-function dedOf(a,b){ return M.DEDUCE[a+'+'+b]||M.DEDUCE[b+'+'+a]; }
-function pairOk(G,pr){ if (!N(G,pr[0])||!N(G,pr[1])) return false; var d=dedOf(pr[0],pr[1]); if (!d||typeof d==='function') return false; return !d.if || !!d.if(G); }
-// passt ein Schluss für diese Person und diese Notiz? → {d, pair}
-function bfdFor(G,npc,nid){ for (var i=0;i<BFD.length;i++){ var d=BFD[i]; if (!d.who[npc] || N(G,d.to)) continue;
-    for (var k=0;k<d.pairs.length;k++){ var pr=d.pairs[k]; if ((pr[0]===nid||pr[1]===nid) && pairOk(G,pr)) return {d:d,pair:pr}; } } return null; }
-M.k3bfFor=bfdFor;
-async function bfdRun(A,hit,npc){ var L=hit.d.who[npc], NP=npc==='mala'?null:A.npc(npc);
-  for (var i=0;i<L.length;i++){ var w=L[i][0], t=L[i][1];
-    if (w==='N'){ if (npc==='mala') await A.g(t); else await NP.say(t); }
-    else if (w==='G'){ if (A.malaHere()) await A.g(t); } else await A.m(t); }
-  var r=await E.combineNotes(hit.pair[0],hit.pair[1]); if (r && r.ok){ await A.wait(300); await A.m(r.say||M.NOTES[hit.d.to].t); A.save(); }
-  return r; }
-// Schlüsse, die Marko wie bisher selbst zieht (Peilung, alte Karte) – auch in anderer Reihenfolge
-var AUTO=[['l3_m1','l3_m2','l3_flat'],['l3_flat','l3_m3','l3_area'],['l3_area','l3_oldmap','l3_skela']];
-var af0=M.afterAct;
-M.afterAct=async function(A){ if (af0) await af0(A); if (!M.k3bf()) return; var G=A.G;
-  for (var i=0;i<AUTO.length;i++){ var r=AUTO[i]; if (!N(G,r[0])||!N(G,r[1])||N(G,r[2])) continue; var res=await E.combineNotes(r[0],r[1]); if (res && res.ok) await A.m(res.say||M.NOTES[r[2]].t); } };
-
-// ---------------------------------------------------------------- Themen für ein Gespräch
-function chNotes(G){ return G.notes.filter(function(id){ var n=M.NOTES[id]; return n && CASES[n.c]; }); }
-function isDone(G,id){ var n=M.NOTES[id]; try{ if (n.doneIf && n.doneIf(G)) return true; if (n.doneBy && n.doneBy.some(function(x){ return N(G,x); })) return true; }catch(e){} return false; }
-function groups(G){ var L=chNotes(G), by={}, order=[];
-  L.forEach(function(id,k){ var g=M.NOTES[id].g||'?'; if (!by[g]){ by[g]={g:g,ids:[],last:0,live:false}; order.push(g); } by[g].ids.push(id); by[g].last=G.notes.indexOf(id); if (!isDone(G,id)) by[g].live=true; });
-  return order.map(function(g){ return by[g]; }).filter(function(x){ return x.live; }).sort(function(a,b){ return b.last-a.last; }); }
-function handled(bar,id){ var tb=bar.ask&&bar.ask.table; return !!(tb && tb[id]!==undefined); }
-function groupState(G,bar,gr){ var npc=bar.npc, last=Math.max(G.flags['bf.seen.'+npc]||0,G.notes.length-6), spark=false, open=false, any=false;   // neu: seit dem letzten Gespräch, höchstens die sechs jüngsten Notizen
-  gr.ids.forEach(function(id){ var s=!!G.seen[seenK(npc,id)]; if (s) any=true;
-    if (handled(bar,id) && !s){ open=true; if (G.notes.indexOf(id)>=last) spark=true; }
-    if (bfdFor(G,npc,id)) open=true; });
-  if (spark) return 'new'; if (!open && any) return 'done'; return ''; }
-function giveKnown(npc,id){ var R=E.room, hs=null; if (npc==='mala') return M.ITEMS[id] && M.ITEMS[id].mala!==undefined;
-  if (R) R.hotspots.forEach(function(h){ if (h.npc===npc) hs=h; }); if (!hs) return false; return !!((hs.give&&hs.give[id]!==undefined)||(hs.with&&hs.with[id]!==undefined)||(M.ITEMS[id]&&M.ITEMS[id].on&&M.ITEMS[id].on[hs.id]!==undefined)); }
-function cells(G,bar){ var out=[]; groups(G).forEach(function(gr){ out.push({k:'g',id:gr.g,gr:gr,pic:GPIC[gr.g]||M.NOTES[gr.ids[gr.ids.length-1]].p,name:gr.g,st:groupState(G,bar,gr)}); });
-  var inv=(G.inv||[]).slice(); if (inv.length) out.push({k:'sep'});
-  inv.forEach(function(id){ var it=M.ITEMS[id]; if (!it) return; var s=!!G.seen[seenK(bar.npc,'i:'+id)]; out.push({k:'i',id:id,pic:'i:'+id,name:it.name,st:s?'done':''}); });
-  return out; }
-
-// ---------------------------------------------------------------- Gespräch: Einstieg aus menuLoop (05_engine.js)
-var MALA_ASK={t:'(Zeigen)',ask:async function(A,nid){ await A.g(A.cycle('bfMalaAsk',['Das weißt du besser als ich.','Frag jemanden, der lebt.','Darüber weiß ich nichts.'])); },table:{}};
-M.bfMenuOn=function(opts){ if (!M.k3bf() || !E.conv || !E.conv.npc) return null; var npc=E.conv.npc, a=null;
-  opts.forEach(function(o){ if (o.ask && !a) a=o; });
-  if (!a){ a=npc==='mala'?MALA_ASK:{t:'(Zeigen)',ask:async function(A){ var who=E.conv&&E.conv.npc; var line=A.cycle('bfAsk',['Davon weiß ich nichts.','Da kann ich Ihnen nicht helfen.','Hm.']); if (who && who!==A.G.active && A.npc(who)) return A.npc(who).say(line); return A.say(line); },table:{}}; }
-  return {ask:a,npc:npc}; };
-M.bfDoPick=async function(A,pk,bar){ var G=A.G, npc=bar.npc;
-  if (pk.k==='note'){ G.seen[seenK(npc,pk.id)]=1; var hit=bfdFor(G,npc,pk.id); if (hit) return bfdRun(A,hit,npc); return bar.ask.ask(A,pk.id); }
-  if (pk.k==='item'){ G.seen[seenK(npc,'i:'+pk.id)]=1; if (E.giveTo) return E.giveTo(npc,pk.id); } };
-M.bfMenuEnd=function(npc){ var G=M.GS; if (G && npc) G.flags['bf.seen.'+npc]=G.notes.length; };
-// für Tests und Tastatur: eine Wahl aus der Leiste wie ein Tipp
-M.bfPick=function(k,id){ var b=E.bfBar; if (!b||!E.dlg) return false; b.pick={k:k,id:id}; b.pop=null; if (E.choosePick) E.choosePick(); return true; };
-
-// ---------------------------------------------------------------- Leiste zeichnen und antippen
-var CS=26, CG=3;
-function barGeo(o){ if (o.LISTH) return {x:2,y:3,w:262,h:32,top:true};   // Antwortliste als HTML (Finger, große Schrift): Leiste oben links, neben dem Brustbild
-  var y=o.WIDE?o.SH-82:o.SH-34; return {x:2,y:y,w:316,h:32}; }
-var LAST=null;   // Trefferflächen des letzten Bildes
-function hov(id){ return M.uiHover && M.uiHover()==='bf:'+id; }
-function drawBar(fb,o){ var G=M.GS, bar=E.bfBar, g=barGeo(o), hits=[]; LAST={hits:hits};
-  for (var j=g.y;j<g.y+g.h;j++) for (var i=g.x;i<g.x+g.w;i++) fb.px(i,j,bayer(i,j)<0.8?P.k0:P.n0); frameR(fb,g.x,g.y,g.w,g.h,P.n1);
-  var C=cells(G,bar), per=Math.floor((g.w-28)/(CS+CG)), pages=Math.max(1,Math.ceil(C.length/per)); bar.page=Math.min(bar.page||0,pages-1);
-  var x=g.x+4, y=g.y+3, hovName=null;
-  C.slice(bar.page*per,(bar.page+1)*per).forEach(function(c){
-    if (c.k==='sep'){ fb.vl(x+1,y,y+CS-1,P.n2); x+=6; return; }
-    var id=(c.k==='g'?'g:':'i:')+c.id, h=hov(id); fb.rect(x-1,y-1,CS+2,CS+2,P.k0); drawPic(fb,c.pic,x,y,CS);
-    if (c.st==='done'){ shadeR(fb,x,y,CS,CS,0.55,P.k1); fb.rect(x+CS-9,y+CS-9,9,9,P.k0); frameR(fb,x+CS-9,y+CS-9,9,9,P.g2); var gc=P.g4; [[2,4],[3,5],[4,6],[5,5],[6,4],[7,3],[3,4],[4,5],[5,4],[6,3]].forEach(function(q){ fb.px(x+CS-9+q[0],y+CS-9+q[1],gc); }); }
-    frameR(fb,x-1,y-1,CS+2,CS+2,h?P.y4:(c.st==='new'?P.y3:(c.k==='i'?P.t2:P.s1)));
-    if (c.st==='new'){ var t=Math.floor(E.gt()/250)%2; fb.px(x+CS-3,y+1,P.y5); fb.px(x+CS-4,y+2,P.y5); fb.px(x+CS-2,y+2,P.y5); fb.px(x+CS-3,y+3,P.y5); fb.px(x+CS-3,y+2,t?P.l1:P.y4); }
-    if (bar.pop && bar.pop.g===c.id && c.k==='g') frameR(fb,x-2,y-2,CS+4,CS+4,P.y4);
-    if (h) hovName=c.name+(c.st==='new'?' · neu':(c.st==='done'?' · alles gesagt':''));
-    hits.push({id:id,r:[x-1,y-1,CS+2,CS+2],c:c}); x+=CS+CG; });
-  if (pages>1){ var ax=g.x+g.w-22; M.text(fb,'◂',ax,g.y+12,bar.page>0?(hov('pv')?P.y4:P.s5):P.k2); M.text(fb,'▸',ax+11,g.y+12,bar.page<pages-1?(hov('nx')?P.y4:P.s5):P.k2);
-    if (bar.page>0) hits.push({id:'pv',r:[ax-3,g.y,11,g.h]}); if (bar.page<pages-1) hits.push({id:'nx',r:[ax+8,g.y,11,g.h]}); }
-  if (!C.length) M.text(fb,'Noch nichts, worüber ich fragen könnte.',g.x+8,g.y+12,P.s3);
-  // Name über der Leiste (Maus) oder Liste einer Gruppe
-  if (bar.pop){ var gr=null; C.forEach(function(c){ if (c.k==='g'&&c.id===bar.pop.g) gr=c.gr; }); if (!gr){ bar.pop=null; } else {
-      var ids=gr.ids.slice().sort(function(a,b){ return (isDone(G,a)?1:0)-(isDone(G,b)?1:0); }).slice(0,9), rh=10, pw=0;
-      ids.forEach(function(id){ pw=Math.max(pw,M.textWidth(M.NOTES[id].s||id)); }); pw=Math.min(300,Math.max(pw,M.textWidth(gr.g))+16);
-      var ph=ids.length*rh+16, px0=Math.max(2,Math.min(318-pw,bar.pop.x-8)), py0=g.top?g.y+g.h+2:g.y-ph-2;
-      for (var jj=py0;jj<py0+ph;jj++) for (var ii=px0;ii<px0+pw;ii++) fb.px(ii,jj,bayer(ii,jj)<0.85?P.k0:P.n0); frameR(fb,px0,py0,pw,ph,P.y3);
-      M.text(fb,gr.g,px0+6,py0+3,P.y4);
-      ids.forEach(function(id,k){ var yy=py0+13+k*rh, hid='n:'+id, hh=hov(hid), s=!!G.seen[seenK(bar.npc,id)];
-        if (hh) fb.rect(px0+2,yy-1,pw-4,rh,P.n2); M.text(fb,M.NOTES[id].s||id,px0+8,yy,hh?P.y5:(s||isDone(G,id)?P.s3:P.s5)); hits.push({id:hid,r:[px0+2,yy-1,pw-4,rh]}); });
-      hits.push({id:'popbg',r:[px0,py0,pw,ph]}); } }
-  else { var ly=g.top?g.y+g.h+1:g.y-11;
-    if (hovName){ var w=M.textWidth(hovName)+8; fb.rect(2,ly,w,10,P.k0); M.text(fb,hovName,6,ly+1,P.y5); }
-    else M.text(fb,'Bild antippen: fragen oder zeigen.',g.x+4,ly+1,P.s2,P.k0); } }
-M.bfBarAt=function(x,y){ if (!E.bfBar||!E.dlg||!LAST) return null; var H=LAST.hits; for (var i=H.length-1;i>=0;i--){ var r=H[i].r; if (x>=r[0]&&x<r[0]+r[2]&&y>=r[1]&&y<r[1]+r[3]) return H[i].id; } return null; };
-M.bfBarTap=function(x,y){ var bar=E.bfBar; if (!bar||!E.dlg) return false; var id=M.bfBarAt(x,y); if (!id){ if (bar.pop){ bar.pop=null; return true; } return false; }
-  if (id==='popbg') return true; if (id==='pv'){ bar.page--; bar.pop=null; M.sfx('page'); return true; } if (id==='nx'){ bar.page++; bar.pop=null; M.sfx('page'); return true; }
-  var hit=null; LAST.hits.forEach(function(h){ if (h.id===id) hit=h; });
-  if (id.indexOf('n:')===0){ M.sfx('click'); M.bfPick('note',id.slice(2)); return true; }
-  if (id.indexOf('i:')===0){ M.sfx('click'); M.bfPick('item',id.slice(2)); return true; }
-  if (id.indexOf('g:')===0 && hit){ var gr=hit.c.gr; if (gr.ids.length===1){ M.sfx('click'); M.bfPick('note',gr.ids[0]); return true; }
-    if (bar.pop && bar.pop.g===gr.g){ bar.pop=null; return true; } bar.pop={g:gr.g,x:hit.r[0]}; M.sfx('page'); return true; }
-  return true; };
-
-// ---------------------------------------------------------------- Mala-Knopf: festhängen erkennen, Hinweise in Stufen
-var STUCK=240000, prog={sig:'',t:0,last:0};
-function sig(G){ return G.phase+'|'+G.notes.length+'|'+G.inv.length+'|'+Object.keys(G.flags).length+'|'+(E.room?E.room.id:''); }
-function stuckMs(){ return M.BF_STUCK_MS!==undefined?M.BF_STUCK_MS:STUCK; }
-function tickStuck(G){ var now=Date.now(), dt=prog.last?Math.min(250,now-prog.last):0; prog.last=now; var s=sig(G);
-  if (s!==prog.sig){ prog.sig=s; prog.t=0; return; } if (!E.menu && !E.overlay && !E.busy && E.screen==='game') prog.t+=dt; }
-M.bfStuck=function(){ return prog.t>=stuckMs(); };
-M.bfResetStuck=function(){ prog.t=0; };
-var BTN=[296,4,20,20];
-function btnOn(){ var G=M.GS; return !!(M.k3bf(G) && E.screen==='game' && E.room && !E.overlay && !E.menu && !E.card && !E.dlg && !E.room.noVerbs); }
-function drawBtn(fb){ var G=M.GS, x=BTN[0], y=BTN[1], s=20, mala=!!(M.hintMalaHelps&&M.hintMalaHelps(G)), gl=M.bfStuck()&&!E.busy, t=Math.floor(E.gt()/180), h=M.uiHover&&M.uiHover()==='bfh';
-  fb.rect(x-1,y-1,s+2,s+2,P.k0); drawPic(fb,mala?'p:mala':'p:marko',x,y,s); if (E.busy) shadeR(fb,x,y,s,s,0.6,P.k0);
-  if (gl) shadeR(fb,x,y,s,s,0.15+0.2*Math.abs(Math.sin(t*0.6)),P.x3);
-  frameR(fb,x-1,y-1,s+2,s+2,h?P.y4:(gl?((t%4<2)?P.x5:P.x3):(mala?P.x2:P.s2)));
-  if (gl){ frameR(fb,x-2,y-2,s+4,s+4,(t%4<2)?P.x3:P.x1); if (t%6<3){ fb.px(x-3,y+4,P.x5); fb.px(x+s+1,y+15,P.x5); fb.px(x+9,y-3,P.x4); } }
-  var list=M.hintsOpen?M.hintsOpen(G):[], st=list.length?((G.hints&&G.hints[list[0].id]&&G.hints[list[0].id].s)||0):0;
-  for (var p=0;p<4;p++) fb.rect(x+1+p*5,y+s+2,3,2,p<st?(mala?P.x5:P.y4):P.k2);
-  if (h||gl){ var lb=gl?(mala?'Mala?':'Nachdenken?'):(mala?'Mala fragen':'Nachdenken'), w=M.textWidth(lb); M.text(fb,lb,x-w-6,y+6,gl?P.x5:P.s6,P.k0); } }
-M.bfBtnAt=function(x,y){ if (!btnOn()) return false; return x>=BTN[0]-3&&x<BTN[0]+BTN[2]+3&&y>=BTN[1]-3&&y<BTN[1]+BTN[3]+6; };
-M.bfHint=async function(){ var A=M.API, G=A.G; if (E.busy||E.dlg||E.overlay) return; prog.t=0;
-  var F=M.HINT_FRAME, who=(M.hintMalaHelps&&M.hintMalaHelps(G))?'mala':'marko', fr=F[who], say=function(t){ return who==='mala'?A.g(t):A.m(t); };
-  E.busy=true; try{
-    var list=M.hintsOpen(G); if (!list.length){ await say(fr.none); return; }
-    var h=list[0]; if (!G.hints) G.hints={}; var rec=G.hints[h.id]||(G.hints[h.id]={s:0,n:0}), s=rec.s||0;
-    if (s===3){ var y=await A.choose([{t:fr.yes,id:'y',silent:true,noGray:true},{t:fr.no,id:'n',silent:true,noGray:true}],{title:fr.ask4,conv:who==='mala'});
-      if (y!=='y'){ await say(fr.noLater); return; } rec.s=4; rec.n=(rec.n||0)+1; await say(M.hintText(h,3,G,who)); return; }
-    if (s>=4){ rec.n=(rec.n||0)+1; await say(M.hintText(h,3,G,who)); return; }
-    rec.s=s+1; rec.n=(rec.n||0)+1; await say(M.hintText(h,s,G,who));
-    if (rec.s===3 && who==='mala') await A.g('Wenn du noch mehr willst, frag mich noch einmal.');
-  } finally{ E.busy=false; } };
-
-// ---------------------------------------------------------------- Tagebuch
-var DAY={k3_pro:'Donnerstag',k3_pro_n:'Donnerstagabend',k3_d1:'Freitag',k3_d1_n:'Freitagnacht',k3_d2:'Samstag',k3_d2_n:'Samstagnacht',k3_d3:'Sonntag',k3_fin_n:'Sonntagnacht',k3_epi:'Montag',k3_epi_d:'Montag'};
-function stamp(G){ var d=G.flags['bf.days']||(G.flags['bf.days']={}), cur=DAY[G.phase]||'', L=chNotes(G), fresh=L.filter(function(id){ return d[id]===undefined; }).length>8;
-  L.forEach(function(id){ if (d[id]!==undefined) return; var n=M.NOTES[id]; d[id]=(n.c==='l3'&&/^k3_c_/.test(id))?'Aus Sarajevo':((fresh&&n.c==='p3')?'Donnerstag':cur); }); }
-function entries(G){ stamp(G); var d=G.flags['bf.days'], out=[]; chNotes(G).forEach(function(id){ out.push({id:id,day:d[id]||'',t:M.NOTES[id].t}); }); return out; }
-var PG={x0:20,x1:166,w:132,top:26,bot:176,lh:9};
-function pagesOf(G){ var out=[], cur=null, y=0, E2=entries(G), lastDay=null;
-  E2.forEach(function(e){ var L=M.wrap(e.t,PG.w);
-    if (e.day!==lastDay || !cur){ cur={day:e.day,cont:false,lines:[]}; out.push(cur); y=PG.top+12; lastDay=e.day; } else y+=3;
-    if (y+L.length*PG.lh>PG.bot){ cur={day:e.day,cont:true,lines:[]}; out.push(cur); y=PG.top+12; }
-    L.forEach(function(l){ cur.lines.push({t:l,y:y,e:e.id}); y+=PG.lh; }); });
-  return out.length?out:[{day:'',lines:[]}]; }
-function paper(fb,x,y,w,h){ for (var j=y;j<y+h;j++) for (var i=x;i<x+w;i++){ var c=P.s5, hh=hash(i,j); if (hh<0.05) c=P.s4; else if (hh>0.985) c=P.s6; fb.px(i,j,c); } }
-M.defineOverlay('diary',function(fb,ov,gt){ var G=M.GS, hits=[]; ov.lay={hits:hits};
-  if (!ov.init){ ov.init=1; var all=chNotes(G), read=G.flags['bf.read']||0; ov.unread=all.slice(Math.max(read,all.length-3)); ov.t0=gt; ov.page=-1; }   // der Stift schreibt höchstens die drei neuesten Einträge
-  fb.rect(6,6,308,188,P.t1); for (var j=6;j<194;j++) for (var i=6;i<314;i++) if (hash(i,j)<0.1) fb.px(i,j,P.t0); frameR(fb,6,6,308,188,P.k0); fb.hl(7,312,7,P.t2);
-  paper(fb,12,10,146,180); paper(fb,162,10,146,180); for (var j2=10;j2<190;j2++){ fb.px(158,j2,P.s3); fb.px(159,j2,P.s2); fb.px(160,j2,P.k2); fb.px(161,j2,P.s3); }
-  // links: offene Fragen
-  M.text(fb,'MOSTAR',PG.x0,16,P.r2); fb.hl(PG.x0,PG.x0+M.textWidth('MOSTAR'),24,P.r3);
-  M.text(fb,'Offene Fragen',PG.x0,32,P.n1); var y=44, list=(M.hintsOpen?M.hintsOpen(G):[]).slice(0,3);
-  if (!list.length) M.text(fb,'Gerade keine.',PG.x0+12,y,P.s3);
-  list.forEach(function(h){ var L=M.wrap(h.t,118).slice(0,3); fb.rect(PG.x0,y,7,7,P.s6); frameR(fb,PG.x0,y,7,7,P.r2);
-    L.forEach(function(l,k){ M.text(fb,l,PG.x0+12,y+k*9,P.n1); }); y+=L.length*9+6; });
-  var mala=!!(M.hintMalaHelps&&M.hintMalaHelps(G)); var tl=M.wrap(mala?'Wenn ich festhänge: Mala fragen, oben rechts im Bild.':'Wenn ich festhänge: oben rechts im Bild nachdenken.',124);
-  tl.forEach(function(l,k){ M.text(fb,l,PG.x0,160+k*9,P.s3); });
-  // rechts: die Tage
-  var Pg=pagesOf(G), first=-1; if (ov.unread.length) Pg.forEach(function(p,i){ if (first<0 && p.lines.some(function(l){ return ov.unread.indexOf(l.e)>=0; })) first=i; });
-  if (ov.page<0||ov.page>=Pg.length) ov.page=first>=0?first:Pg.length-1; var pg=Pg[ov.page], x0=PG.x1;
-  M.text(fb,(pg.day||'')+(pg.cont?' (weiter)':''),x0,16,P.r2); fb.hl(x0,x0+PG.w,24,P.r3);
-  var budget=ov.anim===false?1e9:Math.floor((gt-ov.t0)/14), pen=null, all=true;
-  pg.lines.forEach(function(l){ var nw=ov.unread.indexOf(l.e)>=0, s=l.t;
-    if (nw && ov.anim!==false){ if (budget<=0){ all=false; return; } if (budget<s.length){ s=s.slice(0,budget); all=false; pen=[x0+M.textWidth(s)+1,l.y]; } budget-=l.t.length; }
-    M.text(fb,s,x0,l.y,nw?P.h1:P.n1); });
-  if (pen){ for (var k=0;k<7;k++){ fb.px(pen[0]+k,pen[1]-k+6,P.k1); fb.px(pen[0]+k+1,pen[1]-k+6,P.y3); } fb.px(pen[0],pen[1]+7,P.k0); if (Math.floor(gt/90)%3===0 && M.sfx) {} }
-  if (all && ov.anim!==false){ ov.anim=false; G.flags['bf.read']=chNotes(G).length; }
-  var n=(ov.page+1)+' / '+Pg.length; M.text(fb,n,x0+(PG.w>>1)-(M.textWidth(n)>>1),180,P.s3);
-  var hp=function(id){ return M.uiHover&&M.uiHover()==='o:'+id; };
-  if (ov.page>0){ M.text(fb,'⟨ zurück',x0,180,hp('pv')?P.r3:P.n2); hits.push({id:'pv',r:[x0-4,176,50,14]}); }
-  if (ov.page<Pg.length-1){ var nt='weiter ⟩', nw2=M.textWidth(nt); M.text(fb,nt,x0+PG.w-nw2,180,hp('nx')?P.r3:P.n2); hits.push({id:'nx',r:[x0+PG.w-nw2-4,176,nw2+8,14]}); }
-  var cl='Schließen', cw=M.textWidth(cl)+12; fb.rect(312-cw,0,cw,13,hp('x')?P.t2:P.t1); frameR(fb,312-cw,0,cw,13,P.k0); M.text(fb,cl,318-cw,3,hp('x')?P.y5:P.y4); hits.push({id:'x',r:[312-cw,0,cw,14]}); });
-M.OVTAP.diary=function(ov,id){ var G=M.GS; if (!id){ if (ov.anim!==false){ ov.anim=false; G.flags['bf.read']=chNotes(G).length; } return; }
-  if (id==='x'){ G.flags['bf.read']=chNotes(G).length; M.E.closeOverlay(null); return; }
-  if (id==='pv'){ ov.page--; ov.anim=false; M.sfx('page'); return; } if (id==='nx'){ ov.page++; ov.anim=false; M.sfx('page'); return; } };
-M.bfOpenDiary=function(){ var G=M.GS; stamp(G); Object.keys(G.noteNew||{}).forEach(function(k){ var n=M.NOTES[k]; if (n && CASES[n.c]) delete G.noteNew[k]; }); return E.showOverlay('diary',{}); };
-// eine Notiz wählen (Dino: eine wahre Geschichte; andere Stellen mit A.askNote): Polaroids statt Notizbuch
-M.bfPickNote=function(title){ var G=M.GS, ids=chNotes(G).slice().reverse(); return E.showOverlay('evidence',{ids:ids,title:title||'Welche?'}); };
-
-// ---------------------------------------------------------------- Bild: Haken aus 06_ui.js (nach Gespräch, vor Overlay)
-M.bfFrame=function(fb,o){ var G=M.GS; if (!G || !M.k3bf(G)) return; tickStuck(G);
-  if (E.msg && E.msg.note && !E.msg.bf){ E.msg.bf=1; E.msg.t=String(E.msg.t).replace(/^Neue Notiz: /,'Tagebuch: '); }
-  if (E.bfBar && E.dlg && !E.overlay && !E.menu) drawBar(fb,o);
-  if (btnOn()) drawBtn(fb); };
-
-// ---------------------------------------------------------------- Hinweise: Zeigen statt Verbinden
-(function(){ var H=M.HINTS_K3; if (!H) return; function Tp(id){ for (var i=0;i<H.length;i++) if (H[i].id===id) return H[i]; return null; }
-  function alt(id,neu){ var t=Tp(id); if (!t) return; var old=t.s.slice(); t.s=old.map(function(x,i){ return function(G){ if (!M.k3bf(G) || neu[i]===null || neu[i]===undefined) return typeof x==='function'?x(G):x; var y=neu[i]; return typeof y==='function'?y(G):y; }; }); }
-  alt('p3e',['Zwei Dinge über Brücken habe ich gehört. Sie passen nicht zusammen.',null,'Dino kennt die Brücke. Mala kennt ihre. Einer von beiden muss das andere hören.','Dino „Malas Brücke stand im Wasser“ zeigen – oder Mala „Ein einziger Bogen“.']);
-  alt('d1c',[null,null,'Das ergibt sich, sobald beide Linien im Plan sind.','Die zweite Peilung vom Minarett machen; den Schluss zieht Marko dann selbst.']);
-  alt('d1f',[null,null,'Das ergibt sich, sobald alle drei Linien im Plan sind.','Die dritte Peilung am Partisanenfriedhof machen; den Schluss zieht Marko dann selbst.']);
-  alt('d1h',[null,null,'Die alte Karte noch einmal ansehen.','Im Café Zdravko die alte Karte ansehen; Marko liest den Namen dann selbst.']);
-  alt('d2a',[null,null,'Mala sagt, wohin die Leine zieht. Erzähl ihr, wohin sie gestern gezogen hat.','Mit Mala reden und ihr „Skela heißt Fähre“ zeigen.']);
-  alt('d2c',[null,null,'Unterwegs hat sie sich nur einen Namen gegeben. Mala weiß, welchen.',function(G){ return N(G,'l3_onetrail')?'Die Eierfrau nach „Mala“ fragen.':'Mit Mala reden und ihr „Sie hat gesagt, sie heißt Mala“ oder Ljerkas Bild zeigen. Dann die Eierfrau nach „Mala“ fragen.'; }]);
-  alt('d2d',[null,null,'Mala darauf ansprechen. Sie weiß, was sie in Split gesagt hat.','Mit Mala reden und ihr Vlados oder Ljerkas Satz zeigen („Sie hat gesagt, sie heißt Mala“ oder „Unterschrieben mit Mala“).']);
-  alt('d2e',[null,null,'Mit Mala darüber reden, wer sie unter ihrem richtigen Namen suchen würde.',function(G){ return N(G,'a3_grave')?'Mit Mala oder Zlata reden und „Mala heißt Kleine“ zeigen.':'Mit Mala reden und ihr „Mala heißt Kleine“ zeigen.'; }]);
-  alt('d3g',[null,null,'Zlata glaubt, er hat geschlafen. Sag ihr, was er mitgezählt hat.','Zlata „Dreimal hat er geläutet“ zeigen – oder Bato „Er hat geschlafen“.']);
-  alt('d3h',[null,null,'Zlata hat am Morgen etwas gefunden. Sie soll hören, wer in der Nacht gerufen hat.','Zlata „Eine Mädchenstimme“ zeigen – oder Mala.']);
-  alt('d3j',[null,null,'Mala hat in der Decke gelegen. Sag ihr, woher die Decke kommt.','Mala „Zlatas Decke“ zeigen.']);
-  alt('d3n',[null,null,'Mala soll hören, was Vlado sagt.','Mit Mala reden und ihr „Sie hat mich weggeschickt“ zeigen.']);
-  alt('d3q',[null,null,null,function(G){ if (N(G,'b3_letters')&&N(G,'b3_kidsroom')) return 'Davor „Das Kinderzimmer“ zeigen.'; return N(G,'b3_letters')?'Im Haus über die Treppe hinauf und das Kinderzimmer ansehen.':'Im Haus Davor fragen, ob ich Mates Briefe lesen darf; oben ist das Kinderzimmer.'; }]);
-  alt('d3r',[null,null,null,function(G){ return (N(G,'b3_cards')&&N(G,'b3_pencil'))?'Lena „Dragi dida“ zeigen.':'Die Schublade in der Stube öffnen und die Postkarten ansehen.'; }]);
-  alt('x3c',[null,null,'Marko hat Geschichten gesammelt: der Wartende, die Eierfrau, der Fahrer.','An der Alten Brücke mit Dino reden und ihm eine Geschichte erzählen.']);
-})();
 })(M);
 
 /* ---- portraits/_derive.js ---- */
@@ -53125,7 +52546,10 @@ async function confess2004(A,how){ var An=A.npc('ana'), G=A.G, yes=M.k4Variant(G
   if (gHere(A)){ await A.wait(900); await A.g('Vielleicht wartet irgendwo eine auf mich. Weil es ihr keiner sagt. Weil einer es gut meint.'); await A.wait(500); await A.m('Ich weiß.'); await A.g('Ich sage nur, was ich weiß. Entscheiden musst du.'); }
   await M.k4DayCheck(A); }
 var ASK2_ALSO=['z4_ana2004','z4_kolar','z4_kode','k4_c_vater'];
-async function ask2(A){ var An=A.npc('ana'), n=await A.askNote('Was frage ich sie?',{also:ASK2_ALSO});
+// design/SYSTEME.md: Antworttabelle wie überall – die vier Notizen stehen im Gespräch als Fragen da
+function ask2Opt(){ var T={}; ASK2_ALSO.forEach(function(id){ T[id]=function(A,n){ return ask2(A,n); }; });
+  return {t:'Ich muss dich etwas fragen.',table:T,also:ASK2_ALSO,askTitle:'Was frage ich sie?',silent:true,noGray:true,ask:function(A,n){ var h=T[n]; return h?h(A,n):ask2(A,n); }}; }
+async function ask2(A,n){ var An=A.npc('ana');
   if (!n){ await An.say('Fragst du jetzt, oder isst du? Ich habe vierzig Minuten.'); return; }
   if (n==='z4_ana2004') return confess2004(A,'note');
   if (n==='z4_kolar'){ if (M.k4Variant(A.G)==='no' && !N(A,'z4_ana2004')) return confess2004(A,'kolar');
@@ -53223,7 +52647,7 @@ async function talkAna(A){ var An=A.npc('ana'), G=A.G, p=ph(G);
   if (p==='k4_d2') return A.menuLoop(function(){ return [
       {t:'Ana. Zweitausendvier.',topic:'Die Probe',silent:true,if:N(A,'z4_ana2004')&&!F(A,'k4.d2.ana'),go:function(A){ return confess2004(A,'note'); }},
       {t:'Frau Kolar hat eine Probe aus München. Von zweitausendvier.',topic:'Die Probe',silent:true,if:M.k4Variant(G)==='no'&&N(A,'z4_kolar')&&!N(A,'z4_ana2004'),go:function(A){ return confess2004(A,'kolar'); }},
-      {t:'Ich muss dich etwas fragen.',nbRow:true,silent:true,go:function(A){ return ask2(A); }},
+      ask2Opt(),
       {t:'Die Straßenbahn hängt am Kühlschrank.',topic:'Die Straßenbahn',once:'anD2t',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie herausgesucht. Gestern Abend. Mia hat gefragt, wer die gemalt hat.'); await A.wait(500); await An.say('Ich habe gesagt: dein Djed. Sie hat gefragt, wo er ist.'); await A.wait(700); await An.say('Ich habe gesagt: nicht zurückgekommen. Ich habe gehört, wie ich es sage.'); if (gHere(A)) await A.g('…'); }},
       {t:'Wie ist es in der Praxis?',topic:'Die Praxis',once:'anD2p',go:async function(A){ await An.say('Heute Vormittag ein Junge, der „Schnee“ nicht sagen kann. Er sagt „Nee“.'); await A.wait(300); await An.say('Bei dem Wetter hat er recht.'); }},
       {t:'Ich gehe.',bye:true,go:async function(A){ await An.say(F(A,'k4.d2.ana')?'Nach Neujahr. Versprochen?':'Geh. Ich muss um eins wieder Wörter verteilen.'); }}
@@ -53862,8 +53286,9 @@ function rid(A){ return A.room?A.room.id:''; }
 function here(A){ return !!(A.G.malaOn && A.G.pos.mala.room===rid(A)); }
 function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
-  var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
+// design/SYSTEME.md: wie überall eine Antworttabelle – jede Notiz mit Antwort steht im Gespräch als Frage da (also: sonst ausgeblendete Notizen)
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',table:table,also:also,askTitle:title,silent:true,noGray:true,ask:async function(A,id){
+  var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 // ---------------------------------------------------------------- Peppino (s4_enzo)
 async function enzoDead(A,E){ var G=A.G; if (F(G,'k4.s.enzoKnows')) return; A.setFlag('k4.s.enzoKnows');
   await A.m('È morto. Il sedici dicembre.'); await A.wait(1200); await E.anim('wipe');
@@ -53998,8 +53423,9 @@ function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }
 function noticeDay(G){ return ['k4_d2','k4_d3','k4_d4','k4_d5'].indexOf(G.phase)>=0; }
 function gast2Here(G){ return G.phase==='k4_d2'||G.phase==='k4_d4'; }
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
-  var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
+// design/SYSTEME.md: wie überall eine Antworttabelle – jede Notiz mit Antwort steht im Gespräch als Frage da (also: sonst ausgeblendete Notizen)
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',table:table,also:also,askTitle:title,silent:true,noGray:true,ask:async function(A,id){
+  var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 
 // ---------------------------------------------------------------- Frau Wimmer erzählt vom Sepp (erst, als Marko sagt, dass er Übersetzer ist)
 async function wimmerSepp(A,W){ var G=A.G; if (F(G,'k4.s.wimmer')) return;
@@ -54934,7 +54360,7 @@ M.afterIvkaHome=async function(A){ var G=A.G;
   A.malaLeave(); G.flags['mala.lock']=false; G.flags['split.afterIvka.home']=true; G.flags['split.afterIvka.away']=true; A.idleM(null);
   M.E.screen='card'; await A.card({kicker:'Zwischenspiel',title:'Ein gewöhnlicher Morgen',time:'Donnerstag, 17. November · Morgen',ms:4400});
   A.phase('i1m'); var F=A.R('flat'); F.winOpen=false; await A.goto('flat',{x:232,y:119,f:'R',noEnter:true,fade:false}); A.placeM(232,119,'R'); A.save();
-  await M.morningWake(A); if (M.k1Obit) await M.k1Obit(A,'tonci'); };   // Probe Kapitel 1: Tonćis Nachruf
+  await M.morningWake(A); };
 M.morningWake=async function(A){ A.idleM('sit'); await A.fade(0,1600); A.sfx('gust'); A.music('flat');
   await A.m('Morgen. Licht. Die Bura hat den Himmel blank geputzt.'); await A.wait(600); await A.m('Kein Kopfweh. Zum ersten Mal seit einer Woche kein Kopfweh.');
   await A.wait(800); A.idleM(null); await A.face('L'); await A.wait(700);
@@ -55012,8 +54438,9 @@ function rid(A){ return A.room?A.room.id:''; }
 function here(A){ return !!(A.G.malaOn && A.G.pos.mala.room===rid(A)); }
 function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
-  var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
+// design/SYSTEME.md: wie überall eine Antworttabelle – jede Notiz mit Antwort steht im Gespräch als Frage da (also: sonst ausgeblendete Notizen)
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',table:table,also:also,askTitle:title,silent:true,noGray:true,ask:async function(A,id){
+  var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 // ---------------------------------------------------------------- Die Akte (s4_ausweis, s4_termin)
 async function file(A,O){ var G=A.G; if (N(G,'s4_ausweis')) return O.say('Josef Rugiero, Nummer siebzehn. Sonst haben wir nichts. Und Rugiero gibt es nicht.');
   await O.anim('file'); await O.say('Der unbekannte Mann vom sechzehnten Dezember. Etwa siebzig. Hauseingang in der Schillerstraße.');
@@ -55216,8 +54643,9 @@ function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }                    // Mala allein: Marko ist woanders
 function seppName(S,G){ if (N(G,'s4_name')) return 'Giuseppe'; if (N(G,'s4_peppino')) return 'Peppino'; return '???'; }
 // eine Frage mit dem Notizbuch (K4: die gültigen Antworten stehen in also)
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
-  var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
+// design/SYSTEME.md: wie überall eine Antworttabelle – jede Notiz mit Antwort steht im Gespräch als Frage da (also: sonst ausgeblendete Notizen)
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',table:table,also:also,askTitle:title,silent:true,noGray:true,ask:async function(A,id){
+  var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 
 // ---------------------------------------------------------------- Mala findet Sepp
 async function seppFind(A){ var G=A.G, Sp=A.npc('sepp'); if (A.isFound('sepp')||!seppHere(G)) return;
@@ -55882,9 +55310,8 @@ function clockAnchor(S,G){ if (gone(G)) return null; var s=M.spot('heim_flur','c
 function sync(S,G){ norm(G); S.lamp=F(G,'k4.g.lamp'); S.night=night(G); S.fireworks=night(G); S.three=work(G) && F(G,'k4.g.pmUsed') && !F(G,'k4.g.pmBlunt'); S.gerdaPos=gerdaAt(G); S.chimeOff=F(G,'k4.g.chimeOff'); S.lift=false; return S; }
 function resync(A){ if (A.room && A.room.id==='heim_flur'){ sync(A.S,A.G); } A.rebuild(); }
 // ---------------------------------------------------------------- Ein Fragebaustein: im Gespräch eine Notiz zeigen, immer mit den gültigen Antworten
-H.askOpt=function(npc,title,table,fallback){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){ var G=A.G;
-  var also=Object.keys(table).filter(function(k){ return G.notes.indexOf(k)>=0 && !(M.k4NoteHidden && M.k4NoteHidden(k,G)); });
-  var n=await A.askNote(title||'Wonach frage ich?',{also:also}); if (!n) return;
+// design/SYSTEME.md: wie überall eine Antworttabelle – jede Notiz mit Antwort steht im Gespräch als Frage da
+H.askOpt=function(npc,title,table,fallback){ return {t:'Nach etwas aus dem Notizbuch fragen …',table:table,also:Object.keys(table),askTitle:title||'Wonach frage ich?',silent:true,noGray:true,ask:async function(A,n){
   var h=Object.prototype.hasOwnProperty.call(table,n)?table[n]:(typeof fallback==='function'?fallback(n):fallback);
   if (typeof h==='function') return h(A,n); var line=Array.isArray(h)?A.pick(h):h; if (typeof line==='string') await A.npc(npc).say(line); }}; };
 // ---------------------------------------------------------------- Abläufe der Nebenfiguren
@@ -59192,9 +58619,7 @@ async function lukaMarko(A,L){
     {t:'Es ist nicht mehr 1999, Luka.',topic:'Der 23. August',once:'lkWrong',go:async function(A){ await L.say('Sehr witzig. Und morgen ist Silvester, oder was?'); A.G.seen['dlg:lkWrong']=0; if (A.malaHere()) await A.g('Er hört es nicht. Noch nicht.'); }},
     {t:'Siehst du nicht, wie kaputt hier alles ist?',topic:'Die Ledana',once:'lk5',go:async function(A){ await L.say('Die Ledana war immer kaputt. Deshalb ist hier ja keiner. Deshalb treffen wir uns hier.'); }},
     {t:'Warum sieht dich außer uns niemand?',topic:'Luka',once:'lk6',go:async function(A){ await L.say('Weil ich mich verstecke, Mann. Ninas Vater hat überall Leute.'); await L.say('Und die Typen, die hier manchmal durchlaufen, gucken einfach durch einen durch. Komische Stadt.'); }},
-    // Probe Kapitel 1 (23_k1probe.js): Luka zur Rede stellen statt Notizen verbinden
-    {t:'(Luka zur Rede stellen.)',topic:'Nina',if:M.k1neu&&M.k1neu(A.G)&&!A.hasNote('c2_waited')&&(A.hasNote('c2_unused')||A.hasNote('c2_echo')||A.hasNote('c2_mira1')),go:async function(A){ await M.confront(A,M.CX.luka); }},
-    {t:'Nina hat auf dich gewartet. Am Kiosk.',topic:'Nina',if:!(M.k1neu&&M.k1neu(A.G))&&(A.hasNote('c2_waited')||A.hasNote('c2_echo')||A.hasNote('c2_mira1')),once:'lk3',go:async function(A){ await L.say('Was? Nein. Die Fähre geht doch erst um neun. Es ist … es ist doch noch hell.'); await L.say('Oder?'); }},
+    {t:'Nina hat auf dich gewartet. Am Kiosk.',topic:'Nina',if:(A.hasNote('c2_waited')||A.hasNote('c2_echo')||A.hasNote('c2_mira1')),once:'lk3',go:async function(A){ await L.say('Was? Nein. Die Fähre geht doch erst um neun. Es ist … es ist doch noch hell.'); await L.say('Oder?'); }},
     // Analyse K1-B13 (P24): Hat Nina den Zettel schon, erzählt Marko ihn Luka aus dem Gedächtnis (vorher entfiel Lukas Bitte)
     {t:'Ich habe euren Briefkasten aufgemacht.',topic:'Der Briefkasten',if:(A.has('note_n')||ninaKeptNote(A))&&!A.flag('c2.noteRead'),go:function(A){ return readNoteToLuka(A,L); }},
     A.askOpt({ c2_guitar:'Im Kühlraum, ja. Die Tür klemmt. Mit Gefühl.', c2_meet:'Halb neun. Kiosk. Sie hat ein rotes Kleid an, du kannst sie nicht verfehlen.',
@@ -61021,9 +60446,6 @@ async function talkIvkaMala(A,I){
 async function finale(A){ var I=A.npc('ivka'); A.music('ghost'); A.S.ferryAt=A.gt; A.sfx('horn'); await A.wait(700);
   if (A.malaHere()){ await A.animG('look'); A.note('m_horn',true); }
   await I.say('Das Boot. Da ist es.'); await I.say('Siehst du ihn? Ich sehe ihn nicht.');
-  // Probe Kapitel 1 (23_k1probe.js): Runden 1–2 als Kreuzverhör – Ivka mit Belegen widersprechen
-  if (M.k1neu && M.k1neu(A.G)){ if (!(await M.confront(A,M.CX.ivka))) return; await A.wait(600); }
-  else {
   // Runde 1: die Fähre
   var tries, n; for (tries=0;;tries++){ n=await A.askNote('Was sage ich ihr?',{also:['c1_aboard']});
     if (n==='c1_ferry'){ await A.m('Gospođa Perić. An dem Abend, an dem er kommen wollte, fuhr keine Fähre. Die Bura war zu stark.'); await I.say('Keine Fähre …'); await I.say('Dann kommt er mit der ersten morgen früh. Dann warte ich eben bis morgen.'); break; }
@@ -61036,7 +60458,6 @@ async function finale(A){ var I=A.npc('ivka'); A.music('ghost'); A.S.ferryAt=A.g
     if (n==='c1_came'){ await A.m('Er hat nicht auf die Fähre gewartet. Er wollte sein Versprechen halten. Er ist mit Dinko auf der ANKICA losgefahren.');
       await I.say('Mit Matićs kleinem Boot? Bei der Bura?'); await I.say('Dieser Dickkopf. Dieser …'); await A.wait(800); await I.say('Und Dinko?'); await A.m('Dinko hat es geschafft.'); await A.wait(1100); await I.say('…und Tonći nicht.'); break; }
     await roundMiss(A,I,n,tries,['Was hat das mit meinem Sohn zu tun?','Ich verstehe nicht, was Sie meinen.','Sagen Sie, was Sie sagen wollen.']); }
-  }
   // Runde 3: der Brief
   await I.say('Dann ist er da draußen. Dann warte ich, bis das Meer ihn bringt. Das Meer bringt alles zurück.');
   for (tries=0;;tries++){ var c=await A.choose([{t:'(Seinen Brief vorlesen.)',id:'letter',silent:true},{t:'„Das Meer bringt ihn nicht zurück.“',id:'hard',silent:true},{t:'„Er ist tot, Gospođa Perić.“',id:'dead',silent:true}],{title:'Ivka'});
@@ -69656,7 +69077,8 @@ M.trAdd('bhs', {
   // ---------------------------------------------------------------- 06_ui.js: Knopf, Menüüberschrift, Spielanleitung, Doppelklick
   'Karte': 'Karta',   // Knopf
   'Die Stillen – Kapitel 2: Sarajevo': 'Tihi – Poglavlje 2: Sarajevo',   // Menüüberschrift
-  '„Zeigen“ markiert kurz alles, was man hier anfassen kann.': '„Pokaži“ nakratko označi sve što se ovdje može dirati.',   // Marko (Anleitung)
+  '„Zeigen“ markiert kurz alles, was man hier anfassen kann.': '„Pokaži“ nakratko označi sve što se ovdje može dirati.',
+  '„Umsehen“ markiert kurz alles, was man hier anfassen kann.': '„Pogled“ nakratko označi sve što se ovdje može dirati.',   // Marko (Anleitung)
   'Ein Tipp auf einen Ausgang, und ich gehe hin. Ein zweiter schneller Tipp, ein Doppelklick mit der Maus, und ich bin sofort draußen.': 'Jedan dodir na izlaz i idem onamo. Još jedan brzi dodir, ili dvostruki klik mišem, i odmah sam vani.',   // Marko (Anleitung)
   '„Karte“ öffnet den Stadtplan, mit der Maus auch die Taste K. Ein Tipp auf einen Ort, und ich gehe hin. „Schließen“ oder Esc, und ich bleibe.': '„Karta“ otvara plan grada, a uz miš i tipka K. Jedan dodir na mjesto i idem onamo. „Zatvori“ ili Esc i ostajem.',   // Marko (Anleitung)
   'Komme ich nicht weiter, frage ich Mala: „Ich komme gerade nicht weiter.“ Oder im Menü: „Hinweis …“. Sie verrät erst den Weg, dann den Schritt, und nur, wenn ich will.': 'Kad zapnem, pitam Malu: „Zapeo sam.“ Ili u izborniku: „Savjet …“. Ona mi prvo oda smjer, onda korak, i samo ako to želim.',   // Marko (Anleitung)
@@ -70338,7 +69760,7 @@ M.trAdd('bhs', {
   // Verben und Knöpfe
   'Schau an':'Pogledaj', 'Nimm':'Uzmi', 'Benutze':'Upotrijebi', 'Öffne':'Otvori', 'Schiebe':'Pomakni', 'Rede mit':'Razgovaraj s', 'Lies':'Pročitaj',
   'Hingehen':'Idi tamo', 'Gib':'Daj', 'Sprich mit':'Razgovaraj s', 'Spüre':'Osjeti', 'Lausche':'Osluhni', 'Hindurchgehen':'Prođi kroz', 'Hinüberbringen':'Prevedi', 'Zeichne':'Crtaj',
-  'Notizen':'Bilješke', 'Zeigen':'Pokaži', 'Menü':'Izbornik', 'Nachdenken':'Razmisli', '(Tippen zum Schließen)':'(Dodirni za zatvaranje)',
+  'Notizen':'Bilješke', 'Zeigen':'Pokaži', 'Umsehen':'Pogled', 'Menü':'Izbornik', 'Nachdenken':'Razmisli', '(Tippen zum Schließen)':'(Dodirni za zatvaranje)',
   'Schimmer':'Odsjaj', 'Mala':'Mala', 'Marko':'Marko',
   // Überlagerungen
   'Nachhall':'Odjek', 'Übersetzung':'Prijevod', 'Tippe auf eine Zeile, um eine andere Fassung zu wählen.':'Dodirni redak da odabereš drugu inačicu.',
@@ -70353,6 +69775,7 @@ M.trAdd('bhs', {
   'Offen':'Otvoreno', 'Erledigt':'Riješeno', 'Gehört':'Čuo sam', 'Erledigt. Antippen zum Nachlesen.':'Riješeno. Dodirni da pročitaš.', 'Was ich gehört habe. Antippen zum Nachlesen.':'Što sam čuo. Dodirni da pročitaš.',
   '(Erledigtes und Gehörtes nachlesen …)':'(Pročitaj riješeno i čuto …)', 'Was lese ich nach?':'Što da pročitam?', '(Zurück.)':'(Natrag.)', '(Ältere Notizen …)':'(Starije bilješke …)',
   'Oben im Notizbuch liegen, sobald etwas darin steht, „Erledigt“ und „Gehört“: zum Nachlesen, und im Gespräch auch zum Fragen.':'Gore u bilježnici, čim u njima nešto ima, stoje „Riješeno“ i „Čuo sam“: za čitanje, a u razgovoru i za pitanja.',
+  'Oben im Notizbuch liegen, sobald etwas darin steht, „Erledigt“ und „Gehört“: zum Nachlesen.':'Gore u bilježnici, čim u njima nešto ima, stoje „Riješeno“ i „Čuo sam“: za čitanje.',
   'Das hängt nicht zusammen.':'To nije povezano.', 'Da fehlt noch etwas.':'Tu još nešto nedostaje.', 'Das habe ich schon verstanden.':'To sam već shvatio.',
   'Liste':'popis',
   // Spielmenü
@@ -70381,7 +69804,7 @@ M.trAdd('bhs', {
   'Gegenstände ziehst du aus der Leiste auf ihr Ziel. Auch auf Mala, wenn sie sich etwas ansehen soll.':'Predmete povučeš iz trake na cilj. I na Malu, ako treba nešto pogledati.',
   'Unten links kannst du zu mir wechseln. Ich gehe durch Wände, sehe, was er nicht sieht, und spüre, was an den Dingen hängt. Und wer losgelassen hat, den bringe ich hinüber.':'Dolje lijevo možeš prebaciti na mene. Ja prolazim kroz zidove, vidim šta on ne vidi i osjetim šta se drži stvari. A ko je pustio, tog ja prevedem.',
   '„Nachdenken“: Ich wähle einen Gedanken und dann einen zweiten, der dazugehört. Passt es, ziehe ich einen Schluss. Im Gespräch kann ich nach jedem Gedanken fragen. Im Menü lässt sich auf ein Notizbuch umschalten.':'„Razmisli“: odaberem jednu misao, pa drugu koja ide uz nju. Ako se slažu, izvučem zaključak. U razgovoru mogu pitati o svakoj misli. U izborniku se može prebaciti na bilježnicu.',
-  '„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Zwei Notizen nacheinander antippen verbindet sie. Im Gespräch kann ich nach jeder Notiz fragen. Im Menü lässt sich auf „Nachdenken“ umschalten.':'„Bilješke“ su moja bilježnica. Naprijed je ono što je još otvoreno. Dodirneš li dvije bilješke jednu za drugom, povežeš ih. U razgovoru mogu pitati o svakoj bilješci. U izborniku se može prebaciti na „Razmisli“.',
+  '„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Zwei Notizen nacheinander antippen verbindet sie. Im Gespräch steht alles, wozu jemand etwas weiß, als Thema bereit.':'„Bilješke“ su moja bilježnica. Naprijed je ono što je još otvoreno. Dodirneš li dvije bilješke jednu za drugom, povežeš ih. U razgovoru sve o čemu netko nešto zna stoji kao tema.',
   '„Zeigen“ markiert kurz alles, was man hier anfassen kann. Doppeltipp auf einen Ausgang bringt mich sofort hin.':'„Pokaži“ nakratko označi sve što se ovdje može dirati. Dvostruki dodir na izlaz odmah me odvede onamo.',
   // Standardsätze Marko
   'Nichts Besonderes.':'Ništa posebno.', 'Ich sehe es an. Es bleibt, was es ist.':'Gledam. Ostaje ono što jest.', 'Da ist nichts, was mir weiterhilft.':'Tu nema ničega što bi mi pomoglo.',
@@ -70471,6 +69894,7 @@ M.trAdd('bhs', {
   'Unten links wechselst du zwischen Marko und Mala (Tab oder M).':'Dolje lijevo mijenjaš između Marka i Male (Tab ili M).',
   '„Notizen“: zwei Notizen nacheinander antippen verbindet sie (N).':'„Bilješke“: dodirni dvije bilješke jednu za drugom i povežeš ih (N).',
   '„Zeigen“ markiert kurz alles, was man hier anfassen kann (Z).':'„Pokaži“ nakratko označi sve što se ovdje može dirati (Z).',
+  '„Umsehen“ markiert kurz alles, was man hier anfassen kann (U).':'„Pogled“ nakratko označi sve što se ovdje može dirati (U).',
   '„Karte“ öffnet den Stadtplan (K). Ein Tipp auf einen Ort, und Marko geht hin.':'„Karta“ otvara plan grada (K). Dodir na mjesto, i Marko ide onamo.',
   'Ein Tipp auf einen Ausgang, und Marko geht hin; zweimal schnell, und er ist sofort draußen.':'Dodir na izlaz, i Marko ide onamo; dvaput brzo, i odmah je vani.',
   'Antworten: Ziffern 1–9, Pfeiltasten und Enter; das Mausrad blättert.':'Odgovori: znamenke 1–9, strelice i Enter; kotačić miša lista.',
@@ -71713,7 +71137,7 @@ M.startCaseJ=async function(A){ if (A.flag('cj.started')) return; A.setFlag('cj.
   await A.g('Jakov hat die ganze Nacht gefegt. Ich habe es bis hierher gehört.'); await A.m('Den Besen?'); await A.g('Die Angst.');
   await A.g('Er sagt, morgen kommen sie mit Schaufeln. Geister haben selten Angst, Marko. Sie haben nur Zeit.');
   A.note('cj_fear'); await A.m('Dann gehen wir nach Sustipan. Bei Tageslicht.'); A.save();
-  if (M.k1Obit) await M.k1Obit(A,'luka'); };   // Probe Kapitel 1: Lukas Nachruf
+  };
 
 // ---------------------------------------------------------------- Sustipan: Jakov
 async function jkTalkMarko(A){ var J=A.npc('jakov');
@@ -71723,7 +71147,6 @@ async function jkTalkMarko(A){ var J=A.npc('jakov');
     {t:'Wer kommt morgen?',topic:'Jakov',once:'jkc1',go:async function(A){ await J.say('Die von der Stadt. Mit Schaufeln und einem Lastwagen. Sie graben alles um.'); await J.say('Die Knochen kommen in Kisten mit Nummern nach Lovrinac. Die Steine in die neue Ufermauer. Achtundfünfzig ist ein schlechtes Jahr für Tote.');
         A.note('cj_1958'); await A.m('Achtundfünfzig.'); if (A.malaHere()) await A.g('Für ihn ist es achtundfünfzig. Der Tag davor.'); }},
     {t:'Was fegen Sie da so eilig?',topic:'Jakov',once:'jkc2',go:async function(A){ await J.say('Den Weg. Damit sie sehen, dass hier einer aufpasst.'); await J.say('Wo einer aufpasst, graben sie vorsichtiger.'); }},
-    {t:'(Jakov zur Rede stellen.)',topic:'Anka',if:M.k1neu&&M.k1neu(A.G)&&A.hasNote('cj_stipe')&&!A.hasNote('cj_where'),go:async function(A){ await M.confront(A,M.CX.jakov); }},   // Probe Kapitel 1 (23_k1probe.js)
     {t:'Wer ist Anka?',topic:'Anka',once:'jkc3',if:A.hasNote('cj_anka')||A.hasNote('cj_moss'),go:async function(A){ await J.say('Woher hast du den Namen?'); await A.wait(800); await J.say('Geh weg. Ich habe zu tun.'); J.agitate(2600);
         if (A.malaHere()) await A.g('Dir sagt er nichts. Du bist ein Fremder mit Fragen. Mir würde er es sagen – mich hält er für sie.'); }},
     {t:'Warum steht ein Stein in der Mauer richtig herum?',topic:'Anka',once:'jkc4',if:A.hasNote('cj_moss'),go:async function(A){ await J.say('Den lasst ihr in Ruhe! Der steht richtig. Der bleibt so.'); await J.say('Die anderen haben die Maurer gesetzt, wie sie gerade lagen. Den setze ich selbst.'); }},
@@ -71795,7 +71218,6 @@ async function jkFinale(A){ if (F(A,'cj.done')) return; var J=A.npc('jakov'); M.
     await A.wait(900);
     if (A.malaHere()){ await A.g('Da ist noch einer. Einer, der immer Dienst hat. Er sucht ein Wort. Seit Jahren.'); await A.m('Wer?'); await A.g('Heute Abend.'); }
   } finally { M.E.busy=false; }
-  if (M.k1Obit) await M.k1Obit(A,'anka');   // Probe Kapitel 1: Ankas Nachruf
   await M.startCase3(A); }
 M.jakovFinale=jkFinale;
 M.jkTalk=function(A){ return A.isMala()?jkTalkMala(A):jkTalkMarko(A); };
@@ -71925,7 +71347,7 @@ M.case3CallImpl=async function(A){ A.sfx('phone'); await A.wait(1200); await A.m
   if (A.malaHere()){ await A.g('Das Palma.'); await A.m('Du kennst es?'); await A.wait(900); await A.g('Ich war einmal dort. Glaube ich.'); } A.save(); };
 M.startEpilogue=async function(A){ M.E.screen='card'; await A.card({kicker:'Epilog',title:'Die Straße nach Osten',time:'Samstag, 19. November · Morgengrauen',ms:4600});
   A.phase('epi'); ['documents','keyring','photo2','musicbook','crank','record'].forEach(function(i){ A.take(i); }); A.G.malaOn=false; A.G.flags['mala.lock']=false; A.G.pos.marko={room:'terminal',x:40,y:124,f:'R'}; A.unlock('terminal'); await A.goto('terminal',{x:40,y:124,f:'R'}); A.save();
-  if (M.k1Obit) await M.k1Obit(A,'bruno'); };   // Probe Kapitel 1: Brunos Nachruf
+  };
 // Schuppen/Laden: nach Ninas „Heute Abend“ in den Abend wechseln
 var shop=M.ROOMS.shop; if (shop) shop.check=async function(A){ if (A.flag('c2.tonight') && !A.flag('c2.nightStarted')){ await A.wait(600); await M.startC2Night(A); } };
 // Reisebeschränkungen
@@ -81279,7 +80701,7 @@ if (M.introWanted && M.introWanted() && M.startIntro) M.startIntro(); else M.mus
 requestAnimationFrame(frame);
 })(M);
 
-M.BUILD="06.12.2026 · dad223";
+M.BUILD="13.12.2026 · 74cb4e";
 
 </script>
 <div id="offline-note" role="status" style="display:none;position:fixed;top:8px;right:8px;z-index:9;max-width:18em;padding:4px 8px;border:1px solid #2c6074;border-radius:2px;background:rgba(8,7,13,.88);color:#82c1c9;font:12px/1.3 var(--mala-read,system-ui,-apple-system,Helvetica,sans-serif);pointer-events:none;transition:opacity .6s"></div>

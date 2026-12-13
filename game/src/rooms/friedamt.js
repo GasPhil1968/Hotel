@@ -13,8 +13,9 @@ function rid(A){ return A.room?A.room.id:''; }
 function here(A){ return !!(A.G.malaOn && A.G.pos.mala.room===rid(A)); }
 function markoHere(A){ return A.G.pos.marko.room===rid(A); }
 function alone(A){ return A.G.active==='mala' && !markoHere(A); }
-function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){
-  var id=await A.askNote(title,{also:also}); if (!id) return; var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
+// design/SYSTEME.md: wie überall eine Antworttabelle – jede Notiz mit Antwort steht im Gespräch als Frage da (also: sonst ausgeblendete Notizen)
+function askOpt(title,also,table,fb){ return {t:'Nach etwas aus dem Notizbuch fragen …',table:table,also:also,askTitle:title,silent:true,noGray:true,ask:async function(A,id){
+  var h=table[id]; if (h===undefined) h=fb; if (typeof h==='function') return await h(A,id); }}; }
 // ---------------------------------------------------------------- Die Akte (s4_ausweis, s4_termin)
 async function file(A,O){ var G=A.G; if (N(G,'s4_ausweis')) return O.say('Josef Rugiero, Nummer siebzehn. Sonst haben wir nichts. Und Rugiero gibt es nicht.');
   await O.anim('file'); await O.say('Der unbekannte Mann vom sechzehnten Dezember. Etwa siebzig. Hauseingang in der Schillerstraße.');

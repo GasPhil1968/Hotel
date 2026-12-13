@@ -209,7 +209,7 @@ const DEV = { desktop: { viewport: { width: 1280, height: 800 } }, tablet: { vie
     await click(p, 'Lesbar'); T.ck(await p.evaluate(() => localStorage.getItem('mala.font') === 'read' && getComputedStyle(document.querySelector('#shell .lbl')).fontFamily.indexOf('Atkinson') >= 0 && getComputedStyle(document.querySelector('#shell h3')).fontFamily.indexOf('MALA Pixel') >= 0), '„Schrift: Lesbar“: Menütexte in Atkinson Hyperlegible Next, Überschrift bleibt MALA Pixel (F21)');
     await click(p, 'groß'); T.ck(await p.evaluate(() => localStorage.getItem('mala.textsize') === '1' && document.getElementById('shell').classList.contains('sz1')), 'Textgröße „groß“ gespeichert und angewandt');
     await shot(p, 'd5_einstellungen_lesbar_gross');
-    await click(p, 'Nachdenken'); T.ck(await p.evaluate(() => M.E.nbStyle() === 'think'), 'Notizbuch-Ansicht umgestellt');
+    T.ck(await p.evaluate(() => { const t = document.getElementById('shell').textContent; return !/Nachdenken|Gespräche in Kapitel 3|Rätsel in Kapitel 1/.test(t) && !M.E.nbStyle; }), 'keine Umschalter für Notizbuch, Kapitel 1 und Kapitel 3 (design/SYSTEME.md)');
     await click(p, 'schnell'); T.ck(await p.evaluate(() => M.E.textSpeed() === 2), 'Tempo „schnell“');
     await p.locator('#shell input[type=range]').first().fill('40'); T.ck(await p.evaluate(() => Math.abs(M.volume('mus') - 0.4) < 0.01 && localStorage.getItem('mala.vol.mus') === '0.4'), 'Musik-Regler 40 % gespeichert');
     const ov = await p.evaluate(() => [...document.querySelectorAll('#shell .mi,#shell .lbl,#shell .segp button')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim().slice(0, 30)));

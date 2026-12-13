@@ -1,5 +1,7 @@
 # Interview-Ansicht: Themen, Fragen, Sprechen und Zuhören
 
+> **13.12.2026:** Die Zeile „Etwas anderes aus dem Notizbuch …“ gibt es nicht mehr; zu jeder Notiz mit Antwort steht ohnehin eine Frage da, der Rest gab nur „Weiß ich nicht“. Kapitel 4 (Sepp, Kiosk, Wimmer, Enzo, Friedhofsamt, Heim, Ana) zeigt seine Notizen jetzt auch als Themen. Siehe design/SYSTEME.md.
+
 Stand: 6. Dezember 2026. Vorbild ist das Gespräch im Lieferwagen aus dem zweiten Vergleichsclip
 („Kathy Rain“, 0:24–3:57). Übertragen auf Marko und Mala, in Kohle und Tusche, ohne große Flächen
 in Ocker. Beispiel im Spiel: Hajra in der Pension in Kovači (Kapitel 2).
@@ -104,8 +106,8 @@ selben Thema landen.
 - **Malas „Ich komme gerade nicht weiter.“** hat das Ersatzthema „Hinweise“ (`ivTopic`, gilt nur in dieser Ansicht).
 - **Nicht umgestellt** sind Entscheidungen und Antworten auf eine Frage des Gegenübers (z. B. Malas Einsteigen in Skela,
   das Grab, „Erzählen Sie …“ bei Frau Kolar, Telefonate), Menüs aus Handlungen in Klammern (Briefe lesen, Formular,
-  Botschaft an Vlado), Geräte ohne Gegenüber und Unterauswahlen innerhalb einer Frage. Ebenso das Kreuzverhör der Probe
-  in Kapitel 1 und die Themenleiste „wie bei Baphomet“ in Kapitel 3 – die haben eigene Systeme.
+  Botschaft an Vlado), Geräte ohne Gegenüber und Unterauswahlen innerhalb einer Frage. (Das Kreuzverhör der Probe in
+  Kapitel 1 und die Themenleiste „wie bei Baphomet“ in Kapitel 3 gibt es seit 13.12.2026 nicht mehr, design/SYSTEME.md.)
 - **Bewusste Zuordnungen:** Folgenschwere Sätze stehen nie allein in einem Thema, weil ein Thema mit nur einer Frage sofort
   gestellt wird („Herr Lechner. Ihre Frau ist gestorben.“ liegt unter „Die Wahrheit“). Themen verraten keine Namen, bevor
   Marko sie kennt („Die Eierfrau“, „Der Gepäckträger“).

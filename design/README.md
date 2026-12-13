@@ -6,6 +6,7 @@
 | `TOUCH_UMSETZUNG.md` | Umsetzung des Touch-Konzepts (E1–E7): Änderungen, Abnahme K1–K14 mit Nachweis, Tests, offene Prüfungen auf echten Geräten |
 | `touch/` | Messwerkzeuge und Belege dazu (siehe `touch/README.md`), Prüfliste für echte Geräte (`touch/GERAETEPRUEFUNG.md`) |
 | `UMSETZUNG.md` | Stand der Umsetzung (Phase 1–4): was umgesetzt ist, Abnahme F1–F25 mit Nachweis, Abweichungen, Tests |
+| `SYSTEME.md` | Eine Bedienung in allen Kapiteln: Bestandsaufnahme, Leitsatz „ein Verb pro Absicht“, was entfernt wurde (Probe K1, „wie bei Baphomet“ K3, „Nachdenken“, „Etwas anderes aus dem Notizbuch“), „Zeigen“ → „Umsehen“ |
 | `UI_KONZEPT.md` | Analyse und Entwurf (A–F): Entscheidungen des Autors, Bestandsaufnahme, Problemliste, Gestaltungsrichtung, Entwurf je Bildschirm (D1–D17, inkl. Breitbild-Leiste), Umsetzungsplan, Abnahme (F1–F25) |
 | `prototype/` | Klickbarer Entwurf (`src.html` → `index.html`), Bilder aus dem Spiel (`img/`), Ist-Bilder (`ist/`), echte Hotspot-Daten (`hotspots.json`). Veröffentlicht: https://claude.ai/artifact/W8o3QnYDp8TEz9ayPLmVcP |
 | `evidence/` | Belege: Bildschirmfotos je Gerät (`desktop/`, `tablet/`, `phone/`, `phonePortrait/`) mit `capture.json` (Zustände, Trefferflächen, Escape-Protokoll, Intro-Zeitleiste), `geometry.md` (Tippflächen in CSS-px), `vm/` (Kapitelübergänge, Produktionscode in der Node-VM gerendert), `fontcheck.txt` (Abdeckung der Leseschrift) |

@@ -1,5 +1,7 @@
 # Kapitel 3 (Mostar) „wie bei Baphomet“: Fragen über Bilder, Schlüsse durch Zeigen, Tagebuch, Mala-Knopf
 
+> **Entfernt am 13.12.2026.** Der Modus „wie bei Baphomet“ ist aus dem Spiel genommen (eine Bedienung in allen Kapiteln, design/SYSTEME.md). Diese Beschreibung bleibt als Archiv; der Code steht in der Versionsgeschichte.
+
 > **Kanon geändert 11/2026, siehe design/KANON_MALA.md.** Die Schlüsse „Mala heißt Kleine“ und „Ein Grab ohne Namen“ ersetzen „Mala und Lana sind eine Spur“ und „Zwei Suchen, die sich nie trafen“ (BFD in `24_k3bf.js`, design/K3_UMBAU.md).
 
 Stand 14.11.2026. Code: `game/src/24_k3bf.js`. Kleine Haken:

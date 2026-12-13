@@ -51,9 +51,8 @@ function clockAnchor(S,G){ if (gone(G)) return null; var s=M.spot('heim_flur','c
 function sync(S,G){ norm(G); S.lamp=F(G,'k4.g.lamp'); S.night=night(G); S.fireworks=night(G); S.three=work(G) && F(G,'k4.g.pmUsed') && !F(G,'k4.g.pmBlunt'); S.gerdaPos=gerdaAt(G); S.chimeOff=F(G,'k4.g.chimeOff'); S.lift=false; return S; }
 function resync(A){ if (A.room && A.room.id==='heim_flur'){ sync(A.S,A.G); } A.rebuild(); }
 // ---------------------------------------------------------------- Ein Fragebaustein: im Gespräch eine Notiz zeigen, immer mit den gültigen Antworten
-H.askOpt=function(npc,title,table,fallback){ return {t:'Nach etwas aus dem Notizbuch fragen …',nbRow:true,silent:true,noGray:true,go:async function(A){ var G=A.G;
-  var also=Object.keys(table).filter(function(k){ return G.notes.indexOf(k)>=0 && !(M.k4NoteHidden && M.k4NoteHidden(k,G)); });
-  var n=await A.askNote(title||'Wonach frage ich?',{also:also}); if (!n) return;
+// design/SYSTEME.md: wie überall eine Antworttabelle – jede Notiz mit Antwort steht im Gespräch als Frage da
+H.askOpt=function(npc,title,table,fallback){ return {t:'Nach etwas aus dem Notizbuch fragen …',table:table,also:Object.keys(table),askTitle:title||'Wonach frage ich?',silent:true,noGray:true,ask:async function(A,n){
   var h=Object.prototype.hasOwnProperty.call(table,n)?table[n]:(typeof fallback==='function'?fallback(n):fallback);
   if (typeof h==='function') return h(A,n); var line=Array.isArray(h)?A.pick(h):h; if (typeof line==='string') await A.npc(npc).say(line); }}; };
 // ---------------------------------------------------------------- Abläufe der Nebenfiguren

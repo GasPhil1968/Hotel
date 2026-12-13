@@ -73,7 +73,10 @@ async function confess2004(A,how){ var An=A.npc('ana'), G=A.G, yes=M.k4Variant(G
   if (gHere(A)){ await A.wait(900); await A.g('Vielleicht wartet irgendwo eine auf mich. Weil es ihr keiner sagt. Weil einer es gut meint.'); await A.wait(500); await A.m('Ich weiß.'); await A.g('Ich sage nur, was ich weiß. Entscheiden musst du.'); }
   await M.k4DayCheck(A); }
 var ASK2_ALSO=['z4_ana2004','z4_kolar','z4_kode','k4_c_vater'];
-async function ask2(A){ var An=A.npc('ana'), n=await A.askNote('Was frage ich sie?',{also:ASK2_ALSO});
+// design/SYSTEME.md: Antworttabelle wie überall – die vier Notizen stehen im Gespräch als Fragen da
+function ask2Opt(){ var T={}; ASK2_ALSO.forEach(function(id){ T[id]=function(A,n){ return ask2(A,n); }; });
+  return {t:'Ich muss dich etwas fragen.',table:T,also:ASK2_ALSO,askTitle:'Was frage ich sie?',silent:true,noGray:true,ask:function(A,n){ var h=T[n]; return h?h(A,n):ask2(A,n); }}; }
+async function ask2(A,n){ var An=A.npc('ana');
   if (!n){ await An.say('Fragst du jetzt, oder isst du? Ich habe vierzig Minuten.'); return; }
   if (n==='z4_ana2004') return confess2004(A,'note');
   if (n==='z4_kolar'){ if (M.k4Variant(A.G)==='no' && !N(A,'z4_ana2004')) return confess2004(A,'kolar');
@@ -171,7 +174,7 @@ async function talkAna(A){ var An=A.npc('ana'), G=A.G, p=ph(G);
   if (p==='k4_d2') return A.menuLoop(function(){ return [
       {t:'Ana. Zweitausendvier.',topic:'Die Probe',silent:true,if:N(A,'z4_ana2004')&&!F(A,'k4.d2.ana'),go:function(A){ return confess2004(A,'note'); }},
       {t:'Frau Kolar hat eine Probe aus München. Von zweitausendvier.',topic:'Die Probe',silent:true,if:M.k4Variant(G)==='no'&&N(A,'z4_kolar')&&!N(A,'z4_ana2004'),go:function(A){ return confess2004(A,'kolar'); }},
-      {t:'Ich muss dich etwas fragen.',nbRow:true,silent:true,go:function(A){ return ask2(A); }},
+      ask2Opt(),
       {t:'Die Straßenbahn hängt am Kühlschrank.',topic:'Die Straßenbahn',once:'anD2t',if:F(A,'k4.d1.drawing'),go:async function(A){ await An.say('Ich habe sie herausgesucht. Gestern Abend. Mia hat gefragt, wer die gemalt hat.'); await A.wait(500); await An.say('Ich habe gesagt: dein Djed. Sie hat gefragt, wo er ist.'); await A.wait(700); await An.say('Ich habe gesagt: nicht zurückgekommen. Ich habe gehört, wie ich es sage.'); if (gHere(A)) await A.g('…'); }},
       {t:'Wie ist es in der Praxis?',topic:'Die Praxis',once:'anD2p',go:async function(A){ await An.say('Heute Vormittag ein Junge, der „Schnee“ nicht sagen kann. Er sagt „Nee“.'); await A.wait(300); await An.say('Bei dem Wetter hat er recht.'); }},
       {t:'Ich gehe.',bye:true,go:async function(A){ await An.say(F(A,'k4.d2.ana')?'Nach Neujahr. Versprochen?':'Geh. Ich muss um eins wieder Wörter verteilen.'); }}

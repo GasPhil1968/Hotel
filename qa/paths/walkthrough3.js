@@ -14,7 +14,6 @@ const SHOTS = process.env.QA_SHOTS || null;   // QA: nicht aus der Kommandozeile
 const DUMP = process.env.MALA_DUMPALL || null, SNAP = process.env.MALA_SNAP || null, FROM = process.env.MALA_FROM || null;
 module.exports = async function (__ctx) { const process = __ctx.proc, console = __ctx.console;
   const D = __ctx.D;
-  if (process.env.MALA_K3BF) await D.ev(() => { M.K3BF = true; });   // Modus „wie bei Baphomet“ (24_k3bf.js)
   const t0 = Date.now(); let step = 0, section = '';
   const log = async (...a) => { if (__ctx.afterStep) await __ctx.afterStep(a.join(' ')); step++; console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}s] #${step} ${section ? section + ': ' : ''}${a.join(' ')}`);
     if (DUMP) { const g = await D.ev(() => JSON.parse(JSON.stringify(M.GS))); fs.writeFileSync(path.join(DUMP, String(step).padStart(3, '0') + '.json'), JSON.stringify({ step, section, label: a.join(' '), GS: g })); } };

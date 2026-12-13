@@ -13,7 +13,7 @@ fs.mkdirSync(DIR, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } }); const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('file://' + path.resolve(HTML)); await page.waitForTimeout(600); if (DRY) await page.evaluate(() => { window.__dry = true; });
-  await page.evaluate((lang) => { try { localStorage.clear(); } catch (e) {} M.setLang(lang); M.trLogUI = !!window.__dry; M.E.setNbStyle('list'); M.E.setText(1, false); M.TEST = false; M.TURBO = window.__dry ? 8 : 1;
+  await page.evaluate((lang) => { try { localStorage.clear(); } catch (e) {} M.setLang(lang); M.trLogUI = !!window.__dry; M.E.setText(1, false); M.TEST = false; M.TURBO = window.__dry ? 8 : 1;
     window.__frames = []; if (!window.__dry) window.__grab = setInterval(() => { try { window.__frames.push(document.getElementById('game').toDataURL('image/png')); } catch (e) {} }, 40); }, LANG);
   let n = 0, rec = true; const t0 = Date.now();
   const flush = async () => { const arr = await page.evaluate(() => { const a = window.__frames; window.__frames = []; return a; });

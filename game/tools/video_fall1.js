@@ -16,7 +16,7 @@ fs.mkdirSync(DIR, { recursive: true });
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } }); const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('file://' + path.resolve(HTML)); await page.waitForTimeout(600); if (DRY) await page.evaluate(() => { window.__dry = true; });
-  await page.evaluate((lang) => { try { localStorage.clear(); } catch (e) {} M.setLang(lang); M.trLogUI = !!window.__dry; M.audioInit(); M.setMusic && M.setMusic(true); M.setSound && M.setSound(true); M.E.setNbStyle('list');
+  await page.evaluate((lang) => { try { localStorage.clear(); } catch (e) {} M.setLang(lang); M.trLogUI = !!window.__dry; M.audioInit(); M.setMusic && M.setMusic(true); M.setSound && M.setSound(true);
     const st = M.audioStream(); window.__chunks = []; const mr = new MediaRecorder(st, { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 128000 }); mr.ondataavailable = e => { if (e.data.size) window.__chunks.push(e.data); }; window.__mr = mr;
     // Bilder im Takt von 25/s auf der Seite selbst aufnehmen (gleichmäßiger als Abholen von außen)
     window.__frames = []; if (!window.__dry) window.__grab = setInterval(() => { try { window.__frames.push(document.getElementById('game').toDataURL('image/png')); } catch (e) {} }, 40); }, LANG);
