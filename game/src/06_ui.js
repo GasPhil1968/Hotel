@@ -966,6 +966,7 @@ function fitLines(t,w){ if (M.textWidth(t)<=w) return [t]; var sp=t.indexOf(' ')
   for (var k=2;k<u.length-1;k++){ var a=u.slice(0,k)+'-', b=u.slice(k); if (M.textWidth(a)>w || M.textWidth(b)>w) continue;
     if (/^(lj|nj|dž)$/i.test(u.slice(k-1,k+1))) continue;   // BHS: lj, nj, dž sind ein Laut und werden nicht getrennt
     var c2=(/^(lj|nj|dž)/i.test(u.slice(k))?u[k+2]:u[k+1])||'', syl=!V.test(u[k]) && V.test(c2) && (V.test(u[k-1]) || V.test(u[k-2]||'')), sc=(syl?0:100)+Math.abs(u.length-2*k);
+    var pf=/^(um|an|auf|aus|ein|mit|nach|vor|zu|ab)(?=[a-zäöü])/i.exec(u); if (pf && pf[1].length===k) sc-=200;   // deutsches Präfix zuerst: „Um-sehen“, nicht „Umse-hen“
     if (!best || sc<best.sc) best={sc:sc,l:[a,b]}; }
   return best?best.l:[u]; }
 function wideButton(b,r,label,on,hot,act){ var c=ui(), x=r[0], y=r[1], w=r[2], h=r[3];

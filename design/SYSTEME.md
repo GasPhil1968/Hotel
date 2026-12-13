@@ -77,6 +77,18 @@ Der alte Code steht in der Versionsgeschichte (Commit vor diesem Umbau). Die alt
 - Die Schlüssel `mala.k1neu`, `mala.k3bf` und `mala.nbstyle` im Browser werden nicht mehr gelesen.
 - Stände aus den Probemodi laufen weiter. Die Notizen sind dieselben, und was dort ein Kreuzverhör oder eine Leiste war, ist jetzt eine Verbindung im Notizbuch.
 
-## Prüfung
+## Prüfung (13.12.2026)
 
-Siehe Abschnitt „Ergebnis“ am Ende (wird nach den Läufen eingetragen).
+- **Musterlösungen K1–K5 (VM):** je zweimal gelaufen, über die flache Liste und über die Themenseiten (`MALA_IV=1`). Alle zehn Läufe OK, keine JS-Fehler, keine Frage ohne Thema.
+  - K4 über die Themenseiten blieb zuerst bei „Gerdas Entschluss“ stehen. Ursache war das Testwerkzeug (`k4play.js`): Es fragte Gerda zuerst nach dem Thema und hatte die Notiz danach für die Szene verbraucht. Jetzt geht wie in der flachen Liste eine passende Zeile vor.
+- **Regression:** 40/40. Entfernt wurden `bug_035` (Probe K1) und `bug_036` (Baphomet K3); `bug_039` prüft die K3-Texte ohne die Leiste.
+- **UI-Phasen:**
+  - Phase 1: 33/33.
+  - Phase 2: 90/90. Neu geprüft wird, dass die drei Umschalter fehlen.
+  - Phase 3: 52/52.
+  - Phase 4: 92/92.
+  - Phase 5: 32/32. Dafür musste WebKit in `~/pwb` nachinstalliert werden, es fehlte im Container.
+  - Phase 6: 26/26. Geprüft wird jetzt, dass auf der Themenseite keine Notizbuch-Zeile steht.
+- **Spielstände (`savecompat`):** 13/33, gleich mit der Fassung vor dem Umbau (4cc822d). Die 20 Abweichungen sind älter und nicht Folge dieses Umbaus.
+- **Bilder:** Themenseiten in allen Kapiteln (`qa/ui/interview_alle.js`), z. B. Vlado in K3 und Herr Obermaier in K4 ohne Notizbuch-Zeile.
+  - Leiste mit „Umsehen“: Desktop Deutsch und Bosnisch, Telefon quer mit „Um-sehen“ in der Seitenleiste (Trennung nach dem Präfix).

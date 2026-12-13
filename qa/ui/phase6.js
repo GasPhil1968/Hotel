@@ -79,7 +79,8 @@ async function shot(p, n) { if (SHOTS) await p.screenshot({ path: path.join(SHOT
     await p.mouse.move(5, 5); await p.waitForTimeout(400); await shot(p, 'p6_desk_themen');
     const v = await p.evaluate(() => M.dlgView().opts);
     // Interview-Ansicht: zuerst die Notizbuchseite mit Themen; das Thema mit einer gefragten und einer offenen Frage trägt den Punkt
-    T.ck(v.some(o => o.ask && o.fresh), '„Nach etwas aus dem Notizbuch fragen …“ als wieder interessant markiert (neue Notizen seit dem letzten Mal)');
+    // design/SYSTEME.md: keine Zeile „Etwas anderes aus dem Notizbuch …“ mehr – Notizen mit Antwort stehen als Fragen in den Themen
+    T.ck(!v.some(o => o.ask || /aus dem Notizbuch/.test(o.t)), 'keine Notizbuch-Zeile auf der Themenseite (' + v.map(o => o.t).join(' / ') + ')');
     // Bruno: „Welches Jahr ist heute?“ ist die einzige Frage im Thema „Bruno“ – das Thema ist gedämpft, die anderen nicht
     T.ck(v.some(o => o.asked && o.t === 'Bruno'), 'Thema mit schon gestellter Frage gedämpft („Bruno“: „Welches Jahr ist heute?“)');
     const rest = v.filter(o => !o.ask && !o.bye && o.t !== 'Bruno');
