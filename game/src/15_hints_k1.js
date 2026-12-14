@@ -47,8 +47,8 @@ M.HINTS_K1=[
  {id:'k1_list',t:'Wofür hat Ivka gelebt?',open:function(G){ return G.phase==='pro' && I(G,'key_ivka') && seen(G,'ivka') && !N(G,'pro_list'); },
   s:['Bis jetzt erzählt in der Wohnung alles vom Warten. Für einen Nachruf ist das zu wenig.','Was hat Ivka den ganzen Tag getan, und für wen?','Zdenka sagt: Sie strickte für die halbe Gasse. Im Nähkorb liegt mehr als Nadeln.','Den Nähkorb lesen: Ivkas Strickheft.']},
  {id:'k1_people',t:'Keine Kontakte?',open:function(G){ return G.phase==='pro' && N(G,'pro_list') && N(G,'pro_noone') && !N(G,'pro_people'); },
-  s:['Die Stadt schreibt: alleinstehend, keine Kontakte. Das Strickheft erzählt etwas anderes.','Zwei Aussagen über Ivka, die nicht zusammenpassen. Das Notizbuch kann sie gegeneinander halten.',
-     'Die Notiz der Stadt und Ivkas Strickheft gehören zusammen.','Im Notizbuch „Laut Stadt: keine Kontakte“ mit „Ivkas Strickheft“ verbinden.']},
+  s:['Die Stadt schreibt: alleinstehend, keine Kontakte. Das Strickheft erzählt etwas anderes.','Zwei Aussagen über Ivka, die sich widersprechen. Im Notizbuch steht dazu eine Frage.',
+     'Unter „Fragen“: „Hatte Ivka wirklich niemanden?“ Der Satz zeigt, was fehlt: was die Stadt sagt, und was Ivka selbst hinterlassen hat.','Im Notizbuch unter „Fragen“: „Hatte Ivka wirklich niemanden?“ In die Lücken gehören „Laut Stadt: keine Kontakte“ und „Ivkas Strickheft“.']},
  {id:'k1_gasse',t:'Die Namen im Heft',open:function(G){ return G.phase==='pro' && N(G,'pro_people') && !N(G,'pro_gasse'); },
   s:['Im Heft stehen Namen aus der Gasse. Wer sind diese Leute?','Wer kennt die Gasse besser als jede Behörde?','Zdenka wohnt hier seit Jahrzehnten.','Zdenka fragen: „In ihrem Heft stehen Namen aus der Gasse. Kennen Sie die Leute?“']},
  {id:'k1_return',t:'Ivkas Schlüssel',open:function(G){ return G.phase==='pro' && I(G,'key_ivka') && N(G,'pro_gasse'); },
@@ -83,7 +83,7 @@ M.HINTS_K1=[
  {id:'k1_log',t:'Mladen und das Regal',open:function(G){ return ph(G,['c1','c1_night']) && N(G,'c1_1948') && !F(G,'c1.logRead'); },
   s:['Der Band ist gefunden. Herausziehen kann ihn nur einer, der lebt.','Mladen holt ihn, wenn er weiß, wo er suchen soll.','Ein Zahlendreher: 1984 steht bei 1948.','Als Marko Mladen sagen: „Schauen Sie mal im Regal bei 1948.“']},
  {id:'k1_came',t:'Die Fähre fiel aus',open:function(G){ return ph(G,['c1','c1_night']) && N(G,'c1_ferry') && N(G,'c1_boat7') && !N(G,'c1_came'); },
-  s:['Die Fähre fuhr an dem Abend nicht. Und doch wollte Tonći um sieben kommen.','Zwei Notizen, die zusammen etwas Neues ergeben.','Tonćis Versprechen auf der Postkarte und der Eintrag im Fahrtenbuch.','Im Notizbuch „Boot um sieben“ mit „Fähre fiel aus“ verbinden.']},
+  s:['Die Fähre fuhr an dem Abend nicht. Und doch wollte Tonći um sieben kommen.','Im Notizbuch steht dazu eine Frage: „Wie ist Tonći an dem Abend gekommen?“','Der Satz zeigt, was fehlt: wie er kommen wollte, und was dazwischenkam. Die Postkarte und das Fahrtenbuch.','Im Notizbuch unter „Fragen“: „Wie ist Tonći an dem Abend gekommen?“ In die Lücken gehören „Das Boot um sieben“ und „Die Fähre fiel aus“.']},
  {id:'k1_dead',t:'Antonio Perić',open:function(G){ return G.phase==='c1' && M.slowMeet && M.slowMeet(G) && F(G,'c1.logRead') && !F(G,'mk.dead'); },   // langsame Begegnung (91_malaweg.js)
   s:['Vermisst seit 1984: Antonio Perić. Und an der Mole wartet eine Frau Perić auf ihren Sohn.','Wann ist Ivka Perić gestorben? Das hast du gestern gelesen.','An Ivkas Tür in Veli Varoš hängt die Todesanzeige.','Nach Veli Varoš gehen.']},
  {id:'k1_dinko1',t:'Dinko an der Matejuška',open:function(G){ return ph(G,['c1','c1_night']) && N(G,'c1_matejuska') && !N(G,'c1_brother') && !F(G,'c1.dinkoTold'); },   // Analyse K1-B14: nach dem Geständnis nicht mehr offen
@@ -144,7 +144,8 @@ M.HINTS_K1=[
  {id:'k2_back',t:'Was Nina aufhebt',open:function(G){ return G.phase==='c2' && seen(G,'shop') && !N(G,'c2_unused'); },
   s:['Nina redet nicht über Luka. Was bewahrt sie auf?','Hinter dem Laden ist ein Zimmer, das Kunden nicht betreten.',{m:'Mala geht durch die Tür „Privat“.',g:'Ich gehe durch die Tür „Privat“.'},{m:'Zu Mala wechseln, ins Hinterzimmer gehen und die gerahmte Reservierung ansehen und spüren.',g:'Zu mir wechseln, ins Hinterzimmer gehen und die gerahmte Reservierung ansehen und spüren.'}]},
  {id:'k2_waited',t:'Ist Nina gefahren?',open:function(G){ return G.phase==='c2' && N(G,'c2_unused') && !N(G,'c2_waited'); },
-  s:['Ninas Reservierung wurde nie eingelöst.','Wo hätte sie an dem Abend sein sollen?','Luka wollte sie am Kiosk treffen.','Im Notizbuch die nie eingelöste Reservierung mit dem Treffpunkt am Kiosk verbinden.']},
+  s:['Ninas Reservierung wurde nie eingelöst.','Wo hätte sie an dem Abend sein sollen?','Luka wollte sie am Kiosk treffen. Im Notizbuch steht dazu eine Frage: „Wo war Nina an dem Abend?“',
+     function(G){ return N(G,'c2_meet')?'Im Notizbuch unter „Fragen“: „Wo war Nina an dem Abend?“ In die Lücken gehören „Ninas Reservierung, nie eingelöst“ und „Treffpunkt: der Kiosk“.':'In der Ledana Luka fragen: „Worauf wartest du?“'; }]},
  {id:'k2_brick',t:'Der Briefkasten',open:function(G){ return G.phase==='c2' && N(G,'c2_paper') && !I(G,'note_n') && !F(G,'c2.brickDone'); },   // Analyse K1-B05: Hat Nina den Zettel, öffnete das Thema wieder und riet zum Spachtel
   s:['Hinter dem lockeren Ziegel an der Rampe steckt ein Papier.',
      function(G){ return N(G,'c2_thin')?'Mit dem Brecheisen käme die halbe Wand mit. Es braucht etwas Dünnes, Flaches.':'Der Ziegel sitzt fest in der Fuge. Gewalt reißt die Wand ein.'; },
@@ -202,7 +203,7 @@ M.HINTS_K1=[
   s:['Einem Fremden sagt Jakov nichts. Aber Mala hält er für Anka.',{m:'Mala kann so mit ihm reden, wie Anka es getan hätte. Jetzt weiß sie genug über sie.',g:'Ich kann so mit ihm reden, wie Anka es getan hätte. Jetzt weiß ich genug über sie.'},
      'Anka zählte jeden Abend Fähren, bis sie einschlief. Und sie hatte einen Baum, den sie „unseren“ nannte.',{m:'In Sustipan als Mala mit Jakov reden: „(Mit ihm reden, als wäre ich Anka.)“, dann „Sieben.“ und „Unter unserem Baum.“',g:'In Sustipan mit Jakov reden: „(Mit ihm reden, als wäre ich Anka.)“, dann „Sieben.“ und „Unter unserem Baum.“'}]},
  {id:'kj_where',t:'Der leere Sarg',open:function(G){ return G.phase==='cj' && N(G,'cj_stipe') && N(G,'cj_tree') && !N(G,'cj_where'); },
-  s:['Jakov hat sie „selbst hingelegt“. Und ihr Sarg war 1958 leer.','Wann hat er sie unter den Baum gelegt? Und warum war der Sarg leer, als die Stadt kam?','Im Notizbuch: der leere Sarg und „Unter unserem Baum“ gehören zusammen.','Im Notizbuch „Der leere Sarg“ mit „„Unter unserem Baum““ verbinden.']},
+  s:['Jakov hat sie „selbst hingelegt“. Und ihr Sarg war 1958 leer.','Wann hat er sie unter den Baum gelegt? Und warum war der Sarg leer, als die Stadt kam?','Der leere Sarg und „Unter unserem Baum“: Mehr braucht Marko nicht.','Wenn beide Notizen da sind, zieht Marko den Schluss selbst. Einen Moment warten, nichts anderes anfangen.']},
  {id:'kj_name',t:'Ein Grab ohne Namen',open:function(G){ return G.phase==='cj' && N(G,'cj_where') && !F(G,'cj.name'); },
   s:['Unter der dritten Pinie liegt Anka. Niemand weiß es. Kein Name steht dort.','Ein Name muss nicht in Stein gemeißelt sein. Aber ganz gehört er dorthin: mit Nachnamen und Daten.',
      function(G){ return N(G,'cj_stone')?'Sanja schreibt jeden Tag mit Kreide auf ihre Tafel.':'Die Daten stehen auf ihrem Stein in der Mauer – lesbar nur mit einer Durchreibung.'; },

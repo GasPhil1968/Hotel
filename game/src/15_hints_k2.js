@@ -13,6 +13,8 @@ function dateStep(G){ if (!N(G,'s1_bracelet')) return {m:'Zu Mala wechseln und T
   if (bookOut(G)) return 'In Kazandžiluk das Auftragsbuch auf Nedžads Werkbank lesen.'; if (F(G,'k2.s1.engraved')) return 'Nedžad bitten, das Auftragsbuch von 1972 zu holen.';
   return 'Nedžad nach dem Armband fragen und ihm bei der deutschen Gravur helfen. Dann schlägt er das Auftragsbuch von 1972 auf.'; }
 function ph(G,list){ return list.indexOf(G.phase)>=0; }
+// Schlüsse ohne Frage zieht Marko selbst, sobald beide Notizen da sind (05_engine.js autoDeduce); der Hinweis sagt nur: warten
+var WAIT='Wenn beide Notizen da sind, zieht Marko den Schluss selbst. Einen Moment warten, nichts anderes anfangen.';
 M.HINTS_K2=[
  // ---------------- Prolog
  {id:'p1',t:'Ohne Mark',open:function(G){ return G.phase==='k2_pro' && !F(G,'k2.p1.km'); },
@@ -55,8 +57,8 @@ M.HINTS_K2=[
   s:['Tomaž wartet auf „sieben“. Die Uhr am Turm zeigt etwas ganz anderes als jede Armbanduhr.',
      'Die Kula geht nach einer alten Zeit. Wer hier lebt, weiß, wie.',
      // Hinweisprobe (P12): Stufe 4 riet zu Lejla, auch wenn die Mondzeit schon von der Tafel am Turm bekannt war
-     function(G){ if (!N(G,'s1_alaturka')) return 'Lejla auf der Terrasse der Kafana kennt die Kula. Am Turm hängt auch eine Tafel.'; if (!N(G,'s1_note')) return {m:'Tomaž hält einen Zettel. Mala kann ihn lesen.',g:'Tomaž hält einen Zettel. Ich kann ihn lesen.'}; return 'Sein Zettel und die Mondzeit gehören zusammen.'; },
-     function(G){ if (!N(G,'s1_alaturka')) return 'Lejla fragen, warum die Uhr an der Kula falsch geht, oder an der Kula die Tafel lesen.'; if (!N(G,'s1_note')) return {m:'Zu Mala wechseln und Tomaž unter der Uhr ansehen.',g:'Zu mir wechseln und Tomaž unter der Uhr ansehen.'}; return 'Im Notizbuch „Kad kula udari sedam“ mit „Mondzeit“ verbinden.'; }]},
+     function(G){ if (!N(G,'s1_alaturka')) return 'Lejla auf der Terrasse der Kafana kennt die Kula. Am Turm hängt auch eine Tafel.'; if (!N(G,'s1_note')) return {m:'Tomaž hält einen Zettel. Mala kann ihn lesen.',g:'Tomaž hält einen Zettel. Ich kann ihn lesen.'}; return 'Sein Zettel und die Mondzeit sind beisammen.'; },
+     function(G){ if (!N(G,'s1_alaturka')) return 'Lejla fragen, warum die Uhr an der Kula falsch geht, oder an der Kula die Tafel lesen.'; if (!N(G,'s1_note')) return {m:'Zu Mala wechseln und Tomaž unter der Uhr ansehen.',g:'Zu mir wechseln und Tomaž unter der Uhr ansehen.'}; return WAIT; }]},
  {id:'s1b',t:'Sieben nach der Kula, aber wann genau?',open:function(G){ return ph(G,['k2_s1','k2_s1_n']) && N(G,'s1_twosevens') && !N(G,'s1_2316'); },
   s:['Die Kula zählt ab Sonnenuntergang. Ohne den Sonnenuntergang an jenem Tag bleibt „sieben“ ungenau.',
      'Zwei Dinge fehlen: das genaue Datum und ein Kalender, der den Sonnenuntergang für dieses Datum nennt.',
@@ -65,7 +67,7 @@ M.HINTS_K2=[
        if (!N(G,'s1_date')) return 'Das Datum steht in Nedžads Auftragsbuch: Dort ist das Armband graviert worden.'; if (!N(G,'s1_sunset')) return 'Alte Kalender, auch Takvime, hat das Antiquariat an der Ferhadija.'; return 'Datum und Sonnenuntergang sind beisammen.'; },
      function(G){ if (!N(G,'s1_bracelet')) return {m:'Zu Mala wechseln und Tomaž spüren: Er hält ein graviertes Armband.',g:'Zu mir wechseln und Tomaž spüren: Er hält ein graviertes Armband.'};
        if (!N(G,'s1_date')) return dateStep(G);
-       if (!N(G,'s1_sunset')) return 'Bei Jakob im Antiquariat nach Takvimen von 1972 fragen und den Takvim lesen.'; return 'Im Notizbuch „Zwei Siebenen“ mit „Takvim 1972“ verbinden.'; }]},
+       if (!N(G,'s1_sunset')) return 'Bei Jakob im Antiquariat nach Takvimen von 1972 fragen und den Takvim lesen.'; return WAIT; }]},
  {id:'s1c',t:'Woher stammt das Armband?',open:function(G){ return ph(G,['k2_s1','k2_s1_n']) && N(G,'s1_bracelet') && !N(G,'s1_date'); },
   s:['Tomaž trägt ein graviertes Armband aus der Čaršija. Wer hat es graviert, und wann?',
      'Graveure führen Bücher über ihre Aufträge. Die alten Werkstätten sind in einer Gasse.',
@@ -76,15 +78,19 @@ M.HINTS_K2=[
      'Zwei Seiten fehlen: was die Kafana damals erlebt hat, und was Tomaž selbst von seiner Nacht weiß.',
      'Šaćir am Fenstertisch war damals Kellner. Tomaž erinnert sich an seinen Zapfenstreich.',
      // Hinweisprobe (P12): Šaćir erinnert sich erst mit dem Datum; danach nennt Stufe 4 nur, was noch fehlt
-     function(G){ if (!N(G,'s1_closed')){ if (N(G,'s1_date')||N(G,'s1_name')) return 'Šaćir laut nach dem jungen Soldaten von 1972 fragen. Dann im Notizbuch verbinden, wann die Kafana zumachte und wann Tomaž zurück musste.';
+     function(G){ if (!N(G,'s1_closed')){ if (N(G,'s1_date')||N(G,'s1_name')) return 'Šaćir laut nach dem jungen Soldaten von 1972 fragen. Er weiß, wann die Kafana zumachte.';
          var d=dateStep(G); return typeof d==='string'?'Šaćir erinnert sich erst mit dem Datum. '+d:{m:'Šaćir erinnert sich erst mit dem Datum. '+d.m,g:'Šaćir erinnert sich erst mit dem Datum. '+d.g}; }
-       if (!N(G,'s1_curfew')) return 'Tomaž nach seiner Nacht fragen: Wann musste er zurück in die Kaserne?'; return 'Im Notizbuch „Halid sperrte um elf zu“ mit „Zapfenstreich“ verbinden.'; }]},
+       if (!N(G,'s1_curfew')) return 'Tomaž nach seiner Nacht fragen: Wann musste er zurück in die Kaserne?'; return WAIT; }]},
  {id:'s1e',t:'Emina schweigt',open:function(G){ return ph(G,['k2_s1','k2_s1_n']) && !N(G,'s1_waited'); },
   s:['Emina will über 1972 nicht reden. Nicht mit einem Fremden.',
      'Mit jemandem aus der Familie redet sie anders. Und zuhören kann auch, wen sie nicht sieht.',
      {m:'Emina spricht mit ihrer Enkelin hinter der Theke. Mala kann dort unbemerkt stehen.',g:'Emina spricht mit ihrer Enkelin hinter der Theke. Dort kann ich stehen, ohne dass sie mich sieht.'},
      // Hinweisprobe (P12): Lauschen an der Theke selbst bringt nichts, bei Emina schon, und erst, wenn Marko sie nach 1972 gefragt hat
      function(G){ return F(G,'k2.s1.eminaAsked')?{m:'Zu Mala wechseln und bei Emina hinter der Theke lauschen.',g:'Zu mir wechseln und bei Emina hinter der Theke lauschen.'}:{m:'Erst Emina nach dem November 1972 fragen. Danach zu Mala wechseln und bei Emina hinter der Theke lauschen.',g:'Frag Emina erst nach dem November 1972. Danach lausche ich bei ihr hinter der Theke.'}; }]},
+ {id:'s1j',t:'Elf Minuten?',open:function(G){ return ph(G,['k2_s1','k2_s1_n']) && N(G,'s1_left') && N(G,'s1_2316') && !N(G,'s1_missed'); },   // Frage mit Lückensatz (13_zfragen.js)
+  s:['Wann Tomaž ging und wann Emina kam: Beides steht jetzt im Notizbuch.','Im Notizbuch steht dazu eine Frage: „Wie knapp haben sich die beiden verpasst?“',
+     'Der Satz zeigt, was fehlt: wann er ging, und wann sie kam.',
+     'Im Notizbuch unter „Fragen“: „Wie knapp haben sich die beiden verpasst?“ In die Lücken gehören „Er ging kurz nach elf“ und „23:16“.']},
  {id:'s1k',t:'Was Emina nicht weiß',open:function(G){ return ph(G,['k2_s1','k2_s1_n']) && N(G,'s1_missed') && !N(G,'s1_nowrite'); },   // Blindtest K2: nach „Elf Minuten“ gab es kein Thema
   s:['Emina glaubt bis heute, Tomaž sei nicht gekommen.','Sie muss die elf Minuten von Marko hören.','Emina sitzt in der Kafana. Mit ihr über etwas aus dem Notizbuch reden.','Emina in der Kafana nach „Elf Minuten“ fragen.']},
  {id:'s1f',t:'Wo sind die Briefe?',open:function(G){ return ph(G,['k2_s1','k2_s1_n']) && N(G,'s1_nowrite') && !I(G,'letters_tz') && !F(G,'k2.s1.tin'); },
@@ -122,8 +128,8 @@ M.HINTS_K2=[
  {id:'m1b',t:'Das Hochhaus mit der Uhr',open:function(G){ return N(G,'m2_clocktower') && !N(G,'m2_marko7'); },
   s:['Rade weiß jetzt, welches Hochhaus die Uhr hatte: das Siebener in Alipašino.',
      'Ein Foto, eine Uhr, ein Hochhaus. Und eine eigene Erinnerung, die noch nicht ausgesprochen ist.',
-     'Das Foto der Haltestelle und Rades Auskunft gehören zusammen.',
-     'Im Notizbuch „Foto: Haltestelle 1987“ mit „Das Hochhaus mit der Uhr“ verbinden.']},
+     'Das Foto der Haltestelle und Rades Auskunft sind beisammen.',
+     WAIT]},
  {id:'m1b2',t:'Alipašino Polje',open:function(G){ return N(G,'m2_marko7') && !N(G,'m2_alija') && !ph(G,['k2_fin_n','k2_epi']); },
   s:['Das Siebener in Alipašino Polje steht jetzt auf dem Stadtplan.',
      {m:'Mala kennt dort nicht das Haus, sondern den Kiosk neben der alten Haltestelle.',g:'Ich kenne dort nicht das Haus. Ich kenne den Kiosk neben der alten Haltestelle.'},
@@ -139,7 +145,7 @@ M.HINTS_K2=[
      'Welche Bahnen fuhren im November 1993 überhaupt?',
      'Rade weiß, welche Bahnen damals fuhren.',
      function(G){ if (!N(G,'m2_notrams')) return radeAway(G)?'Morgen Rade fragen, ob im November dreiundneunzig Straßenbahnen fuhren.':'Rade fragen, ob im November dreiundneunzig Straßenbahnen fuhren.';
-       return 'Im Notizbuch „Malas Fahrschein“ mit „Keine Bahn im November 1993“ verbinden.'; }]},
+       return WAIT; }]},
  {id:'m1f',t:'Ein Versprechen',open:function(G){ return N(G,'m2_promise') && !N(G,'m2_f_promise') && !ph(G,['k2_fin_n','k2_epi']); },
   s:[{m:'Malas Fahrscheine waren ein Versprechen. An wen?',g:'Meine Fahrscheine waren ein Versprechen. An wen?'},
      {m:'Mala erinnert sich in Splittern. Ein Splitter kommt oft, wenn jemand nachfragt.',g:'Ich erinnere mich in Splittern. Ein Splitter kommt oft, wenn jemand nachfragt.'},
@@ -152,16 +158,16 @@ M.HINTS_K2=[
      {m:'Mala sieht ihn im Lesesessel. Und sie kann lesen, was in einem verschlossenen Buch steht.',g:'Ich sehe ihn im Lesesessel. Und ich kann lesen, was in einem verschlossenen Buch steht.'},
      {m:'Zu Mala wechseln und das Buch in der Vitrine ansehen.',g:'Zu mir wechseln und das Buch in der Vitrine ansehen.'}]},
  {id:'s2b',t:'Wem gehört das Buch?',open:function(G){ return ph(G,['k2_s2','k2_s2_n']) && N(G,'s2_stamp') && !N(G,'s2_provenance'); },
-  s:[function(G){ return N(G,'s2_ledger')?'Leser 2204 und der Nachlass im Ankaufbuch: Dass beides derselbe Mann ist, weißt du. Im Notizbuch wird es erst ein Schluss.':'Wer war Leser 2204?'; },'Woher kam das Buch in den Laden?','Jakob schreibt in sein Ankaufbuch, von wem er kauft. Hineinschauen darf man, wenn man ihn fragt, woher er das Buch hat.',
-     function(G){ return N(G,'s2_ledger')?'Im Notizbuch den Leihzettel mit dem Eintrag im Ankaufbuch verbinden.':'Jakob fragen, woher er das Buch hat, dann das Ankaufbuch auf seinem Schreibtisch lesen.'; }]},
+  s:[function(G){ return N(G,'s2_ledger')?'Leser 2204 und der Nachlass im Ankaufbuch: Beides ist da.':'Wer war Leser 2204?'; },'Woher kam das Buch in den Laden?','Jakob schreibt in sein Ankaufbuch, von wem er kauft. Hineinschauen darf man, wenn man ihn fragt, woher er das Buch hat.',
+     function(G){ return N(G,'s2_ledger')?WAIT:'Jakob fragen, woher er das Buch hat, dann das Ankaufbuch auf seinem Schreibtisch lesen.'; }]},
  {id:'s2c',t:'Warum gab er es nie zurück?',open:function(G){ return ph(G,['k2_s2','k2_s2_n']) && N(G,'s2_due') && !N(G,'s2_noreturn'); },
-  s:['Für ihn läuft die Frist ab. Seit Jahren.','Was ist im August 1992 mit der Bibliothek geschehen?',
-     'Jakob erzählt es, wenn man ihn nach der Bibliothek fragt.',
-     function(G){ return N(G,'s2_fire')?'Im Notizbuch „Die Frist läuft ab“ mit „Die Bibliothek brannte“ verbinden.':'Jakob nach der Nationalbibliothek fragen. Dann im Notizbuch die Frist mit dem Brand verbinden.'; }]},   // Hinweisprobe (P12)
+  s:['Für ihn läuft die Frist ab. Seit Jahren. Im Notizbuch steht dazu eine Frage: „Warum hat er das Buch nie zurückgebracht?“','Was ist im August 1992 mit der Bibliothek geschehen? Der Satz der Frage zeigt, was fehlt.',
+     function(G){ return N(G,'s2_fire')?'In die Lücken gehören die Frist und das, was mit der Bibliothek geschah.':'Jakob erzählt es, wenn man ihn nach der Bibliothek fragt.'; },
+     function(G){ return N(G,'s2_fire')?'Im Notizbuch unter „Fragen“: „Warum hat er das Buch nie zurückgebracht?“ In die Lücken gehören „Die Frist läuft ab“ und „Die Bibliothek brannte“.':'Jakob nach der Nationalbibliothek fragen. Dann im Notizbuch unter „Fragen“ den Satz zu „Warum hat er das Buch nie zurückgebracht?“ füllen.'; }]},   // Hinweisprobe (P12)
  {id:'s2d',t:'Was ist im Buch?',open:function(G){ return ph(G,['k2_s2','k2_s2_n']) && N(G,'s2_provenance') && !N(G,'s2_fragments'); },
   s:['Warum war ihm gerade dieses Buch so wichtig?','Menschen, die ihn kannten, erinnern sich an Bruchstücke.',
      'Sein Sohn in Wien, und eine alte Nachbarin an der Obala.',
-     'Petar aus der Pension anrufen, Milka an der Miljacka fragen, und beides im Notizbuch verbinden.']},
+     function(G){ if (!N(G,'s2_relic')&&!N(G,'s2_ash')) return 'Petar aus der Pension anrufen und Milka an der Miljacka fragen.'; if (!N(G,'s2_relic')) return 'Petar aus der Pension anrufen.'; if (!N(G,'s2_ash')) return 'Milka an der Miljacka fragen.'; return WAIT; }]},
  {id:'s2e',t:'In die Vijećnica',open:function(G){ return ph(G,['k2_s2']) && !I(G,'pass'); },
   s:['Nachts kommt niemand in die Vijećnica.','Wer darf hinein? Und was braucht diese Person gerade?',
      'Die Restauratorin am Bauzaun braucht jemanden, der alte deutsche Schrift lesen kann.',
@@ -208,7 +214,7 @@ M.HINTS_K2=[
   s:['Zora will, dass alle da sind. Drei aus dem Klassenbuch leben noch hier.',
      'Mirza, Selma und Damir. Jeder braucht einen anderen Grund, zu kommen.',
      function(G){ var o=[]; if (!F(G,'k2.s3.mirza')) o.push(!N(G,'s3_rescued')?'Mirza muss erfahren, was Zora über ihn geschrieben hat':!N(G,'s3_truth')?'Zora schreibt „Meine Schuld“, Mirza erzählt etwas anderes. Was war es wirklich?':'Mirza kann ihr heute Abend selbst sagen, was war'); if (!F(G,'k2.s3.selma')) o.push('Selma braucht eine Hand'); if (!F(G,'k2.s3.damir')) o.push('Damir braucht seine eigene Zeichnung, und die steht im Klassenbuch'); return o.join('. ')+'.'; },
-     function(G){ var o=[]; if (!F(G,'k2.s3.mirza')) o.push(!N(G,'s3_rescued')?'Mirza zeigen, was im Klassenbuch über ihn steht':!N(G,'s3_truth')?'Im Notizbuch „Moja krivica“ und „Sie hat mich hineingetragen“ verbinden':'Mirza in den Keller einladen'); if (!F(G,'k2.s3.selma')) o.push('Selma Hilfe anbieten'); if (!F(G,'k2.s3.damir')) o.push('Damir das Klassenbuch zeigen'); return o.join('. ')+'.'; }]},   // Analyse K2-B07: eine „Zeichnung“ als Gegenstand gibt es nicht
+     function(G){ var o=[]; if (!F(G,'k2.s3.mirza')) o.push(!N(G,'s3_rescued')?'Mirza zeigen, was im Klassenbuch über ihn steht':!N(G,'s3_truth')?'Einen Moment warten: Aus „Moja krivica“ und „Sie hat mich hineingetragen“ zieht Marko den Schluss selbst':'Mirza in den Keller einladen'); if (!F(G,'k2.s3.selma')) o.push('Selma Hilfe anbieten'); if (!F(G,'k2.s3.damir')) o.push('Damir das Klassenbuch zeigen'); return o.join('. ')+'.'; }]},   // Analyse K2-B07: eine „Zeichnung“ als Gegenstand gibt es nicht
  {id:'s3g',t:'Die letzte Stunde',open:function(G){ return G.phase==='k2_s3_n' && !F(G,'k2.s3.free'); },
   s:['Mirza, Selma und Damir sind gekommen. Zora wartet unten auf ihre Klasse.','Wie beginnt eine Lehrerin ihre Stunde?',
      'Mit dem Klassenbuch auf dem Pult.','Im Schutzraum das Klassenbuch auf Zoras Pult legen.']},
@@ -234,9 +240,9 @@ M.HINTS_K2=[
  {id:'f3',t:'Bekirs Rückfahrt',open:function(G){ return G.phase==='k2_fin' && N(G,'f2_bekir') && !N(G,'f2_home') && !F(G,'k2.f2.bekirDone'); },
   s:['Bekir fragt, ob das schon Sarajevo ist. Er glaubt, er sei noch unterwegs.',
      'Zwei Bücher erzählen seine letzte Fahrt: seines und eines vom Busbahnhof.',
-     function(G){ if (!N(G,'f2_log')) return {m:'Bekir trägt ein Fahrtenbuch. Mala kann es lesen.',g:'Bekir trägt ein Fahrtenbuch. Ich kann es lesen.'}; if (!N(G,'f2_book')) return 'Fadila am Paketschalter hebt alles auf, auch die Bücher von 1993.'; return 'Sein Fahrtenbuch und Fadilas Buch gehören zusammen.'; },
+     function(G){ if (!N(G,'f2_log')) return {m:'Bekir trägt ein Fahrtenbuch. Mala kann es lesen.',g:'Bekir trägt ein Fahrtenbuch. Ich kann es lesen.'}; if (!N(G,'f2_book')) return 'Fadila am Paketschalter hebt alles auf, auch die Bücher von 1993.'; return 'Sein Fahrtenbuch und Fadilas Buch sind beisammen.'; },
      function(G){ if (!N(G,'f2_log')) return {m:'Zu Mala wechseln, Bekir ansprechen und nach seinem Fahrtenbuch fragen.',g:'Bekir nach seinem Fahrtenbuch fragen.'};
-       if (!N(G,'f2_book')) return I(G,'knjiga')?'Fadilas Buch in der Leiste lesen.':'Fadila nach den alten Büchern von 1993 fragen und darin lesen.'; return 'Im Notizbuch „Bekirs Fahrtenbuch“ mit „Fadilas Buch von 1993“ verbinden.'; }]},
+       if (!N(G,'f2_book')) return I(G,'knjiga')?'Fadilas Buch in der Leiste lesen.':'Fadila nach den alten Büchern von 1993 fragen und darin lesen.'; return WAIT; }]},
  {id:'f4',t:'Die Ankunft eintragen',open:function(G){ return G.phase==='k2_fin' && N(G,'f2_home') && !F(G,'k2.f2.bekirDone'); },
   s:['Bekirs Bus ist angekommen, er nicht. Aber das muss er erst glauben.',
      'Bekir glaubt nur, was ordentlich im Buch steht.',
@@ -248,7 +254,7 @@ M.HINTS_K2=[
   s:['Bekir erzählt von einer, die nicht fahren wollte. Sie stand auf keiner Liste.',
      'Wann kam sein Bus in Split an? Und wer kam an diesem Tag in Split an?',
      'In Split steht im Register des Hotel Palma ein Ankunftsdatum.',
-     'Im Notizbuch „Eine, die nicht fahren wollte“ mit „Register Hotel Palma, Zimmer 31“ verbinden.']},
+     WAIT]},
  {id:'f5b',t:'Die letzte Reihe',open:function(G){ return G.phase==='k2_fin' && N(G,'f2_bus') && !N(G,'f2_busnight'); },
   s:[{m:'Mala war die Achtundvierzigste. Sie erinnert sich nicht.',g:'Ich war die Achtundvierzigste. Ich erinnere mich nicht.'},
      'Wo sie gesessen hat, hängt noch etwas in der Luft.',
