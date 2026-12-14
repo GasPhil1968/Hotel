@@ -12,7 +12,7 @@
      P.act(verb, stelle, /option/…)   Verb an einer Stelle (look, take, open, use, push, read, walk; Mala: sense, listen, draw, pass)
      P.nact(verb, figur)        Verb an einer Figur (Mala: cross = Hinüberbringen, sense)
      P.item(verb, gegenstand, anderer)  im Inventar (read, open, use … mit …)
-     P.combine(titelA, titelB)  im Notizbuch verbinden; ohne Titel: irgendein gültiger Schluss
+     P.combine(titelA, titelB)  Schluss ziehen (Frage mit Lücken oder Markos eigener Schluss, design/SCHLUESSE.md); ohne Titel: irgendein gültiger Schluss
      P.go(ort)                  Stadtplan: der Ort muss offen sein; danach geht es dort weiter (Ankunft wie über den Plan)
      P.travel(ort)              echte Reise über den Stadtplan vom aktuellen Raum aus (wer mitkommt, kommt mit)
      P.room(raum)               in einen Raum desselben Orts stellen (beide Figuren), etwa auf die Brücke in Skela
@@ -156,11 +156,11 @@ const SPECS = {
   p3b: (t) => /Herberge/.test(t) ? [P.go('Herberge'), P.talk('Maja')] : P.act('use', 'Bett'),   // Kennung in Kapitel 2 und 3
   p4: () => P.talk('tomaz'),
   p4b: () => P.act('use', 'Bett'), s1j: () => P.act('use', 'Bett'), i2: () => P.act('use', 'Bett'), s3i: () => P.act('use', 'Bett'),
-  s1a: (t) => /verbinden/.test(t) ? P.combine('s1_note', 's1_alaturka') : /Tomaž .*ansehen/.test(t) ? [P.mala(), P.nact('look', 'tomaz')] : P.talk('Lejla', /Uhr/),
+  s1a: (t) => /verbinden|Lücken|Schluss selbst/.test(t) ? P.combine('s1_note', 's1_alaturka') : /Tomaž .*ansehen/.test(t) ? [P.mala(), P.nact('look', 'tomaz')] : P.talk('Lejla', /Uhr/),
   s1b: (t) => /Tomaž spüren/.test(t) ? [P.mala(), P.nact('sense', 'tomaz')] : /Werkbank lesen/.test(t) ? P.act('read', 'workbench') : /Buch von 1972 zu holen/.test(t) ? P.talk('Nedžad', /Holen Sie das Buch/) : /^Nedžad|^Mit dem Datum aus Nedžads Auftragsbuch/.test(t) ? P.talk('Nedžad', /Armband/, /Ich helfe Ihnen/) : /Takvim/.test(t) && /Jakob/.test(t) ? [P.talk('Jakob', /Takvim/), P.act('read', /Takvim/)] : P.combine('s1_twosevens', 's1_sunset'),
   s1c: (t) => /Tomaž spüren/.test(t) ? [P.mala(), P.nact('sense', 'tomaz')] : /Werkbank lesen/.test(t) ? P.act('read', 'workbench') : /Buch von 1972 zu holen/.test(t) ? P.talk('Nedžad', /Holen Sie das Buch/) : P.talk('Nedžad', /Armband/, /Ich helfe Ihnen/),
   s1d: (t) => /^Šaćir erinnert sich erst/.test(t) ? (/Tomaž spüren/.test(t) ? [P.mala(), P.nact('sense', 'tomaz')] : /Werkbank lesen/.test(t) ? P.act('read', 'workbench') : /Buch von 1972 zu holen/.test(t) ? P.talk('Nedžad', /Holen Sie das Buch/) : P.talk('Nedžad', /Armband/, /Ich helfe Ihnen/)) : /^Šaćir/.test(t) ? [P.talk('Šaćir', /Soldaten/), P.combine('s1_closed', 's1_curfew')]
-    : /^Tomaž nach/.test(t) ? [P.talk('tomaz'), P.combine('s1_closed', 's1_curfew')] : /verbinden/.test(t) && !/^Šaćir/.test(t) ? P.combine('s1_closed', 's1_curfew') : P.talk('Šaćir'),
+    : /^Tomaž nach/.test(t) ? [P.talk('tomaz'), P.combine('s1_closed', 's1_curfew')] : /verbinden|Lücken|Schluss selbst/.test(t) && !/^Šaćir/.test(t) ? P.combine('s1_closed', 's1_curfew') : P.talk('Šaćir'),
   s1e: (t) => /^Erst Emina/.test(t) ? [P.talk('Emina', /November/), P.mala(), P.nact('listen', 'Emina')] : [P.mala(), P.nact('listen', 'Emina')],
   s1k: () => P.ask('Emina', 'Elf Minuten'),
   s1f: (t) => /verlassen und wieder hineingehen/.test(t) ? [P.go('Baščaršija'), P.act('walk', 'kafana_door')] : /Tür der Kammer/.test(t) ? [P.mala(), P.act('pass', 'ostava_door')]
@@ -261,7 +261,7 @@ const SPECS = {
   d3m: () => P.talk('Vlado'),
   d3o: () => [P.room('vhof'), P.talk('_mala', /weggeschickt/, /Ich frage dich/)],
   d3p: () => P.talk('Vlado'),
-  d3q: (t) => /verbinden/.test(t) ? P.combine('b3_letters', 'b3_kidsroom') : /Kinderzimmer ansehen/.test(t) ? P.act('use', 'stairs') : P.talk('Davor', /Briefe/),
+  d3q: (t) => /verbinden|Lücken|Schluss selbst/.test(t) ? P.combine('b3_letters', 'b3_kidsroom') : /Kinderzimmer ansehen/.test(t) ? P.act('use', 'stairs') : P.talk('Davor', /Briefe/),
   d3q2: () => P.talk('Davor', /Kad ćete/),
   d3s: () => P.talk('Lena'),
   d3t: () => P.talk('Lena', /Tor|Hand/),
@@ -314,7 +314,7 @@ const SPECS = {
   s4b: () => P.combine('A Urmünchner', 'Italienisch geflucht'),
   s4c: () => P.talk('Obermaier', /Akte/),
   s4d: () => P.combine(), s4h: () => P.combine(), g4d: () => P.combine(),
-  s4e: (t) => /verbinden/.test(t) && !/Luke/.test(t) ? P.combine('s4_derselbe', 's4_bunker') : [P.mala(), P.act('pass', /Luke/)],
+  s4e: (t) => /verbinden|Lücken|Schluss selbst/.test(t) && !/Luke/.test(t) ? P.combine('s4_derselbe', 's4_bunker') : [P.mala(), P.act('pass', /Luke/)],
   s4f: (t) => /^Morgen/.test(t) ? P.skip('abends ist er nicht an Gleis 11; der Satz sagt „morgen“') : P.talk(/Sepp|Peppino|Mann/, /Name|Giuseppe|Peppino|Ruggiero/),
   s4g: (t) => /^Als Mala/.test(t) ? [P.mala(), P.act('sense', 'suitcase')] : /Carmela an/.test(t) ? P.talk('sepp', /Carmela/) : /^Frau Wimmer/.test(t) ? P.talk('Wimmer', /Koffer/) : P.combine('s4_brief79', 's4_carmela_hall'),   // „Morgen: …“ überspringt die Probe (siehe LATER)
   s4i: () => [P.mala(), P.nact('cross', /Peppino|Sepp/)],
@@ -352,7 +352,7 @@ const SPECS = {
   h5f0: () => P.act('walk', 'door', /Gute Nacht/),
   h5h: () => P.go('Gerichtsmedizin'),
   h5i: (t) => /^Als Mala das Brett/.test(t) ? [P.mala(), P.act('sense', 'board')] : /^Als Mala die Mappe/.test(t) ? [P.mala(), P.act('sense', 'lana_desk')] : P.combine('s5_nh_brett', 's5_nh_mappe'),
-  h5j: (t) => /gravieren/.test(t) ? P.talk('Nedžad', /Wir haben den Text/) : /verbinden/.test(t) ? P.combine('s5_beide', 's5_brett') : /Vlado/.test(t) ? P.talk('Vlado') : [P.talk('Nada'), P.talk('Zlata')],
+  h5j: (t) => /gravieren/.test(t) ? P.talk('Nedžad', /Wir haben den Text/) : /verbinden|Lücken|Schluss selbst/.test(t) ? P.combine('s5_beide', 's5_brett') : /Vlado/.test(t) ? P.talk('Vlado') : [P.talk('Nada'), P.talk('Zlata')],
   h5k: (t) => /^Als Mala/.test(t) ? [P.mala(), P.act('sense', 'tap'), P.act('sense', 'middle'), P.act('sense', 'bridge')] : /Nemoj gledati/.test(t) ? P.combine('b5_hand', 'b5_tag') : /Kolar/.test(t) ? P.give('Kolar', /Liste/)
     : /gefunden/.test(t) ? [P.talk('Hamdija', /gefunden/), P.mala(), P.nact('cross', 'hamdija')] : /Blechkasten/.test(t) ? P.act('open', 'box') : /hinüberbringen/.test(t) ? [P.mala(), P.nact('cross', 'hamdija')] : P.talk('Hamdija', /beide Kanister gefüllt/, /Rechenschieber/, /Ich warte/),
   h5fun: () => P.skip('Wahl in einer laufenden Szene am Grab'),

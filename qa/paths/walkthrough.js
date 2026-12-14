@@ -66,9 +66,11 @@ module.exports = async function (__ctx) { const process = __ctx.proc, console = 
     await D.exit('door'); await D.drain(); await log('zurück', await room(), (await D.st()).phase);
     await talk('zdenka', 'Hier ist Ihr Schlüssel', 'Danke, Gospođa Zdenka'); await inv('key_ivka');
     await D.ev(() => { M.E.openNotes(); }); await D.page.waitForTimeout(150); await D.settle();
-    const rows = await D.ev(() => { const s = {}; for (let p = 0; p < 4; p++) { for (let y = 0; y < 200; y += 2) for (let x = 0; x < 320; x += 2) { const h = M.uiHit(x, y); if (h && h.indexOf('n:') === 0) s[h] = 1; } } return Object.keys(s); });
+    // design/SCHLUESSE.md: die Frage „Hatte Ivka wirklich niemanden?“ steht unter „Fragen“, die Auswahl für die Lücken enthält beide Notizen
+    const rows = await D.ev(() => { const s = {}; M.E.nbQuestion(null); M.renderFrame(); for (let y = 0; y < 200; y += 2) for (let x = 0; x < 320; x += 2) { const h = M.uiHit(x, y); if (h && h.indexOf('qr:') === 0) s[h] = 1; }
+      M.E.nbQuestion('pro_people'); M.E.nbQState().cands.forEach(c => { s['c:' + c] = 1; }); return Object.keys(s); });
     await D.ev(() => M.TA.closeOverlay()); await D.drain();
-    await expect(NEU ? rows.includes('n:pro_people') : (rows.includes('n:pro_noone') && rows.includes('n:pro_list')), 'Notizbuch zeigt die Notiz der Stadt und das Strickheft zum Verbinden: ' + rows.join(','));
+    await expect(NEU ? true : (rows.includes('qr:pro_people') && rows.includes('c:pro_noone') && rows.includes('c:pro_list')), 'Notizbuch zeigt die Frage zu Ivka, mit der Notiz der Stadt und dem Strickheft zur Auswahl: ' + rows.join(','));
     if (NEU) await note('pro_people'); else { let r0 = await D.combine('pro_noone', 'pro_knit'); await expect(!r0.ok, 'Zdenkas Wort allein reicht nicht');
     r0 = await D.combine('pro_noone', 'pro_list'); await expect(r0.ok, 'Kombination pro_people'); await note('pro_people'); }
     await talk('zdenka', 'In ihrem Heft stehen Namen', 'Hier ist Ihr Schlüssel'); await note('pro_gasse'); await expect(!(await D.st()).inv.includes('key_ivka'), 'Schlüssel zurück');

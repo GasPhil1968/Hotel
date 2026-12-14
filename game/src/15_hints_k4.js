@@ -13,6 +13,8 @@ function later(G){ return ['k4_pro_n','k4_d1_n','k4_d2_n','k4_d4_n','k4_d5_n'].i
 function pmUsed(G){ return G.flags['k4.g.pmPhase']===G.phase && (F(G,'k4.g.pmUsed')||F(G,'k4.g.pmBlunt')); }
 function room(G){ return (G.pos&&G.pos.marko&&G.pos.marko.room)||''; }
 function no(G){ return M.k4Variant && M.k4Variant(G)==='no'; }
+// Schlüsse ohne Frage zieht Marko selbst, sobald beide Notizen da sind (05_engine.js autoDeduce); der Hinweis sagt nur: warten
+var WAIT='Wenn beide Notizen da sind, zieht Marko den Schluss selbst. Einen Moment warten, nichts anderes anfangen.';
 M.HINTS_K4=[
  // ---------------- Prolog: Ankunft und Hansi
  {id:'h4a',t:'Der Kopf pocht',open:function(G){ return G.phase==='k4_pro' && !F(G,'k4.h.found'); },
@@ -105,17 +107,22 @@ M.HINTS_K4=[
      'Die Bahnhofsmission an Gleis 11. Und der Kiosk.',
      'Frau Wimmer in der Bahnhofsmission und die Kioskfrau nach dem Gepäckträger fragen.']},
  {id:'s4b',t:'Bairisch oder Italienisch',open:function(G){ return N(G,'s4_fluch') && N(G,'s4_bairisch') && !N(G,'s4_tarnung'); },
-  s:['Die Kioskfrau sagt: ein Urmünchner. Frau Wimmer sagt: Er hat italienisch geflucht.','Einer von beiden irrt. Oder keiner.','Im Notizbuch beide Aussagen nebeneinanderlegen.','„A Urmünchner“ und „Italienisch geflucht“ verbinden.']},
+  s:['Die Kioskfrau sagt: ein Urmünchner. Frau Wimmer sagt: Er hat italienisch geflucht.','Einer von beiden irrt. Oder keiner.','„A Urmünchner“ und „Italienisch geflucht“ sind beide da.',WAIT]},
  {id:'s4c',t:'Die Akte',open:function(G){ return P(G,['k4_d2','k4_d3']) && F(G,'k4.s.wimmer') && !N(G,'s4_ausweis') && !N(G,'s4_name'); },   // am Christtag hat kein Amt offen; Analyse K4-B11: mit dem Namen erledigt
   s:['Wer ohne Angehörige stirbt, wird von Amts wegen bestattet.','Dafür hat die Stadt eine Akte.','Städtische Friedhöfe, die Verwaltung.','Bei Herrn Obermaier nach der Akte zum Gepäckträger fragen.']},
  {id:'s4d',t:'Nummer 17',open:function(G){ return N(G,'s4_peppino') && N(G,'s4_ausweis') && !N(G,'s4_derselbe') && !N(G,'s4_name'); },
-  s:['Peppino an Gleis 11. Josef Rugiero in der Akte.','Beide tragen dieselbe Nummer.','Im Notizbuch „Mi chiamo Peppino“ und „Josef Rugiero“.','Die beiden Notizen verbinden.']},
+  s:['Peppino an Gleis 11. Josef Rugiero in der Akte.','Beide tragen dieselbe Nummer.','„Mi chiamo Peppino“ und „Josef Rugiero“ sind beide da.',WAIT]},
  {id:'s4e',t:'Wie aus einem Namen ein anderer wird',open:function(G){ return N(G,'s4_peppino') && !N(G,'s4_name') && (N(G,'s4_derselbe')||N(G,'s4_genommen')); },
-  s:['Peppino und Josef Rugiero: derselbe Mann? Eine Nummer allein ist noch kein Name.',
+  s:['Peppino und Josef Rugiero: derselbe Mann? Eine Nummer allein ist noch kein Name. Im Notizbuch steht dazu eine Frage: „Wie hieß der Sepp wirklich?“',
      '„Me l\'hanno preso qui.“ Den Namen hat man ihm hier genommen, an Gleis 11.',
      {m:'Unter Gleis 11 liegt etwas, wo nur Mala hinkommt. Oder in seinem Koffer liegt Post.',g:'Unter dem Gleis ist etwas. Ich komme da hin, du nicht. Oder du liest seine Post.'},
-     // Hinweisprobe (P12): Ist der Bunker schon gesehen, fehlt nur der Schluss
-     function(G){ if (N(G,'s4_bunker') && N(G,'s4_derselbe')) return 'Im Notizbuch „Peppino ist der Sepp (?)“ mit Malas Nachhall aus dem Bunker verbinden.'; return 'Als Mala durch die Luke an Gleis 11 gehen. Oder Frau Wimmer den Koffer öffnen lassen und die Umschläge ansehen. Dann im Notizbuch verbinden.'; }]},
+     // Hinweisprobe (P12): Ist der Bunker schon gesehen, fehlt nur der Satz unter „Fragen“; in die Lücken passt jedes gültige Paar (13_k4_notes.js)
+     function(G){ var a=N(G,'s4_derselbe')?'„Peppino ist der Sepp (?)“':(N(G,'s4_ausweis')?'„Josef Rugiero“':null), b=N(G,'s4_bunker')?'„Nachhall im Bunker“':(N(G,'s4_umschlag')?'„Briefe aus dem Süden“':null);
+       if (!a && N(G,'s4_bunker') && N(G,'s4_umschlag')){ a='„Nachhall im Bunker“'; b='„Briefe aus dem Süden“'; }
+       if (a && b) return 'Im Notizbuch unter „Fragen“: „Wie hieß der Sepp wirklich?“ In die Lücken gehören '+a+' und '+b+'.';
+       if (N(G,'s4_bunker')) return 'Frau Wimmer den Koffer öffnen lassen und die Umschläge ansehen. Dann im Notizbuch unter „Fragen“ den Satz füllen.';
+       if (N(G,'s4_umschlag')) return 'Als Mala durch die Luke an Gleis 11 gehen. Dann im Notizbuch unter „Fragen“ den Satz füllen.';
+       return 'Als Mala durch die Luke an Gleis 11 gehen. Oder Frau Wimmer den Koffer öffnen lassen und die Umschläge ansehen. Dann im Notizbuch unter „Fragen“ den Satz füllen.'; }]},
  {id:'s4f',t:'Sein Name',open:function(G){ return N(G,'s4_name') && !N(G,'s4_bitte') && !F(G,'k4.s.crossed'); },
   // Kann-Liste (Hinweisprobe, Simulationslauf): Endet der Tag mit dem Schluss, ist er abends nicht an Gleis 11; dann sagt der Hinweis „morgen“
   s:['Wir kennen jetzt seinen Namen.','Das muss er hören. In seiner Sprache.',function(G){ return M.k4SeppHere&&!M.k4SeppHere(G)?'Morgen, an Gleis 11. Heute Abend ist er nicht dort.':'An Gleis 11.'; },function(G){ return M.k4SeppHere&&!M.k4SeppHere(G)?'Morgen den Mann an Gleis 11 mit seinem richtigen Namen ansprechen.':'Den Mann an Gleis 11 mit seinem richtigen Namen ansprechen.'; }]},
@@ -130,15 +137,15 @@ M.HINTS_K4=[
      function(G){ var m=later(G)?'Morgen: ':''; if (!F(G,'k4.s.kuvert')) return m+'Bei Herrn Obermaier nach dem Kuvert aus seiner Manteltasche fragen.';
        if (I(G,'kuvert')) return m+'Das Kuvert auf Frau Wimmers Teekessel in der Bahnhofsmission benutzen (oder auf Mamas Herd).';
        if (!N(G,'s4_ziffern')) return 'Mala den Dezemberbrief geben.';
-       return '„Der Dezemberbrief“ und „Sätte, tre, tschinkwe …“ verbinden.'; }]},
+       return WAIT; }]},
  {id:'s4g',t:'Peppinos Bitte',open:function(G){ return N(G,'s4_bitte') && !F(G,'k4.s.call'); },
   s:['Er will, dass Marko für ihn schreibt: „Cara Carmela, sto bene.“',
      'Was hat Carmela ihm all die Jahre geschrieben? Und was wusste sie?',
      'Die Briefe im Koffer, besonders einer von 1979. Frau Wimmer gibt sie nur heraus, wenn sie weiß, dass sie ihm gehören. Mala liest mehr darin als Marko.',
      // Hinweisprobe (P12): Frau Wimmer hat keine Notizfrage; abends geht Marko nicht mehr aus dem Haus
-     function(G){ var m=later(G)?'Morgen: ':''; if (!F(G,'k4.s.letters')) return m+'Frau Wimmer fragen, ob ich den Koffer sehen kann, und die Briefe lesen.'; if (!N(G,'s4_carmela_hall')) return m+'Als Mala in der Bahnhofsmission den Koffer mit den Briefen spüren.'; if (!N(G,'s4_wusste')) return '„Carmela, 1979“ und „Eine Frau, die weint“ verbinden.'; return m+'An Gleis 11 mit Peppino reden: „Ich rufe Carmela an.“'; }]},
+     function(G){ var m=later(G)?'Morgen: ':''; if (!F(G,'k4.s.letters')) return m+'Frau Wimmer fragen, ob ich den Koffer sehen kann, und die Briefe lesen.'; if (!N(G,'s4_carmela_hall')) return m+'Als Mala in der Bahnhofsmission den Koffer mit den Briefen spüren.'; if (!N(G,'s4_wusste')) return WAIT; return m+'An Gleis 11 mit Peppino reden: „Ich rufe Carmela an.“'; }]},
  {id:'s4h',t:'Was Carmela wusste',open:function(G){ return N(G,'s4_brief79') && N(G,'s4_carmela_hall') && !N(G,'s4_wusste'); },
-  s:['Ein Brief von 1979. Und eine Frau, die beim Schreiben weint.','Was sagt das über Carmela?','Im Notizbuch „Carmela, 1979“ und „Eine Frau, die weint“.','Die beiden Notizen verbinden.']},
+  s:['Ein Brief von 1979. Und eine Frau, die beim Schreiben weint.','Was sagt das über Carmela?','„Carmela, 1979“ und „Eine Frau, die weint“ sind beide da.',WAIT]},
  {id:'s4i',t:'Er kann gehen',open:function(G){ return F(G,'k4.s.call') && !F(G,'k4.s.crossed'); },
   s:['Carmela hat es die ganze Zeit gewusst. Jetzt kann er gehen.',{m:'Hinübergehen kann er nur mit Mala.',g:'Ich kann ihn hinüberbringen.'},'An Gleis 11, bei ihm.','Als Mala Peppino hinüberbringen.']},
  {id:'s4j',t:'Sepps Donnerstag',open:function(G){ return G.phase==='k4_d4' && !F(G,'k4.s.farewell'); },
@@ -168,12 +175,13 @@ M.HINTS_K4=[
        if (F(G,'k4.g.lampAsk') && !F(G,'k4.g.lamp')) return 'Den Papierstern aus dem Gemeinschaftsraum an das Fenster am Ende des Flurs hängen, dann als Mala Gerda noch einmal bitten.';   // Kette 3
        return 'An einem neuen Nachmittag (an der Uhr „Später wiederkommen“ oder einmal hinaus und wieder herein) als Mala Gerda an das Depot erinnern, dann bis drei warten.'; }]},
  {id:'g4d',t:'Gong und Hand',open:function(G){ return N(G,'g4_versuch1') && N(G,'g4_versuch2') && !N(G,'g4_beides'); },
-  s:['Zwei Versuche, zwei Ergebnisse.','Was hat jeder Versuch gezeigt?','Im Notizbuch beide Versuche.','Die beiden Versuche verbinden.']},
+  s:['Zwei Versuche, zwei Ergebnisse.','Was hat jeder Versuch gezeigt? Im Notizbuch steht dazu eine Frage: „Was braucht Herr Lechner, um zu gehen?“','Der Satz zeigt, was fehlt: wie der erste Versuch war, und wie der zweite.',
+     'Im Notizbuch unter „Fragen“: „Was braucht Herr Lechner, um zu gehen?“ In die Lücken gehören „Gong aus, Gerda bei ihm“ und „Gong an, Gerda im Flur“.']},
  {id:'g4e',t:'Sein Leben',open:function(G){ return N(G,'g4_drei') && !N(G,'g4_depot') && (N(G,'g4_versuch1') || F(G,'k4.g.blunt')); },
   s:['„Tot“ vergisst er. Jeden Tag neu.','Was war sein Leben? Welche Wörter hat er? Und wo hat Gerda auf ihn gewartet?','Die Fotos in seinem Zimmer, Nummer 214. Ansehen allein sagt wenig; Mala kann sie spüren, wenn er nicht im Zimmer ist.',
      'Nach drei, wenn Herr Lechner im Flur ist: als Mala in Zimmer 214 das Foto am Tor spüren.']},   // Hinweisprobe (P12): Ansehen als Marko bringt nichts
  {id:'g4f',t:'Wie man es ihm sagt',open:function(G){ return N(G,'g4_beides') && N(G,'g4_depot') && !N(G,'g4_worte'); },
-  s:['Der Gong holt ihn, ihre Hand hält ihn. Und auf den Fotos wartet sie am Depot.','Feierabend, Endstation.','Im Notizbuch „Gong und Nähe“ und „Am Depot“.','Die beiden Notizen verbinden.']},
+  s:['Der Gong holt ihn, ihre Hand hält ihn. Und auf den Fotos wartet sie am Depot.','Feierabend, Endstation.','„Gong und Nähe“ und „Am Depot“ sind beide da.',WAIT]},
  {id:'g4g',t:'Gerda',open:function(G){ return N(G,'g4_beides') && !F(G,'k4.g.decided'); },
   s:['Gerda glaubt, sie beruhigt ihn.',{m:'Das muss ihr jemand sagen. Jemand, den sie hört.',g:'Das muss ihr jemand sagen. Mich hört sie.'},{m:'Mala.',g:'Ich.'},'Als Mala mit Gerda reden.']},
  {id:'g4h',t:'Endstation',open:function(G){ return G.phase==='k4_d4' && F(G,'k4.g.decided') && !F(G,'k4.g.thermos') && !I(G,'kanne'); },
@@ -196,9 +204,11 @@ M.HINTS_K4=[
   s:['Mala ist fort. Ana hat geschrieben.','Ana weiß Dinge über Mama, die Marko nicht weiß.','Giesing.','Zu Ana gehen und mit ihr reden.']},
  {id:'z4d',t:'Wo ist Mala? Ein Satz',open:function(G){ return P(G,['k4_d4_n','k4_d5']) && F(G,'k4.r.shared') && !N(G,'z4_zweistaedte'); },
   s:[function(G){ return G.phase==='k4_d5'?'Mala ist an keinem Ort, den man absuchen kann. Sie kommt wieder, wenn Marko etwas zu Ende denkt: Alle in der Familie sagen denselben Satz über Papa.':'Alle in der Familie sagen denselben Satz über Papa.'; },
-     'Hat er für alle dasselbe bedeutet?',
+     'Hat er für alle dasselbe bedeutet? Im Notizbuch steht dazu eine Frage: Was hieß „Nije se vratio“?',
      'Was hat Frau Kolar über die Akten von dreiundneunzig gesagt? Und wie hat Mama die Nachricht gelesen?',
-     function(G){ if (!N(G,'z4_vermisst')) return '„Ich kann lesen“ mit dem Suchantrag verbinden.'; if (!N(G,'z4_tot')) return 'Die Nachricht vom Roten Kreuz mit dem Satz aus den Akten verbinden.'; return '„In München hieß es vermisst“ mit „In Sarajevo hieß es tot“ verbinden.'; }]},
+     function(G){ if (!N(G,'z4_vermisst')) return (N(G,'z4_lesart')&&N(G,'z4_antrag'))?WAIT:'Was Mama aus Ružas Satz gemacht hat, steht in ihrem Suchantrag. Mama nach dem Suchdienst fragen.';
+       if (!N(G,'z4_tot')) return (N(G,'z4_nachricht')&&N(G,'z4_kode'))?WAIT:'Was der Satz in Sarajevo hieß, weiß Frau Kolar. Ružas Nachricht liegt in Mamas Kiste.';
+       return 'Im Notizbuch unter „Fragen“: Was hieß „Nije se vratio“? In die Lücken gehören „In München hieß es vermisst“ und „In Sarajevo hieß es tot“.'; }]},
  // ---------------- Silvester
  {id:'f4a',t:'Silvester',open:function(G){ return G.phase==='k4_fin_a' && !F(G,'k4.fin.gone'); },
   s:['Silvester bei Ana. Mama ist still.','Jeder feiert anders. Mama sieht oft zur Tür.','Um elf gießen wir Blei. Am Tisch.','Mit allen reden, wer mag; dann am Tisch Blei gießen (Tisch benutzen).']},

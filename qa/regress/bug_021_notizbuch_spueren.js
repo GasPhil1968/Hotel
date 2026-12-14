@@ -20,7 +20,7 @@ module.exports = { id: 'BUG-021', title: 'Notizbuch: Seiten „Erledigt“ und �
   // (2) Kapitel 3, Freitag: die Brücke ist anders geklärt, Malas Splitter bleibt offen; Gruppen im Notizbuch
   await FX.load(D, 'k3_037_kata.json', {}); await D.settle();
   const L2 = await D.ev(() => { const L = M.E.nbLists(false); return { open: L.open, done: L.done, held: M.GS.notes.includes('l3_notbridge'), unc: M.GS.notes.includes('l3_uncounted') }; });
-  await D.ev(() => { M.E.openNotes(); }); await D.page.waitForTimeout(200); const t2 = await capture(D); await D.ev(() => M.E.closeOverlay(null));
+  await D.ev(() => { M.E.openNotes(); M.E.nbTab('open'); }); await D.page.waitForTimeout(200); const t2 = await capture(D); await D.ev(() => M.E.closeOverlay(null));
   check('P22 Quelle erledigt, andere Frage offen', L2.held && !L2.unc && !L2.open.includes('l3_notbridge') && L2.done.includes('l3_notbridge') && L2.open.includes('k3_c_bridge'), JSON.stringify({ held: L2.held, unc: L2.unc, nb: L2.open.includes('l3_notbridge') }));
   check('P22 Gruppen und Seiten', t2.includes('Offen') && t2.includes('Erledigt') && t2.some(s => /^(Aus Sarajevo|Die Brücke|Die Leine|Die Peilung|Zwei Namen)$/.test(s)), t2.slice(0, 12).join(' / '));
   // (3) Kapitel 1, Bruno: „trinaest … Haken“ steht unter „Gehört“

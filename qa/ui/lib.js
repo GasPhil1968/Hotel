@@ -18,7 +18,8 @@ async function open(browser, state, ctxOpt, extra) {
 // laufende Szenen, Karten und Sätze abwarten, bis das Spiel Eingaben annimmt
 async function settle(p, ms) { await p.waitForFunction(() => { const E = M.E; if (E.screen === 'card' && E.card && !E.card.noSkip) { E.closeCard(); return false; } if (E.speech) E.endSpeech();
   return E.screen === 'game' && !E.busy && !E.speech && !E.dlg && !E.overlay && !E.menu && !E.transitioning; }, null, { timeout: ms || 60000, polling: 40 }); }
-async function loadSlot(p, n) { await p.evaluate((n) => { M.TURBO = 20; M.E.loadGame(n || 1); }, n); await settle(p); await p.evaluate(() => { M.TURBO = 1; }); }
+// Ein alter Stand kann beim Laden einen Schluss enthalten, den Marko gleich selbst zieht (design/SCHLUESSE.md): abwarten, bis er gesagt ist
+async function loadSlot(p, n) { await p.evaluate((n) => { M.TURBO = 20; M.E.loadGame(n || 1); }, n); await settle(p); await p.waitForTimeout(500); await settle(p); await p.evaluate(() => { M.TURBO = 1; if (M.E.msg) M.E.msg.until = 0; }); await p.waitForTimeout(300); }
 // alle Texte, die beim nächsten Bild gezeichnet werden (über M.text, also nach der Übersetzung gefragt)
 const CAPTURE = () => { const L = []; const t0 = M.text; M.text = function (b, s, x, y, c) { L.push({ s: String(s), x: x, y: y, c: c }); return t0.apply(this, arguments); }; try { M.renderFrame(); } finally { M.text = t0; } return L; };
 // logische Spielkoordinaten (320×200) → Seitenkoordinaten des Canvas
