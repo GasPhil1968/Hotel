@@ -232,7 +232,7 @@ SCR.controls=function(){ return {layout:'about',title:'Steuerung',list:[
   'Etwas antippen: Ist nur etwas zu sehen, schaut Marko es an. Kann man etwas damit tun, kommt ein kleines Menü.',
   'Gegenstände aus der Leiste auf ihr Ziel ziehen – auch auf Mala, wenn sie sich etwas ansehen soll.',
   'Unten links wechselst du zwischen Marko und Mala (Tab oder M).',
-  '„Notizen“: zwei Notizen nacheinander antippen verbindet sie (N).',
+  '„Notizen“ (N): was offen ist. Unter „Fragen“ steht ein Satz mit zwei Lücken; in jede Lücke kommt eine Notiz.',
   '„Umsehen“ markiert kurz alles, was man hier anfassen kann (U).',
   '„Karte“ öffnet den Stadtplan (K). Ein Tipp auf einen Ort, und Marko geht hin.',
   'Ein Tipp auf einen Ausgang, und Marko geht hin; zweimal schnell, und er ist sofort draußen.',

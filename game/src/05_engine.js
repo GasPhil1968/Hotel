@@ -333,7 +333,7 @@ function shownNotes(){ var n=0; GS.notes.forEach(function(id){ if (M.NOTES[id]&&
 E.shownNotes=shownNotes;
 function addNote(id,quiet){ if (!M.NOTES[id]) throw new Error('unbekannte Notiz '+id); if (hasNote(id)) return false; GS.notes.push(id); if (!M.NOTES[id].show) return true; GS.noteNew[id]=1; if (!quiet){ M.sfx('note'); M.sfx('pen'); E.msg={t:'Neue Notiz: '+(M.NOTES[id].s||M.NOTES[id].t),until:gt+3200,note:1,at:gt}; } return true; }
 E.hasNote=hasNote; E.addNote=addNote;
-// zwei Notizen verbinden
+// zwei Notizen verbinden: unter „Fragen“ (06_ui.js) oder von selbst (autoDeduce)
 async function combineNotes(a,b){ var d=M.DEDUCE[a+'+'+b]||M.DEDUCE[b+'+'+a];
   if (!d){ M.sfx('nope'); return {ok:false,t:M.noCombo?M.noCombo(a,b,GS):'Das hängt nicht zusammen.'}; }
   if (typeof d==='function'){ return await d(API)||{ok:true}; }
@@ -341,6 +341,28 @@ async function combineNotes(a,b){ var d=M.DEDUCE[a+'+'+b]||M.DEDUCE[b+'+'+a];
   if (hasNote(d.to)) return {ok:false,t:'Das habe ich schon verstanden.'};
   addNote(d.to,true); M.sfx('deduce'); if (M.stampFx) M.stampFx('GELÖST'); GS.flags['deduced.'+d.to]=true; if (M.onDeduce) try{ M.onDeduce(d.to,GS); }catch(e){ console.error(e); } return {ok:true,t:M.NOTES[d.to].t,to:d.to,say:d.say}; }
 E.combineNotes=combineNotes;
+// Schlüsse, die Marko selbst zieht (design/SCHLUESSE.md): Sobald er beide Notizen eines gültigen Paars hat und gerade nichts läuft,
+// sagt er den Schluss. Ausgenommen sind die Fragen mit Lückensatz (13_zfragen.js); die beantwortet der Spieler im Notizbuch.
+// Funktionen in M.DEDUCE sind Antworten auf Fehlgriffe und laufen nie von selbst. Das Ordnen der Nacht in Kapitel 3 ist ein eigenes Rätsel
+// am Küchentisch (rooms/zlata_k.js); Marko sagt nur einmal, dass es sich ordnen lässt.
+var AUTO_SAY={'a3_lightseq+v3_part1':{done:'a3_lightroom',t:'Vlados Zeiten, Malas Läuten, das Licht. Das lässt sich ordnen. Am besten an Zlatas Küchentisch.'}}, autoNext=0;
+function autoFind(){ var keys=Object.keys(M.DEDUCE);
+  for (var i=0;i<keys.length;i++){ var k=keys[i], d=M.DEDUCE[k], p=k.split('+');
+    if (!d || !hasNote(p[0]) || !hasNote(p[1])) continue;
+    if (typeof d==='function'){ var sy=AUTO_SAY[k]; if (sy && !hasNote(sy.done) && !GS.flags['auto.say.'+k]) return {k:k,say:sy.t}; continue; }
+    if (!d.to || hasNote(d.to) || (M.questionFor && M.questionFor(d.to))) continue;
+    if (d.if && !d.if(GS)) continue;
+    return {k:k,a:p[0],b:p[1]}; }
+  return null; }
+E.autoFind=autoFind;
+async function autoDeduce(){ var f=autoFind(); if (!f) return false; var wb=E.busy; E.busy=true;
+  try{ if (f.say){ GS.flags['auto.say.'+f.k]=true; await API.m(f.say); return true; }
+    var res=await combineNotes(f.a,f.b); if (!res.ok) return false; GS.flags['auto.'+res.to]=true;
+    var n=M.NOTES[res.to]; E.msg={t:'Schlussfolgerung: '+(n.s||n.t),until:gt+3600,note:1,at:gt};
+    await API.m(res.say||n.t); return true; }
+  catch(e){ console.error(e); return false; }
+  finally{ E.busy=wb; } }
+E.autoDeduce=autoDeduce;
 // im Gespräch eine Notiz auswählen
 // opt.also: Notizen, die in diesem Gespräch gültige Antworten sind; sie stehen zur Wahl, sobald man sie hat, auch wenn das Notizbuch sie sonst ausblendet
 function pickNote(title,opt){ var also=(opt&&opt.also)||null; return new Promise(function(res){ E.overlay={kind:'notebook',data:{mode:'ask',title:title||'Wonach fragen?',also:also},res:res,at:gt,page:'notes'}; M.sfx('page'); }); }
@@ -856,6 +878,7 @@ M.update=function(dt){ if (dt>60 && !M.TEST) dt=60; var ffk=M.ffActive()?FF_K:1;
     if (E.pendingSave && !E.busy){ E.pendingSave=false; saveGame(); }
     idleSave();
     // Leerlauf: ein Kapitel darf hier ausstehende Szenen anstoßen (nur wenn nichts läuft)
+    if (E.screen==='game' && room && !E.busy && !E.dlg && !E.overlay && !E.card && !E.speech && !E.transitioning && !E.menu && !GS.ended && !PH.on && !E.noAuto && gt>=autoNext){ autoNext=gt+400; if (E.qSay){ var qs=E.qSay; E.qSay=null; E.busy=true; API.m(qs).then(function(){ E.busy=false; },function(){ E.busy=false; }); } else if (autoFind()) autoDeduce(); }
     if (M.idleHook && E.screen==='game' && room && !E.busy && !E.dlg && !E.overlay && !E.card && !E.speech && !E.transitioning && !E.menu && !GS.ended) M.idleHook(API); }
   if (M.shellSync) M.shellSync();   // HTML-Schicht (Titel, Pause) folgt dem Spielzustand
   M.scheduleMusic(); };
@@ -889,7 +912,9 @@ M.TA={
       if (E.nbOpen(true,al).indexOf(id)<0){ (M.__nbOlder=M.__nbOlder||[]).push(GS.phase+':'+id); if (E.nbTab) E.nbTab(E.nbLists(true,al).done.indexOf(id)>=0?'done':'heard'); } }   // Analyse P22: auf einer anderen Seite als „Offen“ (für die Prüfung gezählt)
     closeOverlay(id); },
   closeOverlay:function(v){ closeOverlay(v); },
-  combine:function(a,b){ return E.combineNotes(a,b); },
+  // Schluss ziehen; hat Marko ihn schon von selbst gezogen, gilt das als gelungen (für die Durchläufe)
+  combine:function(a,b){ var d=M.DEDUCE[a+'+'+b]||M.DEDUCE[b+'+'+a]; if (d && typeof d!=='function' && d.to && hasNote(d.to) && hasNote(a) && hasNote(b) && GS.flags['auto.'+d.to]) return Promise.resolve({ok:true,t:M.NOTES[d.to].t,to:d.to,auto:true}); return E.combineNotes(a,b); },
+  autoDeduce:function(){ return autoDeduce(); },
   switchTo:function(w){ return switchTo(w,true); },
   skip:function(){ if (E.speech) endSpeech(); if (E.card) closeCard(); },
   // Reisen wie ein Spieler: über den Stadtplan (öffnet ihn bei Bedarf wie der Knopf „Karte“), mit allen Prüfungen. Kein Teleport.

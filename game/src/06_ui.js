@@ -674,11 +674,11 @@ OVTAP.glyphs=function(ov,id){ var d=ov.data; if (id==='x'){ E.closeOverlay(null)
   if (!id||id[0]!=='g') return; var p=id.slice(1).split('_'), w=+p[0], c=+p[1], cell=d.words[w][c]; ov.rd[w][c]=(ov.rd[w][c]+1)%cell.o.length; ov.bad=-1; ov.msg=null; M.sfx('page'); };
 
 // ---------------------------------------------------------------- Notizbuch (in allen Kapiteln gleich, design/SYSTEME.md)
-// Liste (wie in Blackwell): große Schrift, offene Hinweise vorn, zwei antippen = verbinden.
+// Liste (wie in Blackwell): große Schrift, offene Hinweise vorn; Schlüsse unter „Fragen“ als Satz mit zwei Lücken (design/SCHLUESSE.md).
 // Analyse P22/P23 (Kann-Liste): Die Liste hat bis zu drei Seiten. „Offen“ ordnet die Notizen nach Frage oder Person;
 // „Erledigt“ und „Gehört“ sind nur zum Lesen. „Gehört“ sammelt, was das Spiel sich im Hintergrund merkt (vor allem Gesagtes
 // in Kapitel 1 und 2, Analyse K1-B07). Im Gespräch kann man auch auf diesen Seiten nachfragen, damit keine Antwort tot bleibt (P24).
-var NB={sel:null,page:0,msg:null,tab:'open'};
+var NB={sel:null,page:0,msg:null,tab:'open',qv:null,gaps:[null,null],gact:0,cpage:0,qlast:null};
 var NB_PER=5, NB_RH=20, NB_Y0=26, NB_HH=10, NB_RH2=16;   // Zeilen 26–126 (gruppiert: Zeilen 16 und Überschriften 10 hoch), Blättern 125–138, Beschreibung und „Danach fragen“ 142–186
 layoutBtns();
 function nbTargets(){ var t={}; Object.keys(M.DEDUCE).forEach(function(k){ var d=M.DEDUCE[k]; if (d&&d.to) t[d.to]=1; }); return t; }
@@ -718,7 +718,24 @@ function nbRest(ask,also){ var g=GS(), ph=M.PHASES[g.phase]||{}, cs=ph.case, cl=
 E.nbLists=nbRest;
 E.nbAll=function(ask,also){ var L=nbRest(ask,also); return L.open.concat(L.done,L.heard); };
 var NB_TABS=[['open','Offen'],['done','Erledigt'],['heard','Gehört']];
-function nbTabs(L){ return NB_TABS.filter(function(t){ return t[0]==='open' || L[t[0]].length; }); }
+function nbTabs(L,ask){ var t=NB_TABS.filter(function(t){ return t[0]==='open' || L[t[0]].length; }); if (!ask && M.questionsVisible && M.questionsVisible(GS()).length) t=[['q','Fragen']].concat(t); return t; }
+// ---------------------------------------------------------------- Fragen mit Lückensatz (13_zfragen.js, design/SCHLUESSE.md)
+// Eine Frage, ein Satz mit zwei Lücken. Lücke antippen, Notiz wählen; ist der Satz voll, „Prüfen“. Geprüft wird mit combineNotes.
+function qNew(g){ return (M.questionsVisible?M.questionsVisible(g):[]).some(function(q){ return M.questionState(q,g)==='open' && !g.flags['q.seen.'+q.to]; }); }
+E.qNew=function(){ return qNew(GS()); };
+function qCands(q,g){ var v=M.questionValid(q,g), seen={}, out=[]; nbOpen(false).forEach(function(id){ seen[id]=1; }); Object.keys(v).forEach(function(id){ seen[id]=1; });
+  g.notes.forEach(function(id){ if (seen[id] && id!==q.to && M.NOTES[id] && M.NOTES[id].show!==false) out.push(id); }); out.reverse(); return out; }
+function qOpen(to){ var g=GS(), q=M.questionFor(to); if (!q) return; NB.qv=to; NB.cpage=0; NB.msg=null; NB.qlast=null; g.flags['q.seen.'+to]=true;
+  var st=M.questionState(q,g); if (st==='done'){ var pr=g.flags['q.pair.'+to]; if (!pr){ var ps=M.questionPairs(to).filter(function(p){ return g.notes.indexOf(p[0])>=0 && g.notes.indexOf(p[1])>=0; }); pr=ps[0]||[null,null]; } NB.gaps=pr.slice(); NB.gact=-1; }
+  else { NB.gaps=[null,null]; NB.gact=0; } }
+function qShort(id,maxw){ var n=M.NOTES[id], t=M.trUI?M.trUI(n.s||n.t):(n.s||n.t); while (M.textWidth(t)>maxw && t.length>3) t=t.slice(0,-2)+'…'; return t; }
+// Satz mit Lücken setzen: Wörter fließen, eine Lücke bleibt am Stück
+function qFlow(parts,x0,y0,w,lh){ var toks=[], out=[], x=x0, y=y0;
+  parts.forEach(function(p){ if (p.gap!==undefined){ var id=NB.gaps[p.gap], t=id?qShort(id,150):p.label; toks.push({gap:p.gap,t:t,filled:!!id,w:M.textWidth(t)+7}); }
+    else p.t.split(/(\s+)/).forEach(function(wd){ if (wd) toks.push({t:wd,sp:/^\s+$/.test(wd),w:M.textWidth(wd)+1}); }); });
+  toks.forEach(function(k){ if (k.sp){ if (x>x0) x+=k.w; return; } if (x+k.w>x0+w && x>x0){ x=x0; y+=lh; } out.push({k:k,x:x,y:y}); x+=k.w; });
+  return {items:out,bottom:y+lh}; }
+
 // Gruppen nach Frage oder Person (Feld g der Notiz); die Reihenfolge der Gruppen folgt der ersten Notiz jeder Gruppe in der Liste
 function nbGroups(list){ var out=[], at={}; list.forEach(function(id){ var k=M.NOTES[id].g||''; if (at[k]===undefined){ at[k]=out.length; out.push({k:k,ids:[]}); } out[at[k]].ids.push(id); }); return out; }
 // Seiten aus Zeilen und Gruppenüberschriften; beginnt eine Seite mitten in einer Gruppe, steht die Überschrift noch einmal oben
@@ -730,19 +747,20 @@ function nbPages(list,grouped,rh){ var pages=[], cur=[], h=0, budget=NB_PER*NB_R
   if (cur.length) pages.push(cur); return pages.length?pages:[[]]; }
 function notesOf(){ return nbOpen(false); }
 E.openNotes=function(){ if (M.onOpenNotes && M.onOpenNotes()) return Promise.resolve();
-  NB.sel=null; NB.page=0; NB.msg=null; NB.tab='open'; return E.showOverlay('notebook',{mode:'browse'}); };
+  NB.sel=null; NB.page=0; NB.msg=null; NB.qv=null; NB.tab=qNew(GS())?'q':'open'; return E.showOverlay('notebook',{mode:'browse'}); };   // was Marko zu einer gelösten Frage sagt, sagt er nach dem Schließen (E.qSay, 05_engine.js)
 function nbButton(x,y,w,t,hot,h){ h=h||13; fb.rect(x,y,w,h,hot?P.s6:P.s4); var c=hot?P.r3:P.n1; fb.hl(x,x+w-1,y,c); fb.hl(x,x+w-1,y+h-1,c); fb.vl(x,y,y+h-1,c); fb.vl(x+w-1,y,y+h-1,c); M.text(fb,t,x+((w-M.textWidth(t))>>1),y+((h-7)>>1),hot?P.r2:P.n1); return [x,y,w,h]; }
 // Variante 1: die Liste
 M.defineOverlay('notebook',function(fb,ov,gt){ var d=ov.data, ask=d.mode==='ask', g=GS(), ph0=M.PHASES[g.phase]||{}, ded=nbTargets(), i;
-  if (!ov.init){ ov.init=1; NB.page=0; NB.sel=null; NB.msg=null; NB.tab='open'; }
+  if (!ov.init){ ov.init=1; NB.page=0; NB.sel=null; NB.msg=null; if (ask||NB.tab!=='q') NB.tab='open'; }
   paper(30,4,260,188,{lines:[NB_Y0-4,NB_RH],margin:16}); var lay={rows:[],close:null,prev:null,next:null,btn:null,tabs:[]};
-  var L=nbRest(ask,d.also), tabs=nbTabs(L); if (!tabs.some(function(t){ return t[0]===NB.tab; })){ NB.tab='open'; NB.page=0; NB.sel=null; }
-  var cl=ask?'Zurück':'X', cw=M.textWidth(cl); lay.close=[282-cw-11,3,cw+16,16]; M.text(fb,cl,282-cw-3,10,hoverUI==='nx'?P.r3:P.s1);
+  var L=nbRest(ask,d.also), tabs=nbTabs(L,ask); if (!tabs.some(function(t){ return t[0]===NB.tab; })){ NB.tab='open'; NB.page=0; NB.sel=null; NB.qv=null; }
+  var cl=(ask||(NB.tab==='q'&&NB.qv))?'Zurück':'X', cw=M.textWidth(cl); lay.close=[282-cw-11,3,cw+16,16]; M.text(fb,cl,282-cw-3,10,hoverUI==='nx'?P.r3:P.s1);
   if (tabs.length<2){ M.text(fb,ask?(d.title||'Wonach fragen?'):'Notizbuch',52,10,P.r2); if (!ask && ph0.short) M.text(fb,ph0.short,52+M.textWidth('Notizbuch')+10,10,P.s1); }
   else { var tx=50; tabs.forEach(function(t){ var on=NB.tab===t[0], hot=hoverUI==='t:'+t[0], w=M.textWidth(t[1]);
-      if (on){ fb.rect(tx-3,5,w+6,14,P.y4); } M.text(fb,t[1],tx,10,on?P.r2:(hot?P.r3:P.s1)); if (on) fb.hl(tx-1,tx+w,18,P.r3);
+      if (on){ fb.rect(tx-3,5,w+6,14,P.y4); } M.text(fb,t[1],tx,10,on?P.r2:(hot?P.r3:P.s1)); if (on) fb.hl(tx-1,tx+w,18,P.r3); if (t[0]==='q' && qNew(g)) fb.rect(tx+w+1,6,3,3,P.r4);
       lay.tabs.push({k:t[0],r:[tx-5,2,w+10,19]}); tx+=w+14; });
     if (!ask && ph0.short && tx+M.textWidth(ph0.short)<lay.close[0]-2) M.text(fb,ph0.short,tx+2,10,P.s1); }
+  if (!ask && NB.tab==='q'){ qPage(fb,lay,g); ov.lay=lay; return; }
   var tab=NB.tab, list=L[tab], grouped=!(ask&&tab==='open'), rh=grouped?NB_RH2:NB_RH, ty=grouped?5:7, pg=nbPages(list,grouped,rh), pages=pg.length; if (NB.page>=pages) NB.page=pages-1;
   if (!list.length) M.text(fb,'Noch nichts, was zusammengehören könnte.',54,NB_Y0+6,P.s1);
   var y=NB_Y0; pg[NB.page].forEach(function(r){
@@ -758,27 +776,89 @@ M.defineOverlay('notebook',function(fb,ov,gt){ var d=ov.data, ask=d.mode==='ask'
   var fit=function(t,w,y0){ var L=M.wrap(t,w), room=186-y0-1, lh=9; if (L.length*lh>room) lh=8; var n=Math.floor(room/lh); if (L.length>n){ L=L.slice(0,n); L[n-1]=L[n-1].replace(/\s*\S*$/,'')+' …'; } return {L:L,lh:lh}; };
   if (NB.msg){ fb.rect(46,by,238,186-by,NB.msg.ok?P.g5:P.s4); var fm=fit(NB.msg.t,228,by+3); fm.L.forEach(function(l,j){ M.text(fb,l,50,by+3+j*fm.lh,NB.msg.ok?P.g0:P.k1); }); }
   else if (NB.sel && M.NOTES[NB.sel]){ var fs=fit(M.NOTES[NB.sel].t,ask?156:228,by+2); fs.L.forEach(function(l,j){ M.text(fb,l,50,by+2+j*fs.lh,P.n1); }); if (ask){ var bw=Math.max(72,M.textWidth('Danach fragen')+14); lay.btn=nbButton(284-bw,by+12,bw,'Danach fragen',hoverUI==='nb',18); } }
-  else { var hint=ask?'Antippen, dann „Danach fragen“.':(tab==='open'?('Eine Notiz antippen, dann eine zweite, die dazu passt.'):(tab==='done'?'Erledigt. Antippen zum Nachlesen.':'Was ich gehört habe. Antippen zum Nachlesen.')), hy=by+2;
+  else { var hint=ask?'Antippen, dann „Danach fragen“.':(tab==='open'?('Antippen zum Lesen. Was ich mir selbst erschließen muss, steht unter „Fragen“.'):(tab==='done'?'Erledigt. Antippen zum Nachlesen.':'Was ich gehört habe. Antippen zum Nachlesen.')), hy=by+2;
     if (ask && tabs.length>1){ M.text(fb,d.title||'Wonach fragen?',50,hy,P.r2); hy+=10; }   // der Titel steht oben nicht mehr, wenn dort die Seiten stehen
     M.wrap(hint,228).forEach(function(l,j){ M.text(fb,l,50,hy+j*9,P.s1); }); }
   ov.lay=lay; });
+var Q_RH=12, Q_PER=4;
+function qPage(fb,lay,g){ var qs=M.questionsVisible(g); lay.q=[]; lay.qc=[];
+  var fit=function(t,w,y0,y1){ var Ls=M.wrap(t,w), lh=9; if (Ls.length*lh>y1-y0) lh=8; var n=Math.floor((y1-y0)/lh); if (Ls.length>n){ Ls=Ls.slice(0,n); Ls[n-1]=Ls[n-1].replace(/\s*\S*$/,'')+' …'; } return {L:Ls,lh:lh}; };
+  if (!NB.qv){   // die Liste der Fragen: offene zuerst
+    var list=qs.slice().sort(function(a,b){ return (M.questionState(a,g)==='done'?1:0)-(M.questionState(b,g)==='done'?1:0); }), y=NB_Y0;
+    list.forEach(function(q){ if (y>NB_Y0+NB_PER*NB_RH*1.1) return; var dn=M.questionState(q,g)==='done', hot=hoverUI==='qr:'+q.to;
+      if (hot) fb.rect(48,y+1,234,NB_RH-3,P.s6); var t=M.trUI?M.trUI(q.q):q.q; while (M.textWidth(t)>210 && t.length>3) t=t.slice(0,-2)+'…';
+      M.text(fb,t,62,y+7,dn?P.s1:P.n0);
+      if (dn){ fb.px(51,y+10,P.g2); fb.px(52,y+11,P.g2); fb.px(53,y+12,P.g2); fb.px(54,y+11,P.g2); fb.px(55,y+10,P.g2); fb.px(56,y+9,P.g2); fb.px(57,y+8,P.g2); }
+      else { M.text(fb,'?',52,y+7,P.r3); if (!g.flags['q.seen.'+q.to]) fb.rect(276,y+8,3,3,P.r4); }
+      lay.q.push({to:q.to,r:[48,y,234,NB_RH-1]}); y+=NB_RH; });
+    var by=NB_Y0+NB_PER*NB_RH+16; fb.hl(46,284,by-3,P.s3);
+    M.wrap('Manches muss ich mir selbst erschließen. Frage antippen: Der Satz zeigt, was fehlt.',228).forEach(function(l,j){ M.text(fb,l,50,by+2+j*9,P.s1); });
+    return; }
+  var q=M.questionFor(NB.qv), dn=M.questionState(q,g)==='done';
+  var qt=M.trUI?M.trUI(q.q):q.q; M.text(fb,qt,52,NB_Y0-1,P.r2);
+  var fl=qFlow(M.questionParts(q),52,NB_Y0+12,226,12);
+  fl.items.forEach(function(it){ var k=it.k; if (k.gap===undefined){ M.text(fb,k.t,it.x,it.y,P.n0); return; }
+    var act=!dn && NB.gact===k.gap, hot=!dn && hoverUI==='qg:'+k.gap, gx=it.x, gy=it.y-2, gw=k.w-1;
+    if (act) fb.rect(gx,gy,gw,11,P.y4); else if (hot) fb.rect(gx,gy,gw,11,P.s6);
+    M.text(fb,k.t,gx+3,it.y,k.filled?(dn?P.g1:P.n0):P.s1);
+    for (var xx=gx;xx<gx+gw;xx+=(k.filled?1:2)) fb.px(xx,gy+10,act?P.r3:(k.filled?P.n1:P.s1));
+    if (!dn) lay.qc.push({u:'qg:'+k.gap,r:[gx-1,gy-2,gw+2,15]}); });
+  var by=152;
+  if (dn){ fb.hl(46,284,fl.bottom+4,P.s3); var c=M.NOTES[q.to], fs=fit((M.trUI?M.trUI('Gelöst:')+' '+M.trUI(c.t):'Gelöst: '+c.t),228,fl.bottom+8,186);
+    fb.rect(46,fl.bottom+6,238,Math.min(186-fl.bottom-6,fs.L.length*fs.lh+6),P.g5); fs.L.forEach(function(l,j){ M.text(fb,l,50,fl.bottom+9+j*fs.lh,P.g0); }); return; }
+  // Auswahl für die markierte Lücke
+  var cands=qCands(q,g), pages=Math.max(1,Math.ceil(cands.length/Q_PER)); if (NB.cpage>=pages) NB.cpage=pages-1;
+  var cy=Math.max(88,fl.bottom+2); fb.hl(46,284,cy-2,P.s3);
+  M.text(fb,NB.gact>=0?'Welche Notiz gehört in die markierte Lücke?':'Eine Lücke antippen.',50,cy+1,P.s1);
+  if (pages>1){ var pl=(NB.cpage+1)+'/'+pages; M.text(fb,pl,262-M.textWidth(pl),cy+1,P.s1);
+    if (NB.cpage>0) lay.qc.push({u:'qprev',r:nbButton(228-M.textWidth(pl),cy-1,14,'<',hoverUI==='qprev',11)}); if (NB.cpage<pages-1) lay.qc.push({u:'qnext',r:nbButton(268,cy-1,14,'>',hoverUI==='qnext',11)}); }
+  var ry=cy+11; cands.slice(NB.cpage*Q_PER,NB.cpage*Q_PER+Q_PER).forEach(function(id){ var used=NB.gaps.indexOf(id)>=0, hot=hoverUI==='qc:'+id;
+    if (used) fb.rect(48,ry,234,Q_RH-1,P.y4); else if (hot) fb.rect(48,ry,234,Q_RH-1,P.s6);
+    M.text(fb,qShort(id,222),56,ry+2,used?P.s1:P.n0); lay.qc.push({u:'qc:'+id,r:[48,ry,234,Q_RH-1]}); ry+=Q_RH; });
+  if (!cands.length) M.text(fb,'Noch keine Notiz, die passen könnte.',56,ry+2,P.s1);
+  fb.hl(46,284,by-3,P.s3);
+  var full=NB.gaps[0]&&NB.gaps[1], tw=full?160:228;
+  if (NB.msg){ fb.rect(46,by,full?tw+6:238,186-by,NB.msg.ok?P.g5:P.s4); var fm=fit(NB.msg.t,tw,by+3,186); fm.L.forEach(function(l,j){ M.text(fb,l,50,by+3+j*fm.lh,NB.msg.ok?P.g0:P.k1); }); }
+  else if (NB.qlast && M.NOTES[NB.qlast]){ var fz=fit(M.trUI?M.trUI(M.NOTES[NB.qlast].t):M.NOTES[NB.qlast].t,tw,by+2,186); fz.L.forEach(function(l,j){ M.text(fb,l,50,by+2+j*fz.lh,P.n1); }); }
+  else M.wrap('Lücke antippen, Notiz wählen. Ist der Satz voll: „Prüfen“.',tw).forEach(function(l,j){ M.text(fb,l,50,by+2+j*9,P.s1); });
+  if (full){ var bw=Math.max(60,M.textWidth('Prüfen')+16); lay.qc.push({u:'qchk',r:nbButton(284-bw,by+10,bw,'Prüfen',hoverUI==='qchk',18)}); } }
+async function qTap(u){ var g=GS(), q=NB.qv&&M.questionFor(NB.qv);
+  if (u.indexOf('qr:')===0){ qOpen(u.slice(3)); M.sfx('page'); return; }
+  if (!q) return;
+  if (u==='qprev'){ NB.cpage=Math.max(0,NB.cpage-1); M.sfx('page'); return; } if (u==='qnext'){ NB.cpage++; M.sfx('page'); return; }
+  if (u.indexOf('qg:')===0){ var gi=+u.slice(3); NB.msg=null; if (NB.gact===gi && NB.gaps[gi]){ NB.gaps[gi]=null; } NB.gact=gi; M.sfx('click'); return; }
+  if (u.indexOf('qc:')===0){ var id=u.slice(3), at=NB.gaps.indexOf(id); NB.msg=null; delete g.noteNew[id];
+    if (at>=0){ NB.gaps[at]=null; NB.gact=at; NB.qlast=null; M.sfx('click'); return; }
+    var gi2=NB.gact>=0?NB.gact:(NB.gaps[0]?1:0); NB.gaps[gi2]=id; NB.qlast=id; M.sfx('pen');
+    NB.gact=NB.gaps[0]?(NB.gaps[1]?-1:1):0; return; }
+  if (u==='qchk' && NB.gaps[0] && NB.gaps[1]){ var a=NB.gaps[0], b=NB.gaps[1], d=M.DEDUCE[a+'+'+b]||M.DEDUCE[b+'+'+a];
+    var res=(d && typeof d!=='function' && d.to!==q.to)?{ok:false,t:'Das hängt vielleicht zusammen. Aber es beantwortet nicht diese Frage.'}:await E.combineNotes(a,b);
+    if (res.ok && res.to===q.to){ g.flags['q.pair.'+q.to]=[a,b]; NB.gact=-1; NB.msg=null; delete g.noteNew[q.to]; if (res.say) E.qSay=res.say; return; }
+    if (!res.ok && d && typeof d!=='function' && d.to!==q.to) M.sfx('nope');
+    NB.msg={ok:false,t:res.t}; } }
+// für Tests und Prüfwerkzeuge: eine Frage aufschlagen, Lücken füllen, prüfen
+E.nbQuestion=function(to){ if (!(E.overlay&&E.overlay.kind==='notebook')) return false; NB.tab='q'; NB.page=0; NB.sel=null; if (to) qOpen(to); else NB.qv=null; return true; };
+E.nbQState=function(){ return {tab:NB.tab,qv:NB.qv,gaps:NB.gaps.slice(),gact:NB.gact,cpage:NB.cpage,msg:NB.msg&&NB.msg.t,cands:NB.qv?qCands(M.questionFor(NB.qv),GS()):[]}; };
+E.nbQTap=function(u){ return qTap(u); };
+E.nbTapAt=function(x,y){ return notebookTap(x,y); };   // Bildkoordinaten (320×200)
 function nbAt(x,y){ var ov=E.overlay, lay=ov&&ov.lay; if (!lay) return null; var inR=function(r){ return r&&x>=r[0]&&x<r[0]+r[2]&&y>=r[1]&&y<r[1]+r[3]; };
   if (inR(lay.close)) return 'nx'; if (inR(lay.btn)) return 'nb'; if (inR(lay.prev)) return 'nprev'; if (inR(lay.next)) return 'nnext';
   for (var t=0;t<(lay.tabs||[]).length;t++) if (inR(lay.tabs[t].r)) return 't:'+lay.tabs[t].k;
+  for (var qi=0;qi<(lay.q||[]).length;qi++) if (inR(lay.q[qi].r)) return 'qr:'+lay.q[qi].to;
+  for (var ci=0;ci<(lay.qc||[]).length;ci++) if (inR(lay.qc[ci].r)) return lay.qc[ci].u;
   for (var q=0;q<lay.rows.length;q++) if (inR(lay.rows[q].r)) return 'n:'+lay.rows[q].id; return null; }
 async function notebookTap(x,y){ var ov=E.overlay; if (!ov||!ov.lay) return; var ask=ov.data.mode==='ask', u=nbAt(x,y);
   if (!u){ NB.msg=null; return; }
-  if (u==='nx'){ NB.sel=null; NB.msg=null; E.closeOverlay(null); return; }
-  if (u.indexOf('t:')===0){ var k=u.slice(2); if (k!==NB.tab){ NB.tab=k; NB.page=0; NB.sel=null; NB.msg=null; M.sfx('page'); } return; }
+  if (u==='nx'){ if (NB.tab==='q' && NB.qv){ NB.qv=null; NB.msg=null; M.sfx('page'); return; } NB.sel=null; NB.msg=null; E.closeOverlay(null); return; }
+  if (u.indexOf('t:')===0){ var k=u.slice(2); if (k!==NB.tab || NB.qv){ NB.tab=k; NB.page=0; NB.sel=null; NB.msg=null; NB.qv=null; M.sfx('page'); } return; }
+  if (/^q(r:|g:|c:|prev|next|chk)/.test(u)){ await qTap(u); return; }
   if (u==='nprev'){ NB.page=Math.max(0,NB.page-1); M.sfx('page'); return; } if (u==='nnext'){ NB.page++; M.sfx('page'); return; }
   if (u==='nb'){ if (NB.sel){ var id0=NB.sel; NB.sel=null; E.closeOverlay(id0); M.sfx('page'); } return; }
   var id=u.slice(2); delete GS().noteNew[id]; NB.msg=null;
   if (ask){ if (NB.sel===id){ NB.sel=null; E.closeOverlay(id); M.sfx('page'); return; } NB.sel=id; M.sfx('click'); return; }
-  if (NB.tab!=='open'){ NB.sel=NB.sel===id?null:id; M.sfx('click'); return; }   // Erledigt und Gehört: nur lesen
-  if (!NB.sel){ NB.sel=id; M.sfx('click'); return; } if (NB.sel===id){ NB.sel=null; return; }
-  var a=NB.sel, res=await E.combineNotes(a,id); NB.msg={ok:res.ok,t:res.ok?('Schlussfolgerung: '+res.t):res.t}; NB.sel=res.ok&&res.to?res.to:null; if (res.ok&&res.to) delete GS().noteNew[res.to]; }
+  NB.sel=NB.sel===id?null:id; M.sfx('click'); }   // alle Seiten: nur lesen; Schlüsse ziehe ich unter „Fragen“ (design/SCHLUESSE.md)
 // für Tests und die Prüfwerkzeuge: eine Seite des Notizbuchs aufschlagen
-E.nbTab=function(k){ if (E.overlay&&E.overlay.kind==='notebook'){ NB.tab=k||'open'; NB.page=0; NB.sel=null; NB.msg=null; } return NB.tab; };
+E.nbTab=function(k){ if (E.overlay&&E.overlay.kind==='notebook'){ NB.tab=k||'open'; NB.page=0; NB.sel=null; NB.msg=null; NB.qv=null; } return NB.tab; };
 E.afterNotes=function(){ };
 
 
@@ -835,7 +915,8 @@ async function help(){ if (E.busy||E.screen!=='game') return; E.busy=true; try{
   await M.API.m('Tippe etwas an: Ist nur etwas zu sehen, schaue ich es mir an. Kann man etwas damit tun, kommt ein kleines Menü.');
   await M.API.m('Gegenstände ziehst du aus der Leiste auf ihr Ziel. Auch auf Mala, wenn sie sich etwas ansehen soll.');
   if (GS().malaOn && !GS().flags['mala.unknown'] && !GS().flags['mala.noSwitch'] && !GS().flags['mala.voice']) await M.API.g('Unten links kannst du zu mir wechseln. Ich gehe durch Wände, sehe, was er nicht sieht, und spüre, was an den Dingen hängt. Und wer losgelassen hat, den bringe ich hinüber.');
-  await M.API.m('„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Zwei Notizen nacheinander antippen verbindet sie. Im Gespräch steht alles, wozu jemand etwas weiß, als Thema bereit.');
+  await M.API.m('„Notizen“ ist mein Notizbuch. Vorn steht, was noch offen ist. Im Gespräch steht alles, wozu jemand etwas weiß, als Thema bereit.');
+  await M.API.m('Was zusammengehört, merke ich meistens selbst. Wo ich hängen bleibe, steht unter „Fragen“ ein Satz mit zwei Lücken. In jede Lücke kommt eine Notiz.');
   await M.API.m('Oben im Notizbuch liegen, sobald etwas darin steht, „Erledigt“ und „Gehört“: zum Nachlesen.');
   await M.API.m('„Umsehen“ markiert kurz alles, was man hier anfassen kann.');
   await M.API.m('Ein Tipp auf einen Ausgang, und ich gehe hin. Ein zweiter schneller Tipp, ein Doppelklick mit der Maus, und ich bin sofort draußen.');

@@ -153,10 +153,17 @@ const { launch, contextOpts } = require('./engines');
     await combineUI0(x, y);
     if (want && !(await page.evaluate((t) => M.GS.notes.indexOf(t) >= 0, want))) { uiNotes.push({ kind: 'Verbinden wiederholt', a: x, b: y }); L('Verbinden wiederholt', x, y); await sleep(300); await combineUI0(x, y);
       if (!(await page.evaluate((t) => M.GS.notes.indexOf(t) >= 0, want))) throw new Error('Schluss ' + x + '+' + y + ' kam über die Oberfläche nicht zustande'); } }
-  async function combineUI0(x, y) { await until(idle, 60000, 'ruhig vor Notizbuch'); await tapCode('notes', 'Notizen'); await until(s => s.ov === 'notebook', 5000, 'Notizbuch');
-    for (const id of [x, y]) { for (let k = 0; k < 8; k++) { const pv = await page.evaluate(() => window.__qa.scan('nprev')); if (!pv) break; await tapL(pv[0], pv[1]); }   // je Notiz von Seite 1 an suchen
-      let p = null; for (let k = 0; k < 8 && !p; k++) { p = await page.evaluate((i) => window.__qa.scan('n:' + i), id); if (!p) { const nx = await page.evaluate(() => window.__qa.scan('nnext')); if (!nx) break; await tapL(nx[0], nx[1]); } } if (!p) throw new Error('Notiz zum Verbinden nicht sichtbar: ' + id); await tapL(p[0], p[1]); await sleep(80); }
-    await sleep(200); const s = await st(); if (s.ov === 'notebook') await tapCode('nx', 'Notizbuch schließen'); }
+  // Schlüsse (design/SCHLUESSE.md): eine der 13 Fragen über den Lückensatz im Notizbuch; alle anderen zieht Marko selbst – dann nur warten
+  async function combineUI0(x, y) { await until(idle, 60000, 'ruhig vor Notizbuch');
+    const q = await page.evaluate(([a, b]) => { const d = M.DEDUCE[a + '+' + b] || M.DEDUCE[b + '+' + a]; return d && typeof d === 'object' && d.to && M.questionFor(d.to) ? d.to : null; }, [x, y]);
+    if (!q) { await until(s => idle(s), 60000, 'ruhig nach Schluss'); await sleep(900); await until(idle, 60000, 'ruhig nach Schluss'); return; }
+    await tapCode('notes', 'Notizen'); await until(s => s.ov === 'notebook', 5000, 'Notizbuch');
+    const tq = await page.evaluate(() => window.__qa.scan('t:q')); if (tq) { await tapL(tq[0], tq[1]); await sleep(80); }
+    const r = await page.evaluate((t) => window.__qa.scan('qr:' + t), q); if (!r) throw new Error('Frage nicht im Notizbuch: ' + q); await tapL(r[0], r[1]); await sleep(80);
+    for (const id of [x, y]) { for (let k = 0; k < 8; k++) { const pv = await page.evaluate(() => window.__qa.scan('qprev')); if (!pv) break; await tapL(pv[0], pv[1]); }
+      let p = null; for (let k = 0; k < 8 && !p; k++) { p = await page.evaluate((i) => window.__qa.scan('qc:' + i), id); if (!p) { const nx = await page.evaluate(() => window.__qa.scan('qnext')); if (!nx) break; await tapL(nx[0], nx[1]); } } if (!p) throw new Error('Notiz für die Lücke nicht sichtbar: ' + id); await tapL(p[0], p[1]); await sleep(80); }
+    await tapCode('qchk', 'Prüfen'); await sleep(200);
+    for (let k = 0; k < 2; k++) { const s = await st(); if (s.ov === 'notebook') await tapCode('nx', 'Notizbuch schließen'); await sleep(80); } }
   async function closeOv(kind, v) {
     let s; try { s = await until(s => s.ov === kind || (kind === null && s.ov), 30000, 'Overlay ' + kind); }
     catch (err) { const s0 = await st(); if (s0.dlg && !s0.ov) { uiNotes.push({ kind: 'Overlay schon geschlossen, Auswahl offen – Eintrag übersprungen', ov: kind, room: s0.room }); L('Overlay', kind, 'übersprungen (Auswahl offen)'); return; } if (!lastAct || !idle(s0)) throw err; uiNotes.push({ kind: 'Overlay blieb aus, Aktion neu angetippt', act: lastAct.a, room: s0.room }); L('Overlay blieb aus, erneut', JSON.stringify(lastAct.a)); await doAct(lastAct.a[0], lastAct.a[1], lastAct.a[2]); s = await until(s => s.ov === kind || (kind === null && s.ov), 30000, 'Overlay (2. Versuch) ' + kind); }

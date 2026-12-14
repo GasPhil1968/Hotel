@@ -38,7 +38,7 @@ Folgen:
 | sich etwas ansehen, etwas tun, mit jemandem reden | in der Szene antippen |
 | einen Gegenstand benutzen oder jemandem **zeigen** | Gegenstand aus der Leiste auf das Ziel ziehen |
 | jemanden etwas fragen | Gespräch: Themen und Fragen (Interview-Ansicht) |
-| selbst einen Schluss ziehen | Notizbuch: zwei Notizen verbinden |
+| selbst einen Schluss ziehen | Notizbuch, Reiter „Fragen“: Satz mit zwei Lücken (13 Stellen); alle anderen Schlüsse zieht Marko selbst (Nachtrag 14.12.2026, design/SCHLUESSE.md) |
 | woanders hin | Karte |
 | nicht weiterkommen | Mala fragen („Ich komme gerade nicht weiter.“), dieselben Stufen auch im Menü unter „Hinweis …“ |
 | alles Anklickbare sehen | Knopf **„Umsehen“** (Taste U) |

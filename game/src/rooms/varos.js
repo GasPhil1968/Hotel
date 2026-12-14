@@ -42,7 +42,7 @@ async function askKnitNames(A,Z){ if (A.hasNote('pro_gasse')) return Z.say('Das 
   await A.m('Die Stadt schreibt: keine Kontakte.'); await Z.say('Die Stadt.'); await A.wait(500); await Z.say('Fragen Sie in der Gasse, wer nichts von ihr trägt. Da müssen Sie lange fragen.');
   A.note('pro_gasse'); A.setFlag('split.intro.knit'); }
 // den Schlüssel erst zurückgeben, wenn die Recherche aufgeht; danach wird es Abend – und an der Kirchentreppe steht jemand
-async function returnKey(A,Z){ if (!A.hasNote('pro_people')){ await A.m('Einen Moment noch.'); await A.m('Die Stadt schreibt: keine Kontakte. In ihrem Korb liegt ein Heft voller Namen. Beides kann nicht stimmen.'); return false; }
+async function returnKey(A,Z){ if (!A.hasNote('pro_people')){ await A.m('Einen Moment noch.'); await A.m('Die Stadt schreibt: keine Kontakte. In ihrem Korb liegt ein Heft voller Namen. Beides kann nicht stimmen.'); await A.m('Das gehört ins Notizbuch, unter „Fragen“.'); return false; }
   if (!A.hasNote('pro_gasse')){ await A.m('Eine Frage habe ich noch. Dann gebe ich ihn zurück.'); return false; }
   await A.m('Mehr, als in zweitausend Zeichen passt.'); A.take('key_ivka'); A.sfx('click'); await Z.say('Das ist immer so.'); await A.m('Danke, Gospođa Zdenka.');
   await A.wait(300); await M.endProVisit(A); await glimpse(A); return true; }
