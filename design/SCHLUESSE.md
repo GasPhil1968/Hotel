@@ -82,3 +82,16 @@ Bei vergleichbaren Spielen sind diese Momente der häufigste Grund, nach Hilfe z
 - `game/src/15_hints_k1.js` … `15_hints_k5.js`: Hinweise sprechen von Fragen und Lücken. Bei automatischen Schlüssen führen sie zur fehlenden Notiz statt zum Verbinden.
 - `game/src/lang/bhs_ui.js`, `bhs_nav.js`: Übersetzungen (Kapitel 1 und Oberfläche).
 - `qa/regress/bug_043_fragen.js`: Regressionstest.
+
+## Geprüft (14.12.2026)
+
+- Durchläufe Kapitel 1–5, jeweils mit Liste und mit Themenseiten: 10/10 OK, keine JS-Fehler.
+- Regression 41/41, darunter der neue `bug_043_fragen.js` (13 Fragen, falsches/richtiges Paar, automatischer Schluss, Fragen nie automatisch, K3-Ordnen).
+- Oberfläche Phase 1–6: 33/33, 90/90, 52/52, 92/92, 32/32, 26/26.
+  - Phase 5 schwankt auch ohne diese Änderung (alter Stand: 31/32 mit anderem Fehler).
+  - Neu dazu: Ein alter Stand mit zwei passenden Notizen lässt Marko gleich nach dem Laden den Schluss sagen. Der erste Tipp danach kann dabei verloren gehen, darum wartet `qa/ui/lib.js loadSlot` jetzt kurz.
+- Angepasst:
+  - `bug_006`: „Die Achtundvierzigste“ entsteht von selbst.
+  - `bug_021`: Seite „Offen“ gezielt aufschlagen.
+  - Die Notizbuchprüfung in den Durchläufen für Kapitel 1 (`game/tools/walkthrough.js`, `qa/paths/walkthrough.js`): Die Frage zu Ivka steht unter „Fragen“, und beide Notizen stehen für die Lücken zur Auswahl.
+  - `qa/browser/uirun.js`, `qa/uireach.js`, `qa/hints/stufe4.js`.
